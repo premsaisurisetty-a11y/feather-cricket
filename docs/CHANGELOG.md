@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 3 Bowling System
+
+- Added twelve seeded deliveries, a projected pitch target, power and release controls, configurable attributes and stamina, tracking cameras and a practice history.
+- Extended the shared ball integrator with pre-bounce swing, bounce response and exact floor observations. Preserved scripted batting and its timing windows.
+- Added 22 headless checks and two journeys on each browser project. Final verification passed lint, strict typing, 55 Vitest and 32 Playwright checks and the production build. See [evidence](PROGRESS.md).
+
 **Verification** · Phase 2 passed lint, strict type checking, 33 Vitest cases, 24 Playwright cases and the production build with a chunk-size warning.
 
 ## Unreleased · Phase 2 Batting and Physics

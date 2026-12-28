@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 3 internal gate
+
+- [x] Verify the merged Phase 2 baseline before editing and preserve all regression tests.
+- [x] Verify 12 profiles, target mapping, release grades, stamina, pause, duplicate protection, reset, disposal and manual input paths in [automated checks](PROGRESS.md).
+- [x] Record temporary assets, build size, resource counts, memory samples and simulation measurements.
+- [ ] Complete physical device and extended memory validation before distribution.
+- [ ] Obtain explicit approval before beginning Phase 4.
+
 ## Phase 2 internal gate
 
 - [x] Reproduce scripted strokes, run the complete inspection suite and verify practice exit releases temporary meshes. See [results](PROGRESS.md).

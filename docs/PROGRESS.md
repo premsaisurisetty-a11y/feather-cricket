@@ -1,5 +1,20 @@
 # Development progress
 
+## Phase 3 · Bowling System · 2026-12-28
+
+**Status** · The owner authorized this phase. The automated acceptance gate passed on phase-3-bowling. Phase 4 remains closed pending explicit approval.
+
+1. **Implemented**. Twelve deliveries with pitch targeting, an optional flight guide, power control, 120 Hz release timing, stamina, actual first-bounce markers, wicket contact, measured launch speed, six-entry history and practice totals. Camera views follow the drill from aiming to review. Reset and exit clear the drill. See [controls](../README.md).
+2. **Created**. src/core/bowling.ts, src/core/delivery.ts, src/core/timing.ts, src/engine/bowling.ts, src/bowlingPanel.ts, tests/unit/bowling.test.ts and tests/e2e/bowling.spec.ts.
+3. **Modified**. README.md, index.html, src/main.ts, src/style.css, src/core/ball.ts, src/core/practice.ts, src/engine/batting.ts, src/engine/game.ts, src/engine/scene.ts and docs/{ARCHITECTURE,ASSET_LICENSES,ASSET_MANIFEST,CHANGELOG,GAME_DESIGN,KNOWN_ISSUES,PERFORMANCE_REPORT,PROGRESS,RELEASE_CHECKLIST,ROADMAP,TEST_PLAN}.md. No manifest or lockfile dependency changes.
+4. **Baseline and commands**. Verified that origin/main aa89744 contained 6d5d2f9 with identical files. Created the new branch from that merge. Before edits, npm ci, npm run lint, npm run typecheck, npm test, npm run build and npx playwright test --headed passed with 33 Vitest and 24 browser cases. Repeated the sequence on the final implementation with --reporter=list on Playwright.
+5. **Results**. Clean installation, lint and strict client and test projects passed. Vitest passed 55/55 across four files. Production build passed with the existing chunk warning. Playwright passed 32/32 in 1.7m with eight cases per project on desktop Chromium, emulated Chromium touch, Firefox and WebKit. All 33 headless and 24 browser baseline cases remain. The new 22 headless and eight browser cases are described in the [test plan](TEST_PLAN.md).
+6. **Issues**. A first combined run with a competing WebGL benchmark passed 30/32. One desktop page lost its graphics context. A pointer test waited past release and advanced the next ball. The revised test watches animation frames and selects Release by accessible name. The final suite ran separately from the benchmark. Debian 13 and Node 24.22.3 used Xvfb, local shared libraries and the same isolated Firefox sandbox and Playwright preflight settings recorded for Phase 2.
+7. **Temporary assets**. Procedural sleeve, rings and pooled guide and trail spheres. See [inventory](ASSET_MANIFEST.md). No external art or final character rigs.
+8. **Measurements**. 1,050.36 kB minified JavaScript and 258.56 kB gzip. The 12,000-delivery simulation batch took 357.8 ms. The 24-ball browser sample held at 32 meshes before returning to five. See [measurements and limitations](PERFORMANCE_REPORT.md).
+9. **Dependencies**. A7 hardware checks, long-session memory profiling and later presentation work remain outstanding. Match adjudication, opponents and fielding are reserved for their approved milestones.
+10. **Next milestone**. Phase 4 Cricket Rules Engine is recommended after owner authorization. No work on that phase has started.
+
 ## Phase 2 · Batting and Physics · 2026-12-28
 
 **Status** · Owner authorized Phase 2. Automated acceptance passed. The full studio brief and the later phase gates remain in place.

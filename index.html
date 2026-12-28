@@ -15,6 +15,7 @@
       <h1><img src="./mark.svg" alt=""><span>Feather<br><strong>Cricket</strong></span></h1>
       <div class="tools">
         <button id="batting">Batting practice</button>
+        <button id="bowling">Bowling practice</button>
         <button id="stats" title="Engine diagnostics (I)" aria-label="Engine diagnostics" aria-expanded="false" aria-controls="metrics">
           <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
         </button>
@@ -47,6 +48,29 @@
         <button id="reset" title="Reset camera (R)" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
       </div>
     </footer>
+    <section id="drill" hidden aria-label="Bowling practice">
+      <div id="scorecard">
+        <small>Practice only</small>
+        <strong id="velocity"></strong>
+        <label>Stamina <span id="energy"></span><meter id="reserve" min="0" max="100" low="30" high="65" optimum="100"></meter></label>
+        <p id="summary"></p>
+        <details><summary>Last six</summary><ol id="history"></ol></details>
+      </div>
+      <div id="bowlingActions">
+        <button id="guide">Guide on</button>
+        <button id="restart">Reset practice</button>
+      </div>
+      <div id="console">
+        <div id="message" aria-live="polite"></div>
+        <div id="marks"></div>
+        <div class="sequence">
+          <select id="variation" aria-label="Delivery type"></select>
+          <label id="effort">Power <span></span><input type="range" min="0" max="100" id="strength" aria-label="Bowling power"></label>
+          <div id="release" hidden><i></i></div>
+          <button id="execute">Aim</button>
+        </div>
+      </div>
+    </section>
     <section id="practice" hidden>
       <div id="feedback"><strong id="outcome" aria-live="polite"></strong><div id="meter"><i></i></div></div>
       <div id="deck">

@@ -7,7 +7,16 @@ import type { View } from '../camera/orbit'
 
 import type { Practice } from '../core/practice'
 
+import type { Bowling } from '../core/bowling'
+
 export class GameEngine {
+  bowling: Bowling | undefined
+  onBowling?: (p: Bowling) => void
+  showBowling(p?: Bowling) {
+    this.controls.reset()
+    this.bowling = p
+    this.dirty = true
+  }
   practice:Practice|undefined
   onPractice?: (p:Practice)=>void
   get radius() { return this.current?.radius ?? 57 }
@@ -56,7 +65,7 @@ export class GameEngine {
     const scale = Math.min(window.devicePixelRatio, 1.75, Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight)))
     this.engine.setSize(Math.round(this.canvas.clientWidth * scale), Math.round(this.canvas.clientHeight * scale))
     this.dirty = true
-    if (this.clock.paused) this.current?.render(this.practice)
+    if (this.clock.paused) this.current?.render(this.practice,this.bowling)
   }
 
   async boot() {
@@ -88,6 +97,13 @@ export class GameEngine {
     const now = performance.now()
     const scene = this.current
     this.clock.frame(now, () => {
+      if (this.bowling) {
+        if (this.bowling.moving) {
+          this.bowling.step()
+          this.dirty = true
+        }
+        return
+      }
       if(this.practice) {
         if(!this.waiting && !this.practice.result) {
           this.practice.step()
@@ -103,7 +119,8 @@ export class GameEngine {
     })
     if (this.dirty) {
       if(this.practice && !this.waiting) this.onPractice?.(this.practice)
-      scene.render(this.practice)
+      if (this.bowling) this.onBowling?.(this.bowling)
+      scene.render(this.practice,this.bowling)
       this.dirty = false
       this.frames++
     }
@@ -128,12 +145,14 @@ export class GameEngine {
 
   suspend(reason: string) {
     this.clock.suspend(reason)
+    if (this.bowling) this.bowling.paused = true
     this.controls.reset()
   }
 
   resume(reason: string) {
     this.controls.reset()
     this.clock.resume(reason)
+    if (this.bowling) this.bowling.paused = this.clock.paused
     this.dirty = true
     this.lastReport = performance.now()
     this.frames = 0

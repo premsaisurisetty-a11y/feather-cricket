@@ -7,7 +7,22 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 2 · Batting and Physics** adds single-ball arcade practice to the WebGL2 stadium inspector. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 3 · Bowling** adds skill-based bowling alongside batting practice and the WebGL2 stadium inspector. [Acceptance evidence](docs/PROGRESS.md)
+
+## Play bowling practice
+
+Open **Bowling practice**. For a first attempt, select Yorker, keep the default target and set power to 75%. Watch the marker during the run-up and release in the centre of the green band.
+
+| Step | Mouse or touch | Keyboard |
+| --- | --- | --- |
+| Choose | Use the delivery menu | 1–9 then 0, minus and equals in menu order |
+| Aim | Tap or drag on the pitch, or press Aim for the preset | Arrows or WASD move the blue ring. Space accepts the preset for aiming |
+| Confirm | Lock target | Space |
+| Power | Drag the slider, then press Run up | Up/right or W/D increases by 5 points. Down/left or S/A decreases. Space locks power |
+| Timing | Press Release in the moving window | Space |
+| Review | Open Last six, then Next ball | Space advances when ready. Escape pauses |
+
+Guide toggles the projected perfect flight. The red ring marks the first bounce. Read the target error in metres and the launch speed in km/h. Maximum power increases spread and costs 18 stamina, with 3 restored on Next ball. Reset practice restores full stamina and clears history. Exit bowling returns to the inspector. Physical wicket contacts have no dismissal or innings effect.
 
 ## Play batting practice
 

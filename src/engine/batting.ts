@@ -5,7 +5,7 @@ import type { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
 import { Geometry, polar, tau } from '../stadiums/geometry'
 import { lead, type Practice } from '../core/practice'
 
-function sphere(color: string) {
+export function sphere(color: string) {
   const mesh = new Geometry()
   const point = (i: number, j: number) =>
     polar((i * tau) / 16, 0.09 * Math.cos((j * tau) / 16), 0.09 * Math.sin((j * tau) / 16))

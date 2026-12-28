@@ -1,5 +1,14 @@
 # Technical architecture proposal
 
+## Phase 3 bowling practice
+
+- **Configuration and launch**. src/core/delivery.ts separates style, full-effort pace, initial line, length, lateral swing, spin and bounce response. Bowler attributes comprise pace, accuracy, swing, spin, stamina, composure, recovery and a release point in metres. Validate ranges at entry. The default profile releases at (0.42, 2.14, 9), with a lateral grip offset for finger or wrist spin.
+- **Targeting**. pitchPoint intersects the targeting camera ray with the pitch plane using shared camera parameters. The bowler looks down negative Z. Screen left is positive X. Clamp X to ±1.25 m and Z to −9.5 through −1 m. The UI reports these coordinates before and after release.
+- **Determinism**. src/core/bowling.ts advances one step per existing 120 Hz Clock tick. After 72 run-up ticks, the marker reaches centre on window tick 54 and expires on tick 108. Both drills share src/core/timing.ts. Absolute offsets of 0–2 are Perfect, 3–6 Good and 7–12 Early or Late. Larger errors are Too Early or Too Late. A seed of 73 plus completed deliveries drives two deterministic samples per launch. A guide does not advance the seed.
+- **Physics**. A unit-velocity probe uses the same flightVelocity as advance in src/core/ball.ts. Integrate through the fractional step at the requested length and solve for initial vertical and lateral velocity. Measure the initial velocity norm × 3.6 for km/h. Swing ends at bounce. The first exact floor intersection is captured before advancing the rest of that tick. Swept stumps, rest, boundary, passing −12 m or a 300-tick safety cap terminate flight.
+- **State**. IDLE → DELIVERY_SELECTION → TARGET_SELECTION → POWER_SELECTION → RUN_UP → RELEASE_WINDOW → BALL_RELEASED → BALL_IN_FLIGHT → DELIVERY_RESOLUTION → FEEDBACK → READY_FOR_NEXT_DELIVERY. Only the release window can spend stamina. Only resolution updates totals. Next restores configurable energy and returns to selection. Reset starts a fresh session. Exit returns to IDLE. Pausing freezes simulation and timing.
+- **Presentation**. src/bowlingPanel.ts maps pointer and keyboard input, manages UI and reads drill state. GameEngine suspends inspector movement during a drill. SceneManager owns the temporary BowlingView in src/engine/bowling.ts. Timed interpolation moves the camera between target, run-up, flight and review. The domain imports no browser or renderer modules. Wicket contacts stay local to practice.
+
 ## Phase 2 implementation
 
 The shared Clock supplies 120 ticks per second. src/core/ball.ts advances metres and seconds with Y up and the striker at negative Z. Each tick applies drag, gravity and spin, then compares segment fractions for ground, moving blade, wicket and circular rope. The blade and wicket use radius-expanded boxes. After bounce or impact, the remaining fraction advances with the new velocity. Ground wins a rope tie. Rolling friction brings the ball to rest.

@@ -1,5 +1,14 @@
 # Asset manifest and acquisition plan
 
+## Phase 3 temporary inventory
+
+| Asset | Origin | Purpose and replacement |
+| --- | --- | --- |
+| release-arm | Original boxes in src/engine/bowling.ts | Blue sleeve with a lime cuff marks the release pose. Replace with rigged delivery motion in Phase 6 |
+| target and bounce | Original procedural bands in BowlingView | Blue intended and pulsing red actual contact markers. Review colour and contrast in Phase 10 |
+| flight-0 through flight-23 | Existing studio sphere generator in src/engine/batting.ts, shared stadium shader | Pool for visible ball, dotted guide and trail. Review scale with Phase 6 animation and Phase 10 polish |
+| bowling controls | Original HTML, CSS and native form elements | Power, timing, stamina, practice card and recent history. Integrate into shared shell in Phase 10 |
+
 ## Phase 2 temporary inventory
 
 practice-blade, practice-ball and practice-trail are original procedural geometry in src/engine/batting.ts. The visible red ball and pulse are enlarged for readability. Review proportions, grip and materials with player art in Phase 9. The aim arrow and timing bar use local HTML and CSS pending Phase 10 review.

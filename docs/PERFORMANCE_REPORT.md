@@ -1,5 +1,44 @@
 # Phase 1 · Engine observations
 
+## Phase 3 production preview
+
+Measured on Debian 13 with Node 24.22.3. These observations describe the cloud test machine.
+
+| Check | Observation |
+| --- | --- |
+| Entry JavaScript | Vite index-DB43BwlU.js, 1,050.36 kB minified and 258.56 kB gzip. Relative to Phase 2 the increases were 12.73 kB and 4.82 kB. The 500 kB warning remains |
+| Simulation | After 1,200 warm-up deliveries, 12,000 fresh sessions cycling the 12 presets at 75% power and centre release took 357.8 ms. Those included 3,186,154 state ticks and 1,002,154 flight ticks, about 29.8 microseconds per complete drill on this run |
+| Active rendering | Chromium software WebGL2 at 844 × 390 under Xvfb. Over 24 live deliveries cycling the menu twice, 1,435 animation callbacks in 56.75 s averaged 25.3 per second. The concurrent browser suite shared the display and introduced contention. This measures animation callbacks during active drills, not GPU throughput |
+| Scene | Inspection used five meshes. Balls 1, 6, 12, 18 and 24 each had 32. After exit the original five remained. All samples had one scene, one asset entry, one material and zero textures |
+| JavaScript heap | CDP Runtime.getHeapUsage after HeapProfiler.collectGarbage measured 9.06 MB in initial inspection, 11.47 after ball 1, 11.75 after 6, 11.97 after 12, 12.01 after 18, 12.05 after 24 and 12.21 after exit. Heap stayed above the cold baseline despite mesh disposal. Repeat over longer sessions before drawing leak conclusions |
+
+A separate 12-delivery run after the browser suite finished recorded 1,085 animation callbacks in 27.36 seconds, or 39.7 per second, at the same resolution. The scene again went from five to 32 to five meshes. Post-collection JavaScript heap measured 9.06 MB before entry, 11.47 MB after ball one, 11.84 MB after six, 11.94 MB after twelve and 12.06 MB after exit.
+
+The benchmark compiled src/core/bowling.ts and its imports to CommonJS using the locked TypeScript compiler. It used monotonically increasing seeds, ran to the ready state and timed the batch via performance.now. The browser probe used default power, actual render callbacks and a release attempt when the indicator first reached 49%. Diagnostic sampling intervals were excluded from the callback rate.
+
+The lockfile and runtime dependencies are unchanged. The additional code shares gravity, aerodynamic updates, collision detection, the sphere generator and the stadium shader. The view preallocates 24 ball/guide meshes and reuses them across deliveries. History retains six entries. Asset splitting remains a later profiling decision. Physical phone frame times, driver memory and thermal behaviour have not been measured.
+
+### Recorded trajectory examples
+
+With fresh energy, 75% power, centre release and the delivery's zero-based index as seed, these are physical measurements from the same benchmark. X and Y are the final coordinates at wicket contact or termination beyond the stumps.
+
+| Selection | km/h | First bounce Z (m) | Final X (m) | Final Y (m) |
+| --- | ---: | ---: | ---: | ---: |
+| Fast | 139.4 | −5.82 | −0.14 | 0.50 |
+| Medium | 108.5 | −5.63 | −0.14 | 0.57 |
+| In-swing | 122.3 | −6.84 | −0.18 | 0.61 |
+| Out-swing | 118.7 | −6.75 | −0.04 | 0.43 |
+| Off-spin | 81.3 | −5.46 | 0.58 | 0.88 |
+| Leg-spin | 77.9 | −5.27 | −1.19 | 0.93 |
+| Yorker | 132.1 | −9.23 | −0.02 | 0.11 |
+| Bouncer | 137.1 | −1.79 | −0.42 | 1.80 |
+| Slower | 91.4 | −6.40 | −0.08 | 0.45 |
+| Full length | 122.0 | −7.91 | −0.06 | 0.29 |
+| Good length | 118.9 | −5.22 | −0.14 | 0.59 |
+| Short length | 115.9 | −3.12 | −0.31 | 1.15 |
+
+The automated comparison additionally uses identical seeds across all selections and checks opposite movement, guide agreement, stamina and common-target separation.
+
 ## Phase 2 production preview
 
 Vite emitted index-nNoNzAhl.js at 1,037.63 kB minified and 253.74 kB gzip. The chunk warning remains. Practice adds a blade and ten ball/trail meshes sharing the stadium shader. Exit restores five inspection meshes. Software WebGL on a virtual display is functional test evidence only. Physical-device performance remains unmeasured.

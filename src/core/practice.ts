@@ -18,13 +18,7 @@ export const strokes = {
   'Scoop shot': [153, 51, 20, 0.42]
 } as const
 export type Stroke = keyof typeof strokes
-export function timing(delta: number) {
-  if (delta < -12) return 'Too Early'
-  if (delta < -6) return 'Early'
-  if (Math.abs(delta) <= 2) return 'Perfect'
-  if (Math.abs(delta) <= 6) return 'Good'
-  return delta <= 12 ? 'Late' : 'Too Late'
-}
+export { timing } from './timing'
 
 export type Plan = { stroke: Stroke; aim: number; hand: 1 | -1; power: number }
 const batters = {

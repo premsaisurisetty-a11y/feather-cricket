@@ -1,6 +1,18 @@
 # Verification plan
 
-**Latest run** · Phase 2 passed 33/33 Vitest and 24/24 Playwright checks. See [environment and commands](PROGRESS.md).
+## Phase 3 acceptance suite
+
+| Fixture | Checks |
+| --- | --- |
+| tests/unit/bowling.test.ts | Per-preset parameter, first-contact and replay assertions. Compare twelve signatures for seeds 1, 73 and 12345 and compare a shared target. Check swing, spin, yorker, bouncer, slower ball, power, all timing grades, fatigue, recovery, prediction, projection, limits, invalid transitions, expiry, pause, duplicate input, reset, exit, swept stumps and batting compatibility. Replay the same tick inputs at 30, 60 and 144 Hz |
+| tests/e2e/bowling.spec.ts | Use a controlled clock for a perfect yorker, pause, review, restart and three mode disposal cycles. A second real-time test uses only pointer or touch to drag, lock power and release a leg spinner. Run both in each existing browser project |
+| Regression | Preserve the Phase 1 engine, asset and ground suites and Phase 2 batting suites. Check resource counts after exiting drills and on repeated reloads |
+
+Run npm ci, npm run lint, npm run typecheck, npm test, npm run build and npx playwright test --headed on a WebGL2-capable display. See [progress](PROGRESS.md) for measured results. On physical phones repeat swipe then tap at both power extremes, background during release and measure input lag and sustained frame pacing.
+
+**Phase 3 result** · 55/55 Vitest and 32/32 Playwright passed. See [observed results](PROGRESS.md).
+
+**Phase 2 baseline** · Phase 2 passed 33/33 Vitest and 24/24 Playwright checks. See [environment and commands](PROGRESS.md).
 
 ## Phase 2 acceptance suite
 

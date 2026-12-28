@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 3 observations
+
+- The practice solver uses arcade acceleration, a flat pitch, an enlarged visible ball and expanded wicket bounds. A physical hit has no official consequence. No opponent is present.
+- The timing window is tick-based. Slow rendering can make it harder to see the centre. The guide assumes a perfect release. Late or fatigued deliveries may land outside the selectable area.
+- Early landscape framing obscured the shortest target behind the controls. The revised overhead camera shares its projection constants with pitch input. Retain the target conversion and mobile drag tests.
+- Browser results use software WebGL and emulated touch. Physical devices, sustained battery and GPU use, and long-session memory trends remain open under A7. The entry chunk still triggers Vite's size warning.
+
 ## Phase 2 observations
 
 - **Resolved touch regression**. On Linux headed Chromium at 844 × 390 a swipe could suppress the next synthesized click. Four instrumented zoom attempts left distance at 15.70 despite pointer events. Handling touchend once for zoom and swing restored 13.51 in four repeats. Desktop and keyboard retain native clicks. Keep the original rotate/zoom journey.
@@ -16,7 +23,7 @@ Phase 0 identified planning risks. Runtime defects require a build to reproduce.
 
 ## Owner approval register
 
-The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phase 2.
+The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phases 2 and 3 independently.
 
 | ID | Decision and recommendation | Needed by |
 | --- | --- | --- |

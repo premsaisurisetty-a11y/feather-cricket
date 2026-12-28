@@ -111,3 +111,53 @@ dialog button:hover,aside button:hover {background:#e1ff8c}
   #deck button,#deck select {font-size:12px;height:36px;padding:0 4px}
   #deck #swing {min-width:95px}
 }
+
+/* Bowling uses the canvas itself as a projected pitch target. */
+.tools #bowling,#drill button,#variation {border-radius:12px;padding:0 14px;font:bold 15px Arial}
+.tools #bowling {color:var(--ink);background:#72e5ff}
+main:has(#practice:not([hidden])) #bowling,main:has(#drill:not([hidden])) #batting {display:none}
+main:has(#drill:not([hidden])) canvas {cursor:crosshair}
+#console,#scorecard {position:absolute;border-radius:18px;background:var(--glass);padding:16px;box-shadow:0 5px 16px #00163632}
+#console {bottom:var(--bottom);left:50%;transform:translateX(-50%);text-align:center;width:min(96vw,640px)}
+#message {font-size:18px;color:var(--lime);font-weight:bold}
+#marks {font-size:14px;margin:5px 0 12px;color:#a6e7ff}
+#marks b {color:#ff98ac}
+.sequence {display:flex;align-items:center;gap:10px}
+#variation {height:var(--size);background:#294668;color:white;border:none;max-width:36%}
+#drill :disabled {opacity:.8}
+#effort,#release {flex:1;min-width:0;font-size:14px;font-weight:bold}
+#strength {display:block;width:100%;accent-color:var(--lime);margin:0;height:28px;touch-action:none}
+#drill #execute {min-width:135px;background:var(--lime);color:var(--ink)}
+#drill #execute:disabled {background:#355575;color:white}
+#release {height:14px;position:relative;border-radius:10px;background:linear-gradient(90deg,#b55148 38%,#ffbd49 38% 44%,#53cc9f 44% 48%,var(--lime) 48% 52%,#53cc9f 52% 56%,#ffbd49 56% 62%,#b55148 62%)}
+#release i {position:absolute;top:-7px;width:4px;height:28px;background:white;box-shadow:0 0 4px black}
+#scorecard,#bowlingActions {top:calc(var(--gap) + var(--size) + 24px)}
+#scorecard {left:var(--left);width:min(230px,26vw);font-size:14px;line-height:1.45;z-index:1;max-height:60vh;overflow:auto}
+#scorecard strong {display:block;font:bold 24px Arial;margin:5px 0}
+#reserve {width:100%;display:block;accent-color:var(--lime)}
+#summary {margin:8px 0;white-space:pre-line}
+#scorecard summary {color:#90eaff;font-weight:bold;cursor:pointer}
+#history {padding-left:18px;margin:4px 0}
+#bowlingActions {position:absolute;right:var(--right);display:grid;gap:6px}
+@media(max-height:580px),(max-width:800px){
+ #scorecard,#bowlingActions {top:62px}
+ #scorecard {font-size:12px;line-height:1.2;padding:9px;max-height:calc(100% - 178px)}
+ #scorecard strong {font-size:16px;margin:2px 0}
+ #scorecard small {font-size:10px}
+ #summary {margin:4px 0}
+ #console {padding:8px;bottom:6px;width:min(98vw,540px)}
+ #marks {font-size:12px;margin:3px 0}
+ #message {font-size:14px}
+ #drill button,#variation,.tools #bowling {font-size:13px;padding:0 8px}
+ #drill #execute {min-width:110px}
+}
+@media(max-width:560px){
+ .tools {gap:3px}
+ .tools #bowling,.tools #batting {font-size:11px;padding:0 4px}
+ h1 span {display:none}
+ #scorecard {width:37vw;max-height:27vh}
+ .sequence {gap:4px}
+ #drill #execute {min-width:84px}
+ #marks {font-size:11px}
+}
+@media(max-width:385px){main:has(#drill[hidden]):has(#practice[hidden]) h1 {display:none}}

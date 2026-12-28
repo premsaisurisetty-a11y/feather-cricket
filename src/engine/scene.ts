@@ -11,7 +11,11 @@ import type { AssetManager } from './assets'
 import { BattingView } from './batting'
 import type { Practice } from '../core/practice'
 
+import { BowlingView } from './bowling'
+import type { Bowling } from '../core/bowling'
+
 export class SceneManager {
+  private bowling?: BowlingView
   private batting?:BattingView
   radius=57
   readonly orbit = new Orbit()
@@ -50,7 +54,7 @@ export class SceneManager {
     return ground.name
   }
 
-  render(practice?:Practice) {
+  render(practice?:Practice, drill?:Bowling) {
     const {angle, elevation, radius, target, height} = this.orbit.pose
     const distance = Math.cos(elevation) * radius
     this.camera.position.set(Math.sin(angle)*distance, height+Math.sin(elevation)*radius, target-Math.cos(angle)*distance)
@@ -63,6 +67,13 @@ export class SceneManager {
     } else if(this.batting) {
       this.batting.dispose()
       delete this.batting
+    }
+    if (drill) {
+      this.bowling ??= new BowlingView(this.scene,this.material)
+      this.bowling.draw(drill,this.camera)
+    } else if (this.bowling) {
+      this.bowling.dispose()
+      delete this.bowling
     }
     this.material.setVector3('eye', this.camera.position)
     this.scene.render()

@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 3 additions
+
+All sleeve geometry, timing and targeting graphics and bowling UI were authored in the project. Ball and trail reuse studio procedural geometry and the existing Babylon.js shader. No third-party assets, fonts, audio, runtime libraries or package changes were introduced. The existing license ledger and distribution reviews continue to apply.
+
 ## Phase 2 additions
 
 The procedural blade, ball, trail and HTML practice controls were authored in this workspace. No external art, audio, fonts, runtime dependencies or redistributed browser binaries were added.

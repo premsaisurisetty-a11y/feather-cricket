@@ -1,7 +1,15 @@
 import { Clock } from './clock'
 
 export type Point = { x: number; y: number; z: number }
-export type Ball = Point & { vx: number; vy: number; vz: number; spin: number; grounded: boolean }
+export type Ball = Point & {
+  vx: number
+  vy: number
+  vz: number
+  spin: number
+  swing?: number
+  bounce?: number
+  grounded: boolean
+}
 export const dt = 1 / Clock.frequency
 export const radius = 0.036
 export const surface = { gravity: 9.81, drag: 0.09, bounce: 0.62, grip: 0.91, rolling: 4.5 } as const
@@ -60,20 +68,29 @@ export function crossing(a: Point, b: Point, rope: number) {
   return (Math.sqrt(dot * dot - length * c) - dot) / length
 }
 
+// Shared by forward simulation and the bowling inverse launch solver.
+export function flightVelocity(ball: Pick<Ball, 'vx' | 'vy' | 'vz' | 'spin' | 'swing'>) {
+  const damping = 1 - surface.drag * dt
+  ball.vx = (ball.vx + (ball.spin * 0.18 + (ball.swing ?? 0)) * dt) * damping
+  ball.vz *= damping
+  ball.vy = ball.vy * damping - surface.gravity * dt
+}
+
 export type Blade = { from: Point; to: Point; strike: (offset: number) => void }
 export function advance(
   ball: Ball,
   rope: number,
   blade?: Blade,
-  pitch: keyof typeof pitches = 'standard'
+  pitch: keyof typeof pitches = 'standard',
+  onBounce?: (point: Point) => void
 ) {
   const p = pitches[pitch]
   const rolling = ball.y <= radius && ball.vy === 0
-  const speed = Math.hypot(ball.vx, ball.vz)
-  const damping = rolling ? Math.max(0, 1 - (p.rolling * dt) / (speed || 1)) : 1 - p.drag * dt
-  ball.vx = (ball.vx + (rolling ? 0 : ball.spin * 0.18 * dt)) * damping
-  ball.vz *= damping
-  if (!rolling) ball.vy = ball.vy * damping - p.gravity * dt
+  if (rolling) {
+    const damping = Math.max(0, 1 - (p.rolling * dt) / (Math.hypot(ball.vx, ball.vz) || 1))
+    ball.vx *= damping
+    ball.vz *= damping
+  } else flightVelocity(ball)
   let remaining = dt
   // At most one ground and one bat response before a terminal event.
   for (let i = 0; i < 4 && remaining > 0; i++) {
@@ -102,8 +119,10 @@ export function advance(
     remaining *= 1 - t
     if (floor <= boundary + 1e-9 && floor <= 1 && floor <= Math.min(wicket, bat)) {
       ball.y = radius
+      onBounce?.({ x: ball.x, y: radius, z: ball.z })
       ball.grounded = true
-      ball.vy = ball.vy > -0.95 ? 0 : -ball.vy * p.bounce
+      if (ball.swing) ball.swing = 0
+      ball.vy = ball.vy > -0.95 ? 0 : -ball.vy * p.bounce * (ball.bounce ?? 1)
       ball.vx = ball.vx * p.grip + ball.spin * 0.55
       ball.spin *= 0.3
       ball.vz *= p.grip

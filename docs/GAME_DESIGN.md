@@ -1,5 +1,11 @@
 # Feather Cricket · Design baseline
 
+## Phase 3 bowling practice
+
+The owner approved an isolated bowling drill. Pick any of the twelve deliveries in section 10, change line and length, lock power and release during the moving window. Early input shifts length toward the striker and late input shortens it. A missed window releases at Too Late. A well-timed ball rewards the chosen length. A perfect bouncer can pass over the wicket.
+
+The default assistance shows a perfect-release projection for the selected power, fatigue and seed. Compare the blue aim ring to the red measured bounce. The drill tracks speed, precision, perfect releases and wicket contacts for the current session. The last six entries form a rolling history with no over or legal-ball significance. Batting continues to use its four repeatable training feeds. Rules, opponents, fielding, character art and later modes retain their original gates.
+
 ## Phase 2 practice decisions
 
 The owner authorized Batting and Physics following Phase 1. Practice offers a repeatable single delivery at Feather Arena. The player explicitly chooses a stroke, hand, power and angle. Medium, Quick, Turn away and Turn in are training scripts. A controllable bowler remains scheduled for Phase 3. A perfect swing can still clip the blade or stop short. Timing describes the input, contact describes the impact and the last label describes the ball's fate. No match awards or dismissal decisions occur here. The full specification below remains in scope.
