@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 1 automated checks passed. See [Phase 1 evidence](PROGRESS.md). Physical device coverage remains open under A7. Work is paused before Phase 2 at the owner's request.
+**Current gate** · Phase 2 automated acceptance passed with all 14 strokes, deterministic contact and the full Phase 1 regression suite. See [evidence](PROGRESS.md). A7 physical-device checks remain open. Phase 3 has not started.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

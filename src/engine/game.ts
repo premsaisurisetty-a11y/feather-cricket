@@ -5,7 +5,19 @@ import { SceneManager } from './scene'
 import { AssetManager } from './assets'
 import type { View } from '../camera/orbit'
 
+import type { Practice } from '../core/practice'
+
 export class GameEngine {
+  practice:Practice|undefined
+  onPractice?: (p:Practice)=>void
+  get radius() { return this.current?.radius ?? 57 }
+  waiting=false
+  show(p?:Practice,waiting=false) {
+    this.waiting=waiting
+    this.controls.reset()
+    this.practice=p
+    this.dirty=true
+  }
   private readonly clock = new Clock()
   private readonly session = new AbortController()
   private readonly engine: Engine
@@ -44,7 +56,7 @@ export class GameEngine {
     const scale = Math.min(window.devicePixelRatio, 1.75, Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight)))
     this.engine.setSize(Math.round(this.canvas.clientWidth * scale), Math.round(this.canvas.clientHeight * scale))
     this.dirty = true
-    if (this.clock.paused) this.current?.render()
+    if (this.clock.paused) this.current?.render(this.practice)
   }
 
   async boot() {
@@ -76,6 +88,13 @@ export class GameEngine {
     const now = performance.now()
     const scene = this.current
     this.clock.frame(now, () => {
+      if(this.practice) {
+        if(!this.waiting && !this.practice.result) {
+          this.practice.step()
+          this.dirty=true
+        }
+        return
+      }
       const input = this.controls.sample()
       if (input.horizontal || input.vertical || input.zoom) {
         scene.orbit.move(input)
@@ -83,7 +102,8 @@ export class GameEngine {
       }
     })
     if (this.dirty) {
-      scene.render()
+      if(this.practice && !this.waiting) this.onPractice?.(this.practice)
+      scene.render(this.practice)
       this.dirty = false
       this.frames++
     }

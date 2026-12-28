@@ -8,7 +8,12 @@ import { landscape, arena } from '../stadiums/arena'
 import { Orbit } from '../camera/orbit'
 import type { AssetManager } from './assets'
 
+import { BattingView } from './batting'
+import type { Practice } from '../core/practice'
+
 export class SceneManager {
+  private batting?:BattingView
+  radius=57
   readonly orbit = new Orbit()
   readonly scene: Scene
   private readonly camera: FreeCamera
@@ -27,6 +32,7 @@ export class SceneManager {
   async enter(signal: AbortSignal) {
     const {ground, release} = await this.assets.acquire('feather-arena', signal)
     signal.throwIfAborted()
+    this.radius=ground.radius
     this.release = release
     const scenery = { sky: landscape(), field: outfield(ground), stadium: arena(ground), pitch: pitch(), wickets: wickets() }
     for (const [name, geometry] of Object.entries(scenery)) {
@@ -44,13 +50,20 @@ export class SceneManager {
     return ground.name
   }
 
-  render() {
+  render(practice?:Practice) {
     const {angle, elevation, radius, target, height} = this.orbit.pose
     const distance = Math.cos(elevation) * radius
     this.camera.position.set(Math.sin(angle)*distance, height+Math.sin(elevation)*radius, target-Math.cos(angle)*distance)
     this.camera.setTarget(new Vector3(0,height,target))
     const engine = this.scene.getEngine()
     this.camera.fov = Math.min(1.35, Math.max(0.8, 2*Math.atan(0.63*engine.getRenderHeight()/engine.getRenderWidth())))
+    if(practice) {
+      this.batting ??= new BattingView(this.scene,this.material)
+      this.batting.draw(practice,this.camera)
+    } else if(this.batting) {
+      this.batting.dispose()
+      delete this.batting
+    }
     this.material.setVector3('eye', this.camera.position)
     this.scene.render()
   }

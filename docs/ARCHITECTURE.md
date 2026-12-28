@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 2 implementation
+
+The shared Clock supplies 120 ticks per second. src/core/ball.ts advances metres and seconds with Y up and the striker at negative Z. Each tick applies drag, gravity and spin, then compares segment fractions for ground, moving blade, wicket and circular rope. The blade and wicket use radius-expanded boxes. After bounce or impact, the remaining fraction advances with the new velocity. Ground wins a rope tie. Rolling friction brings the ball to rest.
+
+src/core/practice.ts owns one delivery. A copy follows the same surface and script to predict the blade crossing. The ideal command precedes that tick by 18 ticks. Only the first valid swing locks. A hit resets ground history so the incoming pitch bounce cannot turn a clean carry into four. Practice defaults to a balanced batter and standard surface. Technical and soft profiles are headless tuning fixtures.
+
+src/practicePanel.ts maps input and displays outcomes. GameEngine advances the drill only while active. BattingView reads the simulation pose and marker and owns transient meshes. Returning to inspection disposes them. Babylon.js, DOM events, render cadence and camera motion do not enter the simulation. The later MatchManager will own scoring and rule decisions.
+
 **Approved for Phase 1** · A1 and A2 · See [approval register](KNOWN_ISSUES.md).
 
 ## Phase 1 implementation

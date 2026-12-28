@@ -1,5 +1,11 @@
 # Decisions, risks and dependencies
 
+## Phase 2 observations
+
+- **Resolved touch regression**. On Linux headed Chromium at 844 × 390 a swipe could suppress the next synthesized click. Four instrumented zoom attempts left distance at 15.70 despite pointer events. Handling touchend once for zoom and swing restored 13.51 in four repeats. Desktop and keyboard retain native clicks. Keep the original rotate/zoom journey.
+- **Practice approximations**. The blade and wicket use expanded box volumes and the displayed ball is enlarged for visibility. Four and Six use the centre crossing the catalog radius with a ground-first tie. Review geometry and adjudication before rules sign-off. Scripts do not simulate a bowler's inputs.
+- **Coverage limits**. Virtual-display WebGL and touch emulation do not establish mobile GPU, battery, latency or sustained frame-rate targets. A7 remains open. The Vite entry chunk still exceeds the warning threshold.
+
 ## Phase 1 observations
 
 - **Startup cost**. The 0.1.0 production build emits a Vite chunk warning for the Babylon.js entry bundle. Measure cold startup on A7 devices and review lazy imports before increasing the asset budget. See the [performance report](PERFORMANCE_REPORT.md).
@@ -10,7 +16,7 @@ Phase 0 identified planning risks. Runtime defects require a build to reproduce.
 
 ## Owner approval register
 
-The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. Phase 2 requires a separate instruction.
+The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phase 2.
 
 | ID | Decision and recommendation | Needed by |
 | --- | --- | --- |

@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 2 temporary inventory
+
+practice-blade, practice-ball and practice-trail are original procedural geometry in src/engine/batting.ts. The visible red ball and pulse are enlarged for readability. Review proportions, grip and materials with player art in Phase 9. The aim arrow and timing bar use local HTML and CSS pending Phase 10 review.
+
 ## Phase 1 temporary inventory
 
 | ID | Workspace source | Use and replacement |

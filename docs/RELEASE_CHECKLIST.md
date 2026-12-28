@@ -1,5 +1,10 @@
 # Release checklist
 
+## Phase 2 internal gate
+
+- [x] Reproduce scripted strokes, run the complete inspection suite and verify practice exit releases temporary meshes. See [results](PROGRESS.md).
+- [ ] Validate real-device timing, touch latency and sustained battery and GPU cost before distribution.
+
 ## Internal engine builds
 
 - Verify Node 24, lockfile integrity, clean install and approved package ledger.

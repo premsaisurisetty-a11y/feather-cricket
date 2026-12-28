@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 2 additions
+
+The procedural blade, ball, trail and HTML practice controls were authored in this workspace. No external art, audio, fonts, runtime dependencies or redistributed browser binaries were added.
+
 The owner approved A1 and A2 for the private local project. The package license field is UNLICENSED. The studio retains control over distribution.
 
 | Content | Source | Recorded terms and action |

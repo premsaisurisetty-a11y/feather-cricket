@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 2 production preview
+
+Vite emitted index-nNoNzAhl.js at 1,037.63 kB minified and 253.74 kB gzip. The chunk warning remains. Practice adds a blade and ten ball/trail meshes sharing the stadium shader. Exit restores five inspection meshes. Software WebGL on a virtual display is functional test evidence only. Physical-device performance remains unmeasured.
+
 **Build** · 0.1.0 · Windows, Node 24.14.1, Vite production preview on loopback. Headless WebGL2 with software rendering available. Playwright ran one browser worker at a time.
 
 | View | Drawing buffer observed | Scene footprint at first inspection |

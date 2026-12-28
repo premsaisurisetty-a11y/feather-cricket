@@ -7,7 +7,16 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 1 · Core Engine** opens Feather Arena for camera and engine testing. Use a WebGL2 browser. The owner approved A1 and A2 for this milestone. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 2 · Batting and Physics** adds single-ball arcade practice to the WebGL2 stadium inspector. [Acceptance evidence](docs/PROGRESS.md)
+
+## Play batting practice
+
+1. Open **Batting practice**. Choose a scripted delivery, stroke, power and handedness. Start with Medium and Straight drive.
+2. Use A/D, the arrow buttons or a horizontal swipe to adjust aim. W selects Lofted drive and S selects Defensive block. Use the stroke menu for all 14 options.
+3. Press Space or tap Bowl. Press Space again or tap Swing as the marker reaches green. The meter can be hidden. Timing, contact and the final outcome appear separately.
+4. Use Next or Space to repeat. Escape pauses. Exit practice returns to the camera controls below.
+
+Four and Six describe rope crossings in a drill. The game keeps no innings, dismissals or match score here.
 
 ## Run locally
 
