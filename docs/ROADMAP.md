@@ -1,0 +1,30 @@
+# Sequential development gates
+
+**Current gate** · Phase 1 automated checks passed. See [Phase 1 evidence](PROGRESS.md). Physical device coverage remains open under A7. Work is paused before Phase 2 at the owner's request.
+
+The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
+
+| Phase | Deliverable | Minimum acceptance evidence |
+| --- | --- | --- |
+| 0 Architecture and Planning | Inspect workspace, preserve requirements, define boundaries, approvals and tests | Nine requested documents, full brief comparison, valid links, phase coverage and baseline report. Record approval separately |
+| 1 Core Engine | Scaffold, asset handles, camera, inputs, practice stadium, diagnostics | Clean install, lint, types, tests and production build pass. WebGL2 renders pitch and wickets, camera follows controls, resize, pause, retry and repeated disposal work on desktop and touch |
+| 2 Batting and Physics | Fixed-step flight and all 14 strokes against scripted balls | Reproduce contacts across frame rates, grade all timing windows, distinguish miss, edge, block, carry, four and six. Pass swept collision cases |
+| 3 Bowling | Twelve delivery selections, target, power and release | Mouse, keyboard and touch can complete the sequence. Verify aim error, stamina and distinct bounce or movement profiles in recorded trials |
+| 4 Cricket Rules | Headless match lifecycle, umpiring and scorecard | All five formats complete from toss to result with scripted facts. Pass six dismissal types, extras, free hits, limits, tie and duplicate-event fixtures |
+| 5 Fielding and AI | Live Quick Match with six difficulties, manual and assisted running and fielding | Finish both innings batting and bowling against AI. Verify assignments, returns, catches, dives, cancellation and close run-outs. Compare seeded difficulty cohorts |
+| 6 Bird Character System | Reusable rigs and species adaptations | All twelve silhouettes readable. Review every section 20 action and contact marker with tall and short rigs. Validate player configuration and loading |
+| 7 Complete Teams | Data-driven squads and franchise presentation | Twelve selectable teams, 132 unique starters minimum, leaders, profiles, statistics, crests, kits, home grounds, intros, celebrations, chants and anthems mapped and exercised |
+| 8 Feather Power | Twelve context-specific powers and Classic switch | Each ability has paired on/off tests, cost, eligibility, cooldown and feedback. No forced scoring or dismissal. Classic matches neutral fixtures |
+| 9 Stadiums | Eight playable grounds and environment presets | Audit every section 7 structure and camera anchor, play on every pitch, compare environmental effects and verify unload on switches |
+| 10 Presentation | UI, cameras, audio, tutorial, replays and Quick Match polish | Complete Quick Match by keyboard and touch from splash through awards. Verify seven highlight triggers, commentary, independent mixing, accessibility and identical score after replay |
+| 11 Tournament Systems | League, World Cup, Super Over and Six Challenge | Advance all fixtures, standings, player stats, playoffs and trophy. Verify tie resolution, NRR and challenge modifiers. Emit resumable competition state for Phase 12 |
+| 12 Career and Progression | Creation, training, customization, rewards, achievements, persistence | Reach Feather Legend via valid events, test all ten named achievements, resume competitions and career across reload, validate equipment neutrality and recover old saves |
+| 13 Local Multiplayer | Two control profiles and shared-device handoff | Play both sides on keyboard and touch, confirm private selection and role changes, clear held input and finish a rematch |
+| 14 Online Multiplayer | Server rooms, lobby, queue, codes, reconnection and validation | Two clients converge on one server result under delay and reconnect. Reject malformed, stale and excessive input. Offline build works with server down |
+| 15 Optimization | Asset, rendering, memory and latency passes | Record device and download budgets. Demonstrate desktop 60 FPS and supported mobile 30 FPS targets on agreed devices, stable resource counts and equivalent scoring at each preset |
+| 16 Platform Integration | Standalone and authorized host builds | Standalone passes without host services. Each approved integration passes host lifecycle, failed placement, pause and single-reward tests. Record outstanding host approvals explicitly |
+| 17 Final Quality Assurance | Release candidate, accessibility, tuning and distribution review | All section 39 criteria evidenced, all 24 screen paths exercised, cross-browser matrix complete, licenses cleared, no dead controls or temporary release content. Record sign-off and rollback build |
+
+## Documentation lifecycle
+
+Phase 0 establishes the nine files in section 40. At Phase 1 create docs/CHANGELOG.md, docs/ASSET_LICENSES.md, docs/PERFORMANCE_REPORT.md and docs/RELEASE_CHECKLIST.md alongside the first build, dependency ledger and measurements. Maintain all thirteen from then on. Link each gate to test evidence, named affected files, outstanding dependencies and the next decision in [progress](PROGRESS.md).

@@ -1,0 +1,86 @@
+* {box-sizing:border-box}
+:root {
+  font: 16px Arial, sans-serif;
+  color: white;
+  --ink:#0a1c36;
+  --glass:rgba(9,26,50,.94);
+  --lime:#cbff39;
+  --gap:clamp(16px,2.6vw,48px);
+  --size:48px;
+  --bottom:max(var(--gap),env(safe-area-inset-bottom));
+  --left:max(var(--gap),env(safe-area-inset-left));
+  --right:max(var(--gap),env(safe-area-inset-right));
+}
+body {margin:0;background:linear-gradient(#4da3dd,#bbe7ff);overflow:hidden}
+main,canvas,main::after {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+main {isolation:isolate;user-select:none}
+main::after {content:"";pointer-events:none;background:linear-gradient(to top,#021b3890,transparent 22%);z-index:-1}
+canvas {cursor:grab;outline:none;z-index:-2}
+canvas:active {cursor:grabbing}
+header,footer {
+  position:absolute;left:var(--left);right:var(--right);
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none
+}
+header {top:max(var(--gap),env(safe-area-inset-top));align-items:flex-start}
+footer {bottom:var(--bottom)}
+h1,h2,p {margin:0}
+h1,.ground h2 {font-family:Arial,sans-serif;font-style:italic;font-weight:1000}
+h1 {display:flex;align-items:center;gap:.1em;font-size:clamp(22px,2.3vw,44px);line-height:.89;letter-spacing:-.045em;text-transform:uppercase;transform:skew(-5deg);filter:drop-shadow(0 3px 0 #0c2244) drop-shadow(0 3px 5px #0a235659)}
+h1 span {paint-order:stroke fill;-webkit-text-stroke:.2em #102647}
+h1 strong {color:var(--lime);font-weight:1000}
+h1 img {width:2.42em}
+.tools,nav,.zoom {display:flex;align-items:center;gap:6px}
+button,nav,.zoom,aside,dialog {
+  background:var(--glass);box-shadow:0 4px 12px #05193025,inset 0 0 0 1px #ffffff25;
+  border-radius:16px;color:white;border:0
+}
+button {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:var(--size);min-width:var(--size);cursor:pointer;pointer-events:auto;
+  font:700 15px Arial,sans-serif;touch-action:manipulation
+}
+button:hover,button[aria-expanded=true] {background:#204369}
+button:focus-visible {outline:3px solid white;outline-offset:2px}
+svg {width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tools {gap:10px}
+.tools button {border-radius:50%}
+nav,.zoom {padding:6px;gap:2px;pointer-events:auto}
+nav {position:absolute;left:50%;transform:translateX(-50%)}
+nav button,.zoom button {background:none;box-shadow:none;border-radius:11px}
+nav button {padding:0 20px}
+nav button[aria-pressed=true],dialog button,aside button {background:var(--lime);color:var(--ink)}
+.zoom button:last-child {border-left:1px solid #ffffff38;border-radius:0 11px 11px 0}
+.ground {text-shadow:0 2px 6px #09263580}
+.ground small {display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.ground small::before {content:'';width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.ground h2 {margin-top:4px;font-size:clamp(22px,2.25vw,40px);letter-spacing:-.035em}
+aside {position:absolute;top:calc(var(--gap) + var(--size) + 10px);right:var(--right);padding:18px;max-height:65vh;overflow:auto}
+aside h2 {font-size:16px}
+aside pre {line-height:1.4}
+dialog {width:min(360px,90vw);text-align:center;padding:32px}
+dialog::backdrop {background:#05162f8c;backdrop-filter:blur(5px)}
+dialog p {margin:14px 0 20px;color:#dceafb;line-height:1.5}
+dialog button,aside button {padding:0 24px}
+dialog button:hover,aside button:hover {background:#e1ff8c}
+[hidden] {display:none}
+@media(max-width:930px),(max-height:520px) {
+  :root {--gap:12px;--size:42px}
+  nav button {padding:0 10px;font-size:14px;gap:6px}
+  nav,.zoom {padding:4px}
+  .ground small {font-size:9px}
+  .ground h2 {font-size:18px}
+  h1 {font-size:20px}
+  svg {width:19px;height:19px}
+  aside {font-size:12px;z-index:1}
+}
+@media(max-width:690px) {
+  .ground {display:none}
+  nav {position:static;transform:none}
+}
+@media(max-width:490px) {
+  nav button {flex-direction:column;font-size:11px;gap:3px}
+  .zoom button {min-width:36px}
+}
+@media(max-width:355px) {
+  nav button {padding:0 4px}
+}

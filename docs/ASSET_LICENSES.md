@@ -1,0 +1,14 @@
+# Phase 1 license ledger
+
+The owner approved A1 and A2 for the private local project. The package license field is UNLICENSED. The studio retains control over distribution.
+
+| Content | Source | Recorded terms and action |
+| --- | --- | --- |
+| Practice stadium, field markings, geometry, lighting shader, UI, SVG ball mark and screen lettering | Authored in this workspace for Feather Cricket | Temporary studio content pending art review. Track replacements in the manifest |
+| UI text | Device CSS font stack | System rendering. No font redistributed |
+| @babylonjs/core 9.40.0 | npm registry, exact integrity in package-lock.json | Apache-2.0. Preserve license and applicable notices with distributed engine code. Check credits before shipping |
+| TypeScript 6.0.3 and @playwright/test 1.66.1 | npm development tools | Apache-2.0 |
+| @eslint/js 10.0.1, @types/node 24.19.5, eslint 10.17.0, typescript-eslint 8.77.0, vite 8.4.6, vitest 5.1.2 | npm development tools | MIT |
+| Chromium, Firefox and WebKit | Playwright browser installs in user cache | Local testing only. Keep browser binaries out of dist and source control |
+
+The initial lock contains 160 third-party entries across supported platforms. Recorded transitive license identifiers include MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause, BlueOak-1.0.0 and MPL-2.0. The optional macOS fsevents entry has an install hook. Setup used npm ci --ignore-scripts. Only Babylon.js appears as a production package in the lock. Recheck the lock, distribution notices and bundle contents for each release.

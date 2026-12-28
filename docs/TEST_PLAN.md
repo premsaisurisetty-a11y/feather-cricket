@@ -1,0 +1,59 @@
+# Verification plan
+
+## Phase 1 acceptance suite
+
+Run the [README commands](../README.md) in order against a clean installation. The npm build script includes the strict client and test projects. The test server uses the static dist directory.
+
+| Evidence | Checks |
+| --- | --- |
+| tests/unit/engine.test.ts | Seven cases for camera limits and reset, catalog validation, pause nesting, bounded catch-up and exact 120 ticks over one second at 30, 60 and 120 Hz |
+| tests/integration/assets.test.ts | Three cases for shared requests, release idempotence, stale cancellation and retry after failure |
+| tests/e2e/ground.spec.ts | Five cases per project. Inspect actual WebGL2 pixels for turf, pitch and wicket colors. Inject a failed asset and reload while counting live resources. Simulate tab visibility and manual pause. Exercise camera movement, zoom, reset, rotation, resize and keyboard or touch controls. Fail the first WebGL2 context request and recover on retry |
+
+Use one worker for software WebGL. Chromium desktop runs 50 disposal cycles and each other project runs five. Save pitch screenshots in test-results. Retain failure traces. Chromium touch uses emulated touch points. Simulated visibility changes exercise event handling. Keep physical device and operating system suspension checks in the broader matrix below. See [observed results](PROGRESS.md).
+
+## Phase 0 document checks
+
+Inventory the workspace including hidden entries. Confirm the two root Markdown files and seven requested docs are nonempty. Compare the embedded brief with the supplied attachment after normalizing line endings and outer whitespace. Check every relative Markdown link and local heading target. Count consecutive roadmap IDs 0 through 17. Verify no implementation or package artifacts were added. Record findings in [progress](PROGRESS.md).
+
+## Execution strategy after approval
+
+Use Vitest in a DOM-free environment for simulation, content validators and save migrations. Exercise typed adapters and the complete match loop in integration tests. Use Playwright for browser journeys against production output. Run types, lint, unit, integration, build and relevant end-to-end suites before closing each phase. Retain seeds, inputs, rule versions, tick traces, device details and failure screenshots. A skipped required case keeps its gate open.
+
+### Domain fixtures
+
+| Suite | Setup and expected result |
+| --- | --- |
+| Clock and pause | Replay one seeded input tape at 30, 60, 120 and irregular frame rates. Compare same-runtime authoritative events at equal ticks. Pause during run-up, contact and return. Resume without hidden ticks, buffered swing or duplicate reward |
+| Physics | Sweep a fast ball across the bat and stumps in one tick. Earliest impact wins. Test grazing, pitch friction, bounce, spin direction, wind, roll to rest, first ground on rope, short bounce then rope and clean carry. Verify four versus six |
+| Batting | Table all 14 strokes, mirrored hands, timing window endpoints and all six grades. Vary contact offset, angle and power independently. A perfect block can stay inside the rope. A miss cannot earn bat runs |
+| Bowling | Sweep 12 choices and target extremes. Hold seed constant while changing release error, accuracy, power and stamina. Check foot faults, length distribution and assistance visibility |
+| Running and fielding | One, two, three and cancelled calls, turn-back, dive, missed throw, relay and either broken end. Ground the bat one tick before and after removal. Check correct dismissed runner, occupied ends, catch before bounce, failed dive, cover and manual controls |
+| AI | Change a future input and assert identical earlier decisions. Record perception delay, shot error, delivery diversity and risk during chases across six levels and paired seeds. Verify identical physics for equal inputs |
+| Content and powers | Validate IDs, required fields, references, leadership, 1–100 bounds, 12 rosters of at least 11 starters and eight playable stadiums. Test each power at 0, 99 and 100, wrong phase, repeat activation, illegal ball, expiry, reset and Classic |
+| Tournament | Each pair meets once under proposed league preset. Confirm group isolation, equal points, qualification, playoffs and winner. A side scoring 60 in 48 balls all out in ten overs and conceding 61 in 54 has NRR 6 − 61/9. Reprocessing fixture leaves table unchanged |
+| Progression | Test training and objective thresholds on both sides of every stage, awards, grant deduplication, equipment fit, high score partitions and achievement near misses. Reload each version, unknown future data, invalid references, quota failure and concurrent writes |
+| Playback | Collect six, four, wicket, diving catch, near run-out, ability and winning clips. Seek, change angle, slow and skip. Compare pre/post simulation, PRNG, result and save revisions |
+
+### Rules regression cases
+
+Use integer balls and compare team score, strike, ends, wickets, extras, individual credits, free hit, next phase and target together. Run table-driven cases for all six dismissals under ordinary balls, wides, no-balls, free hits and combinations.
+
+- At 0.5 overs a single changes ends twice including the over. A double changes strike only at the over. At 0.5 a wide leaves 0.5. A no-ball hit for four adds five and leaves 0.5. The next wide carries the free hit. A bowled free hit on the next legal ball ends the over with the wicket intact.
+- Test byes, qualifying and ineligible leg byes, simultaneous wide and no-ball evidence, run-out during free hit, stumping on wide, caught after crossing, LBW projection, hit wicket during stroke and crease grounding before throw. Check team totals against summed bat and extra categories.
+- Test consecutive over refusal, powerplay placement, bowling quota exhaustion, all out before quota, wicket on last legal ball, winning wide, chase on final ball, tied scores, accepted tie and repeated Super Overs. Each of 1, 2, 5, 10 and 20 overs must terminate.
+- Reject early scoring, duplicate resolution and late actions after match end. Restart during replay, quit during break and inject a failed scene transition. Confirm one result ID and no lingering input listeners.
+
+### Browser, networking and release
+
+| Area | Method and pass condition |
+| --- | --- |
+| Rendering | Chromium, Firefox and WebKit desktop runs plus physical Android Chrome and iOS Safari. Exercise 1366×768, 1920×1080, 667×375 and 844×390, safe areas, rotation and resizing. Verify a visible field, unobstructed ball and usable controls. Check unsupported WebGL2 recovery |
+| Interaction | Complete a chase and defense with default and rebound keys, mouse, taps and swipes. Cancel a pointer, blur the tab, suspend audio and resume. Test keyboard focus order, labels, contrast, subtitles, reduced motion and every screen in section 22 |
+| Resilience | Delay and fail an asset, retry, switch teams mid-load, deny storage and disable multiplayer. Verify error visibility, released resources and standalone match completion. Test repeated scene changes, 50 restarts and a full 20-over soak |
+| Shared device | Two profiles take both roles. Confirm handoff obscures private actions, suppresses the previous input and attributes results to the correct side |
+| Network | Run two isolated browser contexts against a test room. Inject delay, jitter, dropped connection, late input and duplicate acknowledgements. Verify resync, seat expiry, single result, authorization, size bounds, rate limiting and rejection of client scores |
+| Performance | Record device, OS, browser, resolution, preset, cold transfer sizes, load time, frame-time percentiles, input latency, peak memory and resource counts after disposal. Profile a packed ground and replay on all four presets. Agree target hardware and thresholds before sign-off |
+| Publishing | Exercise authorized test environments for host pause, cancellation, interruption, completion and duplicate callbacks. Assert zero placements during active play and no host calls on standalone |
+
+For every release map section 39 to passing build IDs, logs and manual checks. Retest fixes on affected browser families and keep regressions in the smallest applicable suite. Record performance evidence and asset clearance in the release checklist.

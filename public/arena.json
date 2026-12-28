@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "feather-arena",
+  "name": "Feather Arena",
+  "radius": 57,
+  "sectors": 32,
+  "grass": ["#62b63f", "#78c849"],
+  "seats": ["#07639c", "#168acd", "#4dbbea", "#ffb72b", "#fff1bf"]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102441">
+  <title>Feather Cricket · Practice Ground</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main>
+    <canvas tabindex="0" aria-label="3D practice ground. Drag or use arrow keys to orbit. Pinch, scroll or use plus and minus to zoom."></canvas>
+    <header>
+      <h1><img src="./mark.svg" alt=""><span>Feather<br><strong>Cricket</strong></span></h1>
+      <div class="tools">
+        <button id="stats" title="Engine diagnostics (I)" aria-label="Engine diagnostics" aria-expanded="false" aria-controls="metrics">
+          <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+        </button>
+        <button id="pause" aria-label="Pause" title="Pause (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg>
+        </button>
+      </div>
+    </header>
+    <aside id="metrics" hidden>
+      <h2>Engine diagnostics</h2>
+      <pre></pre>
+      <button id="reload">Reload stadium</button>
+    </aside>
+    <footer>
+      <div class="ground"><small>Practice ground</small><h2 id="name"></h2></div>
+      <nav aria-label="Camera">
+        <button data-view="Pitch" aria-pressed="true" aria-keyshortcuts="1">
+          <svg viewBox="0 0 24 24"><path d="M5 21V6m7 15V6m7 15V6M4 3h6m4 0h6M2 18h20"/></svg>Pitch
+        </button>
+        <button data-view="Wicket" aria-pressed="false" aria-keyshortcuts="2">
+          <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M9 16V9m3 7V9m3 7V9"/></svg>Wicket
+        </button>
+        <button data-view="Aerial" aria-pressed="false" aria-keyshortcuts="3">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="8"/><path d="M10 8h4v8h-4z"/></svg>Aerial
+        </button>
+      </nav>
+      <div class="zoom">
+        <button id="out" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="reset" title="Reset camera (R)" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+      </div>
+    </footer>
+    <dialog id="overlay" aria-labelledby="heading">
+      <h2 id="heading">Loading stadium…</h2>
+      <p id="detail"></p>
+      <button id="action" hidden></button>
+    </dialog>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

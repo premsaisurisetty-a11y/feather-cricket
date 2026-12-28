@@ -1,0 +1,62 @@
+import { Scene } from '@babylonjs/core/scene'
+import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera'
+import { Vector3 } from '@babylonjs/core/Maths/math.vector'
+import type { Engine } from '@babylonjs/core/Engines/engine'
+import { createMaterial } from '../stadiums/geometry'
+import { pitch, wickets, outfield } from '../stadiums/pitch'
+import { landscape, arena } from '../stadiums/arena'
+import { Orbit } from '../camera/orbit'
+import type { AssetManager } from './assets'
+
+export class SceneManager {
+  readonly orbit = new Orbit()
+  readonly scene: Scene
+  private readonly camera: FreeCamera
+  private readonly material
+  private release?: () => void
+
+  constructor(engine: Engine, private assets: AssetManager) {
+    this.scene = new Scene(engine)
+    this.camera = new FreeCamera('broadcast', new Vector3(0,2,-15), this.scene)
+    this.camera.inputs.clear()
+    this.camera.minZ = 0.03
+    this.camera.maxZ = 500
+    this.material = createMaterial(this.scene)
+  }
+
+  async enter(signal: AbortSignal) {
+    const {ground, release} = await this.assets.acquire('feather-arena', signal)
+    signal.throwIfAborted()
+    this.release = release
+    const scenery = { sky: landscape(), field: outfield(ground), stadium: arena(ground), pitch: pitch(), wickets: wickets() }
+    for (const [name, geometry] of Object.entries(scenery)) {
+      geometry.build(this.scene, name, this.material)
+    }
+    // Parallel shader compilation may span several frames on WebKit.
+    const deadline = performance.now() + 10000
+    while (!this.scene.isReady()) {
+      signal.throwIfAborted()
+      if (performance.now() >= deadline) throw Error('Stadium shaders unavailable')
+      await new Promise(resolve => setTimeout(resolve, 16))
+    }
+    signal.throwIfAborted()
+    this.render()
+    return ground.name
+  }
+
+  render() {
+    const {angle, elevation, radius, target, height} = this.orbit.pose
+    const distance = Math.cos(elevation) * radius
+    this.camera.position.set(Math.sin(angle)*distance, height+Math.sin(elevation)*radius, target-Math.cos(angle)*distance)
+    this.camera.setTarget(new Vector3(0,height,target))
+    const engine = this.scene.getEngine()
+    this.camera.fov = Math.min(1.35, Math.max(0.8, 2*Math.atan(0.63*engine.getRenderHeight()/engine.getRenderWidth())))
+    this.material.setVector3('eye', this.camera.position)
+    this.scene.render()
+  }
+
+  exit() {
+    this.scene.dispose()
+    this.release?.()
+  }
+}

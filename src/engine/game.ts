@@ -1,0 +1,148 @@
+import { Engine } from '@babylonjs/core/Engines/engine'
+import { Clock } from '../core/clock'
+import { Controls } from '../input/controls'
+import { SceneManager } from './scene'
+import { AssetManager } from './assets'
+import type { View } from '../camera/orbit'
+
+export class GameEngine {
+  private readonly clock = new Clock()
+  private readonly session = new AbortController()
+  private readonly engine: Engine
+  private readonly controls: Controls
+  private readonly resize: ResizeObserver
+  private readonly assets = new AssetManager()
+  private current?: SceneManager
+  private frames = 0
+  private fps = 0
+  private lastReport = 0
+  private loading?: AbortController
+  private dirty = true
+
+  constructor(private canvas: HTMLCanvasElement, onContextLost: () => void) {
+    const {signal} = this.session
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
+    if (!gl) throw Error('WebGL2 is unavailable. Enable hardware acceleration or try another browser.')
+    this.engine = new Engine(gl, true, { doNotHandleContextLost: true, audioEngine: false })
+    this.controls = new Controls(canvas, signal)
+    this.resize = new ResizeObserver(() => this.resizeCanvas())
+    this.resize.observe(canvas)
+    this.resizeCanvas()
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault()
+      this.suspend('context')
+      onContextLost()
+    }, {signal})
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.suspend('hidden')
+      else this.resume('hidden')
+    }, {signal})
+    if (document.hidden) this.suspend('hidden')
+  }
+
+  private resizeCanvas() {
+    const scale = Math.min(window.devicePixelRatio, 1.75, Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight)))
+    this.engine.setSize(Math.round(this.canvas.clientWidth * scale), Math.round(this.canvas.clientHeight * scale))
+    this.dirty = true
+    if (this.clock.paused) this.current?.render()
+  }
+
+  async boot() {
+    this.loading?.abort()
+    this.engine.stopRenderLoop()
+    this.current?.exit()
+    this.controls.reset()
+    const controller = new AbortController()
+    this.loading = controller
+    const next = new SceneManager(this.engine, this.assets)
+    this.current = next
+    try {
+      const name = await next.enter(controller.signal)
+      controller.signal.throwIfAborted()
+      this.engine.runRenderLoop(this.frame)
+      return name
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        controller.abort()
+        next.exit()
+        delete this.current
+      }
+      throw error
+    }
+  }
+
+  private readonly frame = () => {
+    if (this.clock.paused || !this.current) return
+    const now = performance.now()
+    const scene = this.current
+    this.clock.frame(now, () => {
+      const input = this.controls.sample()
+      if (input.horizontal || input.vertical || input.zoom) {
+        scene.orbit.move(input)
+        this.dirty = true
+      }
+    })
+    if (this.dirty) {
+      scene.render()
+      this.dirty = false
+      this.frames++
+    }
+    if (now - this.lastReport >= 500) {
+      this.fps = Math.round(this.frames * 1000 / (now - this.lastReport))
+      this.frames = 0
+      this.lastReport = now
+    }
+  }
+
+  select(view?: View) {
+    const orbit = this.current?.orbit
+    this.controls.reset()
+    if (orbit) orbit.select(view ?? orbit.view)
+    this.dirty = true
+  }
+
+  zoom(amount: number) {
+    this.current?.orbit.move({horizontal: 0, vertical: 0, zoom: amount})
+    this.dirty = true
+  }
+
+  suspend(reason: string) {
+    this.clock.suspend(reason)
+    this.controls.reset()
+  }
+
+  resume(reason: string) {
+    this.controls.reset()
+    this.clock.resume(reason)
+    this.dirty = true
+    this.lastReport = performance.now()
+    this.frames = 0
+  }
+
+  diagnostics() {
+    const stage = this.current
+    return {
+      renderer: 'WebGL ' + this.engine.webGLVersion,
+      resolution: this.engine.getRenderWidth() + ' × ' + this.engine.getRenderHeight(),
+      'draws/sec': this.fps, tick: this.clock.tick, paused: this.clock.paused,
+      view: stage?.orbit.view,
+      angle: stage?.orbit.pose.angle.toFixed(3),
+      distance: stage?.orbit.pose.radius.toFixed(2),
+      scenes: this.engine.scenes.length,
+      assets: this.assets.size,
+      meshes: stage?.scene.meshes.length ?? 0,
+      materials: stage?.scene.materials.length ?? 0,
+      textures: this.engine.getLoadedTexturesCache().length
+    }
+  }
+
+  dispose() {
+    if (this.session.signal.aborted) return
+    this.session.abort()
+    this.loading?.abort()
+    this.engine.stopRenderLoop()
+    this.resize.disconnect()
+    this.current?.exit()
+    this.engine.dispose()
+  }
+}

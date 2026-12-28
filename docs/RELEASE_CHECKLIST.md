@@ -1,0 +1,16 @@
+# Release checklist
+
+## Internal engine builds
+
+- Verify Node 24, lockfile integrity, clean install and approved package ledger.
+- Pass strict checks, lint, unit and integration tests, production build and browser gates. Record evidence in [progress](PROGRESS.md).
+- Review visual captures at desktop and mobile landscape sizes and document temporary geometry.
+- Exercise unsupported WebGL2, failed catalog fetch, retry, scene disposal, resize and pause. Confirm diagnostics and user controls.
+
+## Distribution gates through Phase 17
+
+- Close each [milestone](ROADMAP.md) with repeatable tests and owner decisions. Complete all section 39 criteria and audit 24 screen paths.
+- Exercise supported physical Android and iOS devices, touch, remapped keyboard, accessibility, interruptions and long sessions. Complete [device measurements](PERFORMANCE_REPORT.md).
+- Clear every asset, dependency notice, attribution and credit. Remove temporary content and development diagnostics from the public release.
+- Validate standalone offline independence from multiplayer, host integrations and third-party tracking. Check online synchronization, privacy and service operations before enabling online competition.
+- Verify signed host agreements, permitted placements and pause behavior per destination. Record release hash, rollback package, tested deployment path and studio sign-off.

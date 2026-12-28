@@ -1,0 +1,34 @@
+# Asset manifest and acquisition plan
+
+## Phase 1 temporary inventory
+
+| ID | Workspace source | Use and replacement |
+| --- | --- | --- |
+| feather-arena v1 | public/arena.json | Validated local stadium catalog. Practice radius, seating palette and sector count pending Phase 9 tuning |
+| practice-bowl | src/stadiums/arena.ts and geometry.ts | Procedural seats, roof, flags, lights, landscape and shader. Review or replace by Phase 9. Seat colors stand in for a future bird crowd |
+| practice-strip | src/stadiums/pitch.ts | Marked wicket strip, field, two sets of stumps and bails. Verify visual alignment against later simulation dimensions |
+| studio-practice-mark | public/mark.svg, index.html and src/style.css | Original winged cricket ball, inline icons and interface. Review at Phase 10 |
+
+These local assets use studio-created geometry and styling. See [rights and dependencies](ASSET_LICENSES.md). The table below preserves the full acquisition plan.
+
+**Inventory at Phase 0** · No runtime assets, fonts, recordings, vendor packages or temporary models are present. The [supplied brief](GAME_DESIGN.md) is the design source. The entries below describe future needs. All external acquisition remains pending.
+
+| Family and first milestone | Required variants | Proposed source and checks |
+| --- | --- | --- |
+| Practice field · 1 | Pitch, creases, wickets, bails, boundary, stands, camera markers | Original procedural geometry and flat materials. Tag temporary and replace or approve before Phase 9 |
+| Equipment · 2–3 | Ball, bat, crease and targeting aids, keeper equipment | Original measured proxies, replace visible proxies by Phase 10. Preserve simulation dimensions |
+| Bird rigs · 6 | Pigeon, chicken/rooster, eagle, crow, duck, parrot, owl, peacock, penguin, flamingo, sparrow and ostrich | Studio-authored GLB with shared skeleton and species offsets. Review eyes, beaks, wings, feather shapes, pads and proportions |
+| Animation · 6 | All section 20 clips, contact markers, entrances and trophy lifting | Original keyed motions, reusable retargeting, test release and impact timing against fixtures |
+| Franchise packs · 7–8 | Twelve crests, home and away sets, captain marks, intro, celebration, power feedback, anthem and chant per side | Original identities informed by sections 5 and 15. Check team distinction in monochrome. Commission sound only after rights approval |
+| Ground kit · 9 | Shared section 7 facilities and seating, bird crowd atlas, benches, tunnel, boards, trophy area, light rigs and staff | Modular studio meshes, fictional signage and instanced spectators. Check all broadcast viewpoints |
+| Ground variations · 9 | Feather Arena, Frostwing Stadium, Golden Dunes Arena, Neon Nest Stadium, Emerald Bowl, Oceanview Oval, Skycrest Arena, Royal Feather Dome | Original models, environment maps and textures for each setting. Check lighting, weather and mobile detail |
+| Broadcast and UI · 10 | Studio splash, game identity, icons, typography, HUD, transitions, scoreboards and particles | System type initially. Require commercial web embedding rights for bundled fonts and vector or image rights for external art |
+| Audio · 10 | Effects, reactions, footsteps, whistles, commentary, subtitles, menu, entrance, victory and ceremony music | Original or commissioned recordings and composition. Clear both composition and master rights, performer consent, edits, commercial web games and portal distribution |
+| Competitions and career · 11–12 | Two trophy sets, tournament identities, cards, equipment, patterns, achievements and celebrations | Original compatible cosmetics, preview icons and collision-neutral fitting. Validate inventory combinations |
+| Distribution · 16 | Icons, loading images, store art, screenshots and approved host marks | Studio exports from cleared builds. Follow authorized host usage terms |
+
+## Intake and release
+
+For each actual item record ID, relative path, variant, creator, source URL or project reference, acquisition date, license and proof reference, permitted edits, attribution, distribution rights, owner decision, temporary flag, replacement milestone, file hash, size, runtime cost and consumers. Keep signed agreements private. Link a non-sensitive receipt in the license ledger before importing external files.
+
+Validate catalog uniqueness, load and disposal, dependencies and fallbacks at build time. Check credits against the license ledger and block unresolved rights, unapproved external downloads or temporary items from release. All team data, sponsors and player identities must be original. No external art packs or audio libraries have been selected.

@@ -1,0 +1,158 @@
+# Technical architecture proposal
+
+**Approved for Phase 1** · A1 and A2 · See [approval register](KNOWN_ISSUES.md).
+
+## Phase 1 implementation
+
+The client entry point in src/main.ts wires GameEngine, SceneManager, AssetManager, Controls, Orbit and Clock. The latter two use presentation-independent numbers. The Clock advances camera controls at 120 Hz and limits work to 16 ticks per callback. Absolute timestamps avoid fractional frame drift. A gap exceeding one second resets the wall-time origin. Hidden tabs and manual pauses have independent reasons.
+
+The scene consumes a validated version 1 catalog and five static geometry batches with one custom shader. It waits for asynchronous shader readiness, renders a first frame and draws again when input, view selection, resume or resize invalidates the image. The diagnostics counter reports actual redraws, including zero when idle. Later moving entities will need to invalidate the scene every active frame. No match simulation runs in this build.
+
+The implementation pins the [resolved packages](ASSET_LICENSES.md) in package-lock.json. Use the [verified commands](../README.md) for this build. Remaining module contracts below describe future work.
+
+## Repository and build
+
+One private npm repository. Start with a single Vite client and a shared TypeScript domain. Introduce a separate server entry point at Phase 14. Keep imports one way. Client and server depend on shared contracts and simulation. Domain code depends only on data and pure functions. The browser composition root constructs the production adapters. Tests supply clocks, input streams, assets and storage doubles.
+
+```text
+AGENTS.md  README.md  docs/
+index.html  package.json  package-lock.json  tsconfig.json  vite.config.ts
+eslint.config.js  playwright.config.ts
+public/
+  assets/{birds,stadiums,animations,equipment,textures,audio,logos,ui}/
+  icons/
+src/
+  main.ts
+  core/  types/  config/  data/  utils/
+  engine/  characters/  animation/  stadiums/  camera/
+  input/  audio/  replay/  ui/  platform/
+  match/  physics/  ai/
+  gameplay/{batting,bowling,fielding,running,abilities,rules}/
+  tournaments/  career/  progression/  customization/  persistence/
+  multiplayer/
+server/
+  rooms/  transport/  matchmaking/  validation/
+tests/
+  unit/  integration/  e2e/  fixtures/
+```
+
+Create each directory with its first consumer. Reserve public files for distributable content. Keep editable art sources and contracts outside the published bundle. Use a validated asset catalog to resolve IDs relative to the hosting base path. Keep settings, match rules and balance data separate.
+
+## Dependency plan
+
+Inspection found Node v24.14.1 and npm 11.11.0 locally. Proposed baseline is Node 24 and npm 11. Verify compatibility, license metadata and transitive dependencies before installation. Resolve compatible stable versions at the approved milestone, pin exact direct versions, commit the lockfile and use npm ci for repeat builds. No package versions have been resolved.
+
+| First use | Proposed packages or API | Purpose and boundary |
+| --- | --- | --- |
+| 1 | @babylonjs/core | Modular ESM imports, WebGL2 engine, scene, meshes, materials, cameras and instrumentation |
+| 1 | typescript, vite, @types/node | Development dependencies for strict compilation, local server and static production output |
+| 1 | eslint, @eslint/js, typescript-eslint, vitest, @playwright/test | Development dependencies for lint, headless logic tests and browser tests. Approve browser binary downloads with tooling |
+| 6 | @babylonjs/loaders | Load approved glTF/GLB rigs and animations on demand. Match the core version |
+| 10–12 | Web Audio, IndexedDB, localStorage | Native sound mixing, transactional saves and lightweight preferences |
+| 14 | Node, ws, @types/ws | Proposed WebSocket transport and typed server with custom authoritative rooms. Browser uses native WebSocket. Evaluate Colyseus before committing to the room implementation |
+| 14+ | PostgreSQL and pg if persistent competitive records are approved | Server-only durable results, optional accounts and cloud save metadata |
+| 15–16 | Optional WebGPU, texture decoders, Havok, host SDKs | Only after measured benefit, rights review and applicable approvals. Core ball simulation stays custom |
+
+Proposed package fields are private true, type module, license UNLICENSED pending studio terms, engines.node 24.x and packageManager npm@11.11.0. Use ES2022, ESNext modules, bundler resolution, strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, isolatedModules, noEmit and consistent casing. Separate DOM client, DOM-free simulation and Node tool/server type environments. Restrict imports with ESLint. Avoid mixing Node types into browser gameplay.
+
+| Planned npm script | Action |
+| --- | --- |
+| dev / preview | vite / vite preview on loopback |
+| typecheck | tsc --noEmit for each applicable project |
+| lint | eslint with zero warnings |
+| test | vitest run on unit and integration suites |
+| test:e2e | playwright test against a built preview |
+| build | typecheck then vite build, output dist/ |
+| build:server / start:server | Phase 14 separate Node compilation and start, excluded from static client |
+
+## Runtime contracts
+
+Names below specify responsibilities and intended TypeScript signatures. Inputs and outputs are readonly data unless a service explicitly owns a resource. Validate untrusted values at entry. Use stable IDs for teams, players, competitions, grounds, matches, innings and deliveries. A delivery sequence includes illegal balls. A tick is a monotonic simulation step.
+
+| Module | Interface | Ownership and invariant |
+| --- | --- | --- |
+| GameEngine | boot(config), frame(now), suspend(reason), resume(reason), dispose() | Own canvas, clock, subscriptions and lifecycle. Release once |
+| SceneManager | enter(sceneId, signal), render(view, alpha), exit() | Switch menu, stadium and ceremony scenes. Ignore stale asynchronous loads |
+| AssetManager | acquire(id, signal) → Promise of handle, release(handle) | Deduplicate loads, check catalog versions, reference-count shared resources, expose recovery |
+| InputManager | bind(profile), sample(tick) → Intent[], reset() | Convert keyboard, pointer, swipe and touch to sequenced intents. Clear held input on blur |
+| MatchManager | create(spec, seed), step(state, intents) → {state, events}, snapshot(state) | Own legal transitions, command ordering and delivery identity |
+| CricketRulesEngine | adjudicate(score, facts, preset) → {score, decisions} | Sole writer of innings totals, strike, eligibility, result and statistical credits |
+| BallPhysicsSystem | advance(ball, environment, colliders, dt) → {ball, contacts} | Integrate flight, bounce, impact, rolling, returns and crossings |
+| BattingSystem | plan(stroke, aim, intent, tick, batter) → Swing, contact(swing, ball) → Impact | Compute active bat geometry, timing grade, edge, launch and control |
+| BowlingSystem | lock(selection, power, release, bowler, pitch) → Delivery | Compute release pose, foot fault, speed, deviation, swing and spin |
+| FieldingSystem | assign(field, forecast) → Assignments, move(assignments, tick) → FieldActions | Primary, backup, receiver, dive, catch, relay and return |
+| RunningSystem | advance(pair, call, tick) → RunningFacts | Track ends, crossings, grounding, cancellation, fatigue and dives |
+| FeatherPowerSystem | request(side, play), apply(event, meters, preset) → Effects | Validate charge, activation, cooldown and phase. Classic returns neutral modifiers |
+| AIManager | decide(observation, skill, rng) → Intent[] | Same action vocabulary as players. See only available information and observable history |
+| TeamManager | get(teamId), validateXI(ids, captain, deputy) | Franchise kit, ability, ground, style and roster references |
+| PlayerManager | profile(id), effectiveRatings(id, form, fatigue) → Ratings | Validate section 6 fields and 1–100 ratings. Separate persistent profile from match condition |
+| StadiumManager | resolve(id, overrides) → {environment, sceneSpec} | Freeze playable dimensions and surface for a match. Visual quality affects scene only |
+| AnimationManager | pose(rig, view, markers, alpha) | Share skeletons, blend actions, align contact, release, catches and celebrations |
+| CameraManager | select(event, preferences), sample(view, alpha) → Pose | Maintain safe sight lines, reduced motion, broadcast cuts and replay angles |
+| AudioManager | unlock(), play(event), mix(settings), suspend(), dispose() | User gesture startup, four buses, commentary priority, subtitle cues and interruption |
+| ReplayManager | record(frame, events), clip(eventId), seek(clip, tick) → View | Bounded snapshot buffer, highlight retention, isolated playback |
+| TournamentManager | schedule(format, seed), commit(fixtureId, result) → Table | Fixtures, points, NRR, brackets, player leaders and trophy |
+| CareerManager | create(profile), train(skill), advance(result, goals) → Career | Team choice, stages, objective evaluation, captaincy, awards and Hall of Fame |
+| Customization | fit(rig, items, inventory) → Appearance | Check slots and compatible proportions. Hit volumes come from simulation |
+| ProgressionManager | award(resultId, events, profile) → Grant | Idempotent XP, cosmetic currency, unlocks, achievements and high scores |
+| SaveManager | load(slot), migrate(raw), commit(version, changes) → Receipt | Schema validation, conflict detection, atomic writes and recovery |
+| MultiplayerManager | queue(), host(), join(code), send(intent), reconnect(token), leave() | Optional client transport, acknowledgements, reconciliation and connection UI |
+| PlatformAdapter | loading(progress), gameplay(active), break(kind), onVisibility(handler), dispose() | Standalone, Poki and CrazyGames adapters. Expose only available placements |
+| UIManager | present(view, events), dispatch(action) | Accessible menus, tutorial, HUD, scorecards, mode dashboards and error recovery |
+
+## Authoritative data flow
+
+1. Resolve immutable MatchSpec with format, team and XI IDs, ground, toss, preset, assists, difficulty, input ownership, content versions and seed. Separate gameplay randomness by subsystem from cosmetic randomness. Persist seed and decision history for local diagnosis.
+2. Advance at a proposed 120 Hz using a monotonic accumulator. One tick equals 1/120 second. Sample timestamped intents once, order by tick, side and sequence, reject stale or phase-invalid actions, then update abilities, AI decisions, actors, ball contacts and rules. Vary render cadence independently. Cap catch-up work per frame and retain outstanding ticks. Suspend offline play on prolonged interruption and reset wall-clock origin on resume.
+3. Use metres, seconds and a right-handed coordinate system with Y up, Z along the pitch and origin at its centre. Transform for striker end and handedness at input and display boundaries. Store velocity, spin, previous position, last touch, bat/body contact, ground history and live/dead status.
+4. Integrate gravity, drag and lateral swing. Find earliest swept sphere contact with moving bat, pitch, player, wicket or boundary within each tick. Resolve the contact normal, surface response and remaining time, with a bounded iteration count and a diagnostic for unresolved contacts. Compare catch control, ground contact, crease grounding, wicket breaking and crossing by sub-tick time. Specify exact-tie rulings in the rules fixtures.
+5. Build an ordered DeliveryFacts record from physical events. Include release legality, wide eligibility, bat and pad contact, projected wicket line, completed runs, ends, boundary type, dismissal evidence and timestamps. Stop play immediately on a winning award or dead ball. Commit once by match, innings and delivery ID. Produce one score revision and immutable event IDs for HUD, statistics, sound and replay.
+6. Render interpolated snapshots. A late frame cannot move the contact marker. Replays consume recorded transforms, marker times and events on a separate clock. Keep a rolling buffer and retain compact event clips under a measured memory cap. Pin simulation, content and rules versions. Use snapshots for playback across differing runtimes.
+
+## State machine
+
+| From | Trigger and destination |
+| --- | --- |
+| BOOT | Ready → MAIN_MENU. Critical load failure → retry or recover to menu |
+| MAIN_MENU | Mode chosen → TEAM_SELECTION → STADIUM_SELECTION → MATCH_SETUP. Competition presets supply locked selections |
+| MATCH_SETUP | Valid settings → TOSS → decision and confirmed XI → PLAYER_INTRODUCTION → DELIVERY_PREPARATION |
+| DELIVERY_PREPARATION | Eligible bowler and legal field, optional power, delivery locked → BOWLER_RUN_UP |
+| BOWLER_RUN_UP | Release marker → BALL_RELEASED → BATTER_INTERACTION |
+| BATTER_INTERACTION | Contact → BALL_IN_PLAY. Miss → keeper or FIELDING. Dead ball → DELIVERY_RESOLUTION |
+| BALL_IN_PLAY | Return attempt → FIELDING. Boundary or other dead ball → DELIVERY_RESOLUTION |
+| FIELDING | Runs, collection and throws continue until dead → DELIVERY_RESOLUTION |
+| DELIVERY_RESOLUTION | Unique decision → SCORE_UPDATE. Duplicate ID → ignore |
+| SCORE_UPDATE | Innings end takes priority → INNINGS_COMPLETE. Otherwise sixth legal ball → OVER_COMPLETE → DELIVERY_PREPARATION. Otherwise → DELIVERY_PREPARATION |
+| INNINGS_COMPLETE | First side or tie-break required → INNINGS_BREAK → PLAYER_INTRODUCTION with new innings. Decided or accepted tie → MATCH_COMPLETE |
+| MATCH_COMPLETE | Seal result once → RESULTS with highlights, awards and scorecard → new match or MAIN_MENU |
+
+Pause and replay are overlays holding the resume state. Block live offline input and suspend simulation and audio during pause. Resume after all pause reasons clear. Restart creates a fresh match ID and releases old listeners. Quit abandons the uncommitted match. Recover a failed load from the last valid checkpoint. Online visibility loss suspends local presentation and starts resync while authority stays on the server. Allow manual and commercial breaks only at synchronized safe points online.
+
+## Intent mapping and presentation
+
+Follow section 23 defaults. A/D or swipe selects an angle, W/S or a tap selects intent, Space or the shot button queues a swing. R/X run or cancel. E requests power and Escape pauses. Bowling uses aim coordinates and two Space presses or taps for power and release. Map 1–9 and a second bank to the delivery menu. Convert to canonical SelectStroke, Aim, Swing, SelectDelivery, LockPower, Release, Run, CancelRun, Dive, Catch, Throw and ActivatePower intents. Keep menu navigation and pause in the application layer. Reject conflicting bindings and offer restore defaults.
+
+Use HTML controls for all 24 screen paths in section 22. Project scores, recent balls, rates, target, participant figures, charge and timing from the authoritative view. Pair species icons with labels, support focus restoration, contrast, subtitles and reduced camera movement. Use section 21 camera presets selected by play state. Prioritize an uninterrupted live batting view over cinematic cuts.
+
+## Cricket, AI and content
+
+- Evaluate no-ball before wide. Record penalty and other runs separately. A no-ball and a wide each add their configured penalty without using a legal ball. Carry free hit across illegal balls. On no-ball or free hit only run-out among the six supported dismissals can stand. On an ordinary wide allow stumped, hit wicket and run-out. Check LBW contact order, impact, pitch, offered shot and projected wicket intersection. Track byes, qualifying leg byes and bat runs separately. Attribute bowler runs and wickets independently of the team total.
+- Apply physical end changes and wicket replacement before over-end rotation. A caught striker's replacement takes the striker's end before any over swap. Track bowler workload, consecutive overs, field restrictions and over counts using integer legal balls. Handle chase completion during extras and completed runs. Store format-specific exceptions in named presets with tests.
+- Forecast landing and interception from observable state. Minimize travel plus reaction time among reachable fielders. Reserve backup and wicket cover. Cap flight by species and stamina. Compare return time to both runners' grounding times for throws and run calls. Apply manual inputs within the same reach limits.
+- AI samples delayed observations. Rank stroke sectors by open space, reachable trajectory, wicket cost and required rate. Choose deliveries using form, field, recent variation, pressure and weaknesses. Difficulty adjusts perception delay, precision, planning depth and help. Record seeded choices for fairness tests.
+- Define each team in data with species rig, palette, logo, kits, leadership, ground, roster, statistics, intro, celebration, chant, anthem and ability ID. Bind the twelve powers in sections 5 and 15 to bounded running, impact, catch, spin, defense, acceleration, timing, direction, slide, line or pace parameters. Validate meter and cooldown on both sides. Cosmetic equipment has no access to ratings.
+- Stadium records pair a shared modular bowl with local backdrop, crowd density, signage, pitch, weather, wind, lighting, dimensions and camera anchors. Use instancing, pooled effects, LOD, compressed atlases and lazy team/ground bundles. Reduce resolution, shadows, particles and crowd detail first. Profile Low through Ultra before choosing budgets.
+
+## Competition and saves
+
+League proposal uses a single round robin of 66 fixtures then top-four playoffs. Cup proposal uses two groups of six then semifinals and final. Version the schedule, points, tie-breakers and qualification rules. Simulate other fixtures with seeded domain logic stripped of presentation. Compute net run rate as six times total runs for divided by balls faced minus six times runs against divided by balls bowled. Use full quota for all-out sides, actual balls for successful chases, exclude tie-breaks, handle empty denominators and round only for display.
+
+Store preferences in localStorage and versioned profile, inventory, records, high scores, career, tournaments, match stats and unlocks in IndexedDB. Validate schema and references, migrate one version at a time on a copy, and preserve the last good record. Reject newer unsupported versions without overwriting. Commit fixture advancement, result ID, rewards and profile revision in one transaction. On conflict reload before retry. On quota or storage denial retain session progress, show save status and allow retry. Keep a corrupted record available for recovery.
+
+## Online and platform boundaries
+
+Deploy the static client independently. Lazy-load online code on lobby entry. A Node room owns the MatchManager, hidden seed and fixed ticks. Pair compatible builds and rules via a public queue or an expiring invitation. Exchange typed join, ready, intent, acknowledgement, snapshot, event, reconnect and leave messages. Bound message size, validate shape, membership, side, sequence, action window and rate before dispatch. The client sends intent only. Use secure WebSockets in production and ephemeral session credentials.
+
+Estimate clock offset with round trips. Buffer inputs with a bounded server window, interpolate remote motion and reconcile predictions from acknowledged ticks. On a gap request a full revision plus subsequent events. Hold a disconnected seat for a configured grace period, authenticate its reconnect and replace stale connections. Resolve timeout once by approved competition policy. Keep online records separate from local saves. Persist competitive results by unique match ID if durable storage is approved.
+
+Standalone emits local lifecycle events and exposes no ad placement. Approved host adapters translate loading, gameplay, visibility and break events. Check eligibility at a menu or innings break, acquire a pause reason before the call and release it on cancellation, failure or completion. Grant a reward once after verified completion. Keep credentials and commercial configuration outside the simulation. Review current official documentation at integration time.

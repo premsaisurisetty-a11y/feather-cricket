@@ -1,0 +1,111 @@
+import { GameEngine } from './engine/game'
+import { presets, type View } from './camera/orbit'
+
+const canvas = document.querySelector('canvas')!
+const dialog = document.querySelector('dialog')!
+const action = document.querySelector<HTMLButtonElement>('#action')!
+const stats = document.querySelector<HTMLButtonElement>('#stats')!
+const metrics = document.querySelector<HTMLElement>('#metrics')!
+const views = document.querySelectorAll<HTMLButtonElement>('[data-view]')
+let game: GameEngine | undefined
+let mode: 'loading' | 'active' | 'paused' | 'failed' = 'loading'
+
+function overlay(title: string, detail: string, label = '') {
+  document.querySelector('#heading')!.textContent = title
+  document.querySelector('#detail')!.textContent = detail
+  action.hidden = !label
+  action.textContent = label
+  dialog.showModal()
+  if (label) action.focus()
+}
+
+function fail(message: string) {
+  mode = 'failed'
+  overlay('Stadium unavailable', message, 'Retry')
+}
+
+function select(view: View) {
+  game?.select(view)
+  views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)))
+}
+
+async function load() {
+  mode = 'loading'
+  overlay('Loading stadium…', 'Feather Cricket')
+  try {
+    if (!game) game = new GameEngine(canvas, () => {
+      game?.dispose()
+      game = undefined
+      fail('The graphics connection was lost. Reload the ground to continue.')
+    })
+    const name = await game.boot()
+    document.querySelector('#name')!.textContent = name
+    select('Pitch')
+    mode = 'active'
+    dialog.close()
+    canvas.focus()
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') return
+    fail(error instanceof Error ? error.message : 'Unable to load the ground.')
+  }
+}
+
+function pause() {
+  if (mode === 'active') {
+    mode = 'paused'
+    game?.suspend('manual')
+    overlay('Paused', 'Drag to orbit the camera. Scroll or pinch to zoom. Use 1–3 to switch views and R to reset.', 'Resume')
+  } else if (mode === 'paused') {
+    game?.resume('manual')
+    mode = 'active'
+    dialog.close()
+    canvas.focus()
+  }
+}
+
+function report() {
+  if (metrics.hidden || !game) return
+  metrics.querySelector('pre')!.textContent = Object.entries(game.diagnostics())
+    .map(([key,value]) => key.padEnd(13) + value).join('\n')
+}
+
+function diagnostics() {
+  metrics.hidden = !metrics.hidden
+  stats.setAttribute('aria-expanded', String(!metrics.hidden))
+  report()
+}
+
+views.forEach(button => {
+  button.onclick = () => select(button.dataset.view as View)
+})
+document.querySelector<HTMLButtonElement>('#pause')!.onclick = pause
+document.querySelector<HTMLButtonElement>('#reset')!.onclick = () => game?.select()
+document.querySelector<HTMLButtonElement>('#in')!.onclick = () => game?.zoom(-0.15)
+document.querySelector<HTMLButtonElement>('#out')!.onclick = () => game?.zoom(0.15)
+document.querySelector<HTMLButtonElement>('#reload')!.onclick = load
+stats.onclick = diagnostics
+action.onclick = () => mode === 'failed' ? void load() : pause()
+dialog.oncancel = event => {
+  event.preventDefault()
+  if (mode === 'paused') pause()
+}
+
+window.addEventListener('keydown', event => {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
+  const view = (Object.keys(presets) as View[])[Number(event.key)-1]
+  if (view) select(view)
+  if (event.code === 'KeyR') game?.select()
+  if (event.code === 'KeyI') diagnostics()
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    pause()
+  }
+})
+
+const timer = window.setInterval(report, 200)
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return
+  clearInterval(timer)
+  game?.dispose()
+})
+void load()

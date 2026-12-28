@@ -1,0 +1,1806 @@
+# Feather Cricket · Design baseline
+
+The studio brief follows in full. Sections 1–26 define the player experience, 27–36 define delivery constraints, and 37–40 define milestones and approval. The [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) describe the proposed implementation.
+
+## Proposed match experience
+
+Default Quick Match to two assisted overs per side at Feather Arena. Offer all formats and difficulty levels, automatic or manual running, optional fielding inputs, a visible timing aid and Classic mode before the toss. Introduce batting and bowling separately on first use. Let players replay lessons or skip them.
+
+- **Batting**. Choose a sector and intent, then time contact. Use line, height, handedness and stance to suggest a named stroke. Offer explicit stroke selection for all fourteen shots. A block narrows the bat swing and reduces rebound. Loft trades ground control for carry and catch risk. Show the timing grade separately from the scoring outcome.
+- **Bowling**. Pick a variation and landing point. Lock power, then release around the accuracy marker. Display the predicted bounce zone at assisted levels. Pressure changes the opponent's choices. A recorded delivery follows the same physics at every difficulty.
+- **Live ball**. Show both crease destinations and the nearest return threat. Call, cancel or dive while the fielding side closes in. Explain the decision with runs, any extra, dismissal and free-hit status before the next ball.
+- **Feather Power**. Show charge, ability name, eligibility and duration. Spend a full meter on an eligible play. Proposed default is one play of effect followed by a six-legal-ball cooldown. An illegal delivery consumes an effect used on that play without advancing the cooldown. Tune against matched Classic fixtures.
+- **Competition**. Quick Match and Super Over share the result and rematch flow. League and Cup advance a saved fixture after a confirmed result. Career follows the created bird through the seven stages in section 18. Six Challenge records best scores by modifier and difficulty. Local play assigns each side a control profile. Online play presents connection and recovery status.
+- **Presentation**. Keep the scoring HUD outside the contact corridor. Pair sounds with text. Return camera control before the next live input. A skipped replay must land on the same scorecard as a watched replay.
+
+## Proposed rules decisions for review
+
+Use six legal balls per over. Standard innings end at ten wickets, exhausted legal balls or a successful chase. Treat the standalone one-over contest and tie-break innings as two-wicket innings by default. Configure wicket caps, powerplay restrictions, bowler quotas, free hits, boundary dimensions, tie policy and repeat tie-break limit in a versioned competition preset. Keep each tie-break score separate. If the limit expires level, record a tie in ordinary play. Knockouts require a decided winner, with repeated tie-breaks.
+
+Use a single playable match model for every mode. Shortened running distances, automatic umpire decisions and limited flight are proposed tuning choices. Document each adopted simplification and its configuration alongside the relevant rule tests before enabling it. Confirm dismissal, extras and competition edge cases before freezing the ruleset.
+
+---
+
+# FEATHER CRICKET
+## Complete Game Design and Technical Development Specification
+
+**Developed by:** Small Potato Studios  
+**Game Title:** Feather Cricket  
+**Tagline:** Different Birds. One Trophy.  
+**Genre:** 3D Arcade Sports / Cricket Simulation  
+**Development Model:** Solo Developer  
+**Target Platforms:** Desktop and Mobile Web Browsers  
+**Target Distribution:** Poki, CrazyGames and Standalone Web, subject to publishing agreements  
+**Business Model:** Free-to-Play with Platform-Approved Monetization
+
+---
+
+# 1. ROLE AND DEVELOPMENT INSTRUCTIONS
+
+Act as a senior game developer, gameplay programmer, technical architect, 3D graphics engineer, physics programmer, AI engineer, UI/UX designer and quality assurance engineer.
+
+Develop a complete, production-quality 3D browser cricket game called Feather Cricket.
+
+The game must feature anthropomorphic birds competing against other bird species inside professional cricket stadiums.
+
+Do not create a basic demonstration, generic cricket clone, unfinished prototype or static website disguised as a game.
+
+The final product must be a polished, responsive, entertaining and replayable sports game.
+
+Development principles:
+
+- Maintain modular, scalable architecture.
+- Use clean and strongly typed TypeScript.
+- Separate gameplay logic from rendering.
+- Avoid unnecessary dependencies.
+- Never introduce non-functional buttons or fake features.
+- Do not silently remove features from the specification.
+- Use temporary assets during development where necessary, but clearly identify them.
+- Do not use copyrighted cricket franchise branding, unlicensed assets or real player likenesses.
+- Maintain compatibility with desktop and mobile browsers.
+- Implement automated tests for important gameplay systems.
+- Preserve existing working functionality during subsequent development phases.
+- Document technical decisions and unresolved issues.
+- Implement features in sequential milestones rather than generating the entire project in one operation.
+
+---
+
+# 2. GAME VISION
+
+Feather Cricket takes place in a fictional universe where birds have established their own professional cricket civilization.
+
+Every participant is a bird:
+
+- Batsmen
+- Bowlers
+- Wicketkeepers
+- Fielders
+- Umpires
+- Coaches
+- Commentators
+- Spectators
+- Stadium staff
+
+Different bird species have formed professional cricket franchises and compete for the prestigious Feather Premier League trophy.
+
+The game combines:
+
+- Authentic cricket rules
+- Accessible arcade controls
+- Cartoon bird personalities
+- Skill-based competition
+- Cinematic sports presentation
+- Bird-specific special abilities
+- Long-term career progression
+- Competitive tournaments
+
+The intended experience is serious competitive cricket played by entertaining, expressive birds.
+
+The game should be easy to learn but difficult to master.
+
+---
+
+# 3. CORE GAMEPLAY PILLARS
+
+## 3.1 Accessible Cricket
+
+Players should understand basic batting and bowling controls within their first match.
+
+## 3.2 Skill-Based Gameplay
+
+Success must depend on timing, shot selection, bowling accuracy, strategy and player decisions.
+
+## 3.3 Bird Identity
+
+Different species must have distinctive appearances, animations, strengths, weaknesses and abilities.
+
+## 3.4 Sports Atmosphere
+
+Matches must feel like professional sporting events with crowds, commentary, scoreboards, celebrations and replays.
+
+## 3.5 Replayability
+
+Players should return to unlock teams, win tournaments, improve skills, complete challenges and progress through their careers.
+
+## 3.6 Performance
+
+Visual quality must never make the game unplayable on ordinary mobile devices.
+
+---
+
+# 4. VISUAL AND ART DIRECTION
+
+Create a stylized 3D cartoon sports universe.
+
+Visual characteristics:
+
+- Expressive anthropomorphic bird characters.
+- Recognizable species-specific silhouettes.
+- Large expressive eyes and beaks.
+- Colorful professional cricket jerseys.
+- Stylized feather details.
+- Smooth skeletal animations.
+- Bright and attractive stadium environments.
+- Cinematic lighting.
+- Dynamic sports broadcast cameras.
+- Visually satisfying particle effects.
+- Professional sports-style interface.
+
+Characters should look athletic, humorous and memorable.
+
+Avoid photorealism and unnecessarily expensive rendering techniques.
+
+Use a consistent art style across all teams and stadiums.
+
+The visual identity should be original rather than copying existing animated movies or games.
+
+---
+
+# 5. COMPLETE TEAM ROSTER
+
+Implement twelve fictional cricket franchises.
+
+## Team 01: Pigeon United
+
+Species: Pigeon  
+Primary color: Royal Blue  
+Secondary color: White  
+Playstyle: Balanced all-rounders  
+Strength: Running and adaptability  
+Weakness: No exceptional specialist statistics  
+Signature ability: Wing Sprint
+
+## Team 02: Chicken Challengers
+
+Species: Chicken and Rooster  
+Primary color: Crimson Red  
+Secondary color: Gold  
+Playstyle: Aggressive batting  
+Strength: Power hitting  
+Weakness: Running speed  
+Signature ability: Power Smash
+
+## Team 03: Eagle Titans
+
+Species: Eagle  
+Primary color: Black  
+Secondary color: Gold  
+Playstyle: Dominant fielding  
+Strength: Aerial catches  
+Weakness: Ground movement and recovery  
+Signature ability: Sky Catch
+
+## Team 04: Crow Strikers
+
+Species: Crow  
+Primary color: Purple  
+Secondary color: Black  
+Playstyle: Tactical bowling  
+Strength: Spin and delivery variation  
+Weakness: Batting power  
+Signature ability: Mystery Spin
+
+## Team 05: Duck Dynamos
+
+Species: Duck  
+Primary color: Yellow  
+Secondary color: Navy Blue  
+Playstyle: Defensive cricket  
+Strength: Shot control  
+Weakness: Acceleration  
+Signature ability: Duck Shield
+
+## Team 06: Parrot Rangers
+
+Species: Parrot  
+Primary color: Emerald Green  
+Secondary color: Orange  
+Playstyle: Fast-paced cricket  
+Strength: Running between wickets  
+Weakness: Power hitting  
+Signature ability: Rapid Wings
+
+## Team 07: Owl Guardians
+
+Species: Owl  
+Primary color: Brown  
+Secondary color: Bronze  
+Playstyle: Precision cricket  
+Strength: Timing and accuracy  
+Weakness: Movement speed  
+Signature ability: Perfect Focus
+
+## Team 08: Peacock Emperors
+
+Species: Peacock  
+Primary color: Teal  
+Secondary color: Royal Blue  
+Playstyle: Technical batting  
+Strength: Shot placement  
+Weakness: Recovery after aggressive shots  
+Signature ability: Royal Stroke
+
+## Team 09: Penguin Warriors
+
+Species: Penguin  
+Primary color: White  
+Secondary color: Black  
+Playstyle: Ground fielding  
+Strength: Sliding and defensive stops  
+Weakness: Aerial fielding  
+Signature ability: Ice Slide
+
+## Team 10: Flamingo Royals
+
+Species: Flamingo  
+Primary color: Pink  
+Secondary color: White  
+Playstyle: Accurate bowling  
+Strength: Delivery precision  
+Weakness: Physical batting power  
+Signature ability: Precision Delivery
+
+## Team 11: Sparrow Superstars
+
+Species: Sparrow  
+Primary color: Light Brown  
+Secondary color: Cream  
+Playstyle: Agile cricket  
+Strength: Acceleration and movement  
+Weakness: Long-distance throwing  
+Signature ability: Lightning Run
+
+## Team 12: Ostrich Giants
+
+Species: Ostrich  
+Primary color: Orange  
+Secondary color: Charcoal  
+Playstyle: Fast bowling  
+Strength: Bowling pace and running speed  
+Weakness: Turning agility  
+Signature ability: Thunder Ball
+
+Each franchise must have:
+
+- Original team logo.
+- Home jersey.
+- Away jersey.
+- Captain.
+- Vice-captain.
+- Eleven starting players.
+- Optional reserve players.
+- Team anthem.
+- Unique celebrations.
+- Team introduction animation.
+- Team statistics.
+- Home stadium association.
+- Distinctive crowd chants.
+- Balanced strengths and weaknesses.
+
+Store team definitions in data-driven configuration files rather than hardcoding them into gameplay systems.
+
+---
+
+# 6. PLAYER SYSTEM
+
+Every player must have an individual profile.
+
+Player properties:
+
+- Unique player ID
+- Player name
+- Species
+- Team ID
+- Jersey number
+- Age within fictional game universe
+- Player role
+- Batting handedness
+- Bowling arm
+- Bowling style
+- Experience level
+- Current form
+- Stamina
+- Confidence
+- Career statistics
+
+Player roles:
+
+- Opening batsman
+- Top-order batsman
+- Middle-order batsman
+- Finisher
+- All-rounder
+- Fast bowler
+- Swing bowler
+- Spin bowler
+- Wicketkeeper
+
+Player attributes should use a configurable rating scale from 1 to 100.
+
+Attributes:
+
+- Batting power
+- Batting timing
+- Shot accuracy
+- Defensive ability
+- Bowling pace
+- Bowling accuracy
+- Swing
+- Spin
+- Catching
+- Throwing
+- Running speed
+- Agility
+- Stamina
+- Reaction time
+- Composure
+
+Avoid making any franchise universally superior.
+
+Player statistics must influence gameplay without overriding player skill.
+
+Generate original fictional bird-themed player names.
+
+---
+
+# 7. STADIUM SYSTEM
+
+Create eight professional cricket stadiums.
+
+## 7.1 Feather Arena
+
+Flagship modern cricket stadium with a large oval field, electronic scoreboard and massive bird crowd.
+
+## 7.2 Frostwing Stadium
+
+Professional stadium surrounded by snowy mountains with cool atmospheric lighting.
+
+## 7.3 Golden Dunes Arena
+
+Desert stadium featuring golden sunsets and dry pitch conditions.
+
+## 7.4 Neon Nest Stadium
+
+Modern city stadium with colorful night lighting and electronic advertising boards.
+
+## 7.5 Emerald Bowl
+
+Tropical stadium surrounded by greenery and lush environments.
+
+## 7.6 Oceanview Oval
+
+Coastal stadium featuring sea views and configurable wind conditions.
+
+## 7.7 Skycrest Arena
+
+Mountain stadium with dramatic scenery and high-altitude atmosphere.
+
+## 7.8 Royal Feather Dome
+
+Prestigious championship stadium featuring grand entrances, fireworks and trophy ceremonies.
+
+All stadiums must contain:
+
+- Professional cricket pitch.
+- Batting and bowling creases.
+- Wickets and bails.
+- Boundary ropes.
+- Field markings.
+- Spectator stands.
+- Dressing rooms.
+- Team entrances.
+- Digital scoreboard.
+- Commentary box.
+- Floodlights.
+- Advertising boards.
+- Player benches.
+- Sight screens.
+- Trophy presentation area.
+
+Stadium configuration should support:
+
+- Boundary dimensions.
+- Pitch bounce.
+- Pitch friction.
+- Outfield speed.
+- Lighting.
+- Time of day.
+- Weather.
+- Wind.
+- Crowd density.
+- Camera positions.
+
+Reuse modular stadium assets to reduce development time and memory usage.
+
+---
+
+# 8. CRICKET MATCH FORMATS
+
+Support:
+
+- Super Over: 1 over per team.
+- Quick Cricket: 2 overs per team.
+- Short Match: 5 overs per team.
+- Standard Match: 10 overs per team.
+- Feather T20: 20 overs per team.
+
+Allow configurable difficulty and match settings.
+
+Implement a complete match lifecycle:
+
+1. Team selection.
+2. Stadium selection.
+3. Match settings.
+4. Coin toss.
+5. Batting or bowling decision.
+6. Team lineup confirmation.
+7. Player entrance.
+8. First innings.
+9. Innings break.
+10. Second innings.
+11. Result calculation.
+12. Player of the Match.
+13. Highlights.
+14. Scorecard.
+15. Rewards and progression.
+
+Support ties and configurable Super Over resolution.
+
+---
+
+# 9. BATTING SYSTEM
+
+Create a responsive and satisfying batting system.
+
+Shot types:
+
+- Straight drive
+- Cover drive
+- On drive
+- Off drive
+- Pull shot
+- Hook shot
+- Cut shot
+- Sweep shot
+- Reverse sweep
+- Lofted drive
+- Defensive block
+- Late cut
+- Flick shot
+- Scoop shot
+
+Batting mechanics must consider:
+
+- Ball trajectory.
+- Delivery speed.
+- Ball bounce.
+- Shot direction.
+- Shot timing.
+- Bat angle.
+- Contact position.
+- Shot power.
+- Player attributes.
+- Pitch conditions.
+- Bowler variation.
+
+Timing categories:
+
+- Too Early
+- Early
+- Good
+- Perfect
+- Late
+- Too Late
+
+Perfect timing should produce satisfying feedback, but must not guarantee a boundary.
+
+Implement:
+
+- Shot direction indicator.
+- Optional timing meter.
+- Defensive and attacking shot modes.
+- Risk-reward mechanics.
+- Bat-ball collision detection.
+- Edges and mistimed shots.
+- Missed shots.
+- Ground shots.
+- Aerial shots.
+- Boundary detection.
+
+Use animation contact markers synchronized with gameplay events.
+
+Do not rely exclusively on random outcomes.
+
+The player's input must meaningfully determine the result.
+
+---
+
+# 10. BOWLING SYSTEM
+
+Implement skill-based bowling.
+
+Bowling styles:
+
+- Fast bowling
+- Medium pace
+- In-swing
+- Out-swing
+- Off-spin
+- Leg-spin
+- Yorker
+- Bouncer
+- Slower ball
+- Full-length delivery
+- Good-length delivery
+- Short-length delivery
+
+Bowling sequence:
+
+1. Select delivery type.
+2. Select target position.
+3. Adjust line and length.
+4. Set power.
+5. Complete timing input.
+6. Release ball.
+7. Calculate trajectory and bounce.
+8. Resolve batting interaction.
+
+Bowling outcome must depend on:
+
+- Accuracy input.
+- Release timing.
+- Selected delivery.
+- Player attributes.
+- Stamina.
+- Pitch conditions.
+- Ball movement.
+- Batter behavior.
+
+Implement visible aiming markers and optional trajectory assistance.
+
+Advanced difficulty should reduce assistance rather than simply making opponents unfair.
+
+---
+
+# 11. BALL PHYSICS
+
+Develop a dedicated cricket ball simulation.
+
+Use fixed-timestep simulation for consistent gameplay.
+
+Physics must support:
+
+- Gravity.
+- Velocity.
+- Acceleration.
+- Ball spin.
+- Aerodynamic drag.
+- Swing approximation.
+- Pitch bounce.
+- Surface friction.
+- Bat collision.
+- Ground rolling.
+- Wicket collision.
+- Boundary detection.
+- Catch detection.
+- Throwing trajectories.
+
+Implement continuous collision detection or swept collision checks to prevent fast-moving balls passing through bats or wickets.
+
+Batting impact should consider incoming ball velocity, bat velocity, contact normal, timing quality and player input.
+
+Use configurable arcade physics rather than attempting an unnecessarily complex scientific simulation.
+
+Maintain consistent and predictable outcomes.
+
+Separate visual ball representation from authoritative gameplay state.
+
+---
+
+# 12. FIELDING SYSTEM
+
+Implement intelligent fielding behavior.
+
+Fielding actions:
+
+- Chase ball.
+- Intercept ball.
+- Catch aerial shots.
+- Dive to stop boundaries.
+- Slide to stop ground shots.
+- Collect rolling balls.
+- Throw toward either wicket.
+- Relay throws.
+- Attempt run-outs.
+- Return ball to bowler.
+
+Fielding AI should:
+
+- Predict likely landing position.
+- Select the best available fielder.
+- Avoid multiple fielders unnecessarily chasing the same ball.
+- Maintain backup fielding positions.
+- Consider running speed and reaction time.
+- Select appropriate throw targets.
+- Avoid unrealistic teleportation.
+- Support species-specific fielding animations.
+
+Flying birds may use controlled aerial catches within balanced gameplay limits.
+
+Flight must not make boundaries impossible.
+
+Include optional manual catching and throwing interactions.
+
+---
+
+# 13. RUNNING BETWEEN WICKETS
+
+Implement:
+
+- Singles.
+- Doubles.
+- Triples.
+- Additional completed runs where applicable.
+- Calling for a run.
+- Cancelling a run.
+- Returning to the crease.
+- Running speed differences.
+- Stamina effects.
+- Dive to crease.
+- Run-out detection.
+- Strike rotation.
+
+Both batsmen must coordinate movement.
+
+AI should evaluate the probability of completing another run.
+
+The player should be able to choose between automatic running assistance and manual running.
+
+---
+
+# 14. CRICKET RULES ENGINE
+
+Implement a separate rules engine independent of visual rendering.
+
+Support:
+
+- Legal deliveries.
+- Six-ball overs.
+- Runs.
+- Wickets.
+- Strike rotation.
+- Boundaries.
+- Extras.
+- Wides.
+- No-balls.
+- Byes.
+- Leg byes.
+- Free hits.
+- Powerplays where applicable.
+- Bowling limits.
+- Innings completion.
+- Target chasing.
+- Match results.
+- Ties.
+- Super Overs.
+
+Dismissal types:
+
+- Bowled.
+- Caught.
+- Run-out.
+- LBW.
+- Stumped.
+- Hit wicket.
+
+Implement rule-specific exceptions correctly, including restrictions on dismissals from no-balls and free hits.
+
+Any arcade simplifications must be explicitly documented and configurable.
+
+Write automated tests for scoring, strike rotation, wickets, innings completion and exceptional delivery conditions.
+
+---
+
+# 15. FEATHER POWER SYSTEM
+
+Feather Power is the game's signature mechanic.
+
+Each team possesses a unique special ability.
+
+Power meter range: 0–100.
+
+Charge Feather Power through:
+
+- Well-timed batting.
+- Accurate bowling.
+- Successful fielding.
+- Taking wickets.
+- Completing strategic objectives.
+
+Abilities:
+
+Pigeon United — Wing Sprint: temporary running boost.
+
+Chicken Challengers — Power Smash: increased power for a well-timed shot.
+
+Eagle Titans — Sky Catch: improved aerial interception window.
+
+Crow Strikers — Mystery Spin: enhanced spin variation.
+
+Duck Dynamos — Duck Shield: improved defensive shot control.
+
+Parrot Rangers — Rapid Wings: temporary acceleration boost.
+
+Owl Guardians — Perfect Focus: slightly expanded timing assistance.
+
+Peacock Emperors — Royal Stroke: improved directional shot control.
+
+Penguin Warriors — Ice Slide: extended ground interception.
+
+Flamingo Royals — Precision Delivery: improved aiming assistance.
+
+Sparrow Superstars — Lightning Run: rapid short-distance acceleration.
+
+Ostrich Giants — Thunder Ball: increased delivery pace.
+
+Balancing requirements:
+
+- No guaranteed sixes.
+- No guaranteed wickets.
+- No unavoidable attacks.
+- No unlimited abilities.
+- Abilities must require skill.
+- Implement cooldowns where necessary.
+- Provide clear visual feedback.
+- Support disabling special abilities in Classic Cricket mode.
+
+---
+
+# 16. ARTIFICIAL INTELLIGENCE
+
+Implement multiple AI difficulty levels:
+
+- Beginner.
+- Easy.
+- Normal.
+- Hard.
+- Expert.
+- Legendary.
+
+AI batting must evaluate:
+
+- Delivery trajectory.
+- Required run rate.
+- Remaining wickets.
+- Match situation.
+- Available shot directions.
+- Batter attributes.
+- Risk tolerance.
+
+AI bowling must evaluate:
+
+- Batter weaknesses.
+- Previous deliveries.
+- Field placement.
+- Required run rate.
+- Match pressure.
+- Bowling attributes.
+
+AI fielding must evaluate:
+
+- Ball trajectory.
+- Interception time.
+- Catch probability.
+- Throw distance.
+- Batsman movement.
+- Backup fielding requirements.
+
+Difficulty must influence reaction time, decision quality, timing precision and tactical planning.
+
+Avoid unfair AI that reads future player input or manipulates physics secretly.
+
+---
+
+# 17. GAME MODES
+
+## 17.1 Quick Match
+
+Select any unlocked team, opponent, stadium, difficulty and match format.
+
+## 17.2 Feather Premier League
+
+Full franchise competition featuring all twelve teams.
+
+Include:
+
+- League fixtures.
+- Standings.
+- Points table.
+- Net run rate.
+- Player statistics.
+- Playoffs.
+- Championship final.
+- Trophy presentation.
+
+Use configurable tournament rules.
+
+## 17.3 Feather World Cup
+
+A separate tournament with group stages and knockout matches.
+
+Use original fictional competition branding.
+
+## 17.4 Career Mode
+
+Create a custom bird cricketer and progress from rookie to professional legend.
+
+Include:
+
+- Character creation.
+- Training.
+- Skill development.
+- Franchise selection.
+- Match objectives.
+- Performance ratings.
+- Career statistics.
+- Captaincy opportunities.
+- Awards.
+- Hall of Fame.
+
+## 17.5 Six Challenge
+
+Score maximum runs from a limited number of deliveries.
+
+Include difficulty progression, high scores and challenge modifiers.
+
+## 17.6 Super Over
+
+High-pressure six-ball contests with quick rematches.
+
+## 17.7 Local Multiplayer
+
+Allow two players to compete on the same device through suitable shared-device or turn-based controls.
+
+## 17.8 Online Multiplayer
+
+Implement real-time competitive matches using an authoritative multiplayer server.
+
+Include:
+
+- Matchmaking.
+- Private rooms.
+- Friend invitation codes.
+- Connection status.
+- Reconnection.
+- Match synchronization.
+- Server-side validation.
+- Rate limiting.
+- Anti-cheat protections.
+- Graceful disconnect handling.
+- Latency compensation where appropriate.
+
+Online multiplayer must remain a separately developed module so offline gameplay does not depend on server availability.
+
+---
+
+# 18. CAREER AND PROGRESSION
+
+Career stages:
+
+1. Rookie.
+2. Rising Star.
+3. Professional.
+4. Franchise Icon.
+5. Captain.
+6. Champion.
+7. Feather Legend.
+
+Players earn experience through:
+
+- Runs scored.
+- Wickets taken.
+- Successful catches.
+- Match victories.
+- Tournament victories.
+- Training challenges.
+- Career objectives.
+
+Rewards:
+
+- Cosmetic currency.
+- Jerseys.
+- Helmets.
+- Bats.
+- Gloves.
+- Shoes.
+- Sunglasses.
+- Feather patterns.
+- Celebrations.
+- Stadium access.
+- Player cards.
+- Trophies.
+
+Use a balanced progression curve.
+
+Avoid excessive grinding and pay-to-win mechanics.
+
+---
+
+# 19. CHARACTER CUSTOMIZATION
+
+Allow customization of:
+
+- Bird species.
+- Character name.
+- Feather colors.
+- Feather patterns.
+- Body proportions within supported rig limits.
+- Beak appearance.
+- Head accessories.
+- Jerseys.
+- Jersey numbers.
+- Helmets.
+- Gloves.
+- Cricket pads.
+- Shoes.
+- Sunglasses.
+- Bat appearance.
+- Celebration animations.
+
+Customization must preserve compatible animation rigs and collision behavior.
+
+Cosmetic changes should not provide unfair gameplay advantages.
+
+---
+
+# 20. CHARACTER ANIMATION SYSTEM
+
+Create reusable skeletal animation systems.
+
+Required animations:
+
+- Idle.
+- Walking.
+- Running.
+- Sprinting.
+- Batting stance.
+- Defensive shot.
+- Driving shot.
+- Pull shot.
+- Sweep shot.
+- Lofted shot.
+- Bowling run-up.
+- Fast bowling release.
+- Spin bowling release.
+- Catching.
+- Diving.
+- Sliding.
+- Throwing.
+- Wicketkeeping.
+- Appealing.
+- Celebrating.
+- Disappointment.
+- Player entrance.
+- Trophy lifting.
+
+Use animation blending and state machines.
+
+Synchronize animation events with bat contact, ball release and catching events.
+
+Reuse compatible skeletons across bird species where possible.
+
+Create separate animation adjustments for significantly different body types.
+
+---
+
+# 21. CAMERA SYSTEM
+
+Implement professional sports broadcast cameras.
+
+Camera types:
+
+- Main batting camera.
+- Bowler camera.
+- Behind-the-wicket camera.
+- Fielding tracking camera.
+- Ball-follow camera.
+- Stadium overview.
+- Boundary camera.
+- Slow-motion replay camera.
+- Player close-up.
+- Celebration camera.
+- Trophy presentation camera.
+
+Camera transitions must be smooth and must not interrupt player control.
+
+Provide options to reduce camera shake, motion effects and cinematic transitions.
+
+---
+
+# 22. USER INTERFACE
+
+Design a polished professional sports interface.
+
+Required screens:
+
+1. Small Potato Studios splash screen.
+2. Feather Cricket title screen.
+3. Main menu.
+4. Team selection.
+5. Opponent selection.
+6. Stadium selection.
+7. Match settings.
+8. Player lineup.
+9. Coin toss.
+10. Gameplay HUD.
+11. Pause menu.
+12. Innings break.
+13. Match results.
+14. Detailed scorecard.
+15. Tournament standings.
+16. Career dashboard.
+17. Character customization.
+18. Equipment inventory.
+19. Achievements.
+20. Settings.
+21. Multiplayer lobby.
+22. Loading screen.
+23. Tutorial.
+24. Credits.
+
+Main menu options:
+
+- Quick Match.
+- Feather Premier League.
+- World Cup.
+- Career.
+- Challenges.
+- Multiplayer.
+- Customize.
+- Settings.
+
+Gameplay HUD must display:
+
+- Batting team.
+- Bowling team.
+- Current score.
+- Wickets.
+- Overs.
+- Target.
+- Required run rate.
+- Current run rate.
+- Batter statistics.
+- Bowler statistics.
+- Recent deliveries.
+- Feather Power meter.
+- Shot timing feedback.
+- Pause control.
+
+Support responsive layouts for desktop and mobile landscape screens.
+
+Avoid obstructing the pitch or ball with interface elements.
+
+---
+
+# 23. CONTROLS
+
+## Desktop
+
+Suggested default batting controls:
+
+- A / D: Adjust shot direction.
+- W: Attacking shot modifier.
+- S: Defensive shot modifier.
+- Space: Execute shot.
+- R: Run.
+- X: Cancel run.
+- E: Activate Feather Power.
+- Escape: Pause.
+
+Suggested bowling controls:
+
+- Mouse or directional keys: Aim delivery.
+- Number keys: Select bowling variation.
+- Space: Set power and release timing.
+- E: Activate Feather Power.
+
+## Mobile
+
+Implement:
+
+- Touch-based shot timing.
+- Swipe-based shot direction.
+- Large accessible controls.
+- Bowling target selection.
+- Power and timing controls.
+- Run and cancel buttons.
+- Feather Power activation.
+- Pause button.
+
+Support configurable input bindings.
+
+Prevent accidental browser scrolling during gameplay.
+
+Do not require complex simultaneous inputs on mobile.
+
+---
+
+# 24. AUDIO SYSTEM
+
+Implement:
+
+- Stadium ambience.
+- Bird crowd reactions.
+- Bat impact sounds.
+- Ball bounce sounds.
+- Wicket impact.
+- Running footsteps.
+- Feather movement.
+- Umpire whistles where appropriate.
+- Team chants.
+- Menu music.
+- Match introduction music.
+- Victory music.
+- Trophy celebration music.
+- Commentary.
+
+Commentary should react to:
+
+- Boundaries.
+- Wickets.
+- Excellent deliveries.
+- Close run-outs.
+- Milestones.
+- Match pressure.
+- Special abilities.
+- Victories.
+
+Example original commentary:
+
+"That ball has officially left the nest!"
+
+"The rooster has absolutely smashed it!"
+
+"What a catch! Those wings were made for cricket!"
+
+"The pressure is rising, and feathers are flying!"
+
+Use original or appropriately licensed audio.
+
+Implement separate volume controls for music, commentary, crowd and sound effects.
+
+---
+
+# 25. REPLAY AND HIGHLIGHT SYSTEM
+
+Record important gameplay events and necessary simulation snapshots.
+
+Generate replays for:
+
+- Sixes.
+- Boundaries.
+- Wickets.
+- Spectacular catches.
+- Close run-outs.
+- Special abilities.
+- Match-winning moments.
+
+Replay features:
+
+- Slow motion.
+- Alternate camera angles.
+- Skip button.
+- Highlight collection.
+
+Replays must not change authoritative match state.
+
+Avoid storing unnecessarily large recordings.
+
+---
+
+# 26. ACHIEVEMENT SYSTEM
+
+Example achievements:
+
+- First Flight: Win your first match.
+- Feather Fury: Hit six sixes in one over.
+- Golden Beak: Score a century.
+- Nest Defender: Complete a successful run chase defense.
+- Sky Guardian: Take ten aerial catches.
+- Spin Master: Take five wickets using spin.
+- Perfect Over: Complete a maiden over.
+- Feather Champion: Win the Premier League.
+- World Conqueror: Win the World Cup.
+- Bird Legend: Complete the highest career milestone.
+
+Achievements must be validated through gameplay events.
+
+---
+
+# 27. TECHNICAL STACK
+
+Use the following proposed architecture unless the existing repository requires a justified alternative.
+
+Frontend and game engine:
+
+- Babylon.js.
+- TypeScript.
+- Vite.
+- HTML5.
+- CSS.
+
+Rendering:
+
+- WebGL2 as the primary compatibility target.
+- Optional WebGPU enhancement where supported.
+- glTF / GLB assets.
+- Instanced rendering.
+- Baked lighting where practical.
+
+Physics:
+
+- Dedicated custom cricket ball simulation.
+- Havok integration where useful for environmental or character interactions.
+- Fixed simulation timestep.
+
+Audio:
+
+- Web Audio API or Howler.js.
+
+Local persistence:
+
+- IndexedDB.
+- LocalStorage for lightweight settings.
+
+Online services:
+
+- Node.js.
+- Colyseus or equivalent authoritative multiplayer framework.
+- PostgreSQL when persistent online data is required.
+- WebSocket communication.
+
+Testing:
+
+- Vitest.
+- Playwright.
+- ESLint.
+- TypeScript strict mode.
+
+Do not require a backend for offline single-player gameplay.
+
+---
+
+# 28. PROJECT DIRECTORY STRUCTURE
+
+Recommended structure:
+
+```text
+feather-cricket/
+├── public/
+│   ├── assets/
+│   │   ├── birds/
+│   │   ├── stadiums/
+│   │   ├── animations/
+│   │   ├── equipment/
+│   │   ├── textures/
+│   │   ├── audio/
+│   │   ├── logos/
+│   │   └── ui/
+│   └── icons/
+├── src/
+│   ├── core/
+│   ├── engine/
+│   ├── gameplay/
+│   │   ├── batting/
+│   │   ├── bowling/
+│   │   ├── fielding/
+│   │   ├── running/
+│   │   ├── abilities/
+│   │   └── rules/
+│   ├── physics/
+│   ├── ai/
+│   ├── characters/
+│   ├── animation/
+│   ├── stadiums/
+│   ├── camera/
+│   ├── match/
+│   ├── tournaments/
+│   ├── career/
+│   ├── progression/
+│   ├── customization/
+│   ├── replay/
+│   ├── audio/
+│   ├── input/
+│   ├── ui/
+│   ├── multiplayer/
+│   ├── persistence/
+│   ├── platform/
+│   ├── config/
+│   ├── data/
+│   ├── types/
+│   ├── utils/
+│   └── main.ts
+├── server/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+├── docs/
+├── AGENTS.md
+├── README.md
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
+
+# 29. SOFTWARE ARCHITECTURE
+
+Create independent modules for:
+
+- GameEngine.
+- SceneManager.
+- AssetManager.
+- InputManager.
+- MatchManager.
+- CricketRulesEngine.
+- BallPhysicsSystem.
+- BattingSystem.
+- BowlingSystem.
+- FieldingSystem.
+- RunningSystem.
+- FeatherPowerSystem.
+- PlayerManager.
+- TeamManager.
+- StadiumManager.
+- AnimationManager.
+- CameraManager.
+- AIManager.
+- AudioManager.
+- ReplayManager.
+- TournamentManager.
+- CareerManager.
+- ProgressionManager.
+- SaveManager.
+- MultiplayerManager.
+- PlatformAdapter.
+- UIManager.
+
+Use event-driven communication where appropriate.
+
+Use dependency injection or explicit dependency management.
+
+Avoid tightly coupled global state.
+
+The rules engine must be testable without loading Babylon.js or any graphical assets.
+
+---
+
+# 30. MATCH STATE MACHINE
+
+Implement explicit match states.
+
+```text
+BOOT
+MAIN_MENU
+TEAM_SELECTION
+STADIUM_SELECTION
+MATCH_SETUP
+TOSS
+PLAYER_INTRODUCTION
+DELIVERY_PREPARATION
+BOWLER_RUN_UP
+BALL_RELEASED
+BATTER_INTERACTION
+BALL_IN_PLAY
+FIELDING
+DELIVERY_RESOLUTION
+SCORE_UPDATE
+OVER_COMPLETE
+INNINGS_COMPLETE
+INNINGS_BREAK
+MATCH_COMPLETE
+RESULTS
+```
+
+Include controlled transitions for:
+
+- Pause.
+- Resume.
+- Restart.
+- Quit.
+- Replay.
+- Disconnect.
+- Reconnect.
+- Error recovery.
+
+Prevent duplicate delivery resolution and invalid scoring transitions.
+
+---
+
+# 31. SAVE SYSTEM
+
+Persist:
+
+- Player profile.
+- Unlocked teams.
+- Unlocked stadiums.
+- Cosmetics.
+- Achievements.
+- Career progress.
+- Tournament progress.
+- Settings.
+- High scores.
+- Match statistics.
+
+Implement:
+
+- Save schema versioning.
+- Migration support.
+- Data validation.
+- Corruption recovery.
+- Graceful fallback when browser storage is unavailable.
+
+Do not store secrets in client-side code.
+
+Online accounts and cloud saves should be optional and independent of offline play.
+
+---
+
+# 32. PERFORMANCE OPTIMIZATION
+
+The game must prioritize responsive gameplay.
+
+Implement:
+
+- Level-of-detail systems.
+- Mesh instancing.
+- Shared materials.
+- Texture atlases.
+- Compressed textures.
+- Frustum culling.
+- Object pooling.
+- Efficient animation updates.
+- Lazy asset loading.
+- Modular asset bundles.
+- Dynamic resolution scaling where useful.
+- Adjustable shadow quality.
+- Reduced particle density on low-end devices.
+- Crowd rendering optimization.
+- Adaptive graphics presets.
+
+Graphics presets:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+Performance goals:
+
+- Target 60 FPS on capable desktop devices.
+- Target stable 30 FPS or better on supported mobile devices.
+- Minimize initial loading time.
+- Load stadiums and teams on demand.
+- Avoid unnecessary network requests.
+- Monitor memory consumption.
+- Dispose unused textures, meshes and scenes.
+
+Establish actual asset and download budgets after measuring the target platform requirements and test devices.
+
+Do not render thousands of independently animated spectator models.
+
+---
+
+# 33. PLATFORM INTEGRATION AND MONETIZATION
+
+Create a platform adapter interface.
+
+Support:
+
+- Standalone web adapter.
+- Poki adapter.
+- CrazyGames adapter.
+
+Integrate platform SDKs only according to their current official documentation and applicable agreements.
+
+Support:
+
+- Loading lifecycle events.
+- Gameplay start and stop events.
+- Commercial breaks where permitted.
+- Optional rewarded advertisements where permitted.
+- Platform-specific pause and resume behavior.
+
+Never interrupt active batting, bowling or ball movement with advertisements.
+
+Pause gameplay and audio correctly during advertisements.
+
+Do not implement fake advertisements or assume that publishing acceptance is guaranteed.
+
+---
+
+# 34. ACCESSIBILITY
+
+Implement:
+
+- Adjustable music and sound volumes.
+- Commentary subtitles where practical.
+- High-contrast interface options.
+- Color-independent team indicators.
+- Adjustable camera shake.
+- Reduced motion.
+- Configurable controls.
+- Timing assistance.
+- Tutorial replay.
+- Clear visual and audio feedback.
+- Readable mobile text.
+- Keyboard-accessible menus.
+
+Do not rely exclusively on color to communicate timing quality or important match events.
+
+---
+
+# 35. SECURITY AND MULTIPLAYER FAIRNESS
+
+For online features:
+
+- Use authoritative server-side match validation.
+- Validate client inputs.
+- Prevent impossible player movement.
+- Prevent impossible ball outcomes.
+- Rate-limit network requests.
+- Validate room access.
+- Handle malformed messages.
+- Protect account information.
+- Avoid exposing credentials.
+- Do not trust client-reported competitive scores.
+- Implement reconnect and timeout behavior.
+
+Collect only necessary player information.
+
+Do not introduce unnecessary tracking or mandatory registration for offline gameplay.
+
+---
+
+# 36. QUALITY ASSURANCE
+
+Write tests for:
+
+- Batting timing calculations.
+- Bowling accuracy.
+- Ball trajectory.
+- Boundary detection.
+- Wicket detection.
+- Run-outs.
+- Strike rotation.
+- Over completion.
+- No-ball handling.
+- Wide handling.
+- Free-hit behavior.
+- Innings transitions.
+- Match result calculations.
+- Tournament standings.
+- Net run rate.
+- Career progression.
+- Save migrations.
+- Ability activation.
+- Ability cooldowns.
+- Multiplayer synchronization.
+- Pause and resume behavior.
+
+Perform browser compatibility testing.
+
+Test:
+
+- Desktop keyboard and mouse.
+- Mobile touch controls.
+- Different screen resolutions.
+- Low-performance devices.
+- Background tab transitions.
+- Interrupted network connections.
+- Missing or failed asset loads.
+- Long gameplay sessions.
+- Repeated match restarts.
+
+No milestone is complete until its acceptance tests pass.
+
+---
+
+# 37. DEVELOPMENT MILESTONES
+
+## Phase 0: Architecture and Planning
+
+Inspect the repository, establish technical architecture, identify dependencies, define interfaces, document risks and create the implementation roadmap.
+
+## Phase 1: Core Engine
+
+Implement rendering, scene management, input, asset loading, camera, basic stadium and debug tools.
+
+## Phase 2: Batting and Physics
+
+Implement delivery trajectories, batting input, timing, bat collision, shot outcomes and boundary detection.
+
+## Phase 3: Bowling
+
+Implement bowling controls, variations, aiming, timing and delivery simulation.
+
+## Phase 4: Cricket Rules
+
+Implement scoring, wickets, overs, innings, match lifecycle and results.
+
+## Phase 5: Fielding and AI
+
+Implement fielding movement, catches, throws, running, run-outs and opponent decision-making.
+
+## Phase 6: Bird Character System
+
+Implement reusable character rigs, species models, animations and player configuration.
+
+## Phase 7: Complete Teams
+
+Implement all twelve franchises, player rosters, uniforms, logos and statistics.
+
+## Phase 8: Feather Power
+
+Implement all twelve balanced signature abilities.
+
+## Phase 9: Stadiums
+
+Implement all eight stadiums, pitch conditions, crowd systems and lighting.
+
+## Phase 10: Presentation
+
+Implement complete UI, audio, commentary, replays, celebrations and sports broadcast cameras.
+
+## Phase 11: Tournament Systems
+
+Implement Feather Premier League, World Cup, Super Over and challenges.
+
+## Phase 12: Career and Progression
+
+Implement career mode, training, achievements, customization, rewards and persistence.
+
+## Phase 13: Local Multiplayer
+
+Implement shared-device competition and appropriate input handling.
+
+## Phase 14: Online Multiplayer
+
+Implement authoritative servers, matchmaking, private rooms, synchronization and reconnection.
+
+## Phase 15: Optimization
+
+Optimize rendering, assets, memory, loading, input responsiveness and mobile performance.
+
+## Phase 16: Platform Integration
+
+Implement applicable publishing SDKs, monetization adapters and release configurations.
+
+## Phase 17: Final Quality Assurance
+
+Perform comprehensive testing, balancing, accessibility checks, bug fixing and release preparation.
+
+---
+
+# 38. DEVELOPMENT DOCUMENTATION
+
+Maintain the following files:
+
+- AGENTS.md
+- README.md
+- docs/GAME_DESIGN.md
+- docs/ARCHITECTURE.md
+- docs/ROADMAP.md
+- docs/PROGRESS.md
+- docs/ASSET_MANIFEST.md
+- docs/ASSET_LICENSES.md
+- docs/TEST_PLAN.md
+- docs/KNOWN_ISSUES.md
+- docs/CHANGELOG.md
+- docs/PERFORMANCE_REPORT.md
+- docs/RELEASE_CHECKLIST.md
+
+After every milestone, report:
+
+1. Features implemented.
+2. Files created.
+3. Files modified.
+4. Tests executed.
+5. Actual test results.
+6. Known issues.
+7. Temporary assets.
+8. Performance observations.
+9. Remaining dependencies.
+10. Recommended next milestone.
+
+Do not claim successful implementation unless the relevant code exists and has been verified.
+
+---
+
+# 39. FINAL PRODUCT ACCEPTANCE CRITERIA
+
+The completed game must include:
+
+- Twelve playable bird franchises.
+- At least 132 configured starting players.
+- Eight professional cricket stadiums.
+- Complete batting mechanics.
+- Complete bowling mechanics.
+- Intelligent fielding.
+- Running between wickets.
+- Cricket rules engine.
+- Twelve signature abilities.
+- Multiple match formats.
+- Eight game modes.
+- Career progression.
+- Character customization.
+- Tournament management.
+- Commentary.
+- Crowd reactions.
+- Cinematic replays.
+- Local multiplayer.
+- Online multiplayer.
+- Persistent progress.
+- Responsive desktop and mobile controls.
+- Adjustable graphics settings.
+- Platform integration where approved.
+- Automated tests.
+- Complete development documentation.
+
+The game must not contain misleading menus, broken buttons, inaccessible features or undocumented placeholders in its final release.
+
+---
+
+# 40. FIRST EXECUTION INSTRUCTION
+
+Begin with Phase 0 only.
+
+First inspect the current repository and existing files.
+
+If the repository is empty, propose the initial project structure and dependency configuration.
+
+Create:
+
+- AGENTS.md
+- README.md
+- docs/GAME_DESIGN.md
+- docs/ARCHITECTURE.md
+- docs/ROADMAP.md
+- docs/PROGRESS.md
+- docs/TEST_PLAN.md
+- docs/KNOWN_ISSUES.md
+- docs/ASSET_MANIFEST.md
+
+Define the complete technical architecture, gameplay systems, module interfaces, development milestones, acceptance criteria and testing strategy.
+
+Identify any external assets, licenses, services or technical dependencies that require my approval.
+
+Do not reduce the full game scope.
+
+Do not attempt to implement every game mode simultaneously.
+
+Do not proceed to Phase 1 until Phase 0 is complete and I approve the architecture.
+
+The ultimate objective is to develop Feather Cricket into a distinctive, polished, commercially viable flagship game for Small Potato Studios.
