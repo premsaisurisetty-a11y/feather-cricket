@@ -1,5 +1,19 @@
 # Verification plan
 
+**Latest run** · Phase 2 passed 33/33 Vitest and 24/24 Playwright checks. See [environment and commands](PROGRESS.md).
+
+## Phase 2 acceptance suite
+
+Run the Phase 1 checks below plus both practice suites against the production build. See [results](PROGRESS.md).
+
+| Fixture | Acceptance evidence |
+| --- | --- |
+| tests/unit/practice.test.ts | Compare all 14 outcomes and final state at 30, 60 and 144 Hz for fixed tick inputs. Mirror left and right, check every grade endpoint, vary aim, power, surface and batter. Test spin signs and bounce on four scripts, a fast moving-blade sweep before stumps, grazing, rolling to rest, and ground just before, at and after rope crossing. |
+| tests/e2e/practice.spec.ts | On each project select a loft, pause mid-flight, resume, time a six, miss early and stop a block. Drive real controls with a controlled performance clock and actual animation frames. Inspect hit.png and verify five inspection meshes on exit. |
+| tests/e2e/ground.spec.ts | Retain the original five journeys per browser, including a touch swipe immediately followed by zoom and the desktop 50-reload check. |
+
+On hardware, repeat at normal speed with the aid disabled. Check visibility of the ball behind the blade, swipe then swing, resize and suspend during flight. Record sustained frame pacing and physical touch latency under A7.
+
 ## Phase 1 acceptance suite
 
 Run the [README commands](../README.md) in order against a clean installation. The npm build script includes the strict client and test projects. The test server uses the static dist directory.

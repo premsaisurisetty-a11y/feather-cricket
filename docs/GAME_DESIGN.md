@@ -1,5 +1,9 @@
 # Feather Cricket · Design baseline
 
+## Phase 2 practice decisions
+
+The owner authorized Batting and Physics following Phase 1. Practice offers a repeatable single delivery at Feather Arena. The player explicitly chooses a stroke, hand, power and angle. Medium, Quick, Turn away and Turn in are training scripts. A controllable bowler remains scheduled for Phase 3. A perfect swing can still clip the blade or stop short. Timing describes the input, contact describes the impact and the last label describes the ball's fate. No match awards or dismissal decisions occur here. The full specification below remains in scope.
+
 The studio brief follows in full. Sections 1–26 define the player experience, 27–36 define delivery constraints, and 37–40 define milestones and approval. The [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) describe the proposed implementation.
 
 ## Proposed match experience

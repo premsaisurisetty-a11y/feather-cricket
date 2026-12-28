@@ -1,3 +1,5 @@
+import { bindTap } from './input/tap'
+import { practicePanel } from "./practicePanel"
 import { GameEngine } from './engine/game'
 import { presets, type View } from './camera/orbit'
 
@@ -10,6 +12,7 @@ const views = document.querySelectorAll<HTMLButtonElement>('[data-view]')
 let game: GameEngine | undefined
 let mode: 'loading' | 'active' | 'paused' | 'failed' = 'loading'
 
+const panel=practicePanel(()=>game,()=>mode==='active')
 function overlay(title: string, detail: string, label = '') {
   document.querySelector('#heading')!.textContent = title
   document.querySelector('#detail')!.textContent = detail
@@ -30,6 +33,7 @@ function select(view: View) {
 }
 
 async function load() {
+  panel.reset()
   mode = 'loading'
   overlay('Loading stadium…', 'Feather Cricket')
   try {
@@ -54,7 +58,7 @@ function pause() {
   if (mode === 'active') {
     mode = 'paused'
     game?.suspend('manual')
-    overlay('Paused', 'Drag to orbit the camera. Scroll or pinch to zoom. Use 1–3 to switch views and R to reset.', 'Resume')
+    overlay('Paused', panel.open ? 'Space bowls or swings. A and D aim. W lofts, S blocks. Swipe to aim or tap the controls.' : 'Drag to orbit the camera. Scroll or pinch to zoom. Use 1–3 to switch views and R to reset.', 'Resume')
   } else if (mode === 'paused') {
     game?.resume('manual')
     mode = 'active'
@@ -80,8 +84,8 @@ views.forEach(button => {
 })
 document.querySelector<HTMLButtonElement>('#pause')!.onclick = pause
 document.querySelector<HTMLButtonElement>('#reset')!.onclick = () => game?.select()
-document.querySelector<HTMLButtonElement>('#in')!.onclick = () => game?.zoom(-0.15)
-document.querySelector<HTMLButtonElement>('#out')!.onclick = () => game?.zoom(0.15)
+bindTap(document.querySelector<HTMLButtonElement>('#in')!, () => game?.zoom(-0.15))
+bindTap(document.querySelector<HTMLButtonElement>('#out')!, () => game?.zoom(0.15))
 document.querySelector<HTMLButtonElement>('#reload')!.onclick = load
 stats.onclick = diagnostics
 action.onclick = () => mode === 'failed' ? void load() : pause()
@@ -93,8 +97,8 @@ dialog.oncancel = event => {
 window.addEventListener('keydown', event => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key)-1]
-  if (view) select(view)
-  if (event.code === 'KeyR') game?.select()
+  if (!panel.open && view) select(view)
+  if (!panel.open && event.code === 'KeyR') game?.select()
   if (event.code === 'KeyI') diagnostics()
   if (event.key === 'Escape') {
     event.preventDefault()

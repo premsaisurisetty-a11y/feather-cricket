@@ -1,5 +1,20 @@
 # Development progress
 
+## Phase 2 · Batting and Physics · 2026-12-28
+
+**Status** · Owner authorized Phase 2. Automated acceptance passed. The full studio brief and the later phase gates remain in place.
+
+1. **Implemented**. Offline 120 Hz batting practice, four repeatable scripts, 14 explicit strokes, six timing grades, swept contacts, ground and aerial outcomes, edges, blocks, misses, rope detection, follow camera and trails. Keyboard and touch share one swing command. No match scoring.
+2. **Created**. src/core/ball.ts, src/core/practice.ts, src/engine/batting.ts, src/input/tap.ts, src/practicePanel.ts, tests/unit/practice.test.ts and tests/e2e/practice.spec.ts.
+3. **Modified**. index.html, README.md, src/main.ts, src/style.css, src/input/controls.ts, src/engine/game.ts, src/engine/scene.ts and docs/{GAME_DESIGN,ARCHITECTURE,ROADMAP,PROGRESS,TEST_PLAN,KNOWN_ISSUES,CHANGELOG,ASSET_MANIFEST,ASSET_LICENSES,PERFORMANCE_REPORT,RELEASE_CHECKLIST}.md.
+4. **Executed**. Node 24.22.3 on Debian 13. npm ci --ignore-scripts, npm run lint, npm run typecheck, npm test, npm run build and npx playwright test --headed --reporter=list. Used local Playwright binaries and shared libraries, Xvfb with software WebGL, a writable temporary home and npm cache, Firefox content sandbox disabled for this isolated run and Playwright host preflight disabled after resolving loader errors.
+5. **Results**. Clean install, lint, both strict projects and build passed. Vitest passed 33/33 in three files. Playwright passed 24/24 in 1.2 minutes, six each on desktop Chromium, touch Chromium, Firefox and WebKit. All 20 Phase 1 journeys passed. The new journey verified a paused delivery, perfect lofted six, early miss, perfect stopped block and return to five inspection meshes. See [coverage](TEST_PLAN.md).
+6. **Issues**. Fixed missing post-swipe touch activation. Extended the controlled browser clock for a block to finish rolling before asserting rest. Vite still warns about the entry chunk. See [limitations](KNOWN_ISSUES.md).
+7. **Temporary assets**. Original procedural blade, oversized red ball, trail and interface. See [manifest](ASSET_MANIFEST.md).
+8. **Measurements**. Main JavaScript 1,037.63 kB minified and 253.74 kB gzip. The previous 50-reload desktop resource check remains green. See [report](PERFORMANCE_REPORT.md).
+9. **Dependencies**. Physical Android and iOS testing and sustained performance profiling remain under A7. Practice uses the existing dependency lock and requires no gameplay server.
+10. **Next milestone**. Phase 3 Bowling remains unstarted. Scripted feeds do not expose bowling controls.
+
 ## Phase 1 · Core Engine · 2026-12-28 · 0.1.0
 
 **Status** · The automated Phase 1 gate passed. The owner authorized A1 and A2 and requested a stop at Phase 1. Phase 2 awaits a separate instruction.
