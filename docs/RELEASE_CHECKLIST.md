@@ -1,5 +1,12 @@
 # Release checklist
 
+## Phase 4 internal gate
+
+- [x] Confirm the Phase 3 commit, retain the browser suite and verify scoring with no graphical environment.
+- [x] Complete all five formats and exercise ties, duplicate rejection, reconciliation, interruptions and deterministic replay.
+- [x] Document reference editions, arcade differences and measured throughput.
+- [ ] Obtain owner approval for A3 competition policy and separate authorization before Phase 5.
+
 ## Phase 3 internal gate
 
 - [x] Verify the merged Phase 2 baseline before editing and preserve all regression tests.

@@ -1,5 +1,21 @@
 # Feather Cricket · Design baseline
 
+## Phase 4 · Headless cricket
+
+A toss winner chooses to bat or bowl. A confirmed batting order and bowling roster drive each innings. A chase stops at the first winning award. Completed runs change ends, while wide and no-ball penalties alone leave the batters in place. A qualifying no-ball protects the next legal delivery. The final card keeps regulation innings and each tie-break round separate.
+
+The owner authorized the technical implementation. [A3](KNOWN_ISSUES.md) proposes the competition settings below. All overs use six legal balls. The wicket cap also respects the number of available batters.
+
+| Preset | Overs | Wickets | Overs per bowler | Opening restricted overs |
+| --- | ---: | ---: | ---: | ---: |
+| Super Over | 1 | 2 | 1 | 0 |
+| Quick Cricket | 2 | 10 | 1 | 1 |
+| Short Match | 5 | 10 | 1 | 2 |
+| Standard Match | 10 | 10 | 2 | 3 |
+| Feather T20 | 20 | 10 | 4 | 6 |
+
+Scripted facts exercise the match lifecycle without a visible mode. A practice wicket contact remains a drill observation. Live running, fielding, AI and match presentation retain their original milestones.
+
 ## Phase 3 bowling practice
 
 The owner approved an isolated bowling drill. Pick any of the twelve deliveries in section 10, change line and length, lock power and release during the moving window. Early input shifts length toward the striker and late input shortens it. A missed window releases at Too Late. A well-timed ball rewards the chosen length. A perfect bouncer can pass over the wicket.

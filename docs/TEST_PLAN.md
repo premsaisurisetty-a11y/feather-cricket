@@ -1,5 +1,17 @@
 # Verification plan
 
+## Phase 4 acceptance suite
+
+The final run passed 96/96 Vitest and 32/32 Playwright checks. See [results](PROGRESS.md). Use Node 24 without a graphics context for the following tests. Run all Phase 1–3 tests unchanged as regressions.
+
+| Fixture | Acceptance evidence |
+| --- | --- |
+| tests/unit/rules.test.ts | Six dismissals across legal, protected and dead events. Stumping on a wide, no-ball priority, LBW order, keeper exception, catch control, crossing, overthrows, penalty, field limits and a measured physics bounce. Reject malformed ordering, stale IDs and invalid run evidence |
+| tests/integration/match.test.ts | Complete 1, 2, 5, 10 and 20 overs per side. Exercise 0.5 extensions, over changes, quotas, maiden, fall and partnership credits, chase by wide or last-ball six, regulation tie, capped and repeated Super Overs, abandonment and replay isolation. Reproduce 20 seeded short and quick fixtures twice and reconcile runs, extras, legal balls, partnerships, wickets and bowling charges |
+| tests/bench/rules.ts | Measure full command throughput and post-GC heap across independent matches. See [performance report](PERFORMANCE_REPORT.md) |
+
+Scripted match facts do not assert playable fielding. A3 decisions and limitations are listed in [known issues](KNOWN_ISSUES.md).
+
 ## Phase 3 acceptance suite
 
 | Fixture | Checks |

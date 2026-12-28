@@ -7,7 +7,15 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 3 · Bowling** adds skill-based bowling alongside batting practice and the WebGL2 stadium inspector. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 4 · Cricket Rules Engine** provides headless match adjudication and scorecards. The browser continues to offer stadium inspection, batting and bowling practice. [Acceptance evidence](docs/PROGRESS.md)
+
+## Exercise the match engine
+
+Run `npm test -- tests/unit/rules.test.ts tests/integration/match.test.ts` under Node 24. These scripted fixtures require no graphics or server. The [match tests](tests/integration/match.test.ts) include all five formats, regulation ties, repeated Super Overs and final-ball chases.
+
+Create a MatchManager with a stable match ID, two teams containing ordered player IDs and eligible bowling IDs, and a versioned preset. Call setup, toss, confirm and startInnings. Each prepare returns the only active delivery context. Supply observations through fromPhysics or EvidenceRecorder, then resolve once. Use snapshot for the scorecard and replay for an isolated historical entry. Start the next innings only at INNINGS_BREAK. See [architecture](docs/ARCHITECTURE.md) and [proposed rules](docs/KNOWN_ISSUES.md).
+
+The drills remain independent. Live opponents, running and fielding await Phase 5 authorization.
 
 ## Play bowling practice
 

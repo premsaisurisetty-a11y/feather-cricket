@@ -1,5 +1,33 @@
 # Technical architecture proposal
 
+## Phase 4 · Rules domain
+
+All Phase 4 modules live in src/core/rules. Only the domain and Node tests depend on these modules today.
+
+| Module | Responsibility |
+| --- | --- |
+| competition.ts | Validate feather-arcade-v1, unique roster IDs, batting order, field limits, quotas and capacity. Integers hold balls. Notation uses quotient and remainder |
+| facts.ts and adapter.ts | MatchManager supplies context. EvidenceRecorder accepts measured blade, ground and crossing events plus explicit release, break and umpiring facts. A Stumps label needs separately established cause, fairness, end and timing. Four and Six labels only record a crossing |
+| adjudication.ts | Resolve legality, extras, protected dismissals, crossing and end changes. Return a decision without editing the score |
+| innings.ts | The sole score writer, apply, credits batters, bowlers, partnerships, falls, maidens, history and the team. It checks the total against batter runs plus extras. Project rates, notation and remaining field restrictions on read |
+| match.ts | Control the toss, confirmation, innings, authorized delivery, transitions, interruption, tie-breaks and final result. Copies isolate configuration, history, returned decisions and snapshots |
+
+### Delivery contract
+
+Each match owns its innings IDs, one-based delivery sequence including illegal balls and a single result ID. The active context fixes all participants, the free-hit bit and the next ID. Validate a complete batch before committing. Stale context, duplicate delivery, invalid transitions or scoring after the result throw. Replaying a known ID returns a copy without submitting a command. A caller can pause and resume or abandon, including at an innings break.
+
+Use integer timestamps within each delivery. The producer must preserve sub-tick order using finer integer units where available. Events arrive chronologically. At a genuine tie the order is dead ball, ground, bat, body, crease evidence, attempt, throw, penalty, direct ball break, catch, other breaks, LBW, boundary and run completion. Equal priority retains input order. Thus simultaneous bat and pad favour bat, grounding beats a break and a bounce beats catch control. An explicit dead marker closes every batch. Events at or after it cannot score. A dead marker at release voids the ball. A terminal decision can close play sooner.
+
+Pair every completed run with an attempt. For a run-out, give the broken end, explicit unsafe grounding and whether the runners crossed in the unfinished run. Completed runs stand. Catch control cancels provisional runs and restores original ends. For an overthrow, supply the throw instant and whether the runners had crossed then. Bat boundaries use post-contact ground history. Non-bat boundary awards are four. A direct allowance replaces lesser running awards. Overthrows add four to qualifying runs at the throw. The explicit five-run penalty event credits the batting team.
+
+The release evidence supplies the number outside the circle. Excess is a no-ball. No-ball supersedes wide and bat or person contact revokes wide. Free-hit protection continues over illegal deliveries. Only run-out is possible on no-ball or free hit, with the direct keeper exception. A fair controlled catch needs bat contact before ground. LBW requires first interception by the person, eligible pitching and impact lines, shot evidence and a projected hit. The event producer supplies these judgments. No geometric projection or appeal simulation is inferred.
+
+### Transitions and credits
+
+MATCH_SETUP → TOSS → TEAM_CONFIRMATION → INNINGS_START → DELIVERY_PREPARATION → DELIVERY_ACTIVE. Resolution executes DELIVERY_RESOLUTION and SCORE_UPDATE atomically. The trace records WICKET_REPLACEMENT and OVER_COMPLETE when applicable before preparation. End conditions take priority and lead to INNINGS_COMPLETE then INNINGS_BREAK or MATCH_COMPLETE → RESULTS. The last chasing side starts the next tie-break pair. Scores and quotas reset per innings.
+
+Bat runs, wides and no-ball awards charge the bowler. Byes, leg byes and team penalties do not. Balls faced include delivered no-balls and exclude wides and void balls by preset convention. Only six legal balls close an over. Maidens require no charged runs in a complete over. Bowler eligibility reserves enough future alternating slots to finish within quotas. Required rate uses six times runs needed divided by remaining legal balls. Rates are projected without rounding. Completed innings have no required rate.
+
 ## Phase 3 bowling practice
 
 - **Configuration and launch**. src/core/delivery.ts separates style, full-effort pace, initial line, length, lateral swing, spin and bounce response. Bowler attributes comprise pace, accuracy, swing, spin, stamina, composure, recovery and a release point in metres. Validate ranges at entry. The default profile releases at (0.42, 2.14, 9), with a lateral grip offset for finger or wrist spin.

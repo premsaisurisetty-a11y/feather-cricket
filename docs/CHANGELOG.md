@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 4 Cricket Rules Engine
+
+- Added a headless match controller, timed facts, physics evidence adapter, delivery decisions, innings and scorecards. Versioned five proposed competition presets and configurable tie-breaks.
+- Added 41 headless cases covering decisions, lifecycle and deterministic replay, plus a standalone Node benchmark. Lint, strict typing, 96 headless cases, 32 browser cases and production build passed. The [progress report](PROGRESS.md) records the initial browser failure and isolated rerun.
+- Preserved the complete design brief, practice modes and existing browser bundle. Owner approval remains open on [A3](KNOWN_ISSUES.md).
+
 ## Unreleased · Phase 3 Bowling System
 
 - Added twelve seeded deliveries, a projected pitch target, power and release controls, configurable attributes and stamina, tracking cameras and a practice history.

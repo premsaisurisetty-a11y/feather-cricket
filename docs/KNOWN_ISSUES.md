@@ -1,5 +1,22 @@
 # Decisions, risks and dependencies
 
+## A3 · Proposed competition policy for owner review
+
+The Phase 4 implementation supplies a selectable, versioned proposal. Authorizing development did not approve tournament rules.
+
+**References reviewed**
+
+- [MCC Laws of Cricket, 2017 Code, third edition 2022](https://www.lords.org/getmedia/81bd1d01-c7e7-42f6-ac70-80473a050c32/Laws-of-Cricket-2017-Code-3rd-Edition-2022_1.docx) via the [official edition index](https://www.lords.org/mcc/the-laws-of-cricket). Laws 16–23 cover outcomes, overs, scoring, boundaries, dead balls and extras. Laws 29–30 and 32–39 cover wicket evidence, grounds and dismissals. This is a pinned reference edition.
+- [ECB Vitality Blast Men's Competition 2026 playing conditions](https://resources.ecb.co.uk/ecb/document/2026/04/10/7da170f6-0d52-4f5a-86a8-b49bfda334b5/Vitality-Blast-Men-s-Competition-2026.pdf) via [ECB professional county regulations](https://www.ecb.co.uk/about/policies/regulations/professional-county-cricket). Clauses 13.3, 16.7, 21.5 and 28 inform quotas, two-wicket tie-break innings, free hits and T20 field restrictions. The ICC conditions index returned HTTP 403 during review. No ICC certification or full Laws compliance is claimed.
+
+**Owner choices still open**
+
+1. Approve or amend [format limits](GAME_DESIGN.md), integer powerplay lengths for shortened formats, two outside early and five thereafter, field breaches as no-balls, and the ban on consecutive overs. The proposal scales bowler quota by rounding one fifth up. Smaller rosters cap wickets at lineup size minus one.
+2. Confirm one-run wide and no-ball awards, free hits for all no-balls, balls-faced convention, automatic decisions without appeals, and the [event priority and evidence contract](ARCHITECTURE.md). The supported penalty is one explicit five-run batting-side award per delivery. Sanction detection and awards to the fielding side remain outside this preset.
+3. Decide which competitions accept ties, cap repeat rounds or require a winner. Default zero extra rounds accepts a tie. A positive integer permits that many additional pairs, while repeat continues until a winner or abandonment. A new pair reverses starting order, resets eligibility and uses six balls and two wickets per side. This replaces the Blast countback procedure. No tournament default is being assigned.
+
+**Limits**. Input supplies toss outcome, contact classification, wide eligibility, catch fairness, projection and crease evidence. The engine supports the six planned dismissals. Weather target revisions, mid-innings substitutions, short-run adjudication, misconduct proceedings and complete international playing conditions are outside this arcade proposal. Pause preserves play. Abandonment records its own outcome without a winner. Retained history grows with the number of deliveries and repeat rounds. Live fielding and AI remain deferred.
+
 ## Phase 3 observations
 
 - The practice solver uses arcade acceleration, a flat pitch, an enlarged visible ball and expanded wicket bounds. A physical hit has no official consequence. No opponent is present.
@@ -23,13 +40,13 @@ Phase 0 identified planning risks. Runtime defects require a build to reproduce.
 
 ## Owner approval register
 
-The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phases 2 and 3 independently.
+The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phases 2, 3 and 4 independently.
 
 | ID | Decision and recommendation | Needed by |
 | --- | --- | --- |
 | A1 | Approve the [architecture](ARCHITECTURE.md) including one shared TypeScript simulation, DOM UI, WebGL2 Babylon.js presentation, a standalone static client and a separate authoritative Node service later | Before Phase 1 |
 | A2 | Approve private npm scaffolding, the Phase 1 runtime and development tools in the dependency table, browser test downloads and studio-created temporary geometry. Review exact resolved versions and license ledger at setup | Before Phase 1 |
-| A3 | Confirm arcade presets for over limits, free hits, restricted fields, tie-break wickets and exceptions. Review competition rules against a selected rules edition before acceptance | Before Phase 4 rules sign-off |
+| A3 | Reference review complete. Owner decision pending on feather-arcade-v1 limits, exceptions and tie policy above | Before Phase 4 rules sign-off |
 | A4 | Select in-house or commissioned models, animations, logos, music, voice talent, fonts and sound. Approve any external terms, fees, attribution and distribution rights per [manifest](ASSET_MANIFEST.md). Approve GLB loader dependency | Before relevant acquisition or Phase 6 import |
 | A5 | Confirm proposed league playoffs, Cup seeding, points, tie-breaks, achievement definitions and unlock pacing. Decide how earned access interacts with local competition | Phases 11–12 |
 | A6 | Select ws with custom rooms or Colyseus, server host, regions, traffic budget, retention, account policy, reconnection timeout and disconnect ruling. Approve PostgreSQL, database hosting and operational costs if needed | Before Phase 14 provisioning |

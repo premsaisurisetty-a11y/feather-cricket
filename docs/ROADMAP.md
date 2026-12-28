@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 3 automated acceptance passed. Twelve seeded profiles, the two bowling journeys and all earlier regressions passed. See [evidence](PROGRESS.md). A7 physical-device testing remains open. Phase 4 requires explicit owner authorization.
+**Current gate** · Phase 4 technical acceptance passed against proposed feather-arcade-v1. All five formats complete with scripted evidence. See [results](PROGRESS.md) and [A3 owner decisions](KNOWN_ISSUES.md). A7 device checks remain open. Phase 5 requires separate authorization.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

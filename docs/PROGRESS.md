@@ -1,5 +1,20 @@
 # Development progress
 
+## Phase 4 · Cricket Rules Engine
+
+**Status** · The owner authorized Phase 4. The technical acceptance suite passed for proposed feather-arcade-v1. [A3](KNOWN_ISSUES.md) still requires policy approval.
+
+1. **Implemented**. A deterministic headless match lifecycle with five formats, six dismissals, extras, protected deliveries, over restrictions, partnerships, innings and chase termination, repeat tie-breaks, replay isolation and a single result. No match screen was added. The fixtures use scripted evidence.
+2. **Created**. src/core/rules/{competition,facts,adapter,adjudication,innings,match}.ts, tests/unit/rules.test.ts, tests/integration/match.test.ts and tests/bench/rules.ts.
+3. **Modified**. README.md and docs/{GAME_DESIGN,ARCHITECTURE,ROADMAP,PROGRESS,TEST_PLAN,KNOWN_ISSUES,CHANGELOG,PERFORMANCE_REPORT,RELEASE_CHECKLIST}.md. No asset, license, dependency or practice implementation changes.
+4. **Baseline and commands**. Created phase-4-cricket-rules from verified 8b4f56f50eaccc5829294c11cdee74d48565fd34. The older origin/main did not contain Phase 3. Baseline npm ci, npm run lint, npm run typecheck, npm test, npm run build and npx playwright test --headed passed with 55 headless and 32 browser cases. Repeated the same sequence for Phase 4 with Playwright --reporter=list.
+5. **Results**. Clean install, lint, both strict TypeScript projects and production build passed. Vitest passed 96/96 in six files. The dedicated Playwright rerun passed 32/32 in 1.8m, eight each in Chromium desktop, Chromium touch emulation, Firefox and WebKit. Zero skipped. All previous tests remain unchanged. Debian 13, Node 24.22.3, Xvfb and the isolated browser settings documented under Phase 2 were used.
+6. **Issues**. Initial dead-ball tests appended late events before the earlier dead marker. Ordered the fixtures and kept a negative test for reversed input. During a browser run sharing CPU with the benchmark, the pointer-only desktop leg-spin test missed the release window and clicked Next ball. The trace showed 31/32 passed. Running the complete unchanged browser suite separately passed. Keep these workloads separate.
+7. **Temporary assets**. None. Only the rules modules and Node fixtures consume the new contracts.
+8. **Measurements**. Isolated Node processing averaged 131,673 deliveries per second across 500 T20 matches. See [performance report](PERFORMANCE_REPORT.md) for input mix, heap samples and reproduction.
+9. **Dependencies**. [A3](KNOWN_ISSUES.md) specifies the owner decisions on shortened formats, umpiring exceptions, free hits and tie policy. Physical mobile testing remains under A7. The [test plan](TEST_PLAN.md) distinguishes scripted evidence from playable interactions.
+10. **Next milestone**. Phase 5 Fielding and AI, only after explicit owner authorization. No Phase 5 implementation has begun.
+
 ## Phase 3 · Bowling System · 2026-12-28
 
 **Status** · The owner authorized this phase. The automated acceptance gate passed on phase-3-bowling. Phase 4 remains closed pending explicit approval.

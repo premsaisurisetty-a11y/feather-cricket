@@ -1,5 +1,25 @@
 # Phase 1 · Engine observations
 
+## Phase 4 · Headless scoring workload
+
+The existing Vite entry remains index-DB43BwlU.js, 1,050.36 kB minified and 258.56 kB gzip, including the previous chunk warning. No rules code is pulled into practice. No GPU, DOM or server is required for this benchmark.
+
+Run from the repository root after npm ci with Node 24. The output path is a temporary directory outside the ESM package.
+
+```sh
+npx tsc --ignoreConfig --target es2022 --module commonjs --types node --strict --skipLibCheck --outDir /tmp/feather-bench tests/bench/rules.ts
+node --expose-gc /tmp/feather-bench/tests/bench/rules.js
+```
+
+After 50 warm-up matches, five batches of 100 Feather T20 matches yielded 1,000 innings and 120,000 legal deliveries. Each innings used a single every third delivery and otherwise dots. Each pair ended tied. Timings include setup, validation, cloned facts, adjudication, score updates, retained history within a match and result resolution. Full snapshot exports and forced collections are outside the timer.
+
+| Run | Elapsed | Deliveries per second |
+| --- | ---: | ---: |
+| Concurrent browser workload | 1,338.12 ms | 89,678 |
+| Isolated Node 24.22.3 | 911.35 ms | 131,673 |
+
+Post-GC heap in the isolated run measured 4,294,008 bytes after warm-up and 4,406,256, 4,424,200, 4,435,368, 4,421,304 and 4,445,048 bytes after successive batches. The last four samples spanned about 24 kB. This supports bounded behaviour when completed matches are released in this workload. One retained match still stores its full delivery and transition history. Indefinitely repeated tie-breaks, extreme illegal-ball sequences and long-lived archives need separate budgets. Avoid sharing this benchmark with timing-sensitive browser checks.
+
 ## Phase 3 production preview
 
 Measured on Debian 13 with Node 24.22.3. These observations describe the cloud test machine.
