@@ -1,5 +1,12 @@
 # Technical architecture proposal
 
+## Phase 6 · Character presentation
+
+- src/characters/rig.ts defines 25 ordered joints, metre offsets, species proportions, attachment checks and a procedural pose library. Retargeting reuses local rotations on different rest lengths. Mixer captures the displayed pose on state changes and interpolates over 14 ticks. The root belongs to the renderer. The simulation owns world coordinates.
+- model.ts generates vertex-coloured local primitives grouped by joint. renderer.ts composes parent matrices and applies one rigid joint per vertex into an independent dynamic position buffer. Constrained shoulder and elbow links reach the observed grip. Beak, eyelids, crest and tail move independently. Each actor uses a single mesh and shares the stadium shader. A bounded 32-entry template cache reuses authored geometry. Matrices, poses and output buffers are reused within each instance. Disposal releases scene meshes and their buffers.
+- match.ts maps existing player IDs, actions, turns, release age, shot markers, field ownership, throw and catch evidence to poses. The frame loop samples cues at simulation steps and holds the first cue across catch-up ticks. The display projects the local blade or hand onto the sampled target. Contact time is tick 60 in clip space. The projection never writes to the ball, collision bounds, snapshot, inputs or scoring.
+- show.ts and panel.ts run inspection from the same Clock with independent preview time. QuickView uses lower detail for nine ordinary fielders and limits distant repeated poses to approximately 10 Hz. Actor meshes persist across deliveries when the same player holds the slot. Changing sides or leaving the mode releases them.
+
 ## Phase 5 · Live delivery path
 
 - GameEngine calls QuickMatch.step on the existing Clock at 120 Hz. The UI issues discrete commands. Overlapping visibility, pause and scorecard reasons stop the same clock. Preparation, review, break and result are stationary. SceneManager creates the transient QuickView for each batting side and disposes it on exit. Presentation reads poses, phase and cached scorecards. It never resolves a delivery.

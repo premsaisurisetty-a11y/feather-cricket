@@ -49,6 +49,22 @@
       </div>
     </footer>
     <button id="quick">Quick Match</button>
+    <button id="birds">Character Showcase</button>
+    <section id="studio" hidden>
+      <button id="leaveStudio">Back to stadium</button>
+      <div id="consoleBird">
+        <small>FEATHER CRICKET  /  CHARACTER SHOWCASE</small>
+        <h2 id="birdName"></h2>
+        <select id="species" aria-label="Species"></select>
+        <select id="kit" aria-label="Equipment"></select>
+        <select id="clip" aria-label="Animation"></select>
+        <div><button id="front">Front</button><button id="sideView">Side</button><button id="backView">Back</button></div>
+        <div><button id="freeze">Freeze</button><button id="cue">Marker</button></div>
+        <label>Orbit<input id="orbitBird" type="range" min="-180" max="180" value="0"></label>
+        <label>Zoom<input id="zoomBird" type="range" min="65" max="210" value="100"></label>
+        <p id="rigReport"></p>
+      </div>
+    </section>
     <section id="match" hidden aria-label="Quick Match">
       <div id="matchSetup" class="sheet">
         <small>FEATHER ARENA · SINGLE PLAYER</small>

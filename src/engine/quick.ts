@@ -7,19 +7,8 @@ import { sphere } from './batting'
 import { overhead } from '../core/delivery'
 import type { QuickMatch } from '../core/quick/game'
 
-function player(color: string, role: string) {
-  const g = new Geometry()
-  g.box(0, 0.88, 0, 0.53, 0.74, 0.4, color)
-  g.box(0, 1.47, 0, 0.45, 0.44, 0.46, '#ffdfae')
-  g.box(0, 1.69, 0.05, 0.55, 0.17, 0.62, color)
-  g.box(0, 1.49, 0.225, 0.41, 0.12, 0.034, '#132841')
-  for (const x of [-0.16, 0.16]) {
-    g.box(x, 0.32, 0, 0.21, 0.54, 0.24, '#193654')
-    g.box(x, 0.09, 0.05, 0.21, 0.14, 0.38, '#fffef6')
-  }
-  g.box(0, 0.79, 0, 0.54, 0.11, 0.41, role)
-  return g
-}
+import { CharacterRenderer } from '../characters/renderer'
+import { motion, uniform, local, type Cue } from '../characters/match'
 function ring(color: string, size: number) {
   const g = new Geometry()
   for (let i = 0; i < 40; i++)
@@ -27,85 +16,117 @@ function ring(color: string, size: number) {
   return g
 }
 export class QuickView {
-  private readonly actors
-  private readonly arms
+  private actors: CharacterRenderer[] = []
+  private previous = 0
+  private review = 0
+  cost = 0
+  frames = 0
+  total = 0
   private readonly indicator
   private readonly target
-  private readonly bat
   private readonly ball
   private readonly all
-  constructor(scene: Scene, material: ShaderMaterial, batting: string) {
+  constructor(
+    private scene: Scene,
+    private material: ShaderMaterial
+  ) {
     const build = (g: Geometry, id: string) => {
       const m = g.build(scene, id, material)
       m.unfreezeWorldMatrix()
       return m
     }
-    const blue = '#0568d6',
-      red = '#e54539'
-    this.actors = Array.from({ length: 13 }, (_, i) =>
-      build(
-        player(
-          i >= 11 === (batting === 'Harbour') ? blue : red,
-          i === 1 ? '#74ff6a' : i === 0 ? '#ffe432' : '#fafaff'
-        ),
-        'player' + i
-      )
-    )
-    this.arms = this.actors.map((m, i) => {
-      const arms = new Geometry()
-      for (const x of [-0.34, 0.34])
-        arms.box(x, -0.24, 0, 0.15, 0.62, 0.18, i === 1 ? '#ffee79' : '#ffd4a2')
-      const a = build(arms, 'arms' + i)
-      a.parent = m
-      a.position.y = 1.19
-      return a
-    })
-    const wood = new Geometry()
-    wood.box(0, 0, 0, 0.18, 0.78, 0.06, '#ffc75d')
-    wood.box(0, 0.56, 0, 0.05, 0.35, 0.06, '#182644')
-    this.bat = build(wood, 'match-bat')
     this.ball = build(sphere('#ff123c'), 'match-ball')
     this.indicator = build(ring('#e4ff32', 0.75), 'controlled')
     this.target = build(ring('#007ded', 0.39), 'aim')
-    this.all = [...this.arms, ...this.actors, this.indicator, this.target, this.bat, this.ball]
+    this.all = [this.indicator, this.target, this.ball]
   }
-  draw(g: QuickMatch, camera: FreeCamera) {
+  draw(g: QuickMatch, camera: FreeCamera, clock: number, cue?: Cue) {
     const aiming = !g.batting && g.phase === 'Prepare'
     const s = g.shot
     const field = g.field
-    for (const [i, m] of this.actors.entries()) {
-      const p = field.players[i]
-      const r = g.runners.pair[i - 11]
+    const delta = Math.min(16, clock - this.previous)
+    this.previous = clock
+    this.review = g.moving || g.phase === 'Prepare' ? 0 : this.review + delta
+    this.cost = 0
+    const ball = cue?.ball ?? s?.ball
+    let carried: Vector3 | undefined
+    const players = [...field.players, ...g.runners.pair]
+    for (const [i, player] of players.entries()) {
+      const p = field.players[i],
+        r = g.runners.pair[i - 11]
       const x = p?.x ?? (i === 11 ? -0.67 : 1.32),
-        z = p?.z ?? r!.z
-      const direction = p ? p.dz : r!.direction
-      const moving = p
-        ? ['Chase', 'Cover'].includes(p.action) || (!i && g.phase === 'Run-up')
-        : !!direction
-      const dive = p ? p.action === 'Dive' || p.action === 'Slide' : !!r!.dive
-      const stride = Math.sin((g.tick + g.bowl.age) * 0.26 + i)
-      m.position.set(x, moving ? Math.abs(stride) * 0.1 : 0, z)
-      m.rotation.y = moving ? Math.atan2(p?.dx ?? 0, direction) : Math.atan2(-x, -8.6 - z)
-      m.rotation.x = dive ? 1.2 : moving ? 0.18 : 0
-      m.rotation.z = moving ? stride * 0.1 : 0
-      this.arms[i]!.rotation.x =
-        p?.action === 'Catch' || p?.action === 'Throw' || p?.action === 'Relay'
-          ? -2.65
-          : dive
-            ? -2
-            : moving
-              ? -0.6 + stride * 0.42
-              : -0.18
+        z = player.z
+      const c = uniform(player.id, i)
+      let actor = this.actors[i]
+      if (!actor || actor.c.species !== c.species) {
+        actor?.dispose()
+        actor = this.actors[i] = new CharacterRenderer(this.scene, this.material, c, i >= 2 && i < 11)
+      }
+      const [action, t] = motion(g, i, clock, this.review)
+      const m = actor.mesh
+      m.position.set(x, 0, z)
+      const moving = p ? ['Chase', 'Cover', 'Dive', 'Slide'].includes(p.action) : r?.direction
+      const yaw = moving
+        ? Math.atan2(p?.dx ?? 0, p?.dz ?? r!.direction)
+        : i === 11
+          ? 0
+          : i === 12
+            ? Math.PI
+            : Math.atan2(-x, -8.6 - z)
+      m.rotation.y = yaw
+      if (
+        i >= 2 &&
+        i < 11 &&
+        actor.mixer.current === action &&
+        Vector3.DistanceSquared(m.position, camera.position) > 900 &&
+        Math.floor(clock / 12) === Math.floor((clock - delta) / 12)
+      )
+        continue
+      const held =
+        this.review < 22 &&
+        ((cue?.i === i && i !== 11) ||
+          field.holder === i ||
+          p?.action === 'Catch' ||
+          ((p?.action === 'Throw' || p?.action === 'Relay') && p.cooldown === 46))
+      const target =
+        held && ball
+          ? local(x, z, yaw, ball)
+          : !i && g.tick === 0 && ball
+            ? local(x, z, yaw, ball)
+            : undefined
+      const blade =
+        i === 11 && cue?.kind === 'impact'
+          ? local(x, z, yaw, cue.ball)
+          : i === 11 &&
+              s &&
+              !g.runners.active &&
+              !g.runners.completed &&
+              this.review < 22 &&
+              (!field.age || field.age < 12)
+            ? local(x, z, yaw, s.blade())
+            : undefined
+      actor.draw(
+        cue?.i === i && cue.kind === 'release' ? 'Ball release' : action,
+        cue?.i === i ? 60 : t,
+        delta,
+        clock,
+        target,
+        blade
+      )
+      if (!i && !ball)
+        carried = Vector3.TransformCoordinates(
+          actor.matrices.gripR.getTranslation(),
+          m.computeWorldMatrix(true)
+        )
+      this.cost += actor.elapsedMs
     }
-    const pos = s?.blade()
-    this.bat.setEnabled(!g.runners.active && !g.runners.completed)
-    this.bat.position.set(pos?.x ?? -0.25, pos?.y ?? 0.6, pos?.z ?? -8.6)
-    this.bat.rotation.z = s?.swing ? Math.min(1.25, (s.tick - s.target - s.swing.delta) / 22) : -0.38
+    this.frames++
+    this.total += this.cost
     this.indicator.position.set(field.selected.x, 0, field.selected.z)
     this.indicator.setEnabled(!g.batting && field.age > 0)
     this.target.setEnabled(aiming)
     this.target.position.set(g.bowl.aim.x, 0, g.bowl.aim.z)
-    const b = s?.ball ?? { x: field.players[0]!.x, y: 2.14, z: field.players[0]!.z }
+    const b = ball ?? carried ?? { x: field.players[0]!.x, y: 2.14, z: field.players[0]!.z }
     this.ball.position.set(b.x, b.y, b.z)
     this.ball.scaling.setAll(field.age ? 2.3 : 1.28)
     camera.fov = 0.87
@@ -127,6 +148,7 @@ export class QuickView {
     camera.setTarget(Vector3.Lerp(focus, center, follow))
   }
   dispose() {
+    for (const a of this.actors) a.dispose()
     for (const m of this.all) m.dispose()
   }
 }

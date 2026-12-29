@@ -1,12 +1,20 @@
 # Release checklist
 
+## Phase 6 internal gate
+
+- [x] Verify Phase 5 baseline and retain the previous 36 browser cases.
+- [x] Exercise twelve procedural species, three profiles, 53 states, attachment constraints, disposal and match history neutrality.
+- [x] Inspect all species with matching jerseys. Check offline GLB import, ingredient provenance, load cost, memory, draw counts and timing.
+- [ ] Complete production art, animation and equipment clearance review. Verify physical performance, especially the measured software rendering regression.
+- [ ] Obtain separate authorization before Phase 7. A3 and A7 remain open.
+
 ## Phase 5 internal gate
 
 - [x] Branch from f0136b4 and preserve all preceding suites and the proposed rules preset.
 - [x] Verify both innings, five formats, six difficulty cohorts, required test commands, ground recovery and replay consistency. See [results](PROGRESS.md).
 - [x] Document new controls and temporary assets. Record simulation, field prediction, AI, browser, heap, bundle and mesh measurements separately.
 - [ ] Resolve A3 and A7 before claiming policy approval or physical device certification.
-- [ ] Obtain separate owner authorization for Phase 6.
+- [x] Obtain separate owner authorization for Phase 6.
 
 ## Phase 4 internal gate
 

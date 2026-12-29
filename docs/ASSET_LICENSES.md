@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 6
+
+Original project geometry, palettes, beaks, tail fans, outfits, accessories, pose functions and generated glTF binaries. No downloaded models, image textures, fonts, audio or motion capture. No dependency or lockfile changes. Runtime uses the existing Babylon.js core and shader. Blender 4.3.2 was used externally to verify imports and save an editable scene. No Blender code is distributed. Production rights and final commissioned work remain subject to A4.
+
 ## Phase 5
 
 Original procedural player boxes, markers, temporary team identifiers, field diagram and control layouts are repository source. The bat and ball reuse studio geometry utilities. No new external models, art, fonts, audio, datasets, packages or redistribution obligations. See the [manifest](ASSET_MANIFEST.md).

@@ -1,5 +1,17 @@
 # Feather Cricket · Design baseline
 
+## Phase 6 · Bird athletes
+
+Character Showcase exposes all 53 actions from Section 20 and the expanded Phase 6 brief. The eight movement clips, stance and fourteen shots, eight bowling states, twelve fielding states and ten reactions share a clock and named joints. The showcase can stage entrances and awards before full competition presentation exists. Keeper and batting kits add gloves and pads. The batting kit adds a helmet and bat. The training kit shows species shapes without a helmet.
+
+| Profile | Species and motion cues |
+| --- | --- |
+| Short | Duck with a flat bill and exaggerated sway, tufted owl with a broad gaze, compact penguin with short steps, fast sparrow with a cheek mask |
+| Standard | Pigeon with quick head bob, red-combed rooster with broad reactions, slower hooked-bill eagle, dark sharp-crested crow, bright active parrot, peacock with a mobile fan |
+| Tall | Flamingo with a bent bill and measured stride, long-necked ostrich with a stronger delivery lean |
+
+Quick Match assigns species by temporary player ID. Jersey, number, iris, bill, feather colour and pattern, scale, kit and preferred celebration have configuration fields. Species and appearance have no scoring privileges. Final teams, cosmetics, inventory and career progression retain their original gates.
+
 ## Phase 5 · Quick Match
 
 [Controls and flow](../README.md) · Harbour and Summit each have eleven temporary numbered players, including five bowling options. Pick either side in any of the five Phase 4 formats. During preparation, the fielding side may use Balanced, Defensive, Aggressive, Powerplay, Boundary protection, Spin attack, Pace attack or Final-over defense. The field map locks the bowler and keeper. Illegal overlaps, the pitch corridor, rope and ring breaches are refused. Legal edits carry to the next delivery until the formation changes.

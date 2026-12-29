@@ -1,5 +1,21 @@
 # Phase 1 · Engine observations
 
+## Phase 6 · Procedural birds
+
+Run `npm run build`, preview on port 4175 and execute `node tests/bench/browser.mjs` on a headed display, separately from test workloads. This expanded Phase 5 benchmark opens the showcase first, constructs all twelve species, then plays three Super Overs at 844 × 390. The host used Xvfb and Chromium SwiftShader. Inputs are submitted on animation frames, so delivery counts vary.
+
+| Match | Balls | Active callbacks | Active seconds | Callbacks/s | Pose ms/frame | Draws at result | Post-GC JS heap bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 521 | 30.541 | 17.1 | 0.611 | 15 | 17,121,968 |
+| 2 | 8 | 589 | 32.847 | 17.9 | 0.619 | 12 | 17,345,740 |
+| 3 | 6 | 399 | 22.354 | 17.8 | 0.605 | 14 | 17,426,292 |
+
+Pose timing sums CPU pose evaluation, rigid transformations and vertex buffer submissions across actors, averaged over the final innings view. It excludes GPU completion. Prior to camera culling, all three result frames used 19 draws. Culling reduced draw counts. The measured callback rate still fell from the Phase 5 30.1–32.6 range. Treat that as a regression on this host. Investigate GPU transformation and update bandwidth on representative physical devices before A7 acceptance.
+
+The scene used one material, one scene and zero textures. Mesh and geometry counts were 5 in the stadium, 6 in the showcase, 21 in matches (13 player meshes) and 5 after exit. JS heap after forced collections measured 9,187,296 bytes initially, 13,511,512 after inspection and 16,914,232 after exit. The last result was 304,324 bytes above the first. Templates remain cached. This sample does not establish long-session stability or GPU memory usage.
+
+The twelve cold showcase builds measured 1.1–32.9 ms each, median 3.6 ms. Training geometry ranged from 3,300 to 5,520 vertices. Character files downloaded separately at runtime total zero bytes. The procedural source is bundled. Vite entry index-n4T3J0br.js was 1,110.43 kB minified and 283.30 kB gzip, up 9.48 kB gzip over Phase 5. The existing chunk warning remains. Offline GLBs are excluded.
+
 ## Phase 5 · Quick Match measurements
 
 Node 24.22.3 on the Cloud Linux host. Run separately from Playwright. Compile into a temporary CommonJS directory outside the project.

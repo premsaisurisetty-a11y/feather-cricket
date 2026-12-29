@@ -1,3 +1,5 @@
+import { cue, type Cue } from '../characters/match'
+import type { Preview } from '../characters/show'
 import { Engine } from '@babylonjs/core/Engines/engine'
 import { Clock } from '../core/clock'
 import { Controls } from '../input/controls'
@@ -12,12 +14,20 @@ import type { Bowling } from '../core/bowling'
 import type { QuickMatch } from '../core/quick/game'
 
 export class GameEngine {
+  preview: Preview | undefined
+  showPreview(s?: Preview) {
+    this.preview = s
+    this.controls.reset()
+    this.dirty = true
+  }
+  private cue: Cue
   quick: QuickMatch | undefined
   onQuick?: () => void
-  showQuick(value?:QuickMatch) {
+  showQuick(value?: QuickMatch) {
     this.controls.reset()
-    this.quick=value
-    this.dirty=true
+    this.quick = value
+    this.cue = value?.shot ? cue(value) : undefined
+    this.dirty = true
   }
   bowling: Bowling | undefined
   onBowling?: (p: Bowling) => void
@@ -26,15 +36,17 @@ export class GameEngine {
     this.bowling = p
     this.dirty = true
   }
-  practice:Practice|undefined
-  onPractice?: (p:Practice)=>void
-  get radius() { return this.current?.radius ?? 57 }
-  waiting=false
-  show(p?:Practice,waiting=false) {
-    this.waiting=waiting
+  practice: Practice | undefined
+  onPractice?: (p: Practice) => void
+  get radius() {
+    return this.current?.radius ?? 57
+  }
+  waiting = false
+  show(p?: Practice, waiting = false) {
+    this.waiting = waiting
     this.controls.reset()
-    this.practice=p
-    this.dirty=true
+    this.practice = p
+    this.dirty = true
   }
   private readonly clock = new Clock()
   private readonly session = new AbortController()
@@ -49,8 +61,11 @@ export class GameEngine {
   private loading?: AbortController
   private dirty = true
 
-  constructor(private canvas: HTMLCanvasElement, onContextLost: () => void) {
-    const {signal} = this.session
+  constructor(
+    private canvas: HTMLCanvasElement,
+    onContextLost: () => void
+  ) {
+    const { signal } = this.session
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
     if (!gl) throw Error('WebGL2 is unavailable. Enable hardware acceleration or try another browser.')
     this.engine = new Engine(gl, true, { doNotHandleContextLost: true, audioEngine: false })
@@ -58,23 +73,39 @@ export class GameEngine {
     this.resize = new ResizeObserver(() => this.resizeCanvas())
     this.resize.observe(canvas)
     this.resizeCanvas()
-    canvas.addEventListener('webglcontextlost', event => {
-      event.preventDefault()
-      this.suspend('context')
-      onContextLost()
-    }, {signal})
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) this.suspend('hidden')
-      else this.resume('hidden')
-    }, {signal})
+    canvas.addEventListener(
+      'webglcontextlost',
+      (event) => {
+        event.preventDefault()
+        this.suspend('context')
+        onContextLost()
+      },
+      { signal }
+    )
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (document.hidden) this.suspend('hidden')
+        else this.resume('hidden')
+      },
+      { signal }
+    )
     if (document.hidden) this.suspend('hidden')
   }
 
   private resizeCanvas() {
-    const scale = Math.min(window.devicePixelRatio, 1.75, Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight)))
-    this.engine.setSize(Math.round(this.canvas.clientWidth * scale), Math.round(this.canvas.clientHeight * scale))
+    const scale = Math.min(
+      window.devicePixelRatio,
+      1.75,
+      Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight))
+    )
+    this.engine.setSize(
+      Math.round(this.canvas.clientWidth * scale),
+      Math.round(this.canvas.clientHeight * scale)
+    )
     this.dirty = true
-    if (this.clock.paused) this.current?.render(this.practice,this.bowling,this.quick)
+    if (this.clock.paused)
+      this.current?.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview)
   }
 
   async boot() {
@@ -105,11 +136,20 @@ export class GameEngine {
     if (this.clock.paused || !this.current) return
     const now = performance.now()
     const scene = this.current
+    const moving = this.quick?.moving
     this.clock.frame(now, () => {
+      if (this.preview) {
+        if (this.preview.playing) {
+          this.preview.tick++
+          this.dirty = true
+        }
+        return
+      }
       if (this.quick) {
+        this.dirty = true
         if (this.quick.moving) {
           this.quick.step()
-          this.dirty=true
+          this.cue ??= cue(this.quick)
         }
         return
       }
@@ -120,10 +160,10 @@ export class GameEngine {
         }
         return
       }
-      if(this.practice) {
-        if(!this.waiting && !this.practice.result) {
+      if (this.practice) {
+        if (!this.waiting && !this.practice.result) {
           this.practice.step()
-          this.dirty=true
+          this.dirty = true
         }
         return
       }
@@ -134,15 +174,17 @@ export class GameEngine {
       }
     })
     if (this.dirty) {
-      if(this.practice && !this.waiting) this.onPractice?.(this.practice)
+      if (this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
-      if (this.quick) this.onQuick?.()
-      scene.render(this.practice,this.bowling,this.quick)
+      if (moving) this.onQuick?.()
+      scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
+      this.cue = undefined
+      if (this.preview) document.getElementById('rigReport')!.textContent = this.preview.diagnostic
       this.dirty = false
       this.frames++
     }
     if (now - this.lastReport >= 500) {
-      this.fps = Math.round(this.frames * 1000 / (now - this.lastReport))
+      this.fps = Math.round((this.frames * 1000) / (now - this.lastReport))
       this.frames = 0
       this.lastReport = now
     }
@@ -156,7 +198,7 @@ export class GameEngine {
   }
 
   zoom(amount: number) {
-    this.current?.orbit.move({horizontal: 0, vertical: 0, zoom: amount})
+    this.current?.orbit.move({ horizontal: 0, vertical: 0, zoom: amount })
     this.dirty = true
   }
 
@@ -182,14 +224,19 @@ export class GameEngine {
     return {
       renderer: 'WebGL ' + this.engine.webGLVersion,
       resolution: this.engine.getRenderWidth() + ' × ' + this.engine.getRenderHeight(),
-      'draws/sec': this.fps, tick: this.clock.tick, paused: this.clock.paused,
+      'draws/sec': this.fps,
+      tick: this.clock.tick,
+      paused: this.clock.paused,
       view: stage?.orbit.view,
       angle: stage?.orbit.pose.angle.toFixed(3),
       distance: stage?.orbit.pose.radius.toFixed(2),
+      draws: stage?.draws,
       scenes: this.engine.scenes.length,
       assets: this.assets.size,
       meshes: stage?.scene.meshes.length ?? 0,
       materials: stage?.scene.materials.length ?? 0,
+      'pose ms': stage?.poseCost.toFixed(3),
+      geometries: stage?.scene.getGeometries().length,
       textures: this.engine.getLoadedTexturesCache().length
     }
   }

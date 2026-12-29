@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 6 Bird Character System
+
+- Added twelve original interim species, three body profiles, 25-joint rigid rigs, 53 named actions, equipment and a Character Showcase. Added an offline GLB exporter and verified Blender import.
+- Replaced Quick Match box players with independent animated athletes. Bat and ball cues read the existing simulation. Preserved practice, AI, physics and scoring. Native range controls now retain their arrow keys.
+- Added 17 headless checks and a four-project showcase journey. See [verification](PROGRESS.md) for the initial missed bowling window and full rerun. The [benchmark](PERFORMANCE_REPORT.md) records lower software frame cadence and higher cached heap.
+
 ## Unreleased · Phase 5 Fielding and AI
 
 - Added Quick Match, toss, assisted or manual play, two temporary sides, six difficulty levels, eight field presets, a placement editor, scorecards and rematches. Reused the 120 Hz simulation, batting, bowling and unchanged Phase 4 adjudication.

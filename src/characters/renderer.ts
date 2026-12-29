@@ -1,0 +1,132 @@
+import { BoundingInfo } from '@babylonjs/core/Culling/boundingInfo'
+import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector'
+import { Mesh } from '@babylonjs/core/Meshes/mesh'
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData'
+import type { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
+import type { Scene } from '@babylonjs/core/scene'
+import { model } from './model'
+import { bones, skeleton, validate, Mixer, type Config, type Bone, type Action, type XYZ } from './rig'
+
+const cache = new Map<string, ReturnType<typeof model>>()
+function source(c: Config, low: boolean) {
+  const key = JSON.stringify([c, low])
+  let asset = cache.get(key)
+  if (!asset) {
+    asset = model(c, low)
+    if (cache.size >= 32) cache.delete(cache.keys().next().value!)
+    cache.set(key, asset)
+  }
+  return asset
+}
+export class CharacterRenderer {
+  readonly mesh: Mesh
+  readonly mixer = new Mixer()
+  readonly matrices = Object.fromEntries(bones.map((k) => [k, Matrix.Identity()])) as Record<
+    Bone,
+    Matrix
+  >
+  private data
+  private buffer
+  readonly rig
+  readonly loadMs
+  elapsedMs = 0
+  constructor(
+    scene: Scene,
+    material: ShaderMaterial,
+    readonly c: Config,
+    low = false
+  ) {
+    const start = performance.now()
+    this.rig = skeleton(c)
+    validate(this.rig)
+    this.data = source(c, low)
+    this.buffer = this.data.positions.slice()
+    const mesh = (this.mesh = new Mesh(c.species, scene))
+    const v = new VertexData()
+    v.positions = this.buffer
+    v.colors = this.data.colors
+    v.indices = this.data.indices
+    v.applyToMesh(mesh, true)
+    mesh.material = material
+    mesh.scaling.setAll(c.scale)
+    // Bind-space parts overlap at the origin. Use conservative posed bounds for frustum culling.
+    mesh.setBoundingInfo(new BoundingInfo(new Vector3(-2, -1, -2), new Vector3(2, 3, 2)))
+    this.loadMs = performance.now() - start
+  }
+  draw(a: Action, t: number, elapsed: number, clock: number, target?: XYZ, blade?: XYZ) {
+    const start = performance.now()
+    const pose = this.mixer.update(this.c, a, t, elapsed)
+    const m = this.matrices
+    for (const k of bones) {
+      const [x, y, z] = pose[k],
+        { parent, offset } = this.rig[k]
+      Matrix.RotationYawPitchRollToRef(y, x, z, m[k])
+      if (k === 'eyes' && clock % 360 < 10) m[k].multiplyToRef(Matrix.Scaling(1, 0.11, 1), m[k])
+      m[k].setTranslationFromFloats(...offset)
+      if (parent) m[k].multiplyToRef(m[parent as Bone], m[k])
+    }
+    if (a === 'Trophy lifting') m.trophy.setTranslationFromFloats(0, this.rig.pelvis.offset[1] + 1.55, 0)
+    if (blade) {
+      Matrix.IdentityToRef(m.bat)
+      m.bat.setTranslationFromFloats(blade[0], blade[1] + 0.61, blade[2])
+    }
+    const bat =
+      this.c.kit === 'Batting' && !['Running', 'Sprinting', 'Sliding stop', 'Turning'].includes(a)
+    if (bat || target || a === 'Trophy lifting') {
+      const grip = target
+        ? new Vector3(...target)
+        : a === 'Trophy lifting'
+          ? m.trophy.getTranslation()
+          : m.bat.getTranslation()
+      for (const side of ['R', 'L'] as const) {
+        if (side === 'L' && target && ['Throwing', 'Ball release'].includes(a)) continue
+        const hand = grip.clone()
+        if (side === 'L') hand.y -= 0.1
+        const elbow = m[`elbow${side}`],
+          shoulder = m[`wing${side}`]
+        const origin = shoulder.getTranslation()
+        const mid = Vector3.Lerp(origin, hand, 0.49)
+        mid.z -= 0.09
+        // Rigid links along local -Y between constrained joint centres.
+        for (const [bone, from, to, len] of [
+          [shoulder, origin, mid, -this.rig.elbowR.offset[1]],
+          [elbow, mid, hand, 0.29]
+        ] as const) {
+          const d = to.subtract(from),
+            size = d.length()
+          Matrix.RotationYawPitchRollToRef(
+            Math.atan2(-d.x, -d.z),
+            Math.acos(Math.max(-1, Math.min(1, -d.y / (size || 1)))),
+            0,
+            bone
+          )
+          Matrix.Scaling(1, size / len, 1).multiplyToRef(bone, bone)
+          bone.setTranslation(from)
+        }
+        m[`grip${side}`].setTranslation(hand)
+      }
+    }
+    const src = this.data.positions,
+      dst = this.buffer
+    for (const { bone, first, end } of this.data.parts) {
+      if ((bone === 'trophy' && a !== 'Trophy lifting') || (bone === 'bat' && !bat)) {
+        dst.fill(0, first, end)
+        continue
+      }
+      const v = m[bone].m
+      for (let i = first; i < end; i += 3) {
+        const x = src[i]!,
+          y = src[i + 1]!,
+          z = src[i + 2]!
+        dst[i] = x * v[0]! + y * v[4]! + z * v[8]! + v[12]!
+        dst[i + 1] = x * v[1]! + y * v[5]! + z * v[9]! + v[13]!
+        dst[i + 2] = x * v[2]! + y * v[6]! + z * v[10]! + v[14]!
+      }
+    }
+    this.mesh.updateVerticesData('position', dst)
+    this.elapsedMs = performance.now() - start
+  }
+  dispose() {
+    this.mesh.dispose()
+  }
+}

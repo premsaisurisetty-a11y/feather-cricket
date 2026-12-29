@@ -1,5 +1,11 @@
 # Decisions, risks and dependencies
 
+## Phase 6 · Art and animation review
+
+The procedural silhouettes, rigid segmented wings, single-weight geometry, jersey numbers and sports kit are interim art. A4 production modelling and artistic approval remain open. A constrained reach may stretch a wing for a distant edge or high catch. Hand overlap, helmet and crest intersections, foot sliding, bat clearance, dive height and loop seams need a character artist’s pass. The batting projection uses the authoritative blade at the impact tick, without reconstructing a sub-tick contact point. During a catch-up frame the first sampled marker gets visual priority. Frame timing can hide later poses. This has no effect on match outcomes.
+
+The GLB exporter supplies rest-pose training geometry and named joint nodes. Runtime animation curves, constraint logic and equipment are in TypeScript. No external character loader or final deformation skin has been approved. Physical mobile frame pacing, sustained memory use and readability on small screens remain A7 checks. Existing A3 assumptions still apply.
+
 ## Phase 5 · Live-play assumptions
 
 A3 remains open. Quick Match consumes feather-arcade-v1 unchanged. Review the following gameplay approximations before competitive use.

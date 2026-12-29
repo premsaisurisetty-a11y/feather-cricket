@@ -7,7 +7,13 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 5 · Quick Match** adds single-player cricket against six AI levels. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 6 · Bird Character System** brings twelve original, interim 3D bird designs into Quick Match against six AI levels. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+
+## Inspect the athletes
+
+Open **Character Showcase** from the ground. Choose a bird and animation. Batting and keeping actions select equipment automatically. Switch the kit separately to test other combinations. Use Front, Side, Back, Orbit and Zoom to inspect the pose. Freeze holds the frame. The marker button jumps to the authored contact time and displays the tick offset. Back to stadium releases the character.
+
+Quick Match uses the same rig system for all thirteen players. The two temporary sides and existing gameplay attributes are unchanged. See the [asset manifest](docs/ASSET_MANIFEST.md) for Blender interchange and [limitations](docs/KNOWN_ISSUES.md) for art review.
 
 ## Exercise the match engine
 

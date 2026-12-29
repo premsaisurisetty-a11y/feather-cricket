@@ -1,5 +1,11 @@
 # Verification plan
 
+## Phase 6 · Bird validation
+
+- tests/unit/birds.test.ts exercises every species, profile and action, validates finite geometry, indices, kits, invalid mappings, scaling and transitions, and instantiates independent renderers under Babylon NullEngine. It compares constrained grip and bat positions, checks disposal, observes throw, catch, running, release and impact ticks in a seeded match, and reconciles the complete snapshot with the unobserved fixture.
+- tests/e2e/birds.spec.ts visits all species, checks the action list, camera controls, kit and marker display, starts two matches and checks 21 active and five resting meshes. The unchanged Quick Match journey plays both innings and restarts. Retain all 36 previous tests in the four-project matrix.
+- Inspect training silhouettes under one jersey colour. Review stance, equipment and head clearance on short and tall models. Import all twelve files per the [manifest](ASSET_MANIFEST.md). Perform sustained physical-device checks separately from automated browser and [benchmark](PERFORMANCE_REPORT.md) runs. See [progress](PROGRESS.md) for results.
+
 ## Phase 5 · Physical matches
 
 Use the same six verification commands as Phase 3. Keep benchmarks in [the separate performance procedure](PERFORMANCE_REPORT.md). The outcomes are recorded in [progress](PROGRESS.md).

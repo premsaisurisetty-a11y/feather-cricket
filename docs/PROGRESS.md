@@ -1,5 +1,20 @@
 # Development progress
 
+## Phase 6 · Bird Character System
+
+**Status** · Owner-authorized technical implementation verified with interim procedural assets. Production art acceptance and physical performance certification remain open.
+
+1. **Implemented**. Twelve species, three proportion profiles, a 25-joint rigid hierarchy, 53 procedural states, blending, attachment constraints, event observation, selectable equipment, a showcase and 13 animated players per match. No changes to src/core or competition rules.
+2. **Created**. src/characters/{rig,model,renderer,match,show,panel}.ts, panel.css, tests/tools/exportBirds.ts, tests/unit/birds.test.ts and tests/e2e/birds.spec.ts.
+3. **Modified**. index.html, src/main.ts, src/input/controls.ts, src/engine/{game,scene,quick}.ts, tests/bench/browser.mjs, README, design, architecture, roadmap, progress, test plan, issues, manifest, license ledger, performance, changelog and release checklist.
+4. **Baseline**. Local and remote phase-5-fielding-ai were verified at 5a14708dd2291f0fa44827ee15eb6a40a74b26a4. Created phase-6-bird-characters from that commit. Lint, both TypeScript projects, 135 headless tests, production build and 36 headed Playwright cases passed before source changes.
+5. **Verification**. npm ci, npm run lint, npm run typecheck, npm test (152/152 across nine files) and npm run build passed under Node 24.22.3. npx playwright test --headed passed 39/40 on Xvfb. The independent npx playwright test --headed --trace off run passed 40/40 in 4.5 minutes, ten per project across Chromium desktop, touch emulation, Firefox and WebKit. No existing tests were edited.
+6. **Findings**. An initial showcase check caught stadium controls consuming range input. Excluding native inputs fixed zoom. The timed bowling regression reproduced the Phase 4 issue. The trace located Release, waited through the disabled flight and clicked Next ball. The rerun removed tracing overhead without changing the window. The timing risk remains on slow hosts.
+7. **Assets**. Built the twelve training GLBs from local source and imported all 25 nodes per bird into Blender 4.3.2. Runtime animation remains procedural. No packages or third-party art were added. See [inventory](ASSET_MANIFEST.md).
+8. **Performance**. 21 match meshes, 12–15 sampled result draws, approximately 0.61 ms per frame for poses, 17.1–17.9 active callbacks/s in software. [Report](PERFORMANCE_REPORT.md) includes Phase 5 comparison, build size, cold loads and memory.
+9. **Limits**. [Known issues](KNOWN_ISSUES.md) records segmented deformation, clipping, contact approximation, hardware checks and A3. Technical checks cannot establish final artistic quality.
+10. **Next gate**. Review the interim art and performance findings before authorizing Phase 7 Complete Teams. No Phase 7 work started.
+
 ## Phase 5 · Fielding and AI
 
 **Status** · Owner-authorized implementation on phase-5-fielding-ai. Technical acceptance passed. A3 remains a proposal.

@@ -1,0 +1,104 @@
+#birds,
+#leaveStudio {
+  position: absolute;
+  left: var(--left);
+  top: calc(var(--gap) + 138px);
+  padding: 0 16px;
+  border-radius: 12px;
+}
+#leaveStudio {
+  top: var(--gap);
+}
+main:has(:is(#practice, #drill, #match, #studio):not([hidden])) #birds,
+main:has(#studio:not([hidden])) :is(footer, h1, #quick, #batting, #bowling, #stats) {
+  display: none;
+}
+main:has(#studio:not([hidden])) header {
+  justify-content: flex-end;
+}
+#consoleBird {
+  position: absolute;
+  left: var(--left);
+  bottom: var(--bottom);
+  max-height: calc(100% - 115px);
+  width: min(285px, 30vw);
+  padding: 16px;
+  overflow: auto;
+  touch-action: pan-y;
+  background: var(--glass);
+  border-radius: 18px;
+  display: grid;
+  gap: 8px;
+}
+#consoleBird small {
+  color: #8adfff;
+  font-weight: bold;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+#consoleBird h2 {
+  color: var(--lime);
+  font-size: 29px;
+  font-style: italic;
+}
+#consoleBird select,
+#consoleBird button {
+  background: #254562;
+  color: white;
+  min-width: 0;
+  height: 44px;
+  font: bold 14px Arial;
+  border: 0;
+  border-radius: 10px;
+  padding: 4px;
+  flex: 1;
+}
+#consoleBird div,
+#consoleBird label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#consoleBird label,
+#rigReport {
+  font-size: 13px;
+  line-height: 1.4;
+}
+#consoleBird input {
+  width: 70%;
+  accent-color: var(--lime);
+}
+#consoleBird #cue {
+  background: var(--lime);
+  color: var(--ink);
+  text-transform: capitalize;
+}
+@media (max-height: 580px), (max-width: 900px) {
+  #birds {
+    top: 119px;
+  }
+  #consoleBird {
+    padding: 9px;
+    max-height: calc(100% - 75px);
+    gap: 4px;
+    width: min(230px, 32vw);
+  }
+  #consoleBird h2,
+  #consoleBird small {
+    display: none;
+  }
+  #consoleBird button,
+  #consoleBird select {
+    font-size: 12px;
+  }
+}
+@media (max-width: 580px) {
+  #consoleBird {
+    width: 94vw;
+    max-height: 35vh;
+    grid-template-columns: 1fr 1fr;
+  }
+  #rigReport {
+    grid-column: span 2;
+  }
+}

@@ -8,7 +8,7 @@ export class Controls {
   constructor(canvas: HTMLCanvasElement, signal: AbortSignal) {
     const keys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'Equal', 'Minus']
     window.addEventListener('keydown', event => {
-      if (event.target instanceof HTMLSelectElement) return
+      if (event.target instanceof HTMLSelectElement || event.target instanceof HTMLInputElement) return
       if (keys.includes(event.code) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault()
         this.held.add(event.code)

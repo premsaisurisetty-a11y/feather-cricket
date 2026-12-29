@@ -15,6 +15,14 @@ const measure = async (label) => {
   await p.keyboard.press('i')
 }
 await measure('start')
+await p.click('#birds')
+for (let k = 0; k < 12; k++) {
+  await p.selectOption('#species', { index: k })
+  await p.waitForTimeout(400)
+  console.log(k, await p.innerText('#rigReport'))
+}
+await measure('showcase')
+await p.click('#leaveStudio')
 await p.click('#quick')
 await p.selectOption('#format', 'Super Over')
 for (let i = 0; i < 3; i++) {

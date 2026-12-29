@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 5 technical acceptance passed for playable Quick Match against the proposed feather-arcade-v1 preset. See [results](PROGRESS.md). [A3 policy and A7 device verification](KNOWN_ISSUES.md) remain open. Phase 6 requires separate owner approval.
+**Current gate** · Phase 6 technical acceptance passed with interim procedural art. Production art review, A3 policy and A7 device tests remain open. See [results](PROGRESS.md) and the [rendering regression](PERFORMANCE_REPORT.md). Phase 7 requires explicit authorization.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

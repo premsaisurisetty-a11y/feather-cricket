@@ -1,5 +1,20 @@
 # Asset manifest and acquisition plan
 
+## Phase 6 · Interim character sources
+
+The twelve species and three profiles are listed in [design](GAME_DESIGN.md). Source geometry, colours and kit pieces live in src/characters/model.ts. The 25-node skeleton, proportions and 53 animation states live in rig.ts. CharacterRenderer generates meshes on first use. No character GLB or texture is fetched in play. The Phase 5 box figures are superseded. Practice drills retain their independent views.
+
+### Offline interchange
+
+Run from the repository root with Node 24. The second command writes twelve named GLBs to /tmp/bird-export. Import with Blender’s glTF importer and use Material Preview for vertex colours. The editable hierarchy is local to each athlete.
+
+```sh
+npx tsc --ignoreConfig --target es2022 --module commonjs --types node --strict --skipLibCheck --outDir /tmp/export6 tests/tools/exportBirds.ts
+(cd /tmp && node export6/tests/tools/exportBirds.js)
+```
+
+Verified all twelve imports with Blender 4.3.2, each with 25 nodes. These are static interchange assets. Replace or refine with approved weighted meshes, artist animation and attachment calibration under A4. Keep the gameplay mapping and contact tests.
+
 ## Phase 5 temporary inventory
 
 QuickView in src/engine/quick.ts builds thirteen block bodies and arm pairs, the bat, enlarged ball, control ring and aim marker with studio geometry and the existing shader. Team colours identify temporary squads, yellow marks the bowler and green the keeper. Player roots are at ground level in metres. The roughly 1.8 m standing envelope and action transforms are placeholders for Phase 6 rigs. Phase 7 replaces team identities. The field map, HUD and scorecards use local SVG, HTML and CSS pending Phase 10.
