@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 8 · Deterministic franchise abilities
+
+- `core/power/abilities.ts` defines versioned data and discriminated modifiers. `meter.ts` owns per-side charge, eligibility response, expiry, cooldown and use counts. QuickMatch supplies the acting player and phase from the current lineup, field and rules context. The browser and CPU call the same activation path.
+- A successful activation spends 100 immediately and binds the acting player and effect to the authoritative delivery ID. Bat and bowl modifiers apply on the next eligible swing or release in that delivery. Ground and aerial effects use elapsed simulation ticks. Review ends any remaining effect. Cooldown counts two subsequent resolved deliveries, including extras and across an innings break.
+- Each delivery is credited once after MatchManager resolves the recorded facts. A contacted Perfect or Good swing grants 40 or 30. Completed runs grant 20 each up to 40. A legal landing within 0.75 m grants 28. A credited wicket grants 40 and a credited catch grants another 16. An eligible recorded defensive stop grants 18. Charge caps at 100. Outcomes after the adjudicated dead-ball tick are excluded from batting charge. A protected catch cannot earn wicket charge.
+- Existing practice contact, release generation, field reach and running movement consume bounded parameters. A seam power caps the final pace multiplier at 1.15. Enhanced spin caps its multiplier at 1.55. The ball integrator, scoring, field limits and dismissal logic still own outcomes.
+- The CPU considers rate, wickets, score, recent scoring, available deliveries, distance and difficulty. Decisions use fixed inputs and share the charge ledger. Classic bypasses charge, modifier dispatch and CPU activation. Meter and feedback state are outside match replay and scorecards.
+
 ## Phase 7 · Selection to scorecard
 
 - `core/teams/clubs.ts` binds a stable club ID and player prefix to the corresponding Phase 6 species, SVG, strips, sport identity, ground and pending cue records. Type-only rig imports keep Babylon and the DOM out of the domain.

@@ -79,6 +79,7 @@
           <label>Difficulty<select id="difficulty"></select></label>
           <label>Running<select id="running"><option>Assisted</option><option>Manual</option></select></label>
           <label>Fielding<select id="fielding"><option>Assisted</option><option>Manual</option></select></label>
+          <label>Feather Power<select id="powerMode"><option value="off">Off · Classic</option><option value="on">On</option></select></label>
           <button id="browse">All franchises</button>
           <button id="rosterOpen">Edit XI</button>
           <button id="opponentOpen">Rival XI</button>
@@ -101,6 +102,11 @@
       </div>
       <div id="matchHUD" hidden>
         <div id="strip"><strong id="total"></strong><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
+        <aside id="featherHUD" hidden aria-label="Feather Power">
+          <button id="feather" aria-describedby="featherReason"><span id="featherIcon" aria-hidden="true"></span> <span id="featherName"></span> <span class="keyHint">· F</span></button>
+          <div class="charge"><meter id="featherMeter" value="0" min="0" max="100" aria-label="Feather Power charge"></meter><span id="featherPercent">0%</span></div>
+          <div id="featherReason"></div><div id="featherNotice" role="status"></div><div id="rivalPower" role="status"></div>
+        </aside>
         <div id="liveDeck">
           <div id="playInfo" aria-live="polite"></div>
           <div id="window" hidden><i></i></div>

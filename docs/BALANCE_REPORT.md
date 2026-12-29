@@ -1,5 +1,42 @@
 # Phase 7 franchise balance study
 
+## Phase 8 · Paired Classic and Feather Power trials
+
+Ran 144 matched pairs (288 complete matches). Each pair used the same lineup, opponent, seed and human input schedule. Each club occupied the controlled side in 12 pairs. Each regime rotated to a different opponent. Seeds were 51, 307 and 1379. Equal conditions within each pair included the same toss choice, difficulty and standard arena.
+
+| Format | Difficulty | Shot | Manual bowling | Controlled activation policy |
+| --- | --- | --- | --- | --- |
+| Super Over | Easy | Straight drive | Yorker | First eligible moment |
+| Quick Cricket | Normal | Lofted drive | Spin | Wicket or chase pressure, or six deliveries remaining |
+| Short Match | Hard | Defensive block | Yorker | First eligible moment |
+| Short Match | Expert | Cover drive | Spin | No manual activation, CPU still eligible |
+
+Scores are controlled-side minimum, quartiles and maximum. Wins and ties count matches. Wickets, boundaries, catches, completed running events and run-outs include both sides. Applied counts effects observed in a launch, contact, run or successful fielding action. This counts application to simulation inputs. It does not prove the ability was decisive. Cooldown counts subsequent deliveries served under cooldown.
+
+| Mode | Matches | Wins | Ties | Scores | Wickets | Boundaries | Catches | Run events | Run-outs | Activations | Applied | Invalid | Cooldown balls |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Classic | 144 | 74 | 17 | 1/5/7/38/62 | 827 | 706 | 479 | 1378 | 20 | 0 | 0 | 0 | 0 |
+| Feather Power | 144 | 71 | 17 | 1/5/7/38/62 | 812 | 725 | 464 | 1417 | 18 | 702 | 465 | 0 | 1355 |
+
+| Controlled club | Classic wins | Enabled wins | Controlled activations | Applied |
+| --- | ---: | ---: | ---: | ---: |
+| united | 6 | 5 | 7 | 7 |
+| challengers | 5 | 6 | 33 | 5 |
+| titans | 7 | 6 | 26 | 1 |
+| strikers | 6 | 6 | 9 | 9 |
+| dynamos | 7 | 6 | 27 | 22 |
+| rangers | 6 | 6 | 8 | 8 |
+| guardians | 4 | 5 | 33 | 0 |
+| emperors | 5 | 5 | 33 | 27 |
+| warriors | 7 | 6 | 25 | 2 |
+| royals | 6 | 6 | 27 | 27 |
+| stars | 8 | 8 | 8 | 8 |
+| giants | 7 | 6 | 20 | 20 |
+
+The winner or tie classification changed in 8 pairs. The total controlled-side score change was +25 across 144 pairs. The enabled policy reduced the controlled win rate from 51.39% to 49.31%. Owl's extra timing window never applied under this schedule, which always swung on the target tick for the player. The batting contact test exercises the widened window directly. Eagles and Penguins had few applied effects relative to activations. Human tests should sample harder catches and genuine slide opportunities. The small repeated cohorts and differences in timing, shot choices and oppositional use leave individual effects uncertain.
+
+Reproduce with Node 24 using `npx tsc --ignoreConfig --target es2022 --module commonjs --strict --skipLibCheck --outDir /tmp/power8 tests/bench/power.ts`, then `node /tmp/power8/tests/bench/power.js`. See the [fixture](../tests/powerFixture.ts) and [aggregation](../tests/bench/power.ts).
+
 ## Controlled trial
 
 We played 2,112 complete Super Overs with the production QuickMatch and scoring engine. Each club made 352 appearances against eleven opponents, 16 seeds per ordered match-up, with both user and CPU roles. The same 16 seeds apply to every pairing. These seeds give the user the toss and the fixture chooses to bat. The user plays a straight drive on the target tick and releases at age 54. Normal difficulty, default XIs, assists, 57 m rope, standard pitch and 120 Hz fixed input were held constant. CPU choices and field outcomes follow the seeded simulation.

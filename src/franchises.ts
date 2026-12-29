@@ -1,3 +1,4 @@
+import { powerFor } from './core/power/abilities'
 import { clubs, club, player, type Strip } from './core/teams/clubs'
 import { averages, attributes } from './core/teams/players'
 import { lineup, matchup } from './core/teams/lineup'
@@ -23,8 +24,9 @@ export function franchises() {
     const game = matchup(current, lineup(op), rules())
     const first = game.kits[c.id]!,
       second = game.kits[op.id]!
+    const power = powerFor(c.id)
     el('teamSummary').innerHTML =
-      `${c.crest}<div><b>${c.style}</b><br>+ ${c.strength} · − ${c.weakness}<br>${badge(first.shirt)} ${current.kit} v ${badge(second.shirt)} ${game.opponentKit} · ${op.name}</div>${op.crest}`
+      `${c.crest}<div><b>${c.style}</b><br>+ ${c.strength} · − ${c.weakness}<br>${badge(first.shirt)} ${current.kit} v ${badge(second.shirt)} ${game.opponentKit} · ${op.name}<br><b title="${power.description}">${power.icon} ${power.name}</b></div>${op.crest}`
   }
   function choose() {
     if (side.value === rival.value)
@@ -56,7 +58,7 @@ export function franchises() {
       const card = document.createElement('button')
       card.dataset.club = c.id
       card.setAttribute('aria-pressed', String(current.id === c.id))
-      card.innerHTML = `${c.crest}<span>${c.name}<em>${c.strength}</em></span>`
+      card.innerHTML = `${c.crest}<span>${c.name}<em>${c.strength} · ${powerFor(c.id).name}</em></span>`
       card.onclick = () => {
         side.value = c.id
         choose()

@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 8 · Feather Power feedback
+
+Twelve original symbol assignments in `src/core/power/abilities.ts` use the existing system font. The match HUD uses CSS for activation, filled meter and cooldown, plus live status labels for results. No downloadable icons, audio assets or particle meshes. Track final cues in Phase 10.
+
 ## Phase 7 · Team identity inventory
 
 | Asset | Count | Source and status |

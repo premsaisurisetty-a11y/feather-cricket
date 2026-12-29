@@ -1,5 +1,28 @@
 # Feather Cricket · Design baseline
 
+## Phase 8 · Feather Power
+
+In Quick Match, select **Feather Power On** to give each side its franchise ability. Classic is the default selection. The gallery and team preview show each ability. During play, the HUD shows the meter, activation availability, active effect and remaining cooldown. Press **F** or tap the ability. A clear reason appears if the action is unavailable.
+
+Both sides begin at 0%. A full meter buys one activation. Validated cricket events charge it after each delivery. Timing, fielding, bowling and running still determine the outcome. The meter carries across innings, expires active effects on delivery resolution and resets on rematch.
+
+| Franchise | Power | Eligibility and effect |
+| --- | --- | --- |
+| Pigeon United | Wing Sprint | Call a run. Build up to 23% extra pace over 42 ticks, lasting up to 150 ticks |
+| Chicken Challengers | Power Smash | Activate before an attacking swing. Clean contact within six timing ticks gets 21% more blade impulse |
+| Eagle Titans | Sky Catch | Active fielder gains 0.22 m reach for a nearby aerial chance over 72 ticks. Catch input, skill and fair contact still apply |
+| Crow Strikers | Mystery Spin | Start a spin delivery. Increases spin input by 34% during the run-up |
+| Duck Dynamos | Duck Shield | Select Defensive block and activate before swinging. Clean contact within six ticks reduces rebound speed by 27% |
+| Parrot Rangers | Rapid Wings | Call a run. Starts at 31% extra pace and tapers over 114 ticks |
+| Owl Guardians | Perfect Focus | Activate before swinging. Extends the swept contact window by two ticks. All six timing grades use the original thresholds |
+| Peacock Emperors | Royal Stroke | Activate before swinging. Reduces the off-centre directional error of clean contact by 45% |
+| Penguin Warriors | Ice Slide | Activate on a low ball. The selected fielder has up to 82 ticks of longer slide movement and reach once they slide |
+| Flamingo Royals | Precision Delivery | Start a delivery. Reduces random line and length scatter by 46% |
+| Sparrow Superstars | Lightning Run | Call a run. Starts at 49% extra pace over a 54-tick burst with up to 18% extra fatigue per metre |
+| Ostrich Giants | Thunder Ball | Start a seam delivery with 16 stamina or more. Raises pace up to 11%, widens scatter and spends five extra stamina |
+
+These powers apply only to Quick Match. The current behaviour is provisional for competition policy and balance review.
+
 ## Phase 7 · Quick Match franchises
 
 The owner authorized all twelve teams in section 5. Each squad has eleven starters and four interchangeable reserves. The reserves cover top order, all-rounder, spin and keeping. Select a captain and a different deputy from the XI and designate one of its wicketkeepers. Both leaders can play any role. Keeper gloves follow the designation. Leadership changes presentation only.

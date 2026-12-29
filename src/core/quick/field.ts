@@ -60,9 +60,9 @@ export class Fielder {
     public z: number,
     readonly speed: number
   ) {}
-  move(to: Target, others: Fielder[], dive = false) {
+  move(to: Target, others: Fielder[], dive = false, boost = 0) {
     const d = distance(this, to)
-    const step = Math.min(d, this.speed * dt * (dive ? 1.43 : 1))
+    const step = Math.min(d, this.speed * dt * (dive ? 1.43 + boost : 1))
     this.dx = (to.x - this.x) / (d || 1)
     this.dz = (to.z - this.z) / (d || 1)
     const next = { x: this.x + step * this.dx, z: this.z + step * this.dz }
@@ -172,6 +172,8 @@ export class Field {
   action = 'In play'
   catchTicks = 0
   diveTicks = 0
+  power: { player: string; aerial?: number; slide?: number } | undefined
+  powerApplied = false
   throwQueued = false
   selectedEnd: End | undefined
   steer: Target | undefined
@@ -232,10 +234,11 @@ export class Field {
         continue
       }
       p.action = 'Ready'
+      const slide = this.power?.player === p.id && b.y < 0.35 ? (this.power.slide ?? 0) : 0
       const manual = i === this.primary && this.steer
       if (manual) {
         p.action = 'Chase'
-        p.move({ x: p.x + manual.x, z: p.z + manual.z }, this.players, this.diveTicks > 0)
+        p.move({ x: p.x + manual.x, z: p.z + manual.z }, this.players, this.diveTicks > 0, slide)
         continue
       }
       if (
@@ -249,7 +252,7 @@ export class Field {
           this.diveTicks > 0 ||
           (this.assisted && distance(p, b) < 2.4 && distance(p, b) > 0.88 && (f.threat || f.speed > 14))
         p.action = dive ? (b.y < 0.3 ? 'Slide' : 'Dive') : 'Chase'
-        p.move(distance(p, b) < 2.5 ? b : f.point, this.players, dive)
+        p.move(distance(p, b) < 2.5 ? b : f.point, this.players, dive, slide)
       } else if (i === this.backup || i < 2) {
         p.action = 'Cover'
         const len = Math.hypot(b.vx, b.vz) || 1
@@ -272,12 +275,16 @@ export class Field {
   ) {
     const p = this.players[i]!
     const d = distance(b, p)
+    const aerial = air && this.power?.player === p.id ? (this.power.aerial ?? 0) : 0
+    const slide =
+      !air && p.action === 'Slide' && this.power?.player === p.id ? (this.power.slide ?? 0) : 0
+    const reach = Math.hypot(d, Math.max(0, b.y - 1.6))
     const extended =
       p.action === 'Dive' || p.action === 'Slide' || (this.diveTicks > 0 && i === this.primary)
     if (
       p.cooldown ||
-      Math.hypot(d, Math.max(0, b.y - 1.6)) > (extended ? 1.69 : 0.88) ||
-      b.y > (extended ? 2.55 : 2.13)
+      reach > (extended ? 1.69 : 0.88) + aerial + slide / 2 ||
+      b.y > (extended ? 2.55 : 2.13) + aerial
     )
       return false
     if (air) {
@@ -301,12 +308,14 @@ export class Field {
         return false
       }
       if (!protectedBall) {
+        if (aerial) this.powerApplied = true
         p.action = 'Catch'
         this.action = 'Catch'
         events.push({ kind: 'catch', tick, controlled: true, fair: true })
         return true
       }
     }
+    if (slide) this.powerApplied = true
     this.action =
       distance(b, center) > 53
         ? 'Save'

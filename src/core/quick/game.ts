@@ -1,13 +1,15 @@
-import { advance, dt, scripts } from '../ball'
+import { acceleration, powerFor } from '../power/abilities'
+import { chargeFor, PowerMeter, type PowerAction } from '../power/meter'
+import { advance, dt, scripts, type Point } from '../ball'
 import { Bowling, centreTick, runTicks } from '../bowling'
 import { club, clubs, player } from '../teams/clubs'
 import { lineup, matchup, type Lineup } from '../teams/lineup'
 import { batting, bowling } from '../teams/players'
-import { Practice, type Plan } from '../practice'
+import { Practice, timing, type Plan } from '../practice'
 import { MatchManager } from '../rules/match'
 import { preset, type Format, type CompetitionRules } from '../rules/competition'
 import { eligible } from '../rules/innings'
-import type { Context, Event } from '../rules/facts'
+import type { Context, DeliveryFacts, Event } from '../rules/facts'
 import type { Decision } from '../rules/adjudication'
 import { Running } from './running'
 import { Field, layout, distance, type Formation } from './field'
@@ -23,6 +25,7 @@ export type Options = {
   seed: number
   autoRun: boolean
   autoField: boolean
+  featherPower?: boolean
 }
 export const defaults: Options = {
   team: teams[0]!,
@@ -38,6 +41,7 @@ export class QuickMatch {
   readonly match: MatchManager
   readonly random: Random
   readonly selections: Lineup[]
+  readonly powers: ReadonlyMap<string, PowerMeter>
   readonly kits
   readonly opponent: string
   readonly winner: string
@@ -66,6 +70,7 @@ export class QuickMatch {
   last: Decision | undefined
   events: Event[] = []
   tick = 0
+  private firstBounce: Point | undefined
   previous = -1
   releaseAt = 0
   releaseDelta = 0
@@ -90,6 +95,9 @@ export class QuickMatch {
     if (home.id !== options.team) throw Error('Lineup belongs to another club')
     const away = lineup(club(this.opponent))
     this.selections = [home, away]
+    this.powers = new Map(
+      this.selections.map(({ id }) => [id, new PowerMeter(powerFor(id), options.featherPower === true)])
+    )
     const fixture = matchup(home, away, rules)
     this.kits = fixture.kits
     this.match = new MatchManager('quick-' + options.seed, fixture.teams, rules)
@@ -139,6 +147,7 @@ export class QuickMatch {
     this.bowl.energy = this.energy.get(id) ?? 100
     this.bowl.start()
     this.shot = undefined
+    this.firstBounce = undefined
     this.events = []
     this.tick = 0
     this.aiShot = undefined
@@ -219,6 +228,103 @@ export class QuickMatch {
     this.bowl.setPower(power * 100)
     this.bowl.confirm()
     this.phase = 'Run-up'
+    if (this.options.featherPower) this.useCpuPower()
+  }
+  powerAction(team = this.options.team): PowerAction {
+    const power = this.powers.get(team)
+    const action = {
+      delivery: this.context?.deliveryId ?? '',
+      team,
+      player: '',
+      tick: this.tick,
+      blocked: 'Wait for live play'
+    }
+    if (!power || !this.context || !this.moving || this.paused) return action
+    const batting = this.card.batting === team
+    const fielding = this.card.fielding === team
+    const modifier = power.ability.modifier
+    if (modifier.kind === 'bat' && batting) {
+      action.player = this.context.striker
+      if (this.phase !== 'Batting' || this.shot?.swing) action.blocked = 'Activate before swinging'
+      else if (modifier.defence && team === this.options.team && this.plan.stroke !== 'Defensive block')
+        action.blocked = 'Select Defensive block'
+      else action.blocked = ''
+    } else if (modifier.kind === 'bowl' && fielding) {
+      action.player = this.context.bowler
+      if (this.phase !== 'Run-up') action.blocked = 'Activate during run-up'
+      else if (modifier.spin && !this.bowl.delivery.spin) action.blocked = 'Select a spin delivery'
+      else if (modifier.pace && (this.bowl.delivery.spin || this.bowl.energy < 16))
+        action.blocked = 'Needs a seam delivery and 16 stamina'
+      else action.blocked = ''
+    } else if (modifier.kind === 'run' && batting) {
+      action.player = this.context.striker
+      action.blocked =
+        this.phase === 'Fielding' && (this.runners.active || this.runners.calls) && !this.runners.back
+          ? ''
+          : 'Call a run first'
+    } else if (modifier.kind === 'field' && fielding) {
+      const ball = this.shot?.ball
+      const fielder = this.field.selected
+      action.player = fielder.id
+      if (
+        this.phase === 'Fielding' &&
+        ball &&
+        this.shot?.impact &&
+        this.field.age > 0 &&
+        this.field.holder < 0 &&
+        !this.field.flying &&
+        !this.field.throws &&
+        !fielder.cooldown
+      ) {
+        action.blocked = modifier.aerial
+          ? !ball.grounded && ball.y < 4
+            ? ''
+            : 'Wait for an aerial chance'
+          : ball.y < 0.35
+            ? ''
+            : 'Wait for a ground ball'
+      } else action.blocked = 'Wait for a live fielding chance'
+    } else action.blocked = batting ? 'Available when bowling or fielding' : 'Available when batting'
+    return action
+  }
+  activatePower() {
+    return this.triggerPower(this.options.team)
+  }
+  private triggerPower(team: string) {
+    const meter = this.powers.get(team)
+    if (!meter) return 'Wrong franchise'
+    const reason = meter.activate(this.powerAction(team))
+    if (!reason) {
+      const modifier = meter.ability.modifier
+      if (modifier.kind === 'bowl') this.bowl.releasePower = modifier
+      if (modifier.kind === 'bat') this.shot!.boost = modifier
+    }
+    return reason
+  }
+  private useCpuPower() {
+    const meter = this.powers.get(this.opponent)!
+    if (meter.percent < meter.ability.cost || meter.active || meter.cooldown) return
+    const action = this.powerAction(this.opponent)
+    if (action.blocked || !action.player) return
+    const kind = meter.ability.modifier.kind
+    const game = this.situation
+    const pressure = game.rate > 6 || game.remaining <= 5 || game.wickets <= 2
+    if (
+      kind === 'bat' &&
+      (!this.aiShot ||
+        (meter.ability.modifier.kind === 'bat' &&
+          meter.ability.modifier.defence &&
+          this.aiShot.plan.stroke !== 'Defensive block'))
+    )
+      return
+    if (
+      kind === 'field' &&
+      distance(this.field.selected, this.shot!.ball) > (this.cpu.precision > 0.65 ? 4 : 2.5)
+    )
+      return
+    const scoreClose = this.card.target === null || this.card.target - this.card.score >= 2
+    if ((pressure && scoreClose) || this.cpu.precision > 0.65 || game.recent >= 6)
+      this.triggerPower(this.opponent)
   }
   release() {
     if (this.phase !== 'Run-up' || this.bowl.state !== 'RELEASE_WINDOW' || this.paused) return
@@ -228,6 +334,7 @@ export class QuickMatch {
   }
   private launch() {
     this.phase = 'Batting'
+    if (this.bowl.releasePower) this.powers.get(this.card.fielding)!.applied()
     this.energy.set(this.context.bowler, Math.min(100, this.bowl.energy + this.bowl.bowler.recovery))
     this.shot = new Practice(
       scripts[0],
@@ -256,7 +363,7 @@ export class QuickMatch {
   }
   private finish() {
     if (!this.moving) return
-    const d = this.match.resolve({
+    const facts: DeliveryFacts = {
       ...this.context,
       release: {
         tick: 0,
@@ -266,7 +373,21 @@ export class QuickMatch {
         outside: this.outside
       },
       events: [...this.events, { kind: 'dead', tick: this.tick * 10 + 9 }]
-    })
+    }
+    const d = this.match.resolve(facts)
+    if (this.options.featherPower) {
+      const grade = this.shot?.swing ? timing(this.shot.swing.delta) : ''
+      const error = this.firstBounce ? distance(this.firstBounce, this.bowl.aim) : Infinity
+      const reward = chargeFor(
+        facts,
+        d,
+        grade,
+        error,
+        ['Save', 'Slide', 'Dive', 'Stop', 'Direct hit'].includes(this.field.action)
+      )
+      this.powers.get(this.card.batting)!.resolve(facts.deliveryId, reward.batting)
+      this.powers.get(this.card.fielding)!.resolve(facts.deliveryId, reward.fielding)
+    }
     this.last = d
     for (const r of this.runners.pair) this.energy.set(r.id, Math.min(100, r.energy + 2))
     this.snapshot = this.match.snapshot()
@@ -296,6 +417,20 @@ export class QuickMatch {
       Math.max(r.eta('striker'), r.eta('nonStriker')) < 0.32
     )
       r.dive()
+    const power = this.options.featherPower ? this.powers.get(this.card.batting) : undefined
+    const modifier = power?.modifier(this.context.deliveryId, this.tick)
+    if (modifier?.kind === 'run' && power?.active && (r.active || r.calls)) {
+      const boost = acceleration(modifier, this.tick - power.active.tick, power.ability.ticks)
+      for (const runner of r.pair) {
+        runner.boost = r.back ? 0 : boost
+        runner.boostFatigue = modifier.curve === 'burst' ? 1.18 : 1
+      }
+      if (!r.back && !r.turning && r.pair.some((runner) => runner.energy > 0)) power.applied()
+    } else if (power)
+      for (const runner of r.pair) {
+        runner.boost = 0
+        runner.boostFatigue = 1
+      }
     if (r.step() === 'run') {
       this.events.push({ kind: 'run', tick: t + 1 })
       this.pendingRun = false
@@ -327,6 +462,7 @@ export class QuickMatch {
       if (!this.batting) {
         if (this.tick === this.cpu.delay)
           this.aiShot = batAI(b, this.field.players, this.situation, this.cpu, this.random)
+        if (this.options.featherPower && !shot.swing) this.useCpuPower()
         if (!shot.swing && this.aiShot && this.tick >= this.cpu.delay + this.aiShot.wait)
           shot.play(this.aiShot.plan)
       }
@@ -341,8 +477,14 @@ export class QuickMatch {
         this.heldAdvance = 50
       }
       const event = shot.step(
-        () => this.events.push({ kind: 'ground', tick: t }),
-        () => this.events.push({ kind: 'bat', tick: t })
+        (point) => {
+          if (this.options.featherPower && !shot.impact) this.firstBounce ??= point
+          this.events.push({ kind: 'ground', tick: t })
+        },
+        () => {
+          if (shot.powerApplied) this.powers.get(this.card.batting)!.applied()
+          this.events.push({ kind: 'bat', tick: t })
+        }
       )
       if (event === 'Stumps') {
         this.events.push({
@@ -388,6 +530,13 @@ export class QuickMatch {
     }
     if (this.heldAdvance > 0) this.heldAdvance--
     else if (!r.active && !r.completed && r.pair[0].z > -9.1) r.pair[0].move(-1)
+    if (this.options.featherPower) {
+      this.useCpuPower()
+      const meter = this.powers.get(this.card.fielding)!
+      const mod = meter.modifier(this.context.deliveryId, this.tick)
+      this.field.power =
+        mod?.kind === 'field' && meter.active ? { ...mod, player: meter.active.player } : undefined
+    }
     this.run(t + 2)
     const airborne = !!shot.impact && !b.grounded && !this.field.throws
     const done = this.field.step(
@@ -398,6 +547,7 @@ export class QuickMatch {
       airborne,
       this.frontFoot || this.context.freeHit
     )
+    if (this.field.powerApplied) this.powers.get(this.card.fielding)!.applied()
     if (done || this.field.age >= 1800) this.finish()
   }
 }

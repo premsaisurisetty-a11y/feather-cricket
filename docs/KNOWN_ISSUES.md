@@ -1,5 +1,11 @@
 # Decisions, risks and dependencies
 
+## Phase 8 · Power playtest
+
+- The interface uses original typographic symbols and CSS for active, charged and cooldown feedback. Phase 10 still needs final cues, effects and audio review.
+- Test power recognition during fast fielding and batting on physical screens. Every fielding power requires a nearby live chance, and every shot power still depends on actual contact. Some activations can expire without affecting play.
+- Balance decisions need more seeds, matchup diversity and human inputs. See [paired trials](BALANCE_REPORT.md). A3 competition policy, A4 production art and audio and A7 physical certification remain open.
+
 ## Phase 7 · Franchise review
 
 - **Balance** · [2,112 games](BALANCE_REPORT.md) exposed a 7.95 percentage point spread between Ducks and Owls. Compare longer innings, more strokes, chance-normalized fielding and human play before tuning.

@@ -75,12 +75,35 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   const menu = franchises()
   let seed = defaults.seed
   let g: QuickMatch
+  let powerReason = ''
   const open = () => !root.hidden
   const live = () => open() && active() && !el('matchHUD').hidden
   function draw() {
     if (!live()) return
     const { phase, card: s, field: f, batting: bat, bowl: b, shot: p, last: d, runners: r } = g
+    if (root.dataset.phase !== phase) powerReason = ''
     root.dataset.phase = phase
+    const meter = g.powers.get(g.options.team)!
+    el('featherHUD').hidden = !meter.enabled
+    if (meter.enabled) {
+      const current = el('featherMeter') as HTMLMeterElement
+      if (current.value !== meter.percent) current.value = meter.percent
+      label('featherIcon', meter.ability.icon)
+      label('featherName', meter.ability.name)
+      label('featherPercent', meter.percent + '%')
+      const reason = g.moving ? meter.reason(g.powerAction()) : meter.reason()
+      el('featherHUD').dataset.state = meter.active
+        ? 'active'
+        : meter.cooldown
+          ? 'cooldown'
+          : meter.percent === 100
+            ? 'charged'
+            : 'charging'
+      label('featherReason', meter.active ? 'Active' : reason || 'Ready · F or tap')
+      label('featherNotice', powerReason || meter.feedback)
+      const rival = g.powers.get(g.opponent)!
+      label('rivalPower', rival.active ? 'Rival · ' + rival.ability.activation : '')
+    }
     const prep = phase === 'Prepare',
       run = phase === 'Run-up',
       play = phase === 'Batting',
@@ -189,12 +212,14 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   button('quick').onclick = button('again').onclick = setup
   button('leave').onclick = exit
   button('toss').onclick = () => {
+    powerReason = ''
     g = new QuickMatch(
       {
         ...menu.selected(),
         format: select('format').value as Format,
         level: levels[select('difficulty').selectedIndex]!,
         autoRun: !select('running').selectedIndex,
+        featherPower: select('powerMode').value === 'on',
         autoField: !select('fielding').selectedIndex,
         seed
       },
@@ -278,6 +303,9 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   const aim = (n: number) => (g.plan.aim = clamp(g.plan.aim + n, -60, 60))
   const actions: Record<string, () => void> = {
     go,
+    feather: () => {
+      powerReason = g.activatePower()
+    },
     card,
     minusAim: () => aim(-10),
     plusAim: () => aim(10),
@@ -369,6 +397,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     }
     const keys: Record<string, string> = {
       Space: 'go',
+      KeyF: 'feather',
       KeyA: 'minusAim',
       KeyD: 'plusAim',
       KeyR: 'run',

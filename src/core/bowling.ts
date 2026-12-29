@@ -8,6 +8,7 @@ import {
   target,
   validate,
   type Bowler,
+  type ReleasePower,
   type Target
 } from './delivery'
 export type Stage =
@@ -57,6 +58,7 @@ export class Bowling {
   totalSpeed = 0
   totalError = 0
   assistance = true
+  releasePower: ReleasePower | undefined
   get delivery() {
     return deliveries[this.index]!
   }
@@ -107,12 +109,13 @@ export class Bowling {
       this.age - centreTick,
       this.energy,
       this.seed + this.count,
-      this.bowler
+      this.bowler,
+      this.releasePower
     )
     this.ball = shot.ball
     this.speed = shot.speed
     this.grade = shot.grade
-    this.energy = Math.max(0, this.energy - cost(this.power))
+    this.energy = Math.max(0, this.energy - cost(this.power) - (this.releasePower?.extraCost ?? 0))
     this.enter('BALL_RELEASED')
   }
   confirm() {

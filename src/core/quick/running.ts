@@ -10,6 +10,8 @@ export function wicket(end: End) {
 export const ends: End[] = ['striker', 'nonStriker']
 export class Runner {
   readonly fatigue: number
+  boost = 0
+  boostFatigue = 1
   z: number
   direction = 0
   dive = 0
@@ -31,13 +33,13 @@ export class Runner {
     return sign * this.z + this.reach >= crease
   }
   get pace() {
-    return this.speed * (0.78 + 0.0022 * this.energy)
+    return this.speed * (0.78 + 0.0022 * this.energy) * (1 + this.boost)
   }
   move(sign: number) {
     this.direction = sign
     const step = Math.min(Math.abs(sign * 9.1 - this.z), this.pace * dt * (this.dive ? 1.23 : 1))
     this.z += sign * step
-    this.energy = Math.max(0, this.energy - step * this.fatigue)
+    this.energy = Math.max(0, this.energy - step * this.fatigue * this.boostFatigue)
     if (this.dive) this.dive--
   }
 }

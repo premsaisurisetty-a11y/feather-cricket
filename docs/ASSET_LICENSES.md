@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 8
+
+The ability labels, descriptions and CSS are original repository work. Symbols are rendered using system text glyphs. No downloaded or purchased media were added. Final visual and audio approval remains open.
+
 ## Phase 7
 
 Original in-repository vector paths, kit configurations, roster source, cue titles and chant copy created for Feather Cricket. Reuses Phase 6 procedural geometry and the existing renderer. No external franchise marks, music, recordings, dependencies or paid assets were introduced. Production approval remains open under A4.

@@ -1,5 +1,23 @@
 # Phase 1 · Engine observations
 
+## Phase 8 · Feather Power
+
+The isolated headless study ran the same 144 seeded pairs from the [balance report](BALANCE_REPORT.md). Simulation and policy processing averaged 3.40 μs/tick in Classic and 3.35 μs/tick with powers enabled, including outcome and delivery mix. This measures the full tick rather than attributing the difference to a specific method. It excludes Babylon, browser layout and audio.
+
+Rendered the archived Phase 7 build and the new build in the same headed Chromium SwiftShader session environment on Linux Xvfb at 844 × 390. In each configuration, the browser played two Hard Quick Cricket matches with Flamingo Royals against Crow Strikers. The driver made the same choices in all conditions and activated Precision Delivery when eligible in enabled games. Release and swing use the live HUD on the first frame after the threshold. This causes ball and frame counts to vary. The active HUD was visible during 262 of the measured callbacks after 5 player activations.
+
+| Build and mode | Balls | Active callbacks | Active seconds | Callbacks/s | p95 ms by match | Mean pose ms/frame | Result draws | Result meshes | Exit JS bytes after GC |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | --- | --- | ---: |
+| Phase 7 reference | 44 | 2790 | 136.13 | 20.49 | 80.9/83.0 | 0.502 | 11/12 | 21/21 | 18,326,360 |
+| Phase 8 Classic | 36 | 2364 | 113.17 | 20.89 | 84.1/78.5 | 0.463 | 10/10 | 21/21 | 17,313,292 |
+| Phase 8 Feather Power | 41 | 2550 | 124.71 | 20.45 | 82.1/79.7 | 0.440 | 10/12 | 21/21 | 18,709,448 |
+
+In this workload, Classic changed callback cadence by +1.9% versus Phase 7 and enabling powers changed it by -2.1% versus Phase 8 Classic. The two-match samples are small. Short matches, different delivery mixes and host variability limit inference. The earlier 20.87 callbacks/s used a different workload and is recorded below. All builds returned to five scene meshes after exit. Effects used DOM and CSS without additional geometry or particle systems.
+
+The minified Vite entry grew from 1,124.24 to 1,133.82 kB, or 289.51 to 292.77 kB gzip. The existing chunk warning remains. A7 physical-device verification remains open.
+
+Serve each production build on port 4175 and run `node tests/bench/power-browser.mjs off 2` or `node tests/bench/power-browser.mjs on 2` separately from browser regression runs. The Phase 7 build supports the off command. Use the [paired fixture](../tests/bench/power.ts) for headless timing.
+
 ## Phase 7 · Franchise rendering
 
 The pooled active callback rate improved from 20.52 to 20.87/s (+1.7%). Mean final-innings character work changed from 0.607 to 0.428 ms/frame (-29.5%). Three short matches cannot separate host variability, delivery mix and visual differences. Physical certification is open under A7.

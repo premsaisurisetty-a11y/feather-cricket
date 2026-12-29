@@ -27,6 +27,8 @@ Open **Quick Match** and use **All franchises** to compare clubs. Pick a rival, 
 
 Use **Edit XI** to inspect a player, expand a reserve to replace a starter, or change leadership and keeper. **Confirm XI** saves the draft for this session. Switching your franchise restores its default XI. **Confirm XI & toss** accepts the displayed setup. The winner decides who bats first. A3 competition policy is pending.
 
+Set **Feather Power** to **On** to use the selected franchise's ability. Press **F** or tap the ability when the meter is full and the action is eligible. Classic is the default.
+
 - **Batting** · Select a stroke, aim with A/D or the arrow buttons and start the ball. Press Space or Swing when the marker reaches green. R queues a run, X cancels and turns back, V dives. A run call or cancellation overrides assistance for this ball.
 - **Bowling** · Choose a variation and formation. Use Set field to move a ring, slip or deep fielder. Tap the map or use arrow keys outside the selector. Press Done. Tap the pitch or use arrows to set line and length. Set power and press Space twice, once to start and once to release in green. Very late releases can overstep.
 - **Fielding** · Move the highlighted player with arrows or drag Move. C readies a catch, V dives or slides, E cycles automatic, striker and bowler ends, T queues a throw. Actions have touch buttons and can be armed during the incoming shot.

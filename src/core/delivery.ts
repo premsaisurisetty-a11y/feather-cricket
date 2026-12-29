@@ -98,6 +98,12 @@ export const speed = (ball: Ball) => 3.6 * Math.hypot(ball.vx, ball.vy, ball.vz)
 export function handX(d: Delivery, b: Bowler) {
   return b.release.x + (d.style === 'wrist' ? 0.12 : d.style === 'finger' ? -0.12 : 0)
 }
+export interface ReleasePower {
+  pace?: number
+  spin?: number
+  precision?: number
+  extraCost?: number
+}
 export function generate(
   d: Delivery,
   aim: Target,
@@ -105,7 +111,8 @@ export function generate(
   delta: number,
   energy: number,
   seed: number,
-  b = standard
+  b = standard,
+  boost?: ReleasePower
 ) {
   validate(b)
   if (![power, delta, energy, seed, aim.x, aim.z].every(Number.isFinite) || power < 0 || power > 1)
@@ -113,17 +120,23 @@ export function generate(
   const fatigue = 1 - clamp(energy / b.stamina, 0, 1)
   const error = clamp(delta / 36, -1, 1)
   const quality = 1 - Math.abs(error) * (0.55 - 0.2 * b.composure)
-  const pace = d.pace * b.pace * (0.76 + 0.24 * power) * (1 - 0.14 * fatigue) * (0.5 + 0.5 * quality)
+  const paceMultiplier = boost?.pace ? Math.min(1.15, b.pace * boost.pace) : b.pace
+  const pace =
+    d.pace * paceMultiplier * (0.76 + 0.24 * power) * (1 - 0.14 * fatigue) * (0.5 + 0.5 * quality)
   const variation =
-    (1 - b.accuracy) * 0.25 + Math.max(0, power - 0.75) * 0.72 + fatigue * 0.26 + Math.abs(error) * 0.25
+    (1 - b.accuracy) * 0.25 +
+    (boost?.pace ? 0.025 : 0) +
+    Math.max(0, power - 0.75) * 0.72 +
+    fatigue * 0.26 +
+    Math.abs(error) * 0.25
   seed = Math.imul(seed, 0x9e3779b1)
   const noise = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
     return seed / 2147483648 - 1
   }
-  const x = aim.x + error * (0.65 - 0.28 * b.composure) + variation * noise()
-  const z = clamp(aim.z + error * 1.3 + variation * noise() * 2, -9.8, 0.4)
-  const spin = d.spin * b.spin * quality,
+  const x = aim.x + error * (0.65 - 0.28 * b.composure) + variation * (boost?.precision ?? 1) * noise()
+  const z = clamp(aim.z + error * 1.3 + variation * (boost?.precision ?? 1) * noise() * 2, -9.8, 0.4)
+  const spin = d.spin * (boost?.spin ? Math.min(1.55, b.spin * boost.spin) : b.spin) * quality,
     swing = d.swing * b.swing * quality
   // Resolve the linear response of the shared integrator to one unit of
   // launch velocity, including the fractional step at the requested length.

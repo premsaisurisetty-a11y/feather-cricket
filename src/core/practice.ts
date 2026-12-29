@@ -1,3 +1,4 @@
+import type { Modifier } from './power/abilities'
 import { advance, pitches, radius, release, scripts, type Blade, type Ball, type Point } from './ball'
 
 // Degrees from straight and above horizontal, blade speed (m/s), preferred height.
@@ -34,6 +35,8 @@ export class Practice {
   readonly line
   swing?: Plan & { delta: number }
   impact = ''
+  boost: Extract<Modifier, { kind: 'bat' }> | undefined
+  powerApplied = false
   marker = -1
   result = ''
   constructor(
@@ -88,12 +91,24 @@ export class Practice {
           (plan.stroke === 'Defensive block' ? this.ability.block : 1) || Math.abs(b.y - height) > 0.37
     const block = plan.stroke === 'Defensive block'
     const quality = Math.max(0.35, 1 - Math.abs(plan.delta) * 0.044 - Math.abs(b.y - height) * 0.25)
-    const yaw = ((plan.hand * angle + plan.aim + offset * (edge ? 620 : 120)) * Math.PI) / 180
+    const accurate = !edge && Math.abs(plan.delta) <= 6
+    const impulse = accurate && !block ? (this.boost?.impulse ?? 1) : 1
+    const damping = accurate && block ? (this.boost?.defence ?? 1) : 1
+    const direction = !edge ? (this.boost?.direction ?? 1) : 1
+    this.powerApplied =
+      impulse !== 1 ||
+      damping !== 1 ||
+      direction !== 1 ||
+      (!!this.boost?.timing && Math.abs(plan.delta) > this.ability.window)
+    const yaw =
+      ((plan.hand * angle + plan.aim + offset * (edge ? 620 : 120 * direction)) * Math.PI) / 180
     const elevation = ((edge ? 22 : lift) * Math.PI) / 180
     const normalSpeed = Math.abs(b.vz) * Math.max(0.25, Math.cos(yaw / 2))
     const speed =
-      (normalSpeed * (block ? 0.17 : 0.48) + velocity * strength * this.ability.strength * plan.power) *
+      (normalSpeed * (block ? 0.17 : 0.48) +
+        velocity * strength * this.ability.strength * plan.power * impulse) *
       quality *
+      damping *
       (edge ? 0.48 : 1)
     b.vx = Math.sin(yaw) * Math.cos(elevation) * speed
     b.vz = Math.cos(yaw) * Math.cos(elevation) * speed
@@ -108,7 +123,7 @@ export class Practice {
     if (this.result) return
     const plan = this.swing
     const blade: Blade | undefined =
-      plan && !this.impact && Math.abs(plan.delta) <= this.ability.window
+      plan && !this.impact && Math.abs(plan.delta) <= this.ability.window + (this.boost?.timing ?? 0)
         ? {
             from: this.blade(),
             to: this.blade(this.tick + 1),

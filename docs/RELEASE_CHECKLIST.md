@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 8 internal gate
+
+- [x] Verify Phase 7 parent and preserve earlier branch history.
+- [x] Exercise all abilities, same-cost CPU policy, disabled Classic mode, deterministic timing, no-ball and free-hit scoring, and end-to-end activation on mouse, keyboard and touch.
+- [x] Complete all verification commands and separately measure balance and rendering. See [evidence](PROGRESS.md).
+- [ ] Complete A3 competition review, A4 art and audio review and A7 physical device trials.
+- [ ] Obtain explicit Phase 9 authorization before starting.
+
 ## Phase 7 internal gate
 
 - [x] Verify the Phase 6 parent, preserve earlier tests and keep main unchanged.

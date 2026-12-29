@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 8 · Feather Power
+
+- Unit trials cover versioned definitions, charge thresholds, duplicate delivery IDs, stale and invalid input, fixed-tick expiry, cooldown across innings IDs, physical launch outcomes, catch and slide limits, and no-ball and free-hit rewards.
+- Integration completes Classic and enabled matches. Compare full snapshots at 30 Hz and 144 Hz, replay every recorded ball, verify reset, and check that the CPU earns charge and uses the same rules.
+- The headed browser case charges Precision Delivery from live play, activates it with F or touch, observes cooldown, completes the card, changes franchise and completes a Classic rematch. Retain all 44 Phase 7 browser cases.
+- Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npx playwright test --headed`. See [progress](PROGRESS.md) for observed results and the [performance report](PERFORMANCE_REPORT.md) for isolated measurements.
+
 ## Phase 7 · Franchise acceptance
 
 1. Start at eb125068f6cbb9ee9af2aa7fcac3500b00adff95. Use Node 24 and run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npx playwright test --headed` with the configured browsers. The original 152 headless and 40 browser cases remain in the suite.

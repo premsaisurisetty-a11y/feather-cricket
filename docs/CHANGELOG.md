@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · Phase 8 Feather Power
+
+- Added twelve franchise abilities, explicit keyboard and touch activation, per-side event charge, deterministic cooldowns, AI use and a Classic quick match option.
+- Connected effects to existing swing, ball launch, movement and interception inputs. Added HUD cues and paired simulation and browser verification.
+
 ## Unreleased · Phase 7 Complete Teams
 
 - Replaced the temporary Quick Match sides with twelve clubs, 132 starters and 48 reserves. Added roster inspection, lineup changes, leaders, contrast-aware strips and named scorecards.

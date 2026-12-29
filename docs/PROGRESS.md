@@ -1,5 +1,19 @@
 # Development progress
 
+## Phase 8 · Feather Power
+
+**Status** · Twelve powers and Classic mode passed technical acceptance.
+
+1. **Implemented** · Versioned franchise skills, per-side charge and cooldown, explicit activation, real simulation effects, CPU activation, event deduplication, Classic mode, and keyboard and touch feedback.
+2. **Created** · src/core/power/{abilities,meter}.ts, tests/powerFixture.ts, tests/{unit,integration}/power.test.ts, tests/e2e/power.spec.ts, tests/bench/power.ts and tests/bench/power-browser.mjs.
+3. **Modified** · Quick Match, practice contact, release generation, fielding, running, franchise selector, HUD and design, test, asset, release and verification documentation. MatchManager, adjudication, fixed-tick integrator and all 44 prior browser cases were preserved.
+4. **Baseline** · Verified the local and remote Phase 7 commit 1b18368cad194ff7a8db00d1aa0cbe36e1ccc39b and created phase-8-feather-power from it. Baseline 161/161 headless tests and build passed. Chrome desktop and touch passed 22/22. Firefox hung during startup with read-only home configuration. Stopped that run and reran Firefox and WebKit with writable XDG directories. They passed 22/22.
+5. **Final** · npm ci, npm run lint, npm run typecheck, npm test (172/172), npm run build and npx playwright test --headed (48/48 in 9.8m) passed. Each of Chromium desktop, touch emulation, Firefox and WebKit passed 12 cases. An initial benchmark script lint error for an undeclared browser Event global was fixed before rerunning. The Vite large-chunk warning persists.
+6. **Determinism** · Compared full Phase 7 and Classic snapshots in 45 seeded fixtures over all five formats. All matched exactly. Enabled 30 Hz and 144 Hz matches agree, including scoring and power state. Replay contains the same adjudicated delivery history.
+7. **Performance and balance** · See [separate software-rendering measurement](PERFORMANCE_REPORT.md) and [144 paired trials](BALANCE_REPORT.md). Sample outcomes are provisional.
+8. **Assets and limits** · CSS and system symbols supply interim feedback. See [asset inventory](ASSET_MANIFEST.md) and [known issues](KNOWN_ISSUES.md). A3, A4 and A7 remain undecided. No paid assets or services.
+9. **Next gate** · Stop at Phase 8. Phase 9 awaits separate approval. The full game specification remains planned.
+
 ## Phase 7 · Complete Teams
 
 **Status** · Owner-authorized technical gate passed. Production approval remains separate.
