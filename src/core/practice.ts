@@ -1,4 +1,4 @@
-import { advance, pitches, radius, release, scripts, type Blade } from './ball'
+import { advance, pitches, radius, release, scripts, type Blade, type Ball, type Point } from './ball'
 
 // Degrees from straight and above horizontal, blade speed (m/s), preferred height.
 export const strokes = {
@@ -40,9 +40,10 @@ export class Practice {
     readonly script: (typeof scripts)[number],
     readonly rope = 57,
     readonly pitch: keyof typeof pitches = 'standard',
-    readonly batter: keyof typeof batters = 'balanced'
+    readonly batter: keyof typeof batters = 'balanced',
+    incoming?: Ball
   ) {
-    this.ball = release(script)
+    this.ball = incoming ?? release(script)
     const forecast = { ...this.ball }
     let ticks = 0
     while (forecast.z > plane + radius + 0.025 && ticks < 240) {
@@ -97,7 +98,7 @@ export class Practice {
     this.impact = edge ? 'Edge' : block ? 'Block' : lift >= 20 ? 'Lofted' : 'Ground shot'
   }
 
-  step() {
+  step(onBounce?: (position: Point) => void, onBat?: () => void) {
     if (this.result) return
     const plan = this.swing
     const blade: Blade | undefined =
@@ -105,16 +106,20 @@ export class Practice {
         ? {
             from: this.blade(),
             to: this.blade(this.tick + 1),
-            strike: (offset) => this.strike(offset, plan)
+            strike: (offset) => {
+              this.strike(offset, plan)
+              onBat?.()
+            }
           }
         : undefined
     this.tick++
-    const event = advance(this.ball, this.rope, blade, this.pitch)
+    const event = advance(this.ball, this.rope, blade, this.pitch, onBounce)
     if (event || (!this.impact && this.ball.z < -11) || this.tick > 2400)
       this.result = this.impact
         ? (event ?? 'Inside rope')
         : event === 'Stumps'
           ? 'Miss · Stumps'
           : 'Miss'
+    return event
   }
 }

@@ -1,3 +1,4 @@
+import { quickPanel } from './quickPanel'
 import { bowlingPanel } from './bowlingPanel'
 import { bindTap } from './input/tap'
 import { practicePanel } from "./practicePanel"
@@ -15,6 +16,7 @@ let mode: 'loading' | 'active' | 'paused' | 'failed' = 'loading'
 
 const panel=practicePanel(()=>game,()=>mode==='active')
 const bowling=bowlingPanel(()=>game,()=>mode==='active')
+const quick=quickPanel(()=>game,()=>mode==='active')
 function overlay(title: string, detail: string, label = '') {
   document.querySelector('#heading')!.textContent = title
   document.querySelector('#detail')!.textContent = detail
@@ -35,6 +37,7 @@ function select(view: View) {
 }
 
 async function load() {
+  quick.exit()
   bowling.exit()
   panel.reset()
   mode = 'loading'
@@ -61,7 +64,7 @@ function pause() {
   if (mode === 'active') {
     mode = 'paused'
     game?.suspend('manual')
-    overlay('Paused', bowling.open() ? 'Choose a delivery, aim and set power. Use Space or the release button when the marker reaches green.' : panel.open ? 'Space bowls or swings. A and D aim. W lofts, S blocks. Swipe to aim or tap the controls.' : 'Drag to orbit the camera. Scroll or pinch to zoom. Use 1–3 to switch views and R to reset.', 'Resume')
+    overlay('Paused', quick.open() ? 'Space to play. Arrows aim or move. R calls a run, X cancels, V dives. C catches, T throws, E changes ends.' : bowling.open() ? 'Choose a delivery, aim and set power. Use Space or the release button when the marker reaches green.' : panel.open ? 'Space bowls or swings. A and D aim. W lofts, S blocks. Swipe to aim or tap the controls.' : 'Drag to orbit the camera. Scroll or pinch to zoom. Use 1–3 to switch views and R to reset.', 'Resume')
   } else if (mode === 'paused') {
     game?.resume('manual')
     mode = 'active'
@@ -100,8 +103,8 @@ dialog.oncancel = event => {
 window.addEventListener('keydown', event => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key)-1]
-  if (!bowling.open() && !panel.open && view) select(view)
-  if (!bowling.open() && !panel.open && event.code === 'KeyR') game?.select()
+  if (!quick.open() && !bowling.open() && !panel.open && view) select(view)
+  if (!quick.open() && !bowling.open() && !panel.open && event.code === 'KeyR') game?.select()
   if (event.code === 'KeyI') diagnostics()
   if (event.key === 'Escape') {
     event.preventDefault()

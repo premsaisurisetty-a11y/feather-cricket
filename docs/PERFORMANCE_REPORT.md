@@ -1,5 +1,30 @@
 # Phase 1 · Engine observations
 
+## Phase 5 · Quick Match measurements
+
+Node 24.22.3 on the Cloud Linux host. Run separately from Playwright. Compile into a temporary CommonJS directory outside the project.
+
+```sh
+npx tsc --ignoreConfig --target es2022 --module commonjs --types node --strict --skipLibCheck --outDir /tmp/quick-bench tests/bench/quick.ts
+node --expose-gc /tmp/quick-bench/tests/bench/quick.js
+```
+
+After five warm-ups, four batches of 25 Normal Quick Cricket matches replayed seeds 0 through 24 with fixed batting and bowling inputs. Each batch produced 210,265 ticks and 527 deliveries. Elapsed times were 545.90, 527.31, 752.77 and 665.04 ms. The aggregate **3.08 µs per simulation tick** includes setup, clock, prediction, AI, fielding, rules and snapshots. Isolated calls after 100 warm-ups averaged 59.62 µs for a batting decision, 0.74 µs for a bowling decision and 39.53 µs for a field prediction over 3,000 trials each on a fixed input. Post-GC Node heap in bytes was 5,734,320 warm, then 6,048,096 / 6,036,824 / 6,044,120 / 5,985,576.
+
+### Browser
+
+Use `npm run preview -- --host 127.0.0.1 --port 4175` with the production build, then run `node tests/bench/browser.mjs` on a headed display. The harness uses actual animation frames, clicks the green timing region and collects JavaScript heap through Chromium DevTools. The measurements preceded a singular result label and slider keyboard fix. The final build size below includes those edits.
+
+| Completed Super Over | Deliveries | Active rAF samples | Active seconds | Callbacks/s | Post-GC heap bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 916 | 30.392 | 30.1 | 11,850,344 |
+| 2 | 7 | 768 | 24.811 | 31.0 | 12,043,780 |
+| 3 | 7 | 826 | 25.302 | 32.6 | 12,178,608 |
+
+Headed Chromium with SwiftShader, Xvfb, 844 × 390. Active samples include run-up, batting and fielding. JavaScript heap started at 9,148,132 bytes and returned to 11,558,316 after exit. The first to third result increased by 328,264 bytes. These short samples cannot exclude leaks or establish GPU memory use. Meshes moved from 5 to 35 and back to 5 with one scene and one material throughout. Idle exit recorded zero draws per second. Callback cadence is a software rendering observation. Physical desktop and handset targets remain unverified under A7.
+
+Vite entry index-CuCKZ2S5.js measured 1,092.11 kB minified and 273.82 kB gzip. The large chunk warning remains. This is 15.26 kB gzip above the Phase 4 entry.
+
 ## Phase 4 · Headless scoring workload
 
 The existing Vite entry remains index-DB43BwlU.js, 1,050.36 kB minified and 258.56 kB gzip, including the previous chunk warning. No rules code is pulled into practice. No GPU, DOM or server is required for this benchmark.

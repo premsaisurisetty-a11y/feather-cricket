@@ -9,7 +9,16 @@ import type { Practice } from '../core/practice'
 
 import type { Bowling } from '../core/bowling'
 
+import type { QuickMatch } from '../core/quick/game'
+
 export class GameEngine {
+  quick: QuickMatch | undefined
+  onQuick?: () => void
+  showQuick(value?:QuickMatch) {
+    this.controls.reset()
+    this.quick=value
+    this.dirty=true
+  }
   bowling: Bowling | undefined
   onBowling?: (p: Bowling) => void
   showBowling(p?: Bowling) {
@@ -65,7 +74,7 @@ export class GameEngine {
     const scale = Math.min(window.devicePixelRatio, 1.75, Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight)))
     this.engine.setSize(Math.round(this.canvas.clientWidth * scale), Math.round(this.canvas.clientHeight * scale))
     this.dirty = true
-    if (this.clock.paused) this.current?.render(this.practice,this.bowling)
+    if (this.clock.paused) this.current?.render(this.practice,this.bowling,this.quick)
   }
 
   async boot() {
@@ -97,6 +106,13 @@ export class GameEngine {
     const now = performance.now()
     const scene = this.current
     this.clock.frame(now, () => {
+      if (this.quick) {
+        if (this.quick.moving) {
+          this.quick.step()
+          this.dirty=true
+        }
+        return
+      }
       if (this.bowling) {
         if (this.bowling.moving) {
           this.bowling.step()
@@ -120,7 +136,8 @@ export class GameEngine {
     if (this.dirty) {
       if(this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
-      scene.render(this.practice,this.bowling)
+      if (this.quick) this.onQuick?.()
+      scene.render(this.practice,this.bowling,this.quick)
       this.dirty = false
       this.frames++
     }
@@ -145,6 +162,7 @@ export class GameEngine {
 
   suspend(reason: string) {
     this.clock.suspend(reason)
+    this.quick?.pause(true)
     if (this.bowling) this.bowling.paused = true
     this.controls.reset()
   }
@@ -152,6 +170,7 @@ export class GameEngine {
   resume(reason: string) {
     this.controls.reset()
     this.clock.resume(reason)
+    this.quick?.pause(this.clock.paused)
     if (this.bowling) this.bowling.paused = this.clock.paused
     this.dirty = true
     this.lastReport = performance.now()

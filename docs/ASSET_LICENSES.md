@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 5
+
+Original procedural player boxes, markers, temporary team identifiers, field diagram and control layouts are repository source. The bat and ball reuse studio geometry utilities. No new external models, art, fonts, audio, datasets, packages or redistribution obligations. See the [manifest](ASSET_MANIFEST.md).
+
 ## Phase 3 additions
 
 All sleeve geometry, timing and targeting graphics and bowling UI were authored in the project. Ball and trail reuse studio procedural geometry and the existing Babylon.js shader. No third-party assets, fonts, audio, runtime libraries or package changes were introduced. The existing license ledger and distribution reviews continue to apply.

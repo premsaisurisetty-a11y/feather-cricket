@@ -1,0 +1,305 @@
+#quick,
+#match button,
+#match select {
+  border-radius: 12px;
+  padding: 0 13px;
+  font: bold 15px Arial;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+#quick {
+  position: absolute;
+  left: var(--left);
+  top: calc(var(--gap) + 82px);
+  background: #fecc4e;
+  color: var(--ink);
+  padding: 0 25px;
+}
+main:has(#practice:not([hidden])) #quick,
+main:has(#drill:not([hidden])) #quick,
+main:has(#match:not([hidden])) :is(#quick, footer, #batting, #bowling, #stats) {
+  display: none;
+}
+main:has(#match:not([hidden])) h1 {
+  visibility: hidden;
+}
+#match .sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(530px, 94vw);
+  max-height: 82vh;
+  overflow: auto;
+  background: var(--glass);
+  border: 1px solid #ffffff44;
+  box-shadow: 0 25px 80px #05183099;
+  border-radius: 22px;
+  padding: 24px;
+  text-align: center;
+  z-index: 2;
+}
+#match small {
+  color: #82ddff;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+#match h2 {
+  font: bold italic 30px Arial;
+  margin: 8px 0 18px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  text-align: left;
+  align-items: end;
+}
+.pairs label,
+#powerLabel {
+  font-size: 13px;
+  color: #ccedff;
+  font-weight: bold;
+  min-width: 0;
+}
+#match select {
+  background: #254663;
+  color: white;
+  border: 0;
+  height: var(--size);
+  max-width: 100%;
+}
+.pairs select {
+  margin-top: 4px;
+  display: block;
+  width: 100%;
+}
+#match :is(#go, #again, #toss, #acceptToss, #batFirst, #run, #catch) {
+  background: var(--lime);
+  color: var(--ink);
+}
+#match button:disabled {
+  background: #344960;
+  color: #d4e2ee;
+}
+#match button:hover:enabled {
+  filter: brightness(1.12);
+}
+#leave,
+#card {
+  position: absolute;
+  left: var(--left);
+  top: var(--gap);
+}
+#card {
+  top: calc(var(--gap) + var(--size) + 6px);
+}
+#strip,
+#liveDeck {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--glass);
+  border-radius: 16px;
+  text-align: center;
+  padding: 11px 18px;
+  box-shadow: 0 4px 10px #05183029;
+}
+#strip {
+  top: var(--gap);
+  width: max-content;
+  max-width: 62%;
+  font-size: 14px;
+  pointer-events: none;
+}
+#strip strong {
+  color: var(--lime);
+  font-size: 19px;
+}
+#strip span {
+  display: block;
+  line-height: 1.4;
+}
+#liveDeck {
+  bottom: var(--bottom);
+  width: max-content;
+  max-width: 98vw;
+}
+#playInfo {
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff6d4;
+  margin-bottom: 8px;
+}
+.matchRow:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  max-width: 100%;
+}
+#powerLabel {
+  display: inline-grid;
+}
+#pace {
+  accent-color: var(--lime);
+  width: 118px;
+  margin: 0;
+  height: 27px;
+}
+#window {
+  position: relative;
+  margin: 6px auto 11px;
+  width: min(420px, 67vw);
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #597aa0 38%,
+    #ffb34b 38% 45%,
+    var(--lime) 45% 55%,
+    #ffb34b 55% 62%,
+    #597aa0 62%
+  );
+}
+#window i {
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background: #fff;
+  top: -4px;
+  border-radius: 2px;
+}
+#match #movePad {
+  touch-action: none;
+  background: #1466a7;
+}
+#matchCard table {
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  border-collapse: collapse;
+}
+#matchCard :is(td, th) {
+  padding: 5px;
+  border-bottom: 1px solid #ffffff29;
+}
+#matchCard :is(td, th):first-child {
+  text-align: left;
+}
+#cards {
+  text-align: left;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+#cards h3 {
+  color: var(--lime);
+  margin: 10px 0 3px;
+}
+#cards details {
+  background: #203d60;
+  border-radius: 9px;
+  padding: 8px;
+  margin: 8px 0;
+}
+#cards summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+@media (max-height: 580px), (max-width: 900px) {
+  #match .sheet {
+    padding: 14px;
+    max-height: 93vh;
+    width: min(460px, 72vw);
+  }
+  #match h2 {
+    font-size: 22px;
+    margin: 4px 0 9px;
+  }
+  .pairs {
+    gap: 7px;
+  }
+  #quick {
+    top: 68px;
+  }
+  #match button,
+  #match select {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  #strip,
+  #liveDeck {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  #strip {
+    top: 5px;
+  }
+  #strip strong {
+    font-size: 15px;
+  }
+  #strip span {
+    line-height: 1.2;
+  }
+  #playInfo {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  #liveDeck {
+    bottom: 5px;
+  }
+  #pace {
+    width: 96px;
+  }
+}
+@media (max-width: 640px) {
+  #match .sheet {
+    width: 94vw;
+    max-height: 72vh;
+  }
+  #strip {
+    left: auto;
+    right: 6px;
+    transform: none;
+    top: 65px;
+    max-width: 68vw;
+  }
+  .matchRow:not([hidden]) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #liveDeck {
+    width: 96vw;
+  }
+  #match select {
+    max-width: 43vw;
+  }
+  #matchSetup select {
+    max-width: 100%;
+  }
+}
+#fieldMap {
+  display: block;
+  width: min(45vh, 95%);
+  height: min(45vh, 60vw);
+  margin: 5px auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+#placementHint {
+  font-size: 14px;
+  margin: 4px auto;
+}
+#match .sheet {
+  touch-action: pan-y;
+}
+#match .sheet :is(select, button) {
+  touch-action: manipulation;
+}
+@media (max-width: 710px) {
+  #defend:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

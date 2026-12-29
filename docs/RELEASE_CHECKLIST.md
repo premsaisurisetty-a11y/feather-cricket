@@ -1,11 +1,20 @@
 # Release checklist
 
+## Phase 5 internal gate
+
+- [x] Branch from f0136b4 and preserve all preceding suites and the proposed rules preset.
+- [x] Verify both innings, five formats, six difficulty cohorts, required test commands, ground recovery and replay consistency. See [results](PROGRESS.md).
+- [x] Document new controls and temporary assets. Record simulation, field prediction, AI, browser, heap, bundle and mesh measurements separately.
+- [ ] Resolve A3 and A7 before claiming policy approval or physical device certification.
+- [ ] Obtain separate owner authorization for Phase 6.
+
 ## Phase 4 internal gate
 
 - [x] Confirm the Phase 3 commit, retain the browser suite and verify scoring with no graphical environment.
 - [x] Complete all five formats and exercise ties, duplicate rejection, reconciliation, interruptions and deterministic replay.
 - [x] Document reference editions, arcade differences and measured throughput.
-- [ ] Obtain owner approval for A3 competition policy and separate authorization before Phase 5.
+- [x] Obtain separate authorization before Phase 5.
+- [ ] Obtain owner approval for A3 competition policy.
 
 ## Phase 3 internal gate
 

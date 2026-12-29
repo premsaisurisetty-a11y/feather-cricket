@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 5 temporary inventory
+
+QuickView in src/engine/quick.ts builds thirteen block bodies and arm pairs, the bat, enlarged ball, control ring and aim marker with studio geometry and the existing shader. Team colours identify temporary squads, yellow marks the bowler and green the keeper. Player roots are at ground level in metres. The roughly 1.8 m standing envelope and action transforms are placeholders for Phase 6 rigs. Phase 7 replaces team identities. The field map, HUD and scorecards use local SVG, HTML and CSS pending Phase 10.
+
 ## Phase 3 temporary inventory
 
 | Asset | Origin | Purpose and replacement |

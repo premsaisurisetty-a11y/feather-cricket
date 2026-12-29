@@ -1,8 +1,15 @@
 # Technical architecture proposal
 
+## Phase 5 · Live delivery path
+
+- GameEngine calls QuickMatch.step on the existing Clock at 120 Hz. The UI issues discrete commands. Overlapping visibility, pause and scorecard reasons stop the same clock. Preparation, review, break and result are stationary. SceneManager creates the transient QuickView for each batting side and disposes it on exit. Presentation reads poses, phase and cached scorecards. It never resolves a delivery.
+- src/core/quick/game.ts asks MatchManager for one eligible bowler and context per ball. Bowling handles run-up and generates release velocity. Practice accepts that same mutable ball and applies swept blade contact. Fielding continues advance on it, including ballistic throws. Prediction uses private copies. The ordered DeliveryFacts timeline reserves ten integer slots per simulation tick for contact, runner movement, fielding, grounding, wicket and dead-ball evidence. A single guarded resolve updates history and the read-only UI projection. There is no second score accumulator.
+- field.ts samples projected flight and rolling motion for up to four seconds. It ranks arrival, reach, recovery, speed and catch difficulty, selects a primary and backup, and keeps cover at the wickets. A holder may approach a wicket, throw directly or relay through a nearby midpoint player. Throw velocity inverts the existing drag and gravity step. Break evidence samples both runners. running.ts owns independent bat reach, pace, fatigue, grounding, crossing, turns and return movement.
+- ai.ts uses a seeded 32-bit generator. The UI starts at seed 51 and advances by 1,000 per toss. Batting gets observed ball state after a 27 to 7 tick delay, the field and match situation. It projects bounce and rates all fourteen strokes. Bowling chooses from twelve profiles using the order, rate, recent runs, stamina, placement and previous delivery. Field reaction ranges from 40 to 10 ticks. Randomness influences execution and control. MatchManager alone decides the score and outcome.
+
 ## Phase 4 · Rules domain
 
-All Phase 4 modules live in src/core/rules. Only the domain and Node tests depend on these modules today.
+All Phase 4 modules live in src/core/rules. Quick Match and the Node tests consume these modules.
 
 | Module | Responsibility |
 | --- | --- |

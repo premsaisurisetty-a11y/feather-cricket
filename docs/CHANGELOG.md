@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 5 Fielding and AI
+
+- Added Quick Match, toss, assisted or manual play, two temporary sides, six difficulty levels, eight field presets, a placement editor, scorecards and rematches. Reused the 120 Hz simulation, batting, bowling and unchanged Phase 4 adjudication.
+- Added thirteen procedural player proxies, live ball tracking, keeper and fielder interactions, run calls, dives, target selection and keyboard and touch controls.
+- Added 39 headless tests and a full-match browser journey in four projects. Clean install, lint, type checking, 135 headless tests, 36 headed tests and production build passed. See [measurements](PERFORMANCE_REPORT.md) and [assumptions](KNOWN_ISSUES.md).
+
 ## Unreleased · Phase 4 Cricket Rules Engine
 
 - Added a headless match controller, timed facts, physics evidence adapter, delivery decisions, innings and scorecards. Versioned five proposed competition presets and configurable tie-breaks.

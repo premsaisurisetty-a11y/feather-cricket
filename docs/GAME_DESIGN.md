@@ -1,5 +1,13 @@
 # Feather Cricket · Design baseline
 
+## Phase 5 · Quick Match
+
+[Controls and flow](../README.md) · Harbour and Summit each have eleven temporary numbered players, including five bowling options. Pick either side in any of the five Phase 4 formats. During preparation, the fielding side may use Balanced, Defensive, Aggressive, Powerplay, Boundary protection, Spin attack, Pace attack or Final-over defense. The field map locks the bowler and keeper. Illegal overlaps, the pitch corridor, rope and ring breaches are refused. Legal edits carry to the next delivery until the formation changes.
+
+The chase uses actual legal balls, remaining wickets and target. Both human and AI strokes must connect with the moving ball. A committed attacking stroke can leave the crease exposed. A call starts two separate runs. The faster runner waits for the slower one to make ground. Diving extends reach at a stamina cost. Players can cancel and run back even after crossing. A break is adjudicated from the observed ends and crossing at that instant. Aerial control can erase provisional runs.
+
+Difficulty progresses from Beginner through Easy, Normal, Hard and Expert to Legendary. Higher levels see the ball sooner, read gaps more reliably, time their strokes and releases more precisely and take tighter runs. No tier changes gravity, the rope or scoring. The current arcade interpretation is recorded in [known issues](KNOWN_ISSUES.md). The original full game brief below remains in scope.
+
 ## Phase 4 · Headless cricket
 
 A toss winner chooses to bat or bowl. A confirmed batting order and bowling roster drive each innings. A chase stops at the first winning award. Completed runs change ends, while wide and no-ball penalties alone leave the batters in place. A qualifying no-ball protects the next legal delivery. The final card keeps regulation innings and each tie-break round separate.

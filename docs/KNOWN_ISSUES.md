@@ -1,5 +1,13 @@
 # Decisions, risks and dependencies
 
+## Phase 5 · Live-play assumptions
+
+A3 remains open. Quick Match consumes feather-arcade-v1 unchanged. Review the following gameplay approximations before competitive use.
+
+- Wide evidence currently samples a missed ball beyond the striker at 1.04 m lateral displacement or 2.1 m height. Front-foot evidence uses the moving release proxy and the 8.84 m crease. Bat reach is 0.35 m standing or 1.15 m diving. Keepers can stump advancing batters. The live proxies lack pad, body and self-wicket colliders. LBW, leg-bye and hit-wicket evidence remains supported in the rules fixtures.
+- Manual fielding offers directional override, contextual action queues and automatic recovery. Without input the primary resumes pursuit after 1.5 seconds and a held return is sent after 165 ticks. Returns are capped at three throws and a 15-second live-field safety limit. Assisted calls stop at five runs. The CPU uses batting order as a temporary skill and matchup proxy. Balance and accessibility need playtesting.
+- No final franchises, persistent saves or bird animation are included here. A7 device performance and the Vite entry warning remain open. Browser automation uses software graphics and emulated touch.
+
 ## A3 · Proposed competition policy for owner review
 
 The Phase 4 implementation supplies a selectable, versioned proposal. Authorizing development did not approve tournament rules.
@@ -15,7 +23,7 @@ The Phase 4 implementation supplies a selectable, versioned proposal. Authorizin
 2. Confirm one-run wide and no-ball awards, free hits for all no-balls, balls-faced convention, automatic decisions without appeals, and the [event priority and evidence contract](ARCHITECTURE.md). The supported penalty is one explicit five-run batting-side award per delivery. Sanction detection and awards to the fielding side remain outside this preset.
 3. Decide which competitions accept ties, cap repeat rounds or require a winner. Default zero extra rounds accepts a tie. A positive integer permits that many additional pairs, while repeat continues until a winner or abandonment. A new pair reverses starting order, resets eligibility and uses six balls and two wickets per side. This replaces the Blast countback procedure. No tournament default is being assigned.
 
-**Limits**. Input supplies toss outcome, contact classification, wide eligibility, catch fairness, projection and crease evidence. The engine supports the six planned dismissals. Weather target revisions, mid-innings substitutions, short-run adjudication, misconduct proceedings and complete international playing conditions are outside this arcade proposal. Pause preserves play. Abandonment records its own outcome without a winner. Retained history grows with the number of deliveries and repeat rounds. Live fielding and AI remain deferred.
+**Limits**. Input supplies toss outcome, contact classification, wide eligibility, catch fairness, projection and crease evidence. The engine supports the six planned dismissals. Weather target revisions, mid-innings substitutions, short-run adjudication, misconduct proceedings and complete international playing conditions are outside this arcade proposal. Pause preserves play. Abandonment records its own outcome without a winner. Retained history grows with the number of deliveries and repeat rounds. Phase 5 supplies live evidence within the limits above.
 
 ## Phase 3 observations
 

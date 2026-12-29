@@ -14,7 +14,11 @@ import type { Practice } from '../core/practice'
 import { BowlingView } from './bowling'
 import type { Bowling } from '../core/bowling'
 
+import type { QuickMatch } from '../core/quick/game'
+import {QuickView} from './quick'
 export class SceneManager {
+  private quick?:QuickView
+  private side=''
   private bowling?: BowlingView
   private batting?:BattingView
   radius=57
@@ -54,7 +58,7 @@ export class SceneManager {
     return ground.name
   }
 
-  render(practice?:Practice, drill?:Bowling) {
+  render(practice?:Practice, drill?:Bowling, game?:QuickMatch) {
     const {angle, elevation, radius, target, height} = this.orbit.pose
     const distance = Math.cos(elevation) * radius
     this.camera.position.set(Math.sin(angle)*distance, height+Math.sin(elevation)*radius, target-Math.cos(angle)*distance)
@@ -74,6 +78,16 @@ export class SceneManager {
     } else if (this.bowling) {
       this.bowling.dispose()
       delete this.bowling
+    }
+    const side=game?.snapshot.innings.at(-1)?.batting
+    if(this.quick && this.side!==side){
+      this.quick.dispose()
+      delete this.quick
+    }
+    if(game&&side){
+      this.side=side
+      this.quick??=new QuickView(this.scene,this.material,side)
+      this.quick.draw(game,this.camera)
     }
     this.material.setVector3('eye', this.camera.position)
     this.scene.render()

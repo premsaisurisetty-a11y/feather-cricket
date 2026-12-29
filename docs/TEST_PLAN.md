@@ -1,5 +1,17 @@
 # Verification plan
 
+## Phase 5 · Physical matches
+
+Use the same six verification commands as Phase 3. Keep benchmarks in [the separate performance procedure](PERFORMANCE_REPORT.md). The outcomes are recorded in [progress](PROGRESS.md).
+
+| Fixture | Required evidence |
+| --- | --- |
+| tests/unit/field.test.ts | One to four runs, return after crossing, diving through a turn, break timing and correct runner, eight restricted formations, forecast isolation, separation, catch height, drops, saves, keeper stumping, short, long and relay throws |
+| tests/integration/quick.test.ts and tests/quickFixture.ts | Both innings in each format including early wins and all-out finishes. Seeded chase, defense and tie. Identical histories at 30, 60 and 144 Hz. Unique scoring contexts, synchronized totals, bowler changes, extras, free hits, pause and field constraints. Compare 200 decisions per tier for timing, accuracy and delivery variety. Change later inputs after perception and compare decisions |
+| tests/e2e/quick.spec.ts | Play a Super Over with manual options in each project. Go through toss, pause, scorecard, batting, run commands, break, map, release, catch, dive, return and target commands, result and rematch setup. Exit to both practice modes and verify inspector mesh count. Time is controlled through performance.now with the production loop. Keep the prior 32 tests unchanged |
+
+Manual follow-up on hardware should include held directional controls during a chase, interrupted gestures, a close second run with a dive, background during flight, sustained T20 play and scorecard scrolling on small screens. Track A3 and A7 separately.
+
 ## Phase 4 acceptance suite
 
 The final run passed 96/96 Vitest and 32/32 Playwright checks. See [results](PROGRESS.md). Use Node 24 without a graphics context for the following tests. Run all Phase 1–3 tests unchanged as regressions.

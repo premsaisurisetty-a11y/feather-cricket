@@ -1,5 +1,22 @@
 # Development progress
 
+## Phase 5 · Fielding and AI
+
+**Status** · Owner-authorized implementation on phase-5-fielding-ai. Technical acceptance passed. A3 remains a proposal.
+
+1. **Implemented**. Quick Match connects a seeded toss, two temporary sides, five formats, six skill levels, assisted and manual controls, editable field placements, runners, live throws and wicket evidence to the existing scoring domain. Completed match results, scorecards and rematches are playable. No Phase 6 work.
+2. **Created**. src/core/quick/{game,ai,field,running}.ts, src/engine/quick.ts, src/quickPanel.ts, src/quick.css, tests/quickFixture.ts, tests/unit/field.test.ts, tests/integration/quick.test.ts, tests/e2e/quick.spec.ts and tests/bench/{quick.ts,browser.mjs}.
+3. **Modified**. index.html, src/main.ts, src/core/practice.ts, src/engine/{game,scene}.ts, README, design, architecture, roadmap, progress, test plan, issues, changelog, performance, release and asset records. No dependency or rules changes.
+4. **Baseline**. Verified phase-4-cricket-rules at f0136b44a51c42fc4c456920641993635b7feff9. Clean install, lint, types, 96 headless tests and build passed. The initial display was unavailable. After starting a fresh Xvfb display, all 32 headed cases passed before implementation. Remote main remained at aa89744.
+5. **Commands and results**. On Linux with Node 24.22.3, npm ci, npm run lint, npm run typecheck, npm test and npm run build passed. Vitest passed 135/135 across eight files. npx playwright test --headed passed 36/36 in 3.5 minutes with nine each in Chromium, Chromium touch emulation, Firefox and WebKit. No prior tests changed. The Vite chunk warning remains.
+6. **Checks**. The same physical inputs yield identical snapshots at 30, 60 and 144 Hz. Seeds 0 Beginner, 1 Easy and 13 Easy exercise a chase, defense and tie. A recovery test checks that diving runners stay grounded through the turn. One hundred two-over matches completed in the standalone benchmark.
+7. **Temporary assets**. Thirteen procedural players with arm poses and role markings, bat, ball and targeting geometry. See [manifest](ASSET_MANIFEST.md).
+8. **Measurements**. Mean 3.08 µs per simulated tick. Headed Chromium active animation callbacks averaged 30.1 to 32.6 per second. Scene meshes returned from 35 to 5. See [performance report](PERFORMANCE_REPORT.md) for memory changes and reproduction.
+9. **Dependencies**. [Known issues](KNOWN_ISSUES.md) records simplified live umpiring evidence, safety limits, balance work, pending competition policy and physical-device testing. Browser runs are independent of performance workloads.
+10. **Next gate**. Phase 6 Bird Character System awaits separate approval. The complete specification remains in scope.
+
+Earlier milestone entries below describe status at their respective checkpoints.
+
 ## Phase 4 · Cricket Rules Engine
 
 **Status** · The owner authorized Phase 4. The technical acceptance suite passed for proposed feather-arcade-v1. [A3](KNOWN_ISSUES.md) still requires policy approval.

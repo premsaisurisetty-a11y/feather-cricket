@@ -48,6 +48,71 @@
         <button id="reset" title="Reset camera (R)" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
       </div>
     </footer>
+    <button id="quick">Quick Match</button>
+    <section id="match" hidden aria-label="Quick Match">
+      <div id="matchSetup" class="sheet">
+        <small>FEATHER ARENA · SINGLE PLAYER</small>
+        <h2>Quick Match</h2>
+        <div class="pairs">
+          <label>Your team<select id="side"></select></label>
+          <label>Format<select id="format"></select></label>
+          <label>Difficulty<select id="difficulty"></select></label>
+          <label>Running<select id="running"><option>Assisted</option><option>Manual</option></select></label>
+          <label>Fielding<select id="fielding"><option>Assisted</option><option>Manual</option></select></label>
+          <button id="toss">Toss coin</button>
+        </div>
+      </div>
+      <div id="coin" class="sheet" hidden>
+        <small>THE TOSS</small><h2 id="coinResult"></h2>
+        <button id="batFirst">Bat first</button> <button id="bowlFirst">Bowl first</button>
+        <button id="acceptToss">Continue</button>
+      </div>
+      <div id="matchHUD" hidden>
+        <div id="strip"><strong id="total"></strong><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
+        <div id="liveDeck">
+          <div id="playInfo" aria-live="polite"></div>
+          <div id="window" hidden><i></i></div>
+          <div class="matchRow" id="attack">
+            <select id="shot" aria-label="Match stroke"></select>
+            <button id="minusAim" aria-label="Aim left">◀</button><span id="angle"></span><button id="plusAim" aria-label="Aim right">▶</button>
+          </div>
+          <div id="defend" class="matchRow">
+            <select id="ballType" aria-label="Match delivery"></select>
+            <select id="formation" aria-label="Field placement"></select>
+            <button id="setField">Set field</button>
+            <label id="powerLabel">Power <span id="effortValue"></span><input id="pace" type="range" min="0" max="100" aria-label="Match power"></label>
+          </div>
+          <div id="runningKeys" class="matchRow">
+            <button id="run">Run · R</button><button id="cancelRun">Cancel · X</button><button id="batDive">Dive · V</button>
+          </div>
+          <div id="fieldKeys" class="matchRow">
+            <button id="movePad" aria-label="Drag to move fielder">✥ Move</button>
+            <button id="catch">Catch · C</button><button id="fieldDive">Dive · V</button>
+            <button id="throw">Throw · T</button><button id="end">Auto end</button>
+          </div>
+          <button id="go">Play</button>
+        </div>
+        <button id="card">Scorecard</button>
+      </div>
+      <section class="sheet" id="placements" hidden>
+        <small>FIELD PLACEMENT</small>
+        <p id="placementHint">Choose a fielder and tap inside the rope.</p>
+        <svg id="fieldMap" viewBox="-60 -60 120 120" aria-label="Field from bowler’s end">
+          <circle r="57" fill="#348259" stroke="white"/>
+          <circle r="27.4" fill="#53a866" stroke="#d5f4cf" stroke-dasharray="2 2"/>
+          <rect x="-1.6" y="-10" width="3.2" height="20" fill="#f3c77c"/>
+          <g></g>
+        </svg>
+        <select id="fielder" aria-label="Fielder"></select>
+        <button id="doneField">Done</button>
+      </section>
+      <article class="sheet" id="matchCard" hidden>
+        <small>QUICK MATCH · SCORECARD</small>
+        <h2 id="cardTitle"></h2><div id="cards"></div>
+        <button id="backCard">Back</button><button id="again">Rematch</button>
+      </article>
+      <button id="leave">Exit match</button>
+    </section>
     <section id="drill" hidden aria-label="Bowling practice">
       <div id="scorecard">
         <small>Practice only</small>
