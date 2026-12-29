@@ -69,17 +69,33 @@
       <div id="matchSetup" class="sheet">
         <small>FEATHER ARENA · SINGLE PLAYER</small>
         <h2>Quick Match</h2>
+        <div id="teamSummary"></div>
+        <div id="squadNote" role="status"></div>
         <div class="pairs">
           <label>Your team<select id="side"></select></label>
+          <label>Opponent<select id="rival"></select></label>
+          <label>Kit<select id="teamKit"><option>Home</option><option>Away</option></select></label>
           <label>Format<select id="format"></select></label>
           <label>Difficulty<select id="difficulty"></select></label>
           <label>Running<select id="running"><option>Assisted</option><option>Manual</option></select></label>
           <label>Fielding<select id="fielding"><option>Assisted</option><option>Manual</option></select></label>
-          <button id="toss">Toss coin</button>
+          <button id="browse">All franchises</button>
+          <button id="rosterOpen">Edit XI</button>
+          <button id="opponentOpen">Rival XI</button>
+          <button id="toss">Confirm XI &amp; toss</button>
         </div>
       </div>
+      <section id="catalog" class="sheet" hidden><small>THE LEAGUE · CHOOSE YOUR SIDE</small>
+        <div id="clubCards"></div><button id="closeCatalog">Back</button>
+      </section>
+      <section id="squad" class="sheet" hidden>
+        <div id="clubStory"></div><p id="ratings"></p>
+        <div class="officers"><label>Captain<select id="captain"></select></label><label>Vice-captain<select id="deputy"></select></label><label>Keeper<select id="keeper"></select></label></div>
+        <div id="lineupError" role="alert"></div>
+        <div id="roster"></div><div class="decide"><button id="cancelXI">Back</button><button id="resetXI">Reset XI</button><button id="confirmXI">Confirm XI</button></div>
+      </section>
       <div id="coin" class="sheet" hidden>
-        <small>THE TOSS</small><h2 id="coinResult"></h2>
+        <small>THE TOSS</small><div id="intro"></div><h2 id="coinResult"></h2>
         <button id="batFirst">Bat first</button> <button id="bowlFirst">Bowl first</button>
         <button id="acceptToss">Continue</button>
       </div>

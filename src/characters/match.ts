@@ -1,33 +1,52 @@
+import { club, player } from '../core/teams/clubs'
 import type { QuickMatch } from '../core/quick/game'
-import { species, config, contact, type Action, type XYZ } from './rig'
-export function uniform(id: string, i: number) {
-  const n = Number(id.slice(2))
-  return config(
-    species[(n + (id[0] === 'H' ? 0 : 5) - 1) % species.length]!,
-    i >= 11 ? 'Batting' : i === 1 ? 'Keeper' : 'Training',
-    id[0] === 'H' ? '#135dee' : '#ed4031',
-    n
-  )
+import { type Config, config, contact, type Action, type XYZ } from './rig'
+export function uniform(id: string, i: number, g?: QuickMatch): Config {
+  const p = player(id),
+    c = club(p.team)
+  const kit = g?.kits[p.team] ?? c.kits.Home
+  const captain = g?.selections.find((l) => l.id === p.team)?.captain ?? c.captain
+  return {
+    ...config(p.species, i >= 11 ? 'Batting' : i === 1 ? 'Keeper' : 'Training', kit.shirt, p.number),
+    playerId: id,
+    accent: kit.accent,
+    ink: kit.ink,
+    helmet: kit.helmet,
+    captain: id === captain,
+    scale: 0.96 + (p.number % 9) * 0.01
+  }
 }
 export function local(x: number, z: number, yaw: number, b: { x: number; y: number; z: number }): XYZ {
   const dx = b.x - x,
     dz = b.z - z
   return [dx * Math.cos(yaw) - dz * Math.sin(yaw), b.y, dz * Math.cos(yaw) + dx * Math.sin(yaw)]
 }
-export function motion(g: QuickMatch, i: number, clock: number, review: number): [Action, number] {
+export function motion(
+  g: QuickMatch,
+  i: number,
+  clock: number,
+  review: number,
+  entrance = Infinity
+): [Action, number] {
   const p = g.field.players[i],
     r = g.runners.pair[i - 11],
     s = g.shot
   const loop = clock % 180
+  if (g.phase === 'Prepare' && entrance < 145) {
+    const style = club(p ? g.card.fielding : g.card.batting).presentation
+    return [style.entrance, entrance * style.tempo]
+  }
   if (review > 22 && g.last) {
+    const team = p ? g.card.fielding : g.card.batting
+    const style = club(team).presentation
+    const beat = (clock * style.tempo) % 180
     const result = g.snapshot.result
-    if (result?.winner)
-      return [result.winner === (p ? g.card.fielding : g.card.batting) ? 'Victory' : 'Defeat', loop]
-    if (g.last.wicket) return [p ? 'Wicket' : 'Disappointment', loop]
+    if (result?.winner) return [result.winner === team ? style.victory : 'Defeat', beat]
+    if (g.last.wicket) return [p ? style.wicket : 'Disappointment', beat]
     const runs = g.card.battingCard.find((v) => v.player === r?.id)?.runs ?? 0
     if (r && runs >= 50 && runs % 50 < g.last.bat)
       return [runs >= 100 ? 'Century' : 'Half-century', loop]
-    if (g.last.boundary) return [p ? 'Disappointment' : 'Boundary', loop]
+    if (g.last.boundary) return [p ? 'Disappointment' : style.boundary, beat]
     return ['Recovery', Math.min(review, 145)]
   }
   if (r) {

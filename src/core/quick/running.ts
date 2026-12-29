@@ -1,3 +1,5 @@
+import { players } from '../teams/clubs'
+import { effect } from '../teams/players'
 import { dt } from '../ball'
 import type { End, Event } from '../rules/facts'
 
@@ -7,6 +9,7 @@ export function wicket(end: End) {
 }
 export const ends: End[] = ['striker', 'nonStriker']
 export class Runner {
+  readonly fatigue: number
   z: number
   direction = 0
   dive = 0
@@ -16,6 +19,9 @@ export class Runner {
     readonly speed: number,
     public energy = 100
   ) {
+    const r = players.get(id)?.ratings
+    this.speed *= 1 + 0.065 * effect(r?.running)
+    this.fatigue = 0.34 * (1 - 0.12 * effect(r?.stamina))
     this.z = home * 9.1
   }
   get reach() {
@@ -31,7 +37,7 @@ export class Runner {
     this.direction = sign
     const step = Math.min(Math.abs(sign * 9.1 - this.z), this.pace * dt * (this.dive ? 1.23 : 1))
     this.z += sign * step
-    this.energy = Math.max(0, this.energy - step * 0.34)
+    this.energy = Math.max(0, this.energy - step * this.fatigue)
     if (this.dive) this.dive--
   }
 }

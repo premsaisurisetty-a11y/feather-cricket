@@ -67,7 +67,7 @@ export function model(c: Config, low = false) {
   const head = name === 'Eagle' || name === 'Ostrich' ? a : f
   oval('pelvis', ink, 0, 0.09, 0, w * 0.89, 0.22, 0.246)
   oval('torso', j, 0, 0.345, 0, w, 0.355, w * 0.79, 0, 0, 0.05)
-  oval('torso', gold, 0, 0.52, 0, w * 0.95, 0.055, w * 0.75)
+  oval('torso', c.accent ?? gold, 0, 0.52, 0, w * 0.95, 0.055, w * 0.75)
   oval('neck', head, 0, b.neck / 2, 0, h * 0.51, b.neck * 0.72 + 0.1, h * 0.51)
   oval('torso', white, 0, 0.624, 0, w * 0.64, 0.064, w * 0.54)
   oval(
@@ -205,7 +205,7 @@ export function model(c: Config, low = false) {
     )
     oval(`wing${side}`, f, 0, -b.wing * 0.53, 0, 0.127, b.wing * 0.72, 0.166, 0, 0, 0.16)
     oval(`wing${side}`, j, 0, -0.038, 0, 0.149, 0.155, 0.179)
-    oval(`wing${side}`, gold, 0, -0.124, 0, 0.13, 0.033, 0.161)
+    oval(`wing${side}`, c.accent ?? gold, 0, -0.124, 0, 0.13, 0.033, 0.161)
     for (let k = -1; k <= 1; k++)
       oval(
         `elbow${side}`,
@@ -249,12 +249,16 @@ export function model(c: Config, low = false) {
     )
   }
   if (c.kit === 'Batting') {
-    oval('helmet', j, 0, h * 0.65, 0, h * 1.06, h * 0.55, h * 1.04)
+    oval('helmet', c.helmet ?? j, 0, h * 0.65, 0, h * 1.06, h * 0.55, h * 1.04)
     oval('helmet', ink, 0, h * 0.54, h * 0.68, h * 1.04, 0.031, h * 0.82)
-    oval('helmet', gold, 0, h * 0.77, h, 0.051, 0.057, 0.021)
+    oval('helmet', c.accent ?? gold, 0, h * 0.77, h, 0.051, 0.057, 0.021)
     oval('bat', ink, 0, -0.11, 0, 0.036, 0.24, 0.037)
     oval('bat', '#ffcc77', 0, -0.61, 0, 0.11, 0.416, 0.051)
     oval('bat', j, 0, -0.465, 0.04, 0.078, 0.106, 0.014)
+  }
+  if (c.captain) {
+    oval('wingL', c.ink ?? white, 0, -0.085, 0, 0.155, 0.051, 0.18)
+    oval('torso', gold, -0.12, 0.427, w * 0.742, 0.042, 0.053, 0.023)
   }
   if (!low) {
     const digits = [
@@ -276,7 +280,7 @@ export function model(c: Config, low = false) {
           const bar = k % 3 === 0
           oval(
             'torso',
-            white,
+            c.ink ?? white,
             0.133 * (i - (number.length - 1) / 2) + (bar ? 0 : k % 3 === 1 ? -0.049 : 0.049),
             0.341 + (bar ? 1 - k / 3 : k < 3 ? 0.5 : -0.5) * 0.092,
             -w * 0.79,

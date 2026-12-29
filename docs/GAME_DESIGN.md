@@ -1,5 +1,13 @@
 # Feather Cricket · Design baseline
 
+## Phase 7 · Quick Match franchises
+
+The owner authorized all twelve teams in section 5. Each squad has eleven starters and four interchangeable reserves. The reserves cover top order, all-rounder, spin and keeping. Select a captain and a different deputy from the XI and designate one of its wicketkeepers. Both leaders can play any role. Keeper gloves follow the designation. Leadership changes presentation only.
+
+Browse the league by crest and strength. Compare team ratings, inspect the opposition and choose either strip. Each team has an entrance, a signature celebration name and a distinct tempo for the common reaction clips. The toss introduces both captains. Names carry through live play, reviews and both scorecards. Ground associations are metadata until the grounds phase. All fixtures use Feather Arena.
+
+The roster includes individual hands, bowling styles, experience, form and confidence as profile data. Current shot and delivery choices remain available to every player. The bounded action ratings are detailed in [architecture](ARCHITECTURE.md). All powers, competition modes, final audio and production art remain in the original scope.
+
 ## Phase 6 · Bird athletes
 
 Character Showcase exposes all 53 actions from Section 20 and the expanded Phase 6 brief. The eight movement clips, stance and fourteen shots, eight bowling states, twelve fielding states and ten reactions share a clock and named joints. The showcase can stage entrances and awards before full competition presentation exists. Keeper and batting kits add gloves and pads. The batting kit adds a helmet and bat. The training kit shows species shapes without a helmet.

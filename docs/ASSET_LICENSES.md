@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 7
+
+Original in-repository vector paths, kit configurations, roster source, cue titles and chant copy created for Feather Cricket. Reuses Phase 6 procedural geometry and the existing renderer. No external franchise marks, music, recordings, dependencies or paid assets were introduced. Production approval remains open under A4.
+
 ## Phase 6
 
 Original project geometry, palettes, beaks, tail fans, outfits, accessories, pose functions and generated glTF binaries. No downloaded models, image textures, fonts, audio or motion capture. No dependency or lockfile changes. Runtime uses the existing Babylon.js core and shader. Blender 4.3.2 was used externally to verify imports and save an editable scene. No Blender code is distributed. Production rights and final commissioned work remain subject to A4.

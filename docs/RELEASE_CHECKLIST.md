@@ -1,12 +1,20 @@
 # Release checklist
 
+## Phase 7 internal gate
+
+- [x] Verify the Phase 6 parent, preserve earlier tests and keep main unchanged.
+- [x] Check twelve franchises, 132 starters, 48 reserves, leadership, match feasibility, all pairings, both strips, skills and named cards.
+- [x] Run the clean verification suite, the seeded balance study and a separate software benchmark. See [evidence](PROGRESS.md).
+- [ ] Playtest the identified balance spread. Resolve A3 competition policy, A4 production art and audio and A7 physical performance separately.
+- [ ] Obtain explicit Phase 8 authorization before starting work.
+
 ## Phase 6 internal gate
 
 - [x] Verify Phase 5 baseline and retain the previous 36 browser cases.
 - [x] Exercise twelve procedural species, three profiles, 53 states, attachment constraints, disposal and match history neutrality.
 - [x] Inspect all species with matching jerseys. Check offline GLB import, ingredient provenance, load cost, memory, draw counts and timing.
 - [ ] Complete production art, animation and equipment clearance review. Verify physical performance, especially the measured software rendering regression.
-- [ ] Obtain separate authorization before Phase 7. A3 and A7 remain open.
+- [x] Obtain separate authorization before Phase 7. A3 and A7 remain open.
 
 ## Phase 5 internal gate
 

@@ -7,13 +7,13 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 6 · Bird Character System** brings twelve original, interim 3D bird designs into Quick Match against six AI levels. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 7 · Complete Teams** brings 12 franchises and 180 fictional players into Quick Match against six AI levels. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
 
 ## Inspect the athletes
 
 Open **Character Showcase** from the ground. Choose a bird and animation. Batting and keeping actions select equipment automatically. Switch the kit separately to test other combinations. Use Front, Side, Back, Orbit and Zoom to inspect the pose. Freeze holds the frame. The marker button jumps to the authored contact time and displays the tick offset. Back to stadium releases the character.
 
-Quick Match uses the same rig system for all thirteen players. The two temporary sides and existing gameplay attributes are unchanged. See the [asset manifest](docs/ASSET_MANIFEST.md) for Blender interchange and [limitations](docs/KNOWN_ISSUES.md) for art review.
+Quick Match uses the same rig system for all thirteen players. Franchise colours, numbers, captain bands and equipment use interim procedural art. See the [asset manifest](docs/ASSET_MANIFEST.md) for Blender interchange and [limitations](docs/KNOWN_ISSUES.md) for art review.
 
 ## Exercise the match engine
 
@@ -23,7 +23,9 @@ Create a MatchManager with a stable match ID, two teams containing ordered playe
 
 ## Play Quick Match
 
-Select **Quick Match**, pick Harbour or Summit, choose one to twenty overs from the five formats, set difficulty and choose assists. Toss the coin. The winner bats or bowls first. These are temporary squads. A3 competition policy is pending.
+Open **Quick Match** and use **All franchises** to compare clubs. Pick a rival, kit, format, difficulty and assists. The rival changes strips automatically for contrast. **Rival XI** shows their lineup.
+
+Use **Edit XI** to inspect a player, expand a reserve to replace a starter, or change leadership and keeper. **Confirm XI** saves the draft for this session. Switching your franchise restores its default XI. **Confirm XI & toss** accepts the displayed setup. The winner decides who bats first. A3 competition policy is pending.
 
 - **Batting** · Select a stroke, aim with A/D or the arrow buttons and start the ball. Press Space or Swing when the marker reaches green. R queues a run, X cancels and turns back, V dives. A run call or cancellation overrides assistance for this ball.
 - **Bowling** · Choose a variation and formation. Use Set field to move a ring, slip or deep fielder. Tap the map or use arrow keys outside the selector. Press Done. Tap the pitch or use arrows to set line and length. Set power and press Space twice, once to start and once to release in green. Very late releases can overstep.

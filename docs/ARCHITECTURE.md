@@ -1,5 +1,15 @@
 # Technical architecture proposal
 
+## Phase 7 · Selection to scorecard
+
+- `core/teams/clubs.ts` binds a stable club ID and player prefix to the corresponding Phase 6 species, SVG, strips, sport identity, ground and pending cue records. Type-only rig imports keep Babylon and the DOM out of the domain.
+- `players.ts` builds repeatable profiles from the fixed club and slot order. Keep those indices stable when extending the catalogue. IDs survive substitutions. Team ratings average the relevant skills across the XI, with bowling limited to specialists and all-rounders. Summaries are informational.
+- `lineup.ts` validates the catalogue at load. It constructs ordered teams and calls the existing competition validator with the selected preset. Quotas and consecutive-over feasibility remain in the rules layer. The opposition changes shirt if the weighted RGB brightness gap is under 0.30 and its other kit improves it. A contrast bib handles residual gaps below 0.25.
+- `franchises.ts` keeps a draft separate from the accepted XI. QuickMatch copies that XI before creating MatchManager. Live play and scorecards resolve player IDs through the same directory. Only MatchManager awards runs and wickets.
+- Each rating uses e = clamp((rating − 70) / 30, −1, 1). Contact timing changes by at most two 120 Hz ticks, stroke power by 6.5%, edge tolerance by 9%, with up to 10% further tolerance on blocks. Practice defaults stay neutral. Pace changes by up to 6.5%, swing and spin by 14%, release accuracy by 0.08 around 0.90, composure by 0.07 around 0.90 and recovery by one point around three.
+- Agility scales pursuit by up to 8%, reaction shifts delay by up to four ticks, catching changes probability by at most six percentage points before clamping and throwing scales miss distance by up to 15%. Running speed varies by up to 6.5% and fatigue by 12%. Skill checks, collision and running evidence still apply.
+- QuickView resolves each actor by player ID and consumes presentation data without changing world-space physics. Visual targets are transformed into scaled model space. See [rendering measurements](PERFORMANCE_REPORT.md).
+
 ## Phase 6 · Character presentation
 
 - src/characters/rig.ts defines 25 ordered joints, metre offsets, species proportions, attachment checks and a procedural pose library. Retargeting reuses local rotations on different rest lengths. Mixer captures the displayed pose on state changes and interpolates over 14 ticks. The root belongs to the renderer. The simulation owns world coordinates.

@@ -1,6 +1,8 @@
 import { advance, dt, scripts } from '../ball'
 import { Bowling, centreTick, runTicks } from '../bowling'
-import { standard } from '../delivery'
+import { club, clubs, player } from '../teams/clubs'
+import { lineup, matchup, type Lineup } from '../teams/lineup'
+import { batting, bowling } from '../teams/players'
 import { Practice, type Plan } from '../practice'
 import { MatchManager } from '../rules/match'
 import { preset, type Format, type CompetitionRules } from '../rules/competition'
@@ -11,13 +13,11 @@ import { Running } from './running'
 import { Field, layout, distance, type Formation } from './field'
 import { Random, skill, batAI, bowlAI, formationAI, safeCall, type Level, type Situation } from './ai'
 
-export const teams = ['Harbour', 'Summit'] as const
-function roster(id: string) {
-  const order = Array.from({ length: 11 }, (_, i) => id[0] + '-' + String(i + 1).padStart(2, '0'))
-  return { id, order, bowlers: order.slice(6) }
-}
+export const teams = clubs.map((c) => c.id)
 export type Options = {
   team: (typeof teams)[number]
+  opponent?: string
+  selection?: Lineup
   level: Level
   format: Format
   seed: number
@@ -25,7 +25,7 @@ export type Options = {
   autoField: boolean
 }
 export const defaults: Options = {
-  team: 'Harbour',
+  team: teams[0]!,
   level: 'Normal',
   format: 'Quick Cricket',
   seed: 51,
@@ -37,6 +37,8 @@ export type Phase =
 export class QuickMatch {
   readonly match: MatchManager
   readonly random: Random
+  readonly selections: Lineup[]
+  readonly kits
   readonly opponent: string
   readonly winner: string
   readonly opponentChoice: 'bat' | 'bowl'
@@ -83,12 +85,14 @@ export class QuickMatch {
   ) {
     this.random = new Random(options.seed)
     this.cpu = skill(options.level)
-    this.opponent = teams.find((t) => t !== options.team)!
-    this.match = new MatchManager(
-      'quick-' + options.seed,
-      [roster(options.team), roster(this.opponent)],
-      rules
-    )
+    this.opponent = options.opponent ?? teams.find((t) => t !== options.team)!
+    const home = structuredClone(options.selection ?? lineup(club(options.team)))
+    if (home.id !== options.team) throw Error('Lineup belongs to another club')
+    const away = lineup(club(this.opponent))
+    this.selections = [home, away]
+    const fixture = matchup(home, away, rules)
+    this.kits = fixture.kits
+    this.match = new MatchManager('quick-' + options.seed, fixture.teams, rules)
     this.match.setup()
     this.winner = this.random.next() < 0.5 ? options.team : this.opponent
     this.opponentChoice = this.random.next() < 0.55 ? 'bowl' : 'bat'
@@ -131,10 +135,7 @@ export class QuickMatch {
     const id = available.sort((a, b) => rank(b) - rank(a))[0]!
     this.context = this.match.prepare(id)
     this.runners = new Running(s.striker, s.nonStriker, this.energy)
-    this.bowl = new Bowling(
-      { ...standard, pace: 0.96 + 0.02 * roster.bowlers.indexOf(id) },
-      Math.floor(this.random.next() * 2147483647)
-    )
+    this.bowl = new Bowling(bowling(player(id).ratings), Math.floor(this.random.next() * 2147483647))
     this.bowl.energy = this.energy.get(id) ?? 100
     this.bowl.start()
     this.shot = undefined
@@ -168,7 +169,12 @@ export class QuickMatch {
     this.positions = new Map()
     this.formation = name
     const team = this.snapshot.teams.find((t) => t.id === this.card.fielding)!
-    const ids = [this.context.bowler, ...team.order.filter((id) => id !== this.context.bowler)]
+    const keeper = this.selections.find((l) => l.id === team.id)!.keeper
+    const ids = [
+      this.context.bowler,
+      keeper,
+      ...team.order.filter((id) => id !== this.context.bowler && id !== keeper)
+    ]
     this.field = new Field(
       ids,
       layout(name, this.card.outsideLimit),
@@ -228,7 +234,8 @@ export class QuickMatch {
       this.rope,
       'standard',
       this.situation.order % 3 === 1 ? 'technical' : 'balanced',
-      this.bowl.ball!
+      this.bowl.ball!,
+      batting(player(this.context.striker).ratings)
     )
     this.frontFoot = this.field.players[0]!.z < 8.84
   }

@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 7 · Franchise review
+
+- **Balance** · [2,112 games](BALANCE_REPORT.md) exposed a 7.95 percentage point spread between Ducks and Owls. Compare longer innings, more strokes, chance-normalized fielding and human play before tuning.
+- **Presentation** · Provisional art shares the existing kit cut and animation library. Distant fielders omit digits. Brightness checks are a heuristic. Test colour perception, occlusion and readability on physical devices. Audio entries are pending working text only. A4 approval and Phase 10 recordings, mixing and playback remain outstanding.
+- **Scope** · Ground assignments are provisional metadata. Feather Arena hosts all matches. Selected squads live in memory. Handedness, bowling arm, style, experience, form and confidence are profile information. No career progression or special powers have been added.
+- **Performance** · [Measured costs](PERFORMANCE_REPORT.md) exclude GPU completion. Software frame pacing and timing-sensitive browser automation warrant continued review. A7 physical certification and A3 competition policy remain open.
+
 ## Phase 6 · Art and animation review
 
 The procedural silhouettes, rigid segmented wings, single-weight geometry, jersey numbers and sports kit are interim art. A4 production modelling and artistic approval remain open. A constrained reach may stretch a wing for a distant edge or high catch. Hand overlap, helmet and crest intersections, foot sliding, bat clearance, dive height and loop seams need a character artist’s pass. The batting projection uses the authoritative blade at the impact tick, without reconstructing a sub-tick contact point. During a catch-up frame the first sampled marker gets visual priority. Frame timing can hide later poses. This has no effect on match outcomes.

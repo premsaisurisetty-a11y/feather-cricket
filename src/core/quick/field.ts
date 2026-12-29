@@ -1,3 +1,5 @@
+import { players } from '../teams/clubs'
+import { effect } from '../teams/players'
 import { advance, dt, flightVelocity, type Ball } from '../ball'
 import { clamp, type Target } from '../delivery'
 import type { End, Event } from '../rules/facts'
@@ -192,7 +194,15 @@ export class Field {
       )
     )
       throw Error('Invalid field')
-    this.players = ids.map((id, i) => new Fielder(id, places[i]!.x, places[i]!.z, 7.2 + (i % 4) * 0.4))
+    this.players = ids.map(
+      (id, i) =>
+        new Fielder(
+          id,
+          places[i]!.x,
+          places[i]!.z,
+          7.65 * (1 + 0.08 * effect(players.get(id)?.ratings.agility))
+        )
+    )
   }
   get outside() {
     return this.players.filter((p) => distance(p, center) > 27.4).length
@@ -228,7 +238,11 @@ export class Field {
         p.move({ x: p.x + manual.x, z: p.z + manual.z }, this.players, this.diveTicks > 0)
         continue
       }
-      if (this.age < this.ability.fieldDelay) continue
+      if (
+        this.age <
+        this.ability.fieldDelay - Math.round(4 * effect(players.get(p.id)?.ratings.reaction))
+      )
+        continue
       if (i === this.primary) {
         if (!this.assisted && this.age < 180 && !this.diveTicks) continue
         const dive =
@@ -269,7 +283,13 @@ export class Field {
     if (air) {
       const ok =
         (this.assisted || this.catchTicks > 0) &&
-        this.random.next() < catchChance(Math.hypot(b.vx, b.vy, b.vz), d, extended)
+        this.random.next() <
+          clamp(
+            catchChance(Math.hypot(b.vx, b.vy, b.vz), d, extended) +
+              0.06 * effect(players.get(p.id)?.ratings.catching),
+            0.25,
+            0.995
+          )
       if (!ok) {
         p.action = 'Dropped'
         p.cooldown = 65
@@ -323,7 +343,11 @@ export class Field {
       this.relay = relay?.i ?? -1
     }
     const destination = this.players[this.relay] ?? to
-    const miss = this.random.signed() * (0.04 + d * 0.005) * (1.35 - this.ability.precision * 0.55)
+    const miss =
+      this.random.signed() *
+      (1 - 0.15 * effect(players.get(p.id)?.ratings.throwing)) *
+      (0.04 + d * 0.005) *
+      (1.35 - this.ability.precision * 0.55)
     this.flying = launchThrow(b, destination, miss, this.relay >= 0)
     this.throws++
     events.push({ kind: 'throw', tick, crossed: r.crossed })

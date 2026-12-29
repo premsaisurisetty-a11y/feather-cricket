@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 7 Complete Teams
+
+- Replaced the temporary Quick Match sides with twelve clubs, 132 starters and 48 reserves. Added roster inspection, lineup changes, leaders, contrast-aware strips and named scorecards.
+- Connected bounded player skills to live actions and added identity-aware equipment and reactions. Reduced redundant off-camera pose updates.
+- Added franchise tests, a [seeded balance study](BALANCE_REPORT.md) and [software rendering comparison](PERFORMANCE_REPORT.md). Art remains interim. Audio references are inactive.
+
 ## Unreleased · Phase 6 Bird Character System
 
 - Added twelve original interim species, three body profiles, 25-joint rigid rigs, 53 named actions, equipment and a Character Showcase. Added an offline GLB exporter and verified Blender import.

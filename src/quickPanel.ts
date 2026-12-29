@@ -1,5 +1,7 @@
+import { franchises } from './franchises'
+import { club, player } from './core/teams/clubs'
 import './quick.css'
-import { QuickMatch, teams, defaults } from './core/quick/game'
+import { QuickMatch, defaults } from './core/quick/game'
 import { levels } from './core/quick/ai'
 import { formations, type Formation } from './core/quick/field'
 import { formats, type Format } from './core/rules/competition'
@@ -23,7 +25,11 @@ function result(g: QuickMatch) {
   return !r
     ? 'Match in progress'
     : r.winner
-      ? r.winner + ' won by ' + r.margin + ' ' + (r.margin === 1 ? r.kind.slice(0, -1) : r.kind)
+      ? club(r.winner).name +
+        ' won by ' +
+        r.margin +
+        ' ' +
+        (r.margin === 1 ? r.kind.slice(0, -1) : r.kind)
       : 'Match tied'
 }
 function scorecard(g: QuickMatch) {
@@ -31,7 +37,7 @@ function scorecard(g: QuickMatch) {
   el('cards').innerHTML = g.snapshot.innings
     .map(
       (s) => `
- <h3>${s.batting} · ${s.score}/${s.wickets} (${s.overs})</h3>
+ <h3>${club(s.batting).name} · ${s.score}/${s.wickets} (${s.overs})</h3>
  Run rate ${s.runRate.toFixed(2)} · ${Object.entries(s.extras)
    .map(([k, v]) => k + ' ' + v)
    .join(' · ')}
@@ -40,11 +46,11 @@ function scorecard(g: QuickMatch) {
    .filter((b) => b.entered)
    .map(
      (b) =>
-       `<tr><td>${b.player} · ${b.out?.kind ?? 'not out'}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`
+       `<tr><td>${player(b.player).name} · ${b.out?.kind ?? 'not out'}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`
    )
    .join('')}</table></details>
- <details><summary>${s.fielding} bowling</summary><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th></tr>
- ${s.bowlingCard.map((b) => `<tr><td>${b.player}</td><td>${b.overs}</td><td>${b.maidens}</td><td>${b.runs}</td><td>${b.wickets}</td></tr>`).join('')}</table></details>`
+ <details><summary>${club(s.fielding).name} bowling</summary><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th></tr>
+ ${s.bowlingCard.map((b) => `<tr><td>${player(b.player).name}</td><td>${b.overs}</td><td>${b.maidens}</td><td>${b.runs}</td><td>${b.wickets}</td></tr>`).join('')}</table></details>`
     )
     .join('')
   el('again').hidden = !g.snapshot.result
@@ -57,7 +63,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     canvas = document.querySelector('canvas')!
   const pace = el('pace') as HTMLInputElement
   const mark = root.querySelector<HTMLElement>('#window i')!
-  options('side', teams)
+
   options('format', Object.keys(formats), defaults.format)
   options('difficulty', levels, defaults.level)
   options('shot', Object.keys(strokes))
@@ -66,6 +72,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     'ballType',
     deliveries.map((d) => d.name)
   )
+  const menu = franchises()
   let seed = defaults.seed
   let g: QuickMatch
   const open = () => !root.hidden
@@ -81,9 +88,18 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     const last = d
       ? `Last +${d.runs} ${d.wicket?.kind ?? (d.extras.wide ? 'Wide' : d.extras.noBall ? 'No ball' : '')}`
       : ''
-    label('total', `${s.batting}  ${s.score}/${s.wickets}  ·  ${s.overs} / ${s.rules.overs} ov`)
-    label('innings', `Innings ${g.snapshot.innings.length} · ${s.fielding} bowling · ${g.options.level}`)
-    label('players', `${s.striker}* & ${s.nonStriker}  v  ${g.context.bowler} · ${last}`)
+    label(
+      'total',
+      `${club(s.batting).name}  ${s.score}/${s.wickets}  ·  ${s.overs} / ${s.rules.overs} ov`
+    )
+    label(
+      'innings',
+      `Innings ${g.snapshot.innings.length} · ${club(s.fielding).name} bowling · ${g.options.level}`
+    )
+    label(
+      'players',
+      `${player(s.striker).name}* & ${player(s.nonStriker).name}  v  ${player(g.context.bowler).name} · ${last}`
+    )
     label(
       'chase',
       (s.target ? `Target ${s.target} · Required ${s.requiredRate?.toFixed(2)}` : '') +
@@ -141,13 +157,14 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         : field
           ? bat
             ? `${feedback} · ${r.completed} runs · ${r.back ? 'Returning' : r.active ? 'Running' : f.action} · ${r.calls} queued`
-            : `${f.selected.id} · ${f.action} · ${f.selected.action} · Arrows move`
+            : `${player(f.selected.id).name} · ${f.action} · ${f.selected.action} · Arrows move`
           : phase === 'Result'
             ? result(g)
             : phase === 'Break'
               ? 'Innings break · Target ' + (s.score + 1)
               : `${feedback} · ${f.action === 'In play' ? 'Ball dead' : f.action} · ${last}`
-    label('playInfo', info)
+    const event = d?.wicket ? s.fielding : d?.boundary ? s.batting : undefined
+    label('playInfo', event && phase === 'Review' ? info + ' · ' + club(event).celebration : info)
   }
   function refresh() {
     engine()?.showQuick(g)
@@ -165,7 +182,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     if (!el('metrics').hidden) button('stats').click()
     root.hidden = false
     el('placements').hidden = true
-    el('matchSetup').hidden = false
+    menu.setup()
     el('coin').hidden = el('matchHUD').hidden = el('matchCard').hidden = true
     engine()!.onQuick = draw
   }
@@ -174,7 +191,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   button('toss').onclick = () => {
     g = new QuickMatch(
       {
-        team: teams[select('side').selectedIndex]!,
+        ...menu.selected(),
         format: select('format').value as Format,
         level: levels[select('difficulty').selectedIndex]!,
         autoRun: !select('running').selectedIndex,
@@ -184,10 +201,16 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       engine()!.radius
     )
     seed += 1000
+    el('intro').innerHTML = g.selections
+      .map((l) => {
+        const c = club(l.id)
+        return `<div>${c.crest}<b>${c.name}</b><br>${c.audio.anthem.text}<br>Captain · ${player(l.captain).name}</div>`
+      })
+      .join('')
     const won = g.winner === g.options.team
     el('matchSetup').hidden = true
     el('coin').hidden = false
-    label('coinResult', won ? 'You won the toss' : g.winner + ' chose to ' + g.opponentChoice)
+    label('coinResult', won ? 'You won the toss' : club(g.winner).name + ' chose to ' + g.opponentChoice)
     el('acceptToss').hidden = won
     el('batFirst').hidden = el('bowlFirst').hidden = !won
   }

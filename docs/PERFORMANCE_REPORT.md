@@ -1,5 +1,31 @@
 # Phase 1 · Engine observations
 
+## Phase 7 · Franchise rendering
+
+The pooled active callback rate improved from 20.52 to 20.87/s (+1.7%). Mean final-innings character work changed from 0.607 to 0.428 ms/frame (-29.5%). Three short matches cannot separate host variability, delivery mix and visual differences. Physical certification is open under A7.
+
+We rebuilt eb12506 before the changes, then measured the Phase 7 production build on the same Linux Xvfb display using headed Chromium SwiftShader at 844 × 390. Run npm run build, serve dist with Vite preview on 127.0.0.1 port 4175, then run `node tests/bench/browser.mjs` separately from test workloads. It inspects all twelve species and drives three Super Overs with the default sides. The old temporary sides and new Pigeon/Chicken sides produce different ball counts. Wall-clock observations include active run-up, batting and fielding. Callback cadence is a pacing proxy. The preliminary Phase 7 measurement (17.11/s) overlapped other checks and was excluded from this comparison.
+
+### Phase 6 fresh baseline
+
+| Match | Balls | Active callbacks | Active seconds | Callbacks/s | Pose ms/frame | Result draws | Post-GC JS bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 590 | 30.027 | 19.65 | 0.696 | 15 | 17,119,856 |
+| 2 | 7 | 499 | 24.413 | 20.44 | 0.560 | 14 | 17,352,172 |
+| 3 | 7 | 540 | 24.962 | 21.63 | 0.566 | 11 | 17,412,320 |
+
+### Phase 7 isolated run
+
+| Match | Balls | Active callbacks | Active seconds | Callbacks/s | Pose ms/frame | Result draws | Post-GC JS bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5 | 514 | 22.914 | 22.43 | 0.413 | 14 | 17,629,396 |
+| 2 | 9 | 684 | 33.920 | 20.16 | 0.438 | 14 | 18,371,184 |
+| 3 | 8 | 570 | 27.887 | 20.44 | 0.433 | 11 | 18,417,772 |
+
+The renderer updates a position buffer per posed actor. Each mesh retains its own mutable positions. The bounded 32-entry cache shares source geometry across compatible appearances, excluding player ID, world scale and distant numbers. Outfielders outside the camera skip redundant evaluation and buffer writes. Nearby and distant outfield poses use five- and twelve-tick intervals respectively, with exceptions for changed actions, contact cues and holders. The bowler, keeper and batters retain full updates. One shared material and 21 match meshes remain. Draw counts are result samples and vary with camera and visibility. After exit both runs returned to five meshes and geometries. Post-GC exit heap changed from 16,907,264 to 17,943,144 bytes with templates retained. This sample does not establish long-session memory stability.
+
+The Vite entry grew from 1,110.43 to 1,124.24 kB minified and from 283.30 to 289.51 kB gzip. The chunk warning remains. There are no new audio or model downloads.
+
 ## Phase 6 · Procedural birds
 
 Run `npm run build`, preview on port 4175 and execute `node tests/bench/browser.mjs` on a headed display, separately from test workloads. This expanded Phase 5 benchmark opens the showcase first, constructs all twelve species, then plays three Super Overs at 844 × 390. The host used Xvfb and Chromium SwiftShader. Inputs are submitted on animation frames, so delivery counts vary.

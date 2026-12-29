@@ -19,6 +19,7 @@ export class QuickView {
   private actors: CharacterRenderer[] = []
   private previous = 0
   private review = 0
+  private entrance = 0
   cost = 0
   frames = 0
   total = 0
@@ -48,6 +49,7 @@ export class QuickView {
     this.previous = clock
     this.review = g.moving || g.phase === 'Prepare' ? 0 : this.review + delta
     this.cost = 0
+    this.entrance += delta
     const ball = cue?.ball ?? s?.ball
     let carried: Vector3 | undefined
     const players = [...field.players, ...g.runners.pair]
@@ -56,13 +58,14 @@ export class QuickView {
         r = g.runners.pair[i - 11]
       const x = p?.x ?? (i === 11 ? -0.67 : 1.32),
         z = player.z
-      const c = uniform(player.id, i)
+
       let actor = this.actors[i]
-      if (!actor || actor.c.species !== c.species) {
+      if (!actor || actor.c.playerId !== player.id) {
+        const c = uniform(player.id, i, g)
         actor?.dispose()
         actor = this.actors[i] = new CharacterRenderer(this.scene, this.material, c, i >= 2 && i < 11)
       }
-      const [action, t] = motion(g, i, clock, this.review)
+      const [action, t] = motion(g, i, clock, this.review, this.entrance)
       const m = actor.mesh
       m.position.set(x, 0, z)
       const moving = p ? ['Chase', 'Cover', 'Dive', 'Slide'].includes(p.action) : r?.direction
@@ -74,14 +77,19 @@ export class QuickView {
             ? Math.PI
             : Math.atan2(-x, -8.6 - z)
       m.rotation.y = yaw
-      if (
-        i >= 2 &&
-        i < 11 &&
-        actor.mixer.current === action &&
-        Vector3.DistanceSquared(m.position, camera.position) > 900 &&
-        Math.floor(clock / 12) === Math.floor((clock - delta) / 12)
-      )
-        continue
+      if (i >= 2 && i < 11 && actor.mixer.current === action && cue?.i !== i && field.holder !== i) {
+        m.computeWorldMatrix()
+        const interval = Vector3.DistanceSquared(m.position, camera.position) > 900 ? 12 : 5
+        if (
+          !m.isInFrustum(this.scene.frustumPlanes) ||
+          Math.floor(clock / interval) === Math.floor((clock - delta) / interval)
+        )
+          continue
+      }
+      const relative = (b: { x: number; y: number; z: number }) => {
+        const point = local(x, z, yaw, b)
+        return point.map((v) => v / actor.c.scale) as typeof point
+      }
       const held =
         this.review < 22 &&
         ((cue?.i === i && i !== 11) ||
@@ -89,21 +97,17 @@ export class QuickView {
           p?.action === 'Catch' ||
           ((p?.action === 'Throw' || p?.action === 'Relay') && p.cooldown === 46))
       const target =
-        held && ball
-          ? local(x, z, yaw, ball)
-          : !i && g.tick === 0 && ball
-            ? local(x, z, yaw, ball)
-            : undefined
+        held && ball ? relative(ball) : !i && g.tick === 0 && ball ? relative(ball) : undefined
       const blade =
         i === 11 && cue?.kind === 'impact'
-          ? local(x, z, yaw, cue.ball)
+          ? relative(cue.ball)
           : i === 11 &&
               s &&
               !g.runners.active &&
               !g.runners.completed &&
               this.review < 22 &&
               (!field.age || field.age < 12)
-            ? local(x, z, yaw, s.blade())
+            ? relative(s.blade())
             : undefined
       actor.draw(
         cue?.i === i && cue.kind === 'release' ? 'Ball release' : action,

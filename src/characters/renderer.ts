@@ -9,7 +9,22 @@ import { bones, skeleton, validate, Mixer, type Config, type Bone, type Action, 
 
 const cache = new Map<string, ReturnType<typeof model>>()
 function source(c: Config, low: boolean) {
-  const key = JSON.stringify([c, low])
+  // Distant silhouettes omit lettering. Pool immutable source arrays across squad members.
+  const key = JSON.stringify([
+    c.species,
+    c.kit,
+    c.jersey,
+    c.accent,
+    c.helmet,
+    c.ink,
+    c.captain,
+    low ? 0 : c.number,
+    c.feather,
+    c.pattern,
+    c.eyes,
+    c.beak,
+    low
+  ])
   let asset = cache.get(key)
   if (!asset) {
     asset = model(c, low)

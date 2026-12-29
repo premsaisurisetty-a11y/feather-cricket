@@ -303,3 +303,182 @@ main:has(#match:not([hidden])) h1 {
     justify-content: center;
   }
 }
+#match :is(#matchSetup, #squad, #catalog) {
+  width: min(740px, calc(100vw - 218px));
+  max-height: 90vh;
+}
+#matchSetup .pairs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+#matchSetup .pairs button {
+  font-size: 14px;
+  padding: 0 5px;
+  background: #24527a;
+}
+#matchSetup #toss {
+  grid-column: span 2;
+  background: var(--lime);
+}
+#teamSummary,
+#intro,
+.officers,
+.decide {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+}
+#teamSummary,
+#clubStory,
+#intro {
+  line-height: 1.5;
+  background: #142f50;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+#teamSummary {
+  justify-content: space-between;
+}
+#teamSummary b,
+#ratings,
+#clubStory b,
+#squadNote {
+  color: var(--lime);
+}
+#teamSummary i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+#match :is(#teamSummary, #intro, #clubCards, #clubStory) svg {
+  width: 60px;
+  height: 64px;
+  stroke: none;
+  flex-shrink: 0;
+}
+#intro svg,
+#clubStory svg {
+  display: block;
+  margin: auto;
+}
+#intro > div {
+  flex: 1;
+}
+#clubCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 15px 0;
+}
+#match #clubCards button {
+  height: auto;
+  padding: 7px;
+  font-size: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  background: #224261;
+}
+#clubCards em {
+  font-size: 12px;
+  color: #aed7ef;
+  display: block;
+  margin-top: 4px;
+}
+#match #clubCards button:is(:hover, [aria-pressed='true']),
+#match #confirmXI:enabled {
+  background: var(--lime);
+  color: var(--ink);
+}
+#clubCards button:is(:hover, [aria-pressed='true']) em {
+  color: #204064;
+}
+.officers label {
+  min-width: 0;
+  font-size: 13px;
+}
+#match .officers select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 13px;
+  padding: 4px;
+}
+#ratings,
+#lineupError {
+  padding: 8px;
+  font-weight: bold;
+}
+#lineupError {
+  color: #ffba86;
+}
+#roster details {
+  background: #1c3957;
+  border-radius: 9px;
+  margin: 5px 0;
+  text-align: left;
+}
+#roster summary {
+  padding: 14px;
+  cursor: pointer;
+}
+#roster p,
+.skills {
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-transform: capitalize;
+}
+.skills b {
+  color: var(--lime);
+}
+.decide {
+  position: sticky;
+  bottom: 0;
+  background: #10233c;
+  padding: 7px;
+}
+@media (max-height: 570px) {
+  #matchSetup h2,
+  #matchSetup small {
+    display: none;
+  }
+  #match #matchSetup {
+    padding: 9px;
+    max-height: 96vh;
+  }
+  #matchSetup .pairs {
+    gap: 5px;
+  }
+  #teamSummary {
+    margin: 0 0 6px;
+    padding: 4px;
+    font-size: 12px;
+  }
+  #match #teamSummary svg {
+    height: 46px;
+  }
+  #matchSetup .pairs select {
+    margin: 0;
+  }
+}
+@media (max-width: 710px) {
+  #match :is(#matchSetup, #squad, #catalog) {
+    width: 96vw;
+    max-height: 78vh;
+  }
+  #matchSetup .pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #clubCards {
+    grid-template-columns: 1fr;
+  }
+}

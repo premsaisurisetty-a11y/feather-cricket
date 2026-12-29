@@ -41,7 +41,8 @@ export class Practice {
     readonly rope = 57,
     readonly pitch: keyof typeof pitches = 'standard',
     readonly batter: keyof typeof batters = 'balanced',
-    incoming?: Ball
+    incoming?: Ball,
+    readonly ability = { strength: 1, control: 1, window: 12, block: 1 }
   ) {
     this.ball = incoming ?? release(script)
     const forecast = { ...this.ball }
@@ -79,14 +80,19 @@ export class Practice {
     const b = this.ball
     const [angle, lift, velocity, height] = strokes[plan.stroke]
     const { strength, control } = batters[this.batter]
-    const edge = Math.abs(offset) > 0.087 * control || Math.abs(b.y - height) > 0.37
+    const edge =
+      Math.abs(offset) >
+        0.087 *
+          control *
+          this.ability.control *
+          (plan.stroke === 'Defensive block' ? this.ability.block : 1) || Math.abs(b.y - height) > 0.37
     const block = plan.stroke === 'Defensive block'
     const quality = Math.max(0.35, 1 - Math.abs(plan.delta) * 0.044 - Math.abs(b.y - height) * 0.25)
     const yaw = ((plan.hand * angle + plan.aim + offset * (edge ? 620 : 120)) * Math.PI) / 180
     const elevation = ((edge ? 22 : lift) * Math.PI) / 180
     const normalSpeed = Math.abs(b.vz) * Math.max(0.25, Math.cos(yaw / 2))
     const speed =
-      (normalSpeed * (block ? 0.17 : 0.48) + velocity * strength * plan.power) *
+      (normalSpeed * (block ? 0.17 : 0.48) + velocity * strength * this.ability.strength * plan.power) *
       quality *
       (edge ? 0.48 : 1)
     b.vx = Math.sin(yaw) * Math.cos(elevation) * speed
@@ -102,7 +108,7 @@ export class Practice {
     if (this.result) return
     const plan = this.swing
     const blade: Blade | undefined =
-      plan && !this.impact && Math.abs(plan.delta) <= 12
+      plan && !this.impact && Math.abs(plan.delta) <= this.ability.window
         ? {
             from: this.blade(),
             to: this.blade(this.tick + 1),

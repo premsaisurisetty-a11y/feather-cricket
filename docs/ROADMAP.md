@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 6 technical acceptance passed with interim procedural art. Production art review, A3 policy and A7 device tests remain open. See [results](PROGRESS.md) and the [rendering regression](PERFORMANCE_REPORT.md). Phase 7 requires explicit authorization.
+**Current gate** · Phase 7 Complete Teams passed [technical verification](PROGRESS.md) with interim art and disabled audio references. See [balance trials](BALANCE_REPORT.md) and [performance](PERFORMANCE_REPORT.md). A3, A4 and A7 remain open. Phase 8 requires separate approval.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

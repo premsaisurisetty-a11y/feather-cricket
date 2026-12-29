@@ -1,5 +1,17 @@
 # Asset manifest and acquisition plan
 
+## Phase 7 · Team identity inventory
+
+| Asset | Count | Source and status |
+| --- | ---: | --- |
+| Shield crests | 12 | Inline SVG with original individual path symbols and two club colours in src/core/teams/clubs.ts |
+| Home and away strips | 24 | Procedural chest and sleeve trim, helmets, number ink, captain band and badge in clubs.ts and characters/model.ts. Automatic contrast variant available |
+| Player identities | 180 | Fictional profiles generated locally from players.ts, 132 starters and 48 reserves |
+| Intro and celebrations | 12 sets | Existing interim Phase 6 actions with team pacing, text and trophy reference. No new animation downloads |
+| Anthem, chant, intro and celebration cues | 48 | Original working titles, chant text and cue labels. All marked pending. No audio files, links or playback controls |
+
+A4 review covers visual clearance, readable equipment and final animation. Phase 10 needs original approved audio, playback and mixing. Keep stable franchise IDs for replacement assets.
+
 ## Phase 6 · Interim character sources
 
 The twelve species and three profiles are listed in [design](GAME_DESIGN.md). Source geometry, colours and kit pieces live in src/characters/model.ts. The 25-node skeleton, proportions and 53 animation states live in rig.ts. CharacterRenderer generates meshes on first use. No character GLB or texture is fetched in play. The Phase 5 box figures are superseded. Practice drills retain their independent views.

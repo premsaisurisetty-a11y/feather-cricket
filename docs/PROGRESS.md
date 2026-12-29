@@ -1,5 +1,20 @@
 # Development progress
 
+## Phase 7 · Complete Teams
+
+**Status** · Owner-authorized technical gate passed. Production approval remains separate.
+
+1. **Implemented** · Twelve selectable clubs, 180 unique players, 11 starters and four reserves per club, nine roles, leader and keeper edits, validation against the current preset, kit contrast, individual action ratings, captain introductions and named scorecards.
+2. **Created** · src/core/teams/{clubs,players,lineup}.ts, src/franchises.ts, tests/{unit,integration}/teams.test.ts, tests/e2e/teams.spec.ts, tests/bench/balance.ts and [balance report](BALANCE_REPORT.md).
+3. **Modified** · index.html, src/{quickPanel.ts,quick.css}, src/characters/{match,model,renderer,rig}.ts, src/core/practice.ts, src/core/quick/{field,game,running}.ts, src/engine/quick.ts, README, design, architecture, progress, roadmap, test plan, known issues, asset inventory and license ledger, performance, release checklist and changelog. The rules engine and authoritative ball integrator are unchanged.
+4. **Baseline** · Verified local and remote phase-6-bird-characters at eb125068f6cbb9ee9af2aa7fcac3500b00adff95. Branched phase-7-complete-teams directly from that commit. Baseline build and 152 headless tests passed. Headed Playwright with tracing off passed 39/40. Firefox batting showed Good instead of Perfect. An unchanged Firefox practice rerun passed before implementation.
+5. **Final verification** · Node 24.22.3. Ran npm ci, npm run lint, npm run typecheck, npm test (161/161 across 11 files), npm run build and npx playwright test --headed (44/44 in 5.8 minutes, 11 per project on Chromium desktop, Chromium touch emulation, Firefox and WebKit). All commands passed. The previous 152 and 40 cases were retained unchanged. Vite still warns about the large entry chunk.
+6. **Environment** · Linux Xvfb with locally staged browsers and shared libraries, PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 and MOZ_DISABLE_CONTENT_SANDBOX=1 in this isolated runner. The final browser suite used the configured tracing policy. Browser automation exercised gameplay, restart, both practice modes, character showcase and scene cleanup.
+7. **Assets** · Twelve original inline crests and two strips per club use the existing interim birds. The [manifest](ASSET_MANIFEST.md) tracks pending anthem titles, chants and intro and celebration cues. No audio files, paid services or new dependencies.
+8. **Measurements** · [Performance report](PERFORMANCE_REPORT.md) compares matching software runs. [2,112 seeded fixtures](BALANCE_REPORT.md) cover all pairings in both roles. Duck Dynamos and Owl Guardians warrant further comparisons.
+9. **Limits** · [Known issues](KNOWN_ISSUES.md) covers art, audio, physical performance, timing sensitivity, roster metadata, venue and balance limits. A3, A4 and A7 remain open.
+10. **Next gate** · Stop at Phase 7. Phase 8 has not started. The full subsequent specification remains planned.
+
 ## Phase 6 · Bird Character System
 
 **Status** · Owner-authorized technical implementation verified with interim procedural assets. Production art acceptance and physical performance certification remain open.

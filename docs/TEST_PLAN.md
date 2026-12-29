@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 7 · Franchise acceptance
+
+1. Start at eb125068f6cbb9ee9af2aa7fcac3500b00adff95. Use Node 24 and run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npx playwright test --headed` with the configured browsers. The original 152 headless and 40 browser cases remain in the suite.
+2. The new unit suite checks identity uniqueness, all skills, leader membership, keeper eligibility, reserve replacements, quotas, all 132 ordered fixtures × five formats × two strips, kit brightness and species. Integration cases finish matches at all six levels, assert card ownership, verify isolation on restart and compare scores across cosmetic changes.
+3. The gallery browser case visits all twelve crests, opens both squads, attempts invalid leadership, changes captain and keeper, starts Giants vs Guardians, drives the HUD through both innings, checks names, switches sides and verifies five meshes after exit. The same case runs on Chromium, touch emulation, Firefox and WebKit. Existing cases cover showcase, practice modes, manual controls and context cleanup.
+4. Repeat the [controlled trial](BALANCE_REPORT.md) and [software benchmark](PERFORMANCE_REPORT.md) separately. Check both kits on physical screens, close camera readability, and colour-vision accessibility before production approval. Record defects and reruns in [progress](PROGRESS.md).
+
 ## Phase 6 · Bird validation
 
 - tests/unit/birds.test.ts exercises every species, profile and action, validates finite geometry, indices, kits, invalid mappings, scaling and transitions, and instantiates independent renderers under Babylon NullEngine. It compares constrained grip and bat positions, checks disposal, observes throw, catch, running, release and impact ticks in a seeded match, and reconciles the complete snapshot with the unobserved fixture.

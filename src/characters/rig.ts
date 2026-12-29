@@ -289,6 +289,11 @@ export type Action = (typeof actions)[number]
 export type Config = {
   species: Species
   kit: Kit
+  accent?: string
+  ink?: string
+  helmet?: string
+  captain?: boolean
+  playerId?: string
   jersey: string
   number: number
   scale: number
@@ -311,7 +316,9 @@ export function skeleton(c: Config) {
     !Number.isInteger(c.number) ||
     c.number < 0 ||
     c.number > 99 ||
-    [c.jersey, c.feather, c.eyes, c.beak].some((x) => x !== undefined && !/^#[a-f0-9]{6}$/i.test(x)) ||
+    [c.jersey, c.accent, c.helmet, c.ink, c.feather, c.eyes, c.beak].some(
+      (x) => x !== undefined && !/^#[a-f0-9]{6}$/i.test(x)
+    ) ||
     (c.celebration && !reactions.includes(c.celebration)) ||
     (c.pattern && !['stripe', 'plain'].includes(c.pattern))
   )
