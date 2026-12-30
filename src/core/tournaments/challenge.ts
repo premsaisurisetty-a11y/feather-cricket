@@ -53,6 +53,7 @@ export function sixChallenge(settings: ChallengeSettings, seed: number) {
   challengeGames.set(game, settingsKey(settings))
   return game
 }
+export interface ChallengeBest { key: string; score: number }
 export class ChallengeScores {
   private readonly results = new Map<string, number>()
   record(settings: ChallengeSettings, game: QuickMatch) {
@@ -66,4 +67,9 @@ export class ChallengeScores {
     return { score: innings.score, balls: innings.balls, wickets: innings.wickets, best }
   }
   best(settings: ChallengeSettings) { return this.results.get(settingsKey(settings)) }
+  export(): ChallengeBest[] { return [...this.results].map(([key, score]) => ({ key, score })) }
+  restore(records: ChallengeBest[]) {
+    this.results.clear()
+    for (const { key, score } of records) this.results.set(key, score)
+  }
 }

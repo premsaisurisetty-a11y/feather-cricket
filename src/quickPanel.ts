@@ -5,7 +5,7 @@ import { venuePanel } from './venuePanel'
 import { flagship, cameraNames, type BroadcastCamera, type Venue } from './core/venues'
 import { axes } from './core/environment'
 import { franchises } from './franchises'
-import { club, player } from './core/teams/clubs'
+import { club } from './core/teams/clubs'
 import './quick.css'
 import { QuickMatch, defaults } from './core/quick/game'
 import { levels } from './core/quick/ai'
@@ -38,6 +38,7 @@ function result(g: QuickMatch) {
         (r.margin === 1 ? r.kind.slice(0, -1) : r.kind)
       : 'Match tied'
 }
+const safeName = (name: string) => name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 function scorecard(g: QuickMatch, title: string) {
   label('cardTitle', title)
   el('cards').innerHTML = g.snapshot.innings
@@ -52,11 +53,11 @@ function scorecard(g: QuickMatch, title: string) {
    .filter((b) => b.entered)
    .map(
      (b) =>
-       `<tr><td>${player(b.player).name} · ${b.out?.kind ?? 'not out'}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`
+       `<tr><td>${safeName(g.profile(b.player).name)} · ${b.out?.kind ?? 'not out'}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`
    )
    .join('')}</table></details>
  <details><summary>${club(s.fielding).name} bowling</summary><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th></tr>
- ${s.bowlingCard.map((b) => `<tr><td>${player(b.player).name}</td><td>${b.overs}</td><td>${b.maidens}</td><td>${b.runs}</td><td>${b.wickets}</td></tr>`).join('')}</table></details>`
+ ${s.bowlingCard.map((b) => `<tr><td>${safeName(g.profile(b.player).name)}</td><td>${b.overs}</td><td>${b.maidens}</td><td>${b.runs}</td><td>${b.wickets}</td></tr>`).join('')}</table></details>`
     )
     .join('')
   el('again').hidden = !g.snapshot.result
@@ -70,6 +71,7 @@ export interface CompetitionMatch {
   venue: Venue
   finish?: (game: QuickMatch) => string
   rematch?: () => void
+  observe?: (game: QuickMatch) => string | undefined
   return: (completed: boolean) => void
 }
 
@@ -146,7 +148,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   }
   const open = () => !root.hidden
   const live = () => open() && active() && !el('matchHUD').hidden
-  const challengeDone = () => !!g.options.challenge && g.phase === 'Break'
+  const challengeDone = () => (!!g.options.challenge && g.phase === 'Break') || (!!competition?.observe && completion !== undefined)
   function draw() {
     if (!live()) return
     const { phase, card: s, field: f, batting: bat, bowl: b, shot: p, last: d, runners: r } = g
@@ -217,7 +219,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     )
     label(
       'players',
-      `${player(s.striker).name}* & ${player(s.nonStriker).name}  v  ${player(g.context.bowler).name} · ${last}`
+      `${g.profile(s.striker).name}* & ${g.profile(s.nonStriker).name}  v  ${g.profile(g.context.bowler).name} · ${last}`
     )
     label(
       'chase',
@@ -234,7 +236,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     button('go').disabled = (run && (bat || b.state !== 'RELEASE_WINDOW')) || (play && !!p?.swing)
     label(
       'go',
-      prep
+      competition?.observe && completion ? 'View scorecard' : prep
         ? 'Start ball'
         : run
           ? bat
@@ -263,7 +265,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     label('catch', f.catchTicks ? 'Ready' : 'Catch · C')
     label('throw', f.throwQueued ? 'Queued' : 'Throw · T')
     const feedback = bat ? (p?.swing ? timing(p.swing.delta) : 'Left alone') : b.grade
-    const info = prep
+    const info = competition?.observe && completion ? completion : prep
       ? bat
         ? 'Choose stroke · A/D aim · Space to start'
         : 'Tap pitch or use arrows to aim · ' + b.aim.x.toFixed(1) + ' / ' + b.aim.z.toFixed(1) + ' m'
@@ -278,7 +280,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         : field
           ? bat
             ? `${feedback} · ${r.completed} runs · ${r.back ? 'Returning' : r.active ? 'Running' : f.action} · ${r.calls} queued`
-            : `${player(f.selected.id).name} · ${f.action} · ${f.selected.action} · Arrows move`
+            : `${g.profile(f.selected.id).name} · ${f.action} · ${f.selected.action} · Arrows move`
           : phase === 'Result'
             ? result(g)
             : phase === 'Break'
@@ -348,12 +350,13 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         decision.bat > 0 &&
         [50, 100].find((n) => batter.runs >= n && batter.runs - decision.bat < n)
       const matchResult = g.snapshot.result
+      if (competition?.observe && completion === undefined) completion = competition.observe(g)
       if (competition?.finish && completion === undefined && (matchResult || challengeDone()))
         completion = competition.finish(g)
       commentaryText = captions.delivery(facts, decision, evidence, {
         finalOver: s.rules.overs * 6 - s.balls < 6,
         ...(s.requiredRate == null ? {} : { rate: s.requiredRate }),
-        ...(mark ? { milestone: player(facts.striker).name + ' reaches ' + mark + '.' } : {}),
+        ...(mark ? { milestone: g.profile(facts.striker).name + ' reaches ' + mark + '.' } : {}),
         ...(matchResult
           ? {
               result:
@@ -407,7 +410,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     venue = fixture.venue
     const conditions = g.conditions ?? venue.conditions
     powerReason = commentaryText = ''
-    captions = new Commentary()
+    captions = new Commentary('', g.profile)
     root.hidden = false
     for (const id of ['placements', 'matchHUD', 'matchCard', 'replayHUD', 'squad', 'catalog'])
       el(id).hidden = true
@@ -416,7 +419,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     engine()?.selectVenue(venue, preferences.quality, conditions)
     wire()
     introduce(venue, conditions)
-    if (g.options.challenge) button('acceptToss').focus()
+    if (g.options.challenge || g.options.trainingSide) button('acceptToss').focus()
     else button(g.winner === g.options.team ? 'batFirst' : 'acceptToss').focus()
   }
   function introduce(venue: Venue, atmosphere: Venue['conditions']) {
@@ -424,7 +427,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     el('intro').innerHTML = g.selections
       .map((l) => {
         const c = club(l.id)
-        return `<div>${c.crest}<b>${c.name}</b><br>${c.audio.anthem.text}<br>Captain · ${player(l.captain).name}</div>`
+        return `<div>${c.crest}<b>${c.name}</b><br>${c.audio.anthem.text}<br>Captain · ${safeName(g.profile(l.captain).name)}</div>`
       })
       .join('')
     const won = g.winner === g.options.team
@@ -437,10 +440,11 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     )
     root.dataset.stadium = venue.id
     label('coinResult', won ? 'You won the toss' : club(g.winner).name + ' chose to ' + g.opponentChoice)
-    el('acceptToss').hidden = won && !g.options.challenge
-    el('batFirst').hidden = el('bowlFirst').hidden = !won || !!g.options.challenge
-    label('acceptToss', g.options.challenge ? 'Start challenge' : 'Continue')
-    if (g.options.challenge) label('coinResult', 'Bat first and set your score')
+    const training = !!(g.options.challenge || g.options.trainingSide)
+    el('acceptToss').hidden = won && !training
+    el('batFirst').hidden = el('bowlFirst').hidden = !won || training
+    label('acceptToss', training ? 'Start challenge' : 'Continue')
+    if (training) label('coinResult', g.options.trainingSide === 'bowl' ? 'Set your field and bowl first' : 'Bat first and set your score')
   }
   for (const id of ['batFirst', 'bowlFirst', 'acceptToss'])
     button(id).onclick = () => {
@@ -510,7 +514,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     if (prize)
       label(
         'matchAward',
-        `Player of the Match · ${player(prize.player).name} · ${prize.runs} runs · ${prize.wickets} wickets`
+        `Player of the Match · ${g.profile(prize.player).name} · ${prize.runs} runs · ${prize.wickets} wickets`
       )
     button('ceremony').hidden = !g.snapshot.result?.winner || !preferences.presentation
     const list = el('highlights')
@@ -533,7 +537,8 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     refresh()
   }
   function go() {
-    if (g.phase === 'Prepare') g.begin()
+    if (challengeDone()) card()
+    else if (g.phase === 'Prepare') g.begin()
     else if (g.phase === 'Run-up' && !g.batting) g.release()
     else if (g.phase === 'Batting') g.swing()
     else if (g.phase === 'Result' || challengeDone()) card()

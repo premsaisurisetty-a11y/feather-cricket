@@ -1,5 +1,16 @@
 # Asset manifest and acquisition plan
 
+## Phase 12 · Interim career cosmetics
+
+| Asset | Source and use |
+| --- | --- |
+| Custom player and equipped preview | All twelve existing procedural bird rigs. Existing jersey, helmet, pads, gloves, bat and shoe geometry with original palette and wing-striping options. |
+| Amber sunglasses | Original tinted geometry attached to the eye socket. Availability is limited to species where the interim frames fit. |
+| Career celebrations | Existing Phase 6 animation library and Phase 10 scorecard and audio. |
+| Cards, trophy and stadium pass | Original named inventory entries. Skycrest access uses the existing venue. |
+
+No new recording, license or asset purchase. Interim art remains subject to A4.
+
 ## Phase 11 · Competition presentation
 
 | Asset | Source and use |

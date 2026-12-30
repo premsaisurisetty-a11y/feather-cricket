@@ -190,6 +190,7 @@ export function model(c: Config, low = false) {
       (name === 'Owl' || name === 'Penguin' || name === 'Parrot' || name === 'Sparrow' ? 0.048 : 0)
     oval('eyes', white, ex, 0.038, front, h * 0.348, h * 0.405, 0.074)
     oval('eyes', c.eyes ?? ink, ex * 0.91, 0.038, front + 0.057, h * 0.215, h * 0.275, 0.037)
+    if (c.sunglasses) oval('eyes', c.sunglasses, ex, 0.04, front + 0.091, h * 0.37, h * 0.26, 0.024)
     if (!low) oval('eyes', white, ex * 0.91 + 0.017, 0.073, front + 0.091, 0.018, 0.021, 0.009)
     oval(
       'head',
@@ -209,7 +210,7 @@ export function model(c: Config, low = false) {
     for (let k = -1; k <= 1; k++)
       oval(
         `elbow${side}`,
-        k === 0 || c.pattern === 'plain' ? f : a,
+        k === 0 || c.pattern === 'plain' ? f : c.wingAccent ?? a,
         0,
         -0.108,
         0.069 * k,
@@ -222,7 +223,7 @@ export function model(c: Config, low = false) {
       )
     oval(
       `grip${side}`,
-      c.kit === 'Training' ? f : white,
+      c.kit === 'Training' ? f : c.gloveTint ?? white,
       0,
       0,
       0,
@@ -232,8 +233,8 @@ export function model(c: Config, low = false) {
     )
     oval(`leg${side}`, ink, 0, -l * 0.37, 0, 0.117, l * 0.88, 0.13)
     oval(`knee${side}`, name === 'Flamingo' ? a : bill, 0, -l * 0.36, 0, 0.061, l * 0.68, 0.066)
-    if (c.kit !== 'Training') oval(`knee${side}`, white, 0, -l * 0.21, 0.093, 0.103, l * 0.76, 0.063)
-    oval(`foot${side}`, j, 0, 0, 0.059, 0.119, 0.087, 0.184)
+    if (c.kit !== 'Training') oval(`knee${side}`, c.padTint ?? white, 0, -l * 0.21, 0.093, 0.103, l * 0.76, 0.063)
+    oval(`foot${side}`, c.shoeTint ?? j, 0, 0, 0.059, 0.119, 0.087, 0.184)
     oval(`foot${side}`, white, 0, -0.046, 0.07, 0.122, 0.034, 0.187)
     oval(
       'tail',
@@ -253,7 +254,7 @@ export function model(c: Config, low = false) {
     oval('helmet', ink, 0, h * 0.54, h * 0.68, h * 1.04, 0.031, h * 0.82)
     oval('helmet', c.accent ?? gold, 0, h * 0.77, h, 0.051, 0.057, 0.021)
     oval('bat', ink, 0, -0.11, 0, 0.036, 0.24, 0.037)
-    oval('bat', '#ffcc77', 0, -0.61, 0, 0.11, 0.416, 0.051)
+    oval('bat', c.batTint ?? '#ffcc77', 0, -0.61, 0, 0.11, 0.416, 0.051)
     oval('bat', j, 0, -0.465, 0.04, 0.078, 0.106, 0.014)
   }
   if (c.captain) {

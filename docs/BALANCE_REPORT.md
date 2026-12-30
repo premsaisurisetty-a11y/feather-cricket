@@ -1,5 +1,9 @@
 # Phase 7 franchise balance study
 
+## Phase 12 · Career balancing
+
+Career play uses the existing 1–100 rating model. Training increases one relevant rating by one or two points. Completed match evidence can increase power, pace, stamina, agility, reaction or throwing. Cosmetic purchases and configuration have no rating effect. The progression tests reach Feather Legend with successful training, completed supervised fixtures and a League title. This verifies reachability under the proposed thresholds. Human pacing, role balance and gameplay effects across a long career remain A5 playtests.
+
 ## Phase 11 · Seeded competition samples
 
 The isolated competition benchmark played 245 Quick Cricket fixtures across three complete League seasons and two complete Cups. Conditions follow the proposed home and seed-assigned venue policies. Both sides used the existing Normal AI, franchise ratings and the same seed within each Classic/Power pair. Runs and wickets below are regulation totals. Tie-break action does not enter the standings or player leaderboards.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Phase 12 Career and Progression
+
+- Added a custom cricketer creator with twelve species, live 3D preview, a franchise XI slot and seven evidence-driven career stages.
+- Added eleven interactive drills, match and tournament progression, rating development, ten achievements, Plumes and cosmetic equipment.
+- Added IndexedDB current and recovery saves, migration, backup import and export, shared season and challenge restoration, and storage-denial feedback.
+- Preserved Quick Match and the Phase 11 competition presentation. Career content and the renderer use the same simulation and original rules.
+
 ## Unreleased · Phase 11 Tournament Systems
 
 - Added the 12-franchise Feather Premier League, Feather World Cup, standalone Super Over and Six Challenge to the Tournament Hub.

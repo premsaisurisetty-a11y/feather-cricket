@@ -2,7 +2,7 @@ import { club, player } from '../core/teams/clubs'
 import type { QuickMatch } from '../core/quick/game'
 import { type Config, config, contact, type Action, type XYZ } from './rig'
 export function uniform(id: string, i: number, g?: QuickMatch): Config {
-  const p = player(id),
+  const p = g?.profile(id) ?? player(id),
     c = club(p.team)
   const kit = g?.kits[p.team] ?? c.kits.Home
   const captain = g?.selections.find((l) => l.id === p.team)?.captain ?? c.captain
@@ -13,7 +13,8 @@ export function uniform(id: string, i: number, g?: QuickMatch): Config {
     ink: kit.ink,
     helmet: kit.helmet,
     captain: id === captain,
-    scale: 0.96 + (p.number % 9) * 0.01
+    scale: 0.96 + (p.number % 9) * 0.01,
+    ...(g?.options.career?.player.id === id ? g.options.careerLook : {})
   }
 }
 export function local(x: number, z: number, yaw: number, b: { x: number; y: number; z: number }): XYZ {
@@ -46,7 +47,8 @@ export function motion(
     const runs = g.card.battingCard.find((v) => v.player === r?.id)?.runs ?? 0
     if (r && runs >= 50 && runs % 50 < g.last.bat)
       return [runs >= 100 ? 'Century' : 'Half-century', loop]
-    if (g.last.boundary) return [p ? 'Disappointment' : style.boundary, beat]
+    if (g.last.boundary) return [p ? 'Disappointment' :
+      r?.id === g.options.career?.player.id ? g.options.careerLook?.celebration ?? style.boundary : style.boundary, beat]
     return ['Recovery', Math.min(review, 145)]
   }
   if (r) {

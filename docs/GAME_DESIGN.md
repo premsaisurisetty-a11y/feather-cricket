@@ -1799,7 +1799,21 @@ Net run rate uses aggregate runs and legal balls. Count a team's entire allocate
 
 ## Phase 12: Career and Progression
 
-Implement career mode, training, achievements, customization, rewards and persistence.
+Career creates a separate player identity and a named slot in one franchise's starting XI. Keeper and bowling eligibility follow the existing lineup rules. The custom character uses the selected rig, name, jersey number, profile, grounded ratings and collision-neutral cosmetics. Captaincy is earned at stage five. Quick Match continues to use the original franchise roster outside career fixtures.
+
+| Stage | XP threshold | Additional requirement | Eligible cosmetic reward |
+| --- | ---: | --- | --- |
+| Rookie | 0 | Sign for a franchise | Starting appearance |
+| Rising Star | 16 | Pass batting training or score four career runs | Rookie player card |
+| Professional | 38 | Complete a career match | Sunset jersey |
+| Franchise Icon | 68 | Take a wicket or reach 12 career runs | Ember bat |
+| Captain | 98 | Win a match and play two | Royal helmet and captaincy |
+| Champion | 130 | Win a League or Cup title with a played fixture win | Trophy celebration |
+| Feather Legend | 165 | Play three matches and pass training in two disciplines | Golden career trophy and Bird Legend |
+
+A first training pass at a given difficulty earns 16 XP and 10 Plumes. Repeat passes grant 3 XP and 1 Plume. Each completed match grants 12 base XP plus runs, five per wicket, three per catch and twelve for a win, capped at 48. Tournament titles award 34 XP and 20 Plumes, stage completion grants 4 XP and 4 Plumes, and achievements grant 8 Plumes. These are A5 proposals. Training and matches improve individual existing ratings by one or two points up to 100. Simulation effects retain the bounded rating formulas.
+
+Eleven training activities share batting and bowling drills or live cricket against AI. Training recognizes physical contact and timing, a ground boundary, a block, a six, landing error, swing or spin selection, a fair catch, a ground return, a manually completed run or a successful chase. Difficulty changes the delivery, target tolerance, opponent or required runs. Plumes unlock cosmetic slots, a career venue pass, a player card and trophy. Cosmetics change appearance only. Season and challenge journals, career achievements and records persist locally where storage is available.
 
 ## Phase 13: Local Multiplayer
 

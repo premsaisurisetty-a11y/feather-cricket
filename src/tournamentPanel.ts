@@ -1,3 +1,6 @@
+import { ProgressionManager } from './core/career/progression'
+import { dress } from './core/career/profile'
+import type { SaveManager, SavedGame } from './persistence/saves'
 import { QuickMatch, defaults } from './core/quick/game'
 import { levels, type Level } from './core/quick/ai'
 import { check, formats, notation, preset, type Format } from './core/rules/competition'
@@ -42,11 +45,12 @@ const fixtureDescriptor = (fixture: Fixture, manager: TournamentManager) => {
 }
 const namePair = (fixture: Fixture) => `${club(fixture.home).name} vs ${club(fixture.away).name}`
 
-export function tournamentPanel(play: (match: CompetitionMatch) => void) {
+export function tournamentPanel(play: (match: CompetitionMatch) => void, saves: SaveManager) {
   const root = document.querySelector<HTMLElement>('#tournamentHub')!
   const opener = document.querySelector<HTMLButtonElement>('#tournaments')!
   const scores = new ChallengeScores()
   const seasons = new Map<TournamentKind, TournamentManager>()
+  let loaded: SavedGame | undefined
   let mode: Mode | undefined
   let manager: TournamentManager | undefined
   let view: 'fixtures' | 'standings' | 'bracket' | 'stats' = 'fixtures'
@@ -69,6 +73,33 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
   let inMatch = false
 
   const open = () => !root.hidden
+  async function restore() {
+    await saves.ready()
+    if (loaded === saves.data) return
+    loaded = saves.data
+    seasons.clear()
+    for (const [kind, state] of Object.entries(loaded.seasons))
+      seasons.set(kind as TournamentKind, TournamentManager.restore(state))
+    scores.restore(loaded.challenges)
+  }
+  function saveSeason(season: TournamentManager) {
+    saves.data.seasons[season.rules.kind] = season.export()
+    void saves.persist().then(() => {
+      const label = root.querySelector('#tournamentSave')
+      if (label) label.textContent = saves.status
+    })
+  }
+  const profileName = (id: string) => {
+    const profile = saves.data.career
+    return profile?.entry.player.id === id ? profile.entry.player.name : player(id).name
+  }
+  const franchiseOf = (id: string) => {
+    const profile = saves.data.career
+    return profile?.entry.player.id === id ? profile.entry.player.team : player(id).team
+  }
+  function safeName(id: string) {
+    return profileName(id).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  }
   function display(focus?: string) {
     root.hidden = false
     render(focus)
@@ -111,6 +142,8 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
         game: match, title: mode === 'six' ? challenges[challenge].title : 'Super Over', venue: ground,
         ...(mode === 'six' ? { finish: (game: QuickMatch) => {
           const result = scores.record(definitions, game)
+          saves.data.challenges = scores.export()
+          void saves.persist()
           status = `Challenge complete · ${result.score} runs from ${result.balls} legal balls · Session best ${result.best}`
           return status
         } } : {}),
@@ -126,6 +159,7 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
       ...tournamentPreset(mode), format, level, featherPower
     }, seed, team)
     seasons.set(mode, manager)
+    saveSeason(manager)
     status = ''
     selectedResult = undefined
     view = 'fixtures'
@@ -134,7 +168,11 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
   function playNext() {
     const season = manager!
     const fixture = season.next!
-    const game = season.activate(fixture.id)
+    const career = saves.data.career
+    const enrolled = career?.entry.player.team === season.franchise ? career : undefined
+    const game = season.activate(fixture.id, enrolled ? structuredClone(enrolled.entry) : undefined,
+      enrolled ? dress(enrolled.appearance, enrolled.equipped) : undefined)
+    saveSeason(season)
     const title = `${names[season.rules.kind]} · ${fixtureDescriptor(fixture, season)}`
     root.hidden = true
     inMatch = true
@@ -142,6 +180,12 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
       title, game, venue: getVenue(fixture.venue),
       finish: (finished) => {
         const result = season.commit(finished)
+        if (enrolled) {
+          const rewards = new ProgressionManager(enrolled)
+          rewards.match(finished, season.rules.kind)
+          rewards.title(season)
+        }
+        saveSeason(season)
         selectedResult = fixture.id
         status = result.winner ? club(result.winner).name + ' won the fixture' : 'Fixture tied'
         return result.winner
@@ -149,7 +193,10 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
           : 'Match tied'
       },
       return: (completed) => {
-        if (!completed && season.active) season.cancel(fixture.id)
+        if (!completed && season.active) {
+          season.cancel(fixture.id)
+          saveSeason(season)
+        }
         finishMatch()
       }
     })
@@ -186,6 +233,9 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
         try {
           if (!data.record) throw Error(data.error || 'Fixture simulation failed')
           season.commitSimulation(data.record)
+          const career = saves.data.career
+          if (career) new ProgressionManager(career).title(season)
+          saveSeason(season)
           selectedResult = data.record.id
           if (batch) next()
           else {
@@ -228,7 +278,7 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
           <label>Legal deliveries<select id="competitionBalls">${options(pairs(Object.keys(ballLimits)), String(ballLimit))}</select></label>` : ''}
       </div>
       ${mode === 'six' ? `<p>${challenges[challenge].description} ${scoring} The innings also ends if your team is all out.</p>
-        <p>Session best · ${scores.best(settings()) ?? '—'}</p>` : ''}
+        <p>Session best · ${scores.best(settings()) ?? '—'}</p><p>${saves.status}</p>` : ''}
       ${!soloMode || featherPower || repeat ? '<p>Competition rules are proposed. Final A3 and A5 approvals are pending.</p>' : ''}
       <button class="competitionPrimary" data-action="start">${mode === 'six' && status.startsWith('Challenge complete') ? 'Retry' : `Start ${names[mode!]}`}</button>`
   }
@@ -240,8 +290,8 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
     return `<section class="competitionTrophy" aria-label="Tournament trophy">
       <svg viewBox="0 0 80 80" role="img" aria-label="Golden Feather trophy"><path d="M20 10h40v15c0 13-6 21-16 24v12h12v9H24v-9h12V49c-10-3-16-11-16-24z" fill="#ffd269"/><path d="M20 16H8v10c0 8 5 13 16 13m36-23h12v10c0 8-5 13-16 13" fill="none" stroke="#ffd269" stroke-width="5"/><path d="M31 41c3-11 8-18 18-22-1 10-6 17-14 17" fill="none" stroke="#805626" stroke-width="3"/></svg>
       <div>${champion.crest}<h3>${champion.name} · Champions</h3>
-      <p>${season.fixtures.length} fixtures completed. ${leaders[0] ? `Leading scorer ${player(leaders[0].id).name} (${leaders[0].runs} runs).` : ''}
-        ${bowler ? `Leading bowler ${player(bowler.id).name} (${bowler.wickets} wickets).` : ''}</p></div></section>`
+      <p>${season.fixtures.length} fixtures completed. ${leaders[0] ? `Leading scorer ${safeName(leaders[0].id)} (${leaders[0].runs} runs).` : ''}
+        ${bowler ? `Leading bowler ${safeName(bowler.id)} (${bowler.wickets} wickets).` : ''}</p></div></section>`
   }
   function resultDetails(season: TournamentManager) {
     if (!selectedResult) return ''
@@ -261,6 +311,7 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
     const next = season.next
     const yours = next && [next.home, next.away].includes(season.franchise)
     const rules = season.rules
+    const participant = saves.data.career?.entry.player
     const roundMatches = (items: typeof fixtures) => items.map((f) =>
       `<li class="${f.id === next?.id ? 'currentFixture' : ''}">
         <span>${fixtureDescriptor(f, season)} · ${getVenue(f.venue).name}</span>
@@ -277,12 +328,14 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
         ])}</tr>`).join(''))}</section>`).join('')
     const leaders = () => table(['Player', 'M', 'R', 'BF', 'Avg', 'SR', '4s', '6s', 'W', 'O', 'Econ', 'Bowl avg', 'C', 'RO'],
       season.stats.map((p) => `<tr>${cells([
-        `${player(p.id).name} · ${club(player(p.id).team).name}`, p.matches, p.runs, p.balls,
+        `${safeName(p.id)} · ${club(franchiseOf(p.id)).name}`, p.matches, p.runs, p.balls,
         number(p.average), number(p.strikeRate), p.fours, p.sixes, p.wickets, notation(p.bowlingBalls),
         number(p.economy), number(p.bowlingAverage), p.catches, p.runOuts
       ])}</tr>`).join(''))
     return `<p class="seasonDetails">${club(season.franchise).name} · ${rules.format} · ${rules.level} ·
       ${rules.featherPower ? 'Feather Power' : 'Classic'} · Seed ${season.seed}</p>
+      <p id="tournamentSave">${saves.status}</p>
+      ${participant?.team === season.franchise ? `<p>Career player · ${safeName(participant.id)}</p>` : ''}
       <details><summary>Proposed competition rules</summary>
         <p>Points · Win ${rules.points.win}, loss ${rules.points.loss}, tie ${rules.points.tie}, abandoned ${rules.points.abandoned}.
         Group ties stand. Knockout ties repeat Super Overs until there is a winner. A3 and A5 are pending.</p>
@@ -308,7 +361,9 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
         `<h3>Fixture schedule</h3><p>${fixtures.filter((f) => f.result).length} of ${fixtures.length} scheduled fixtures complete</p>
           <ol class="fixtureList">${roundMatches(fixtures)}</ol>`}
       <details><summary>Restart competition</summary><p>Reset this season to its original seed and settings.</p>
-        <button data-action="restart" ${working ? 'disabled' : ''}>Confirm restart</button></details>`
+        <button data-action="restart" ${working ? 'disabled' : ''}>Confirm restart</button></details>
+      <details><summary>Change season setup</summary><p>Starting a new season replaces this saved season.</p>
+        <button data-action="replaceSeason" ${working ? 'disabled' : ''}>Choose new season settings</button></details>`
   }
   function render(focus?: string) {
     const scroll = root.scrollTop
@@ -336,7 +391,12 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
     root.scrollTop = 0
     render('#tournamentTitle')
   }
-  opener.onclick = () => {
+  opener.onclick = () => { void openHub() }
+  async function openHub(careerTeam?: string) {
+    root.hidden = false
+    root.innerHTML = '<p role="status">Opening Tournament Hub…</p>'
+    await restore()
+    if (careerTeam) team = careerTeam
     choose(undefined)
     display('#tournamentTitle')
   }
@@ -393,10 +453,19 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
         case 'simulate': simulate(false); break
         case 'batch': simulate(true); break
         case 'stop': stopSimulation(); status = 'Simulation stopped'; render('[data-action="batch"]'); break
+        case 'replaceSeason': {
+          team = saves.data.career?.entry.player.team ?? manager!.franchise
+          manager = undefined
+          selectedResult = undefined
+          status = 'Choose your new season. The previous season is kept until you start.'
+          render('#tournamentTitle')
+          break
+        }
         case 'restart': {
           const season = manager!
           manager = new TournamentManager(season.rules, season.seed, season.franchise)
           seasons.set(season.rules.kind, manager)
+          saveSeason(manager)
           selectedResult = undefined
           view = 'fixtures'
           status = 'Competition restarted'
@@ -424,6 +493,7 @@ export function tournamentPanel(play: (match: CompetitionMatch) => void) {
   }
   return {
     open,
+    openHub,
     reset() {
       stopSimulation()
       if (inMatch && manager?.active) manager.cancel(manager.active)

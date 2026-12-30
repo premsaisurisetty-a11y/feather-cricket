@@ -192,6 +192,7 @@ export class Field {
   power: { player: string; aerial?: number; slide?: number } | undefined
   powerApplied = false
   throwQueued = false
+  manualReturn = false
   selectedEnd: End | undefined
   steer: Target | undefined
   constructor(
@@ -202,7 +203,8 @@ export class Field {
     public assisted: boolean,
     readonly rope: Boundary = 57,
     readonly conditions?: Conditions,
-    readonly air?: Air
+    readonly air?: Air,
+    private readonly ratings = (id: string) => players.get(id)?.ratings
   ) {
     if (
       ids.length !== 11 ||
@@ -221,7 +223,7 @@ export class Field {
           id,
           places[i]!.x,
           places[i]!.z,
-          7.65 * (1 + 0.08 * effect(players.get(id)?.ratings.agility)),
+          7.65 * (1 + 0.08 * effect(this.ratings(id)?.agility)),
           rope
         )
     )
@@ -270,7 +272,7 @@ export class Field {
       }
       if (
         this.age <
-        this.ability.fieldDelay - Math.round(4 * effect(players.get(p.id)?.ratings.reaction))
+        this.ability.fieldDelay - Math.round(4 * effect(this.ratings(p.id)?.reaction))
       )
         continue
       if (i === this.primary) {
@@ -321,7 +323,7 @@ export class Field {
         this.random.next() <
           clamp(
             catchChance(Math.hypot(b.vx, b.vy, b.vz), d, extended) +
-              0.06 * effect(players.get(p.id)?.ratings.catching),
+              0.06 * effect(this.ratings(p.id)?.catching),
             0.25,
             0.995
           )
@@ -381,7 +383,7 @@ export class Field {
     const destination = this.players[this.relay] ?? to
     const miss =
       this.random.signed() *
-      (1 - 0.15 * effect(players.get(p.id)?.ratings.throwing)) *
+      (1 - 0.15 * effect(this.ratings(p.id)?.throwing)) *
       (0.04 + d * 0.005) *
       (1.35 - this.ability.precision * 0.55)
     this.flying = launchThrow(b, destination, miss, this.relay >= 0)
@@ -392,6 +394,7 @@ export class Field {
     this.action = this.relay >= 0 ? 'Relay' : d < 16 ? 'Short throw' : 'Long throw'
     p.cooldown = 46
     this.holder = -1
+    this.manualReturn ||= this.throwQueued
     this.throwQueued = false
   }
   step(b: Ball, r: Running, tick: number, events: Event[], air: boolean, protectedBall = false) {

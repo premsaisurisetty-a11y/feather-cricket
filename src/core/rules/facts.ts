@@ -30,7 +30,7 @@ export interface Context {
   freeHit: boolean
 }
 export interface DeliveryFacts extends Context {
-  release: { tick: number; frontFoot: boolean; noBall: boolean; wide: boolean; outside: number }
+  release: { tick: number; frontFoot: boolean; noBall: boolean; wide: boolean; outside: number; spin?: boolean }
   events: Event[]
 }
 export type Evidence = Pick<DeliveryFacts, 'release' | 'events'>
@@ -67,6 +67,7 @@ export function validate(f: DeliveryFacts, c: Context) {
   const r = f.release
   check(integer(r.tick) && integer(r.outside, 9), 'Invalid release')
   flags(r.noBall, r.frontFoot, r.wide)
+  if (r.spin !== undefined) flags(r.spin)
   check(Array.isArray(f.events) && f.events.length <= 256, 'Invalid timeline')
   let previous = r.tick
   const seen = new Set<string>()

@@ -3,6 +3,8 @@ import './presentation/interface.css'
 import { studioPanel } from './characters/panel'
 import { quickPanel } from './quickPanel'
 import { tournamentPanel } from './tournamentPanel'
+import type { careerPanel } from './careerPanel'
+import { SaveManager } from './persistence/saves'
 import { bowlingPanel } from './bowlingPanel'
 import { bindTap } from './input/tap'
 import { practicePanel } from './practicePanel'
@@ -30,7 +32,27 @@ const quick = quickPanel(
   () => game,
   () => mode === 'active'
 )
-const tournament = tournamentPanel(quick.startCompetition)
+const saves = new SaveManager()
+const tournament = tournamentPanel(quick.startCompetition, saves)
+let trainingHand: 1 | -1 = 1
+const careerButton = document.querySelector<HTMLButtonElement>('#career')!
+let career: ReturnType<typeof careerPanel> | undefined
+careerButton.onclick = async () => {
+  const { careerPanel } = await import('./careerPanel')
+  if (career) return
+  career = careerPanel(saves, {
+    engine: () => game,
+    play: quick.startCompetition,
+    tournament: (team) => { void tournament.openHub(team) },
+    batting: {
+      train: (award, index) => panel.train(award, index, trainingHand, 'Straight drive'),
+      hand: (hand) => { trainingHand = hand },
+      close: panel.reset
+    },
+    bowling: { train: bowling.train, close: bowling.exit }
+  })
+  careerButton.click()
+}
 const studio = studioPanel(() => game)
 const presentation = shell(() => game)
 function overlay(title: string, detail: string, label = '') {
@@ -54,6 +76,7 @@ function select(view: View) {
 }
 
 async function load() {
+  career?.reset()
   tournament.reset()
   studio.exit()
   quick.exit()
@@ -139,7 +162,7 @@ dialog.oncancel = (event) => {
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key) - 1]
-  if (tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
+  if (career?.open() || tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
   if (game?.playback) {
     if (event.key === 'Escape') game.stopReplay()
     return

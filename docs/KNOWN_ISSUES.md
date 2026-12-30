@@ -1,11 +1,18 @@
 # Decisions, risks and dependencies
 
+## Phase 12 · Career and save limits
+
+- This prototype stores one career and one season per competition. Records, Plumes and high scores are local to the browser profile. Browser eviction, private mode, quota and clearing site data can remove local progress. Export a backup when moving browser profiles. Storage denial shows session-only status. Stale tabs must reload before saving.
+- Saved active tournament fixtures resume at the original toss. Standalone career matches and attempts award progression on completed results and restart when abandoned. The complete training history and tournament evidence can increase the envelope size. Tests use software graphics and emulated touch.
+- Preview models and equipment recolors are interim art. Glasses are unavailable on the current Eagle and Peacock rigs. The venue pass unlocks Skycrest in career match setup. Player cards and trophies are collectible inventory entries. A4 approval remains open.
+- The stage thresholds, compensation, roster selection policy, qualification, records categories and achievement thresholds are proposed under A3 and A5. A7 physical-device and storage certification remain open.
+
 ## Phase 11 · Competition limits
 
 - A3 and A5 remain pending. Review group seeding, leg count, venue assignment, points, seeded final table tie-break, power eligibility and indefinitely repeated knockout Super Overs. The simulation has a finite tick budget to report a stalled headless fixture; the user can retry its uncommitted slot.
 - The prototype supports fixed shorter match formats and the rules engine's abandonment outcome. Dynamic rain reductions, revised chase targets and DLS-style scoring are outside the current arcade rules. Exiting a live fixture cancels the incomplete attempt and preserves completed fixtures. A knockout abandonment requires a replay before advancing.
 - Tournament statistics exclude tie-breaks and abandoned fixtures. A catch or run-out without an identified defensive player receives no individual fielding credit. The season keeps a local evidence journal and returns unfinished fixtures to the toss when restored.
-- Session bests and seasons live in memory. Closing or reloading the page loses them. Phase 12 will own durable records and migrations. Interim competition marks, trophy art and existing audio remain subject to A4. A7 device certification remains open.
+- Phase 11 kept its bests and seasons in memory. Phase 12 adds local durability, validation and migration, subject to the storage limits above. Interim competition marks, trophy art and existing audio remain subject to A4. A7 device certification remains open.
 
 ## Phase 10 · Presentation limits
 

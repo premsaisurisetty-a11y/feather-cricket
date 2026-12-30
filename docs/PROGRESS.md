@@ -1,5 +1,19 @@
 # Development progress
 
+## Phase 12 · Career and Progression
+
+**Status** · Phase 12 passed technical acceptance for career, progression and persistence. Production art and physical-device approval remain separate.
+
+1. **Baseline** · Verified local and remote Phase 11 commit `34ee2c4eec5b28e56c2dbe29c8c1fc6f2c5b411f`. Created `phase-12-career-progression` directly from that commit. Clean install and all 205 baseline headless cases passed. Remote `main` was `aa89744a4e7d5e432d0d60bb597844030977cadd`.
+2. **Career** · Twelve customizable species, live 3D preview, an explicit franchise XI slot, captaincy, career practice and franchise matches, and integration with played League and Cup fixtures. Seven stages and all ten achievements use event-based progression. Eleven drills use the existing batting, bowling, physics and fielding controls.
+3. **Rewards and records** · Bounded XP, shared player ratings, cosmetic Plumes, twelve collection and equipment items, scoped receipts, career totals and records partitioned by mode, format, difficulty and playing rules. Provisional art remains A4 scope.
+4. **Persistence** · IndexedDB revisioned current and recovery records, atomic writes, validated v1 migration, raw Phase 11 journal import, local JSON export and validated restore. Denied storage remains a visible session fallback. Existing preference storage remains in place.
+5. **Files** · Created `src/core/career/`, the lazy career interface, `src/persistence/saves.ts`, headless and browser career tests, and storage benchmarks. Updated the Quick Match, lineup, training, character, broadcast and tournament integrations and the requested project documentation.
+6. **Checks** · Targeted Chromium career journey passed after correcting the navigation transform inherited from the stadium header. Early checks caught a weak running-drill test input and minor type or lint issues. The running test now exercises several shots and measured run outcomes. `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` (230/230) and `npm run build` passed. An initial headed sweep was stopped to validate in-progress jersey-number edits before rendering a preview. The uninterrupted `npx playwright test --headed --trace off --reporter=list` run passed 68/68 in 23.1 minutes, with 17 cases each on Chromium desktop, touch emulation, Firefox and WebKit.
+7. **Measurements** · The sampled two-season save was 1.28 MB JSON. Validated restore took 82.30 ms headlessly, and a fresh local browser save took 220.1 ms on the verified build including UI and frame scheduling. The benchmark verified release to five meshes. [Performance report](PERFORMANCE_REPORT.md)
+8. **Approvals** · Pending A3, A4, A5 and A7. Main and the previous phase branches remain separate. The next milestone, Phase 13 Local Multiplayer, requires explicit authorization.
+
+
 ## Phase 11 · Tournament Systems
 
 **Status** · Phase 11 passed technical acceptance. Production art, audio, competition policy and physical-device approval remain separate.

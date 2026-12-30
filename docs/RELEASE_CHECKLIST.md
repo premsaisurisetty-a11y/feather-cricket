@@ -1,12 +1,20 @@
 # Release checklist
 
+## Phase 12 internal gate
+
+- [x] Verify the Phase 11 parent and explicit Phase 12 authorization.
+- [x] Pass clean install, lint, strict typing, 230 headless cases, production build and an uninterrupted 68-case headed suite.
+- [x] Record storage, migration, memory and bundle measurements.
+- [ ] Review final A3, A4, A5 and A7 decisions independently.
+- [ ] Obtain separate authorization before Phase 13 Local Multiplayer.
+
 ## Phase 11 internal gate
 
 - [x] Verify the Phase 10 parent and obtain explicit Phase 11 authorization.
 - [x] Exercise all four competitions, legal-ball NRR, scorecard reconciliation and deterministic state restoration.
 - [x] Pass the clean install, lint, strict types, 205 headless cases, production build and uninterrupted 64-case headed suite. Record isolated performance measurements.
 - [ ] Obtain A3 competition policy, A4 production art and audio, A5 tournament structure and A7 physical-device approval separately.
-- [ ] Obtain separate authorization before Phase 12 Career and Progression.
+- [x] Obtain separate authorization before Phase 12 Career and Progression.
 
 ## Phase 10 internal gate
 

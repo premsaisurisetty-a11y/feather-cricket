@@ -1,3 +1,5 @@
+import type { CareerEntry } from '../career/profile'
+import type { Config } from '../../characters/rig'
 import type { QuickMatch } from '../quick/game'
 import { Random } from '../quick/ai'
 import { check, integer } from '../rules/competition'
@@ -10,6 +12,7 @@ export interface FixtureRecord {
   toss: Snapshot['toss']
   innings: DeliveryFacts[][]
   abandoned: boolean
+  career?: CareerEntry
 }
 export interface TournamentState {
   version: 'tournament-state-v1'
@@ -19,20 +22,21 @@ export interface TournamentState {
   records: FixtureRecord[]
   active: string | null
 }
-export function fixtureRecord(snapshot: Snapshot): FixtureRecord {
+export function fixtureRecord(snapshot: Snapshot, career?: CareerEntry): FixtureRecord {
   check(snapshot.stage === 'RESULTS' && snapshot.result, 'Fixture is unfinished')
   return {
     id: snapshot.id,
     toss: snapshot.toss,
     innings: snapshot.innings.map((card) => card.history.map(({ facts }) => facts)),
-    abandoned: snapshot.result.kind === 'abandoned'
+    abandoned: snapshot.result.kind === 'abandoned',
+    ...(career ? { career: structuredClone(career) } : {})
   }
 }
 
 function replay(rules: TournamentRules, fixture: Fixture, record: FixtureRecord) {
   check(record.id === fixture.id && typeof record.abandoned === 'boolean' &&
     Array.isArray(record.innings), 'Invalid fixture record')
-  const { match } = fixtureMatch(rules, fixture, fixture.home, true)
+  const { match } = fixtureMatch(rules, fixture, record.career?.player.team ?? fixture.home, true, record.career)
   if (record.toss) {
     match.toss(record.toss.winner, record.toss.choice)
     match.confirm()
@@ -163,10 +167,10 @@ export class TournamentManager {
     check(fixture?.id === id && !this.champion, 'Only the next scheduled fixture can be activated')
     return fixture
   }
-  activate(id: string) {
+  activate(id: string, career?: CareerEntry, look?: Partial<Config>) {
     check(!this.current, 'A fixture is already active')
     const fixture = this.requireNext(id)
-    const game = fixtureMatch(this.config, fixture, this.franchise)
+    const game = fixtureMatch(this.config, fixture, this.franchise, false, career, look)
     this.current = { fixture, game }
     return game
   }
@@ -177,7 +181,7 @@ export class TournamentManager {
   commit(game: QuickMatch): MatchResult {
     check(this.current && this.current.game === game, 'Result is outside the active fixture')
     const snapshot = game.match.snapshot()
-    return this.finish(this.current.fixture, fixtureRecord(snapshot), snapshot)
+    return this.finish(this.current.fixture, fixtureRecord(snapshot, game.options.career), snapshot)
   }
   beginSimulation(id: string, delegated = false) {
     check(!this.current, 'A fixture is already active')
@@ -190,6 +194,7 @@ export class TournamentManager {
     check(this.current && !this.current.game && this.current.fixture.id === record.id,
       'Simulation is outside the active fixture')
     const fixture = this.current.fixture
+    check(!record.career, 'AI fixtures cannot register a career player')
     return this.finish(fixture, record, replay(this.config, fixture, record))
   }
   private finish(fixture: Fixture, record: FixtureRecord, snapshot: Snapshot) {

@@ -29,6 +29,8 @@ const labels: Record<Stage, string> = {
 
 export function bowlingPanel(engine: () => GameEngine | undefined, active: () => boolean) {
   const p = new Bowling()
+  let observer: ((ball: Bowling) => void) | undefined
+  let last: Bowling['history'][number] | undefined
   const open = () => !el('drill').hidden
   for (const d of deliveries) menu.add(new Option(d.name))
   function draw() {
@@ -107,12 +109,18 @@ export function bowlingPanel(engine: () => GameEngine | undefined, active: () =>
     if (el('history').innerHTML !== history) el('history').innerHTML = history
     text('guide', p.assistance ? 'Guide on' : 'Guide off')
     button('guide').disabled = !p.aiming && state !== 'POWER_SELECTION'
+    if (observer && ready && result && result !== last) {
+      last = result
+      observer(p)
+    }
   }
   function refresh() {
     engine()?.showBowling(p)
     draw()
   }
   function exit() {
+    observer = undefined
+    last = undefined
     if (!open()) return
     p.exit()
     el('drill').hidden = true
@@ -127,7 +135,7 @@ export function bowlingPanel(engine: () => GameEngine | undefined, active: () =>
     refresh()
     canvas.focus()
   }
-  bindTap(button('bowling'), () => {
+  function start() {
     if (open()) return exit()
     const game = engine()
     if (!game) return
@@ -136,7 +144,8 @@ export function bowlingPanel(engine: () => GameEngine | undefined, active: () =>
     document.querySelector('footer')!.hidden = true
     text('bowling', 'Exit bowling')
     reset()
-  })
+  }
+  bindTap(button('bowling'), start)
   function confirm() {
     if (!open() || !active()) return
     p.confirm()
@@ -206,5 +215,14 @@ export function bowlingPanel(engine: () => GameEngine | undefined, active: () =>
     e.preventDefault()
     refresh()
   })
-  return { exit, open }
+  return {
+    exit, open,
+    train(callback: (p: Bowling) => void, index: number) {
+      exit()
+      observer = callback
+      start()
+      p.select(index)
+      refresh()
+    }
+  }
 }

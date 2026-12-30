@@ -52,7 +52,7 @@
     <button id="quick">Quick Match</button>
     <button id="birds">Character Showcase</button>
     <div id="menuPanel" aria-label="Game menu">
-      <button id="tournaments">Tournament Hub</button><button id="settings">Settings</button><button id="tutorials">Tutorials</button><button id="credits">Credits</button>
+      <button id="career">Career</button><button id="tournaments">Tournament Hub</button><button id="settings">Settings</button><button id="tutorials">Tutorials</button><button id="credits">Credits</button>
     </div>
     <section id="studio" hidden>
       <button id="leaveStudio">Back to stadium</button>
@@ -68,6 +68,11 @@
         <label>Zoom<input id="zoomBird" type="range" min="65" max="210" value="100"></label>
         <p id="rigReport"></p>
       </div>
+    </section>
+    <section id="careerHub" aria-labelledby="careerTitle" hidden></section>
+    <section id="careerExercise" aria-label="Career training controls" hidden>
+      <strong id="careerExerciseTitle"></strong><span id="careerExerciseResult" role="status"></span>
+      <button id="careerDrillBack">Back to training</button><button id="careerDrillRetry">Retry drill</button>
     </section>
     <section id="tournamentHub" aria-labelledby="tournamentTitle" hidden></section>
     <section id="match" hidden aria-label="Quick Match">

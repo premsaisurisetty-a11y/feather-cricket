@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 12 · Career and saves
+
+- The career profile owns a stable player identity, a selected franchise and an explicit replacement slot. Quick Match receives a scoped player profile. Lineup, running, fielding and bowling use the scoped lookup and shared ratings. The franchise catalog stays immutable. Rendering reads a separate cosmetic configuration. The career interface is lazy-loaded.
+- Progression reads terminal scorecards, adjudicated fielding and spin evidence, completed training traces and confirmed tournament champions. A bounded reward receipt is keyed by match, tournament final, attempt, achievement, stage or purchase identity. Duplicate evidence cannot advance XP, inventory or totals. Regulation player statistics and personal records are kept as aggregate figures.
+- `feather-cricket` IndexedDB contains a single `progress` store. Version 2 envelopes hold one career, League and Cup evidence journals, challenge bests and a revision. Writes use one transaction for current and backup. Revision checks reject concurrent stale writes. Pending checkpoints can coalesce while one transaction is in flight. Settings remain under the existing localStorage authority.
+- The loader validates typed content IDs, references and receipt totals, then replays each tournament journal through MatchManager. A v1 envelope migrates by adding the challenge records collection. A raw Phase 11 tournament journal can also be imported. Unsupported future versions are preserved for export. Corrupt data falls back to the previous valid transaction when available. Interrupted transactions leave the previous commit intact. An unfinished fixture returns to the toss.
+- Tournament fixtures keep the custom lineup used that day in their evidence record, allowing the player to gain skills or captaincy without changing old results. Storage denial keeps the current page usable with explicit session-only status. The save UI exports JSON and validates imports before changing the current save.
+
 
 ## Phase 11 · Competition boundaries
 

@@ -1,3 +1,5 @@
+import type { CareerEntry } from '../career/profile'
+import type { Config } from '../../characters/rig'
 import { levels, Random, type Level } from '../quick/ai'
 import { defaults, QuickMatch, type Options } from '../quick/game'
 import { check, formats, integer, preset, type Format } from '../rules/competition'
@@ -94,7 +96,7 @@ export function fixtureVenue(rules: TournamentRules, home: string, seed: number)
     ? venues.find((venue) => venue.name === club(home).ground) ?? flagship
     : venues[seed % venues.length]!
 }
-export function fixtureMatch(rules: TournamentRules, fixture: Fixture, player: string, computerOnly = false) {
+export function fixtureMatch(rules: TournamentRules, fixture: Fixture, player: string, computerOnly = false, career?: CareerEntry, look?: Partial<Config>) {
   check(player === fixture.home || player === fixture.away, 'Franchise is outside this fixture')
   const venue = getVenue(fixture.venue)
   const options: Options = {
@@ -107,6 +109,8 @@ export function fixtureMatch(rules: TournamentRules, fixture: Fixture, player: s
     level: rules.level,
     featherPower: rules.featherPower,
     computerOnly,
+    ...(career ? { career } : {}),
+    ...(look ? { careerLook: look } : {}),
     environment: { ...venue.conditions, seed: fixture.seed }
   }
   return new QuickMatch(options, venue.boundary, preset(rules.format, {

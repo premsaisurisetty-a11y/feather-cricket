@@ -1,5 +1,5 @@
 import { players } from '../teams/clubs'
-import { effect } from '../teams/players'
+import { effect, type Ratings } from '../teams/players'
 import { dt } from '../ball'
 import type { End, Event } from '../rules/facts'
 
@@ -19,9 +19,9 @@ export class Runner {
     readonly id: string,
     public home: number,
     readonly speed: number,
-    public energy = 100
+    public energy = 100,
+    r = players.get(id)?.ratings
   ) {
-    const r = players.get(id)?.ratings
     this.speed *= 1 + 0.065 * effect(r?.running)
     this.fatigue = 0.34 * (1 - 0.12 * effect(r?.stamina))
     this.z = home * 9.1
@@ -50,8 +50,8 @@ export class Running {
   calls = 0
   completed = 0
   turning = 0
-  constructor(a: string, b: string, energy = new Map<string, number>()) {
-    this.pair = [new Runner(a, -1, 7.95, energy.get(a)), new Runner(b, 1, 7.45, energy.get(b))]
+  constructor(a: string, b: string, energy = new Map<string, number>(), ratings?: (id: string) => Ratings | undefined) {
+    this.pair = [new Runner(a, -1, 7.95, energy.get(a), ratings?.(a)), new Runner(b, 1, 7.45, energy.get(b), ratings?.(b))]
   }
   call() {
     if (this.back) return

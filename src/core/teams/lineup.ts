@@ -1,6 +1,6 @@
 import { check, validateTeams, type CompetitionRules } from '../rules/competition'
 import { club, clubs, light, player, players, type Franchise, type Strip } from './clubs'
-import { attributes, roles, canBowl } from './players'
+import { attributes, roles, canBowl, type Player } from './players'
 export interface Lineup {
   id: string
   order: string[]
@@ -12,25 +12,26 @@ export interface Lineup {
 export function lineup(c: Franchise, kit: Strip = 'Home'): Lineup {
   return { id: c.id, order: [...c.xi], captain: c.captain, deputy: c.deputy, keeper: c.keeper, kit }
 }
-export function roster(l: Lineup) {
+export function roster(l: Lineup, guest?: Player) {
   const c = club(l.id)
   check(l.kit === 'Home' || l.kit === 'Away', 'Select a kit')
   check(l.order.length === 11 && new Set(l.order).size === 11, 'Select eleven unique players')
-  const xi = l.order.map(player)
+  const resolve = (id: string) => guest?.id === id ? guest : player(id)
+  const xi = l.order.map(resolve)
   check(
-    xi.every((p) => p.team === c.id && p.species === c.species),
+    xi.every((p) => p.team === c.id && (p === guest || p.species === c.species)),
     'Invalid team affiliation'
   )
   check(
     l.captain !== l.deputy && [l.captain, l.deputy].every((id) => l.order.includes(id)),
     'Select two different leaders in the XI'
   )
-  check(l.order.includes(l.keeper) && player(l.keeper).role === 'Wicketkeeper', 'Select a wicketkeeper')
+  check(l.order.includes(l.keeper) && resolve(l.keeper).role === 'Wicketkeeper', 'Select a wicketkeeper')
   return { id: l.id, order: l.order.slice(), bowlers: xi.filter(canBowl).map((p) => p.id) }
 }
-export function matchup(home: Lineup, away: Lineup, rules: CompetitionRules) {
+export function matchup(home: Lineup, away: Lineup, rules: CompetitionRules, guest?: Player) {
   check(home.id !== away.id, 'Choose a different opponent')
-  const teams: [ReturnType<typeof roster>, ReturnType<typeof roster>] = [roster(home), roster(away)]
+  const teams: [ReturnType<typeof roster>, ReturnType<typeof roster>] = [roster(home, guest), roster(away)]
   validateTeams(teams, rules)
   const first = club(home.id).kits[home.kit],
     other = club(away.id).kits

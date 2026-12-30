@@ -1,5 +1,13 @@
 # Verification plan
 
+## Phase 12 · Career gate
+
+- Cover all twelve species, names, appearance, roster roles, wicketkeeper compatibility, stats, initial equipment and cosmetic-only impact.
+- Verify completed training, measured live drills, XP limits, rating caps, purchase deductions, equipment compatibility, all achievements, title evidence, one-time grants and a complete career through Feather Legend.
+- Restore valid journals and profiles. Test version 1 migration, future-version rejection, missing references, invalid currency, backup recovery, denied storage and stale-tab revisions. Verify completed fixtures retain their original lineups.
+- Run the complete headed suite on Chromium desktop, touch emulation, Firefox and WebKit. The added journey creates a custom player, trains, earns a stage, unlocks and equips a cosmetic, plays a career match and restores the same career and Cup after reload.
+- Benchmark storage, journal growth, migration, browser UI, heap and release of preview resources separately. The final gate passed 230 headless and 68 headed cases. [Observed results](PROGRESS.md)
+
 ## Phase 11 · Tournament checks
 
 - The headless tournament suite verifies seeded 66-fixture schedules, alternate legs, full league and cup completions, pool segregation, qualification, bracket progression, final uniqueness, active fixture ownership, cancelled and abandoned fixtures, duplicate results and restore via delivery replay. Numerical cases cover all-out quotas, reduced allocated overs, actual chasing balls, ties, abandonments and the exclusion of Super Overs. Fielding and player totals reconcile with the scorecard.

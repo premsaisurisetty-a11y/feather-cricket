@@ -16,6 +16,8 @@ const needle = meter.querySelector('i')!
 const canvas = document.querySelector('canvas')!
 
 export function practicePanel(engine: () => GameEngine | undefined, active: () => boolean) {
+  let observer: ((p: Practice) => void) | undefined
+  let last: Practice | undefined
   let aim = 0,
     hand: 1 | -1 = 1
   for (const name of Object.keys(strokes)) stroke.add(new Option(name))
@@ -41,8 +43,14 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
     swing.disabled = !!p.swing && !p.result
     const next = p.result ? 'Next · Space' : p.swing ? 'Played' : 'Swing · Space'
     if (swing.textContent !== next) swing.textContent = next
+    if (observer && p.result && last !== p) {
+      last = p
+      observer(p)
+    }
   }
   function reset() {
+    observer = undefined
+    last = undefined
     const game = engine()
     game?.show()
     game?.select()
@@ -50,7 +58,7 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
     document.querySelector('footer')!.hidden = false
     toggle.textContent = 'Batting practice'
   }
-  toggle.onclick = () => {
+  function open() {
     if (!panel.hidden) return reset()
     panel.hidden = false
     panel.classList.remove('hit')
@@ -66,6 +74,7 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
     direction()
     canvas.focus()
   }
+  toggle.onclick = open
   function play() {
     const game = engine()
     if (!game || !active() || panel.hidden) return
@@ -118,6 +127,16 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
   })
   return {
     reset,
+    train(callback: (p: Practice) => void, index: number, handChoice: 1 | -1, shot: Stroke) {
+      reset()
+      observer = callback
+      script.selectedIndex = index
+      stroke.value = shot
+      hand = handChoice
+      button('hand').textContent = hand === 1 ? 'Right hand' : 'Left hand'
+      aim = 0
+      open()
+    },
     get open() {
       return !panel.hidden
     }

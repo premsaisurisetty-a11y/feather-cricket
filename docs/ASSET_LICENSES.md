@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 12
+
+Career kit colors and sunglasses geometry were created in the project using the existing procedural rig. Character animations, competition art, audio and stadiums reuse their earlier ledger entries. No new commercial content, subscription or dependency. A4 remains open.
+
 ## Phase 11
 
 Small Potato Studios project source supplies the original competition vector paths, trophy and styles. The Hub reuses the Phase 7 franchise crests and Phase 10 trophy cue, replay and audio settings under their existing ledger entries. No new dependency, external branding, recording, asset purchase or license. Production approval remains A4.

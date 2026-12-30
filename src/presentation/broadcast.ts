@@ -33,7 +33,7 @@ export function highlights(decision: Decision, e: Evidence): Highlight[] {
 }
 export class Commentary {
   private last = ''
-  constructor(private text = '') {}
+  constructor(private text = '', private readonly identify = player) {}
   delivery(
     facts: DeliveryFacts,
     decision: Decision,
@@ -52,7 +52,7 @@ export class Commentary {
             ? [
                 kinds.includes('Close run-out')
                   ? 'A close run-out. The bails came off first.'
-                  : `Wicket. ${player(decision.wicket.player).name} is ${decision.wicket.kind}.`
+                  : `Wicket. ${this.identify(decision.wicket.player).name} is ${decision.wicket.kind}.`
               ]
             : evidence.nearCatch
               ? ['A chance in the air, but it goes down.']
@@ -91,9 +91,9 @@ export function scoreboard(g: QuickMatch) {
     score: s.score,
     wickets: s.wickets,
     overs: s.overs,
-    batter: player(batter.player).name,
+    batter: g.profile(batter.player).name,
     battingLine: `${batter.runs} (${batter.balls})`,
-    bowler: player(bowler.player).name,
+    bowler: g.profile(bowler.player).name,
     bowlingLine: `${bowler.wickets}/${bowler.runs} (${bowler.overs})`,
     target: s.target,
     needed: s.target === null ? null : Math.max(0, s.target - s.score),

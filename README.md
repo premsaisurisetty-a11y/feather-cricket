@@ -7,15 +7,21 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 11 · Tournament Systems** adds the Feather Premier League, World Cup, standalone Super Over and Six Challenge. Quick Match still offers 12 franchises, eight stadiums, six difficulties, Classic and Feather Power. Stadium inspection, Character Showcase, both practice drills, tutorials and replays remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 12 · Career and Progression** adds a playable custom cricketer, seven career stages, measured training, cosmetic equipment, achievements and local saves. Quick Match, both tournament seasons, Super Over, Six Challenge, Showcase and practice remain available. [Acceptance evidence](docs/PROGRESS.md)
+
+## Start a career
+
+Open **Career**, choose a franchise and one of the twelve bird rigs, then create your player using the live preview. **Franchise** shows the roster slot you take, your match setup and the Tournament Hub. Career characters join their selected franchise for played tournament fixtures. **Training** opens drills that measure real shots, deliveries, catches, returns, running or a chase. Progress comes from completed training and authoritative results.
+
+Use **Equipment** to spend earned Plumes and inspect the equipped kit. **Dashboard** shows the next objective. **Saves** reports storage status and can export or import a local backup. Saves are local to this browser profile. When the browser denies storage, progress stays available until the page closes. Settings keep their existing local preference storage.
 
 ## Play a competition
 
-Open **Tournament Hub** from the stadium. Pick the league or cup, then choose your franchise, format, difficulty, seed and playing rules. View Fixtures, Standings, Bracket or Player statistics as the season advances. **Simulate to my next fixture** plays the other teams through the same cricket engine. **Play fixture** opens the toss and normal batting, bowling and fielding controls. You can explicitly delegate your own fixtures to the same AI. Returning to the hub or stadium keeps each season for the current page session. **Restart competition** starts a fresh season with its original setup.
+Open **Tournament Hub** from the stadium. Pick the league or cup, then choose your franchise, format, difficulty, seed and playing rules. View Fixtures, Standings, Bracket or Player statistics as the season advances. **Simulate to my next fixture** plays the other teams through the same cricket engine. **Play fixture** opens the toss and normal batting, bowling and fielding controls. You can explicitly delegate your own fixtures to the same AI. Returning to the hub keeps each saved season available, including after reload when storage is available. **Restart competition** starts a fresh season with its original setup.
 
-Choose **Super Over** for six legal balls and two wickets per side. Select your opening pair, preferred bowler and policy for tied matches. Choose **Six Challenge** for 6, 12 or 30 legal deliveries of spin, pace, yorkers, power hitting, precision or wind. Replay your setup to beat its session best.
+Choose **Super Over** for six legal balls and two wickets per side. Select your opening pair, preferred bowler and policy for tied matches. Choose **Six Challenge** for 6, 12 or 30 legal deliveries of spin, pace, yorkers, power hitting, precision or wind. Replay your setup to beat its saved best.
 
-The league and cup use proposed points, qualification and tie-break policies. A3 and A5 remain open. The tournament engine can export and validate a versioned state. Browser-session storage and migrations belong to Phase 12. [Competition design](docs/GAME_DESIGN.md)
+The league and cup use proposed points, qualification and tie-break policies. A3 and A5 remain open. A saved tournament restores its validated evidence journal, and an unfinished fixture returns to the toss. [Competition design](docs/GAME_DESIGN.md)
 
 ## Inspect the athletes
 

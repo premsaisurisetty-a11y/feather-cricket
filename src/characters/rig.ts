@@ -301,6 +301,12 @@ export type Config = {
   pattern?: 'stripe' | 'plain'
   eyes?: string
   beak?: string
+  sunglasses?: string
+  wingAccent?: string
+  batTint?: string
+  gloveTint?: string
+  padTint?: string
+  shoeTint?: string
   celebration?: (typeof reactions)[number]
 }
 export function config(species: Species, kit: Kit = 'Training', jersey = '#1262da', number = 7): Config {

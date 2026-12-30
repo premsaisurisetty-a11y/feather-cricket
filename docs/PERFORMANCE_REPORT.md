@@ -1,5 +1,23 @@
 # Phase 1 · Engine observations
 
+## Phase 12 · Career storage and interface
+
+Measurements ran separately from regression testing. Node 24.22.3 built a career with 150 measured successful training attempts and all twelve items, plus complete Classic League and Cup seasons at seed 51. The career envelope without the seasons was 30,054 bytes. The combined envelope was 1,279,604 bytes JSON and 81,922 bytes gzip as an offline size measurement. The production store uses structured records.
+
+| Journal | After one fixture | After ten fixtures | Complete |
+| --- | ---: | ---: | ---: |
+| Premier League, 69 fixtures | 14,798 bytes | 143,740 bytes | 983,033 bytes |
+| World Cup, 19 fixtures | 14,644 bytes | 137,249 bytes | 266,501 bytes |
+
+Serialization took 3.64 ms, validated restore took 82.30 ms and v1-to-v2 migration with both evidence journals took 84.82 ms. The Node process reported 5.40 MB before the sample and 17.76 MB after GC with original, restored and migrated data retained.
+
+A headed Chromium SwiftShader run on Linux Xvfb at 844 × 390 measured 220.1 ms from confirming a fresh career through detecting the IndexedDB save confirmation on the next frame. The current profile held 1,056 bytes of JSON. Chromium estimated 73,728 allocated bytes under IndexedDB for that test origin. Reloading and opening the Career interface took 20.8 ms through the restored status. Switching to Skills and the next animation frame took 16.4 ms. Main JavaScript heap after GC was 9.35 MB at entry and 9.76 MB after restoration. On exit, diagnostics showed one scene, five meshes, zero textures and zero replay bytes. The timings include UI work and browser frame scheduling on this environment. An earlier candidate sample measured 257.2 ms for save and 19.2 ms for restore.
+
+The production entry measured 1,227.89 kB minified and 327.88 kB gzip, up 25.17 kB and 9.37 kB from Phase 11. The lazy career bundle was 16.14 kB minified and 6.21 kB gzip, with 2.18 kB of lazy CSS. The large-entry warning persists. Browser quotas vary by device, profile and origin and may change under storage pressure. A7 remains pending.
+
+Reproduce the headless sample with `npx rolldown tests/bench/career.ts --platform node --format esm --file /tmp/feather-career.mjs` and `node --expose-gc /tmp/feather-career.mjs`. Serve the production build on port 4175 and run `node tests/bench/career-browser.mjs` for the browser sample.
+
+
 ## Phase 11 · Tournament throughput and lifecycle
 
 Benchmarks ran separately from regression testing in Node 24.22.3 and headed Chromium SwiftShader on Linux Xvfb. All five headless seasons used the default Quick Cricket format and Normal difficulty with both sides AI-controlled. Initialization includes configuration validation and initial fixture generation. The per-fixture commit timing includes re-adjudicating the evidence and reading the standings. State sizes include the versioned JSON evidence journal and gzip compression measured offline. Browser play keeps the state in memory.

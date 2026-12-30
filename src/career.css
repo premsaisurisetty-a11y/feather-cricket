@@ -1,0 +1,73 @@
+main:has(#careerHub:not([hidden])) :is(header:not(.careerHeader), footer, #quick, #birds, #menuPanel) {
+  display: none;
+}
+main:has(#careerExercise:not([hidden])) :is(#batting, #bowling) {
+  visibility: hidden;
+}
+#careerHub {
+  position: absolute;
+  inset: 4% max(3%, calc((100vw - 980px) / 2));
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  z-index: 3;
+  background: #122842;
+  color: #f2f8ff;
+  border: 1px solid #6490ac;
+  border-radius: 18px;
+  padding: clamp(12px, 2.5vw, 24px);
+}
+#careerHub[data-preview=true] { inset-inline-start: 48%; inset-inline-end: 2%; }
+main:has(#careerHub[data-preview=true]:not([hidden])) canvas { width: 48%; }
+#careerHub .careerHeader, .careerActions, #careerHub nav, .careerTeam {
+  position: static;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#careerHub .careerHeader { justify-content: space-between; }
+#careerHub .careerHeader h2 { margin: 0; font-size: clamp(20px, 4vw, 33px); }
+#careerHub :is(button, input, select), #careerExercise button {
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid #6384a4;
+  border-radius: 8px;
+  background: #244565;
+  color: white;
+  font: inherit;
+  touch-action: manipulation;
+}
+#careerHub :is(.careerPrimary, [aria-pressed=true]) { background: #ccff57; color: #12223b; }
+#careerHub [disabled] { opacity: .55; }
+#careerHub :is(button, input, select, summary):focus-visible { outline: 2px solid #ffd06b; outline-offset: 2px; }
+#careerHub p, #careerHub details { margin: 8px 0; }
+#careerHub nav { margin-bottom: 10px; }
+.careerFields, .careerGrid, .careerStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+}
+.careerFields :is(select, input) { display: block; width: 100%; margin-top: 4px; }
+.careerGrid :is(article, li), .careerStats div { list-style: none; background: #1a395a; padding: 8px; border-radius: 8px; }
+.careerGrid strong, .careerGrid small { display: block; margin-bottom: 4px; }
+.careerStats dd { margin: 2px 0; font-weight: bold; }
+.careerTeam svg { width: 50px; height: 50px; }
+#careerExercise {
+  z-index: 5;
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  max-width: 44vw;
+  background: #122842;
+  padding: 6px;
+  border-radius: 8px;
+}
+#careerExercise span { display: block; margin-bottom: 4px; font-size: 13px; }
+@media (max-width: 500px) {
+  #careerHub[data-preview=true] { inset-inline-start: 37%; }
+  main:has(#careerHub[data-preview=true]:not([hidden])) canvas { width: 37%; }
+}
+#careerHub nav { left: auto; transform: none; }

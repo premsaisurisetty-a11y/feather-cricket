@@ -4,6 +4,8 @@ import { chargeFor, PowerMeter, type PowerAction } from '../power/meter'
 import { advance, dt, scripts, type Point } from '../ball'
 import { Bowling, centreTick, runTicks } from '../bowling'
 import { deliveries } from '../delivery'
+import { entryLineup, type CareerEntry } from '../career/profile'
+import type { Config } from '../../characters/rig'
 import { club, clubs, player } from '../teams/clubs'
 import { lineup, matchup, type Lineup } from '../teams/lineup'
 import { batting, bowling } from '../teams/players'
@@ -32,6 +34,9 @@ export type Options = {
   matchId?: string
   computerOnly?: boolean
   preferredBowler?: string
+  career?: CareerEntry
+  careerLook?: Partial<Config>
+  trainingSide?: 'bat' | 'bowl'
   challenge?: {
     deliveries: readonly number[]
     formation?: Formation
@@ -61,6 +66,7 @@ export class QuickMatch {
   readonly opponentChoice: 'bat' | 'bowl'
   phase: Phase = 'Toss'
   snapshot: ReturnType<MatchManager['snapshot']>
+  profile = (id: string) => this.options.career?.player.id === id ? this.options.career.player : player(id)
   get card() {
     return this.snapshot.innings.at(-1)!
   }
@@ -113,14 +119,14 @@ export class QuickMatch {
     this.random = new Random(options.seed)
     this.cpu = skill(options.level)
     this.opponent = options.opponent ?? teams.find((t) => t !== options.team)!
-    const home = structuredClone(options.selection ?? lineup(club(options.team)))
+    const home = structuredClone(options.career ? entryLineup(options.career) : options.selection ?? lineup(club(options.team)))
     if (home.id !== options.team) throw Error('Lineup belongs to another club')
     const away = lineup(club(this.opponent))
     this.selections = [home, away]
     this.powers = new Map(
       this.selections.map(({ id }) => [id, new PowerMeter(powerFor(id), options.featherPower === true)])
     )
-    const fixture = matchup(home, away, rules)
+    const fixture = matchup(home, away, rules, options.career?.player)
     if (options.preferredBowler && !fixture.teams[0].bowlers.includes(options.preferredBowler))
       throw Error('Ineligible preferred bowler')
     this.kits = fixture.kits
@@ -132,9 +138,10 @@ export class QuickMatch {
   }
   toss(choice: 'bat' | 'bowl') {
     if (this.phase !== 'Toss') return
+    const training = this.options.trainingSide ?? (this.options.challenge ? 'bat' : undefined)
     this.match.toss(
-      this.options.challenge ? this.options.team : this.winner,
-      this.options.challenge ? 'bat' : this.winner === this.options.team ? choice : this.opponentChoice
+      training ? this.options.team : this.winner,
+      training ?? (this.winner === this.options.team ? choice : this.opponentChoice)
     )
     this.match.confirm()
     this.start()
@@ -167,14 +174,20 @@ export class QuickMatch {
     const rank = (id: string) =>
       (this.energy.get(id) ?? 100) +
       ((roster.order.indexOf(id) + order + this.situation.over) % 5) * this.cpu.tactics
-    const preferred = !this.batting ? this.options.preferredBowler : undefined
+    const custom = this.options.career?.player
+    const preferred = !this.batting ? this.options.preferredBowler ?? custom?.id : undefined
     const id = preferred && available.includes(preferred) ? preferred :
       available.sort((a, b) => rank(b) - rank(a))[0]!
     this.context = this.match.prepare(id)
-    this.runners = new Running(s.striker, s.nonStriker, this.energy)
-    this.bowl = new Bowling(bowling(player(id).ratings), Math.floor(this.random.next() * 2147483647))
+    this.runners = new Running(s.striker, s.nonStriker, this.energy, (id) => this.profile(id).ratings)
+    this.bowl = new Bowling(bowling(this.profile(id).ratings), Math.floor(this.random.next() * 2147483647))
     this.bowl.energy = this.energy.get(id) ?? 100
     this.bowl.start()
+    if (custom && id === custom.id) {
+      const variation = ['Fast seam', 'Medium pace', 'Swing', 'Out-swing', 'Off-spin', 'Wrist spin'].indexOf(custom.style)
+      this.bowl.select(variation)
+    }
+    if (custom) this.plan.hand = s.striker === custom.id && custom.bat === 'Left' ? -1 : 1
     this.shot = undefined
     this.firstBounce = undefined
     this.events = []
@@ -230,7 +243,8 @@ export class QuickMatch {
       this.cpuBowls || this.options.autoField,
       this.rope,
       this.conditions,
-      this.air
+      this.air,
+      (id) => this.profile(id).ratings
     )
     this.outside = this.field.outside
   }
@@ -386,7 +400,7 @@ export class QuickMatch {
       'standard',
       this.situation.order % 3 === 1 ? 'technical' : 'balanced',
       this.bowl.ball!,
-      batting(player(this.context.striker).ratings),
+      batting(this.profile(this.context.striker).ratings),
       this.conditions,
       this.air
     )
@@ -416,7 +430,8 @@ export class QuickMatch {
         wide: this.wide,
         frontFoot: this.frontFoot,
         noBall: false,
-        outside: this.outside
+        outside: this.outside,
+        ...(this.options.career ? { spin: this.bowl.delivery.spin !== 0 } : {})
       },
       events: [...this.events, { kind: 'dead', tick: this.tick * 10 + 9 }]
     }
