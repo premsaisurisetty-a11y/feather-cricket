@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 9
+
+All stadium geometry, signage, digital score glyphs and weather styling are original project code. The renderer reuses Babylon.js under the existing dependency license. No downloaded stadium art, licensed properties, paid assets or recordings were added.
+
 ## Phase 8
 
 The ability labels, descriptions and CSS are original repository work. Symbols are rendered using system text glyphs. No downloaded or purchased media were added. Final visual and audio approval remains open.

@@ -1,5 +1,22 @@
 # Phase 1 · Engine observations
 
+## Phase 9 · Stadium rendering
+
+Measured separately from the regression suite. Archived Phase 8 build and Phase 9 build were served in turn on port 4175, using the same headed Chromium SwiftShader and Linux Xvfb display at 844 × 390. One Hard Quick Cricket match per row used the same two sides and the same release and swing thresholds. The live callbacks can land on different ticks. The match sample is small and each venue uses different playing conditions.
+
+| Build and venue | Balls | Active callbacks | Callbacks/s | p95 ms | Pose ms/frame | Result draws | Result meshes | Exit meshes | Exit JS bytes after GC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 8 Feather Arena | 17 | 1012 | 19.16 | 82.2 | 0.527 | 10 | 21 | 5 | 16,141,944 |
+| Phase 9 Feather Arena | 20 | 838 | 15.06 | 100.0 | 0.526 | 11 | 21 | 5 | 17,326,228 |
+| Phase 9 Oceanview Standard | 20 | 860 | 16.36 | 88.8 | 0.498 | 15 | 21 | 5 | 18,001,324 |
+| Phase 9 Oceanview Low | 20 | 1031 | 18.57 | 84.8 | 0.482 | 11 | 21 | 5 | 17,395,792 |
+
+Feather Arena throughput fell 21.4% in this sample and p95 interval rose 17.8 ms. Pose timing was effectively flat, with one additional draw in the result snapshot. We moved crowd tint and signage to vertex shading and reduced flagship seat geometry before the final run. Oceanview Low measured 13.5% higher throughput than Standard in a separate match with reduced static geometry and spectator work. The sample does not isolate the cost of individual GPU features or control the ball count. Draw counts are result snapshots. No new textures, independent crowd rigs, per-frame static buffer uploads or new material passes were used. Scene switches disposed the previous five mesh groups after creating replacements. Exit memory includes retained engine and template caches. This is software-rendering evidence.
+
+The entry bundle grew from 1,133.82 kB minified and 292.77 kB gzip to 1,151.10 kB minified and 299.97 kB gzip. The prior chunk warning persists. The independent [headless venue study](BALANCE_REPORT.md) advanced 820,586 fixed simulation ticks across 96 fixtures. Device certification remains open under A7.
+
+Reproduce with `node tests/bench/power-browser.mjs off 1` for both Feather Arena builds and `node tests/bench/power-browser.mjs off 1 oceanview Standard` or `node tests/bench/power-browser.mjs off 1 oceanview Low` for the variants.
+
 ## Phase 8 · Feather Power
 
 The isolated headless study ran the same 144 seeded pairs from the [balance report](BALANCE_REPORT.md). Simulation and policy processing averaged 3.40 μs/tick in Classic and 3.35 μs/tick with powers enabled, including outcome and delivery mix. This measures the full tick rather than attributing the difference to a specific method. It excludes Babylon, browser layout and audio.

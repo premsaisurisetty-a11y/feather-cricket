@@ -1,3 +1,4 @@
+import type { Boundary, Conditions, Air } from './environment'
 import type { Modifier } from './power/abilities'
 import { advance, pitches, radius, release, scripts, type Blade, type Ball, type Point } from './ball'
 
@@ -41,17 +42,19 @@ export class Practice {
   result = ''
   constructor(
     readonly script: (typeof scripts)[number],
-    readonly rope = 57,
+    readonly rope: Boundary = 57,
     readonly pitch: keyof typeof pitches = 'standard',
     readonly batter: keyof typeof batters = 'balanced',
     incoming?: Ball,
-    readonly ability = { strength: 1, control: 1, window: 12, block: 1 }
+    readonly ability = { strength: 1, control: 1, window: 12, block: 1 },
+    readonly conditions?: Conditions,
+    readonly air?: Air
   ) {
     this.ball = incoming ?? release(script)
     const forecast = { ...this.ball }
     let ticks = 0
     while (forecast.z > plane + radius + 0.025 && ticks < 240) {
-      advance(forecast, rope, undefined, pitch)
+      advance(forecast, rope, undefined, pitch, undefined, conditions, air)
       ticks++
     }
     this.target = ticks - lead
@@ -134,7 +137,7 @@ export class Practice {
           }
         : undefined
     this.tick++
-    const event = advance(this.ball, this.rope, blade, this.pitch, onBounce)
+    const event = advance(this.ball, this.rope, blade, this.pitch, onBounce, this.conditions, this.air)
     if (event || (!this.impact && this.ball.z < -11) || this.tick > 2400)
       this.result = this.impact
         ? (event ?? 'Inside rope')

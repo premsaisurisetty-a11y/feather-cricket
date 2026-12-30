@@ -1,3 +1,6 @@
+import { venuePanel } from './venuePanel'
+import { flagship, cameraNames, type Camera } from './core/venues'
+import { axes } from './core/environment'
 import { franchises } from './franchises'
 import { club, player } from './core/teams/clubs'
 import './quick.css'
@@ -73,6 +76,11 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     deliveries.map((d) => d.name)
   )
   const menu = franchises()
+  const stadium = venuePanel(engine)
+  let venue = flagship
+  options('matchCamera', cameraNames)
+  select('matchCamera').onchange = () =>
+    engine()?.selectMatchCamera(select('matchCamera').value as Camera)
   let seed = defaults.seed
   let g: QuickMatch
   let powerReason = ''
@@ -198,6 +206,8 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     if (!el('matchCard').hidden) engine()?.resume('card')
     root.hidden = true
     engine()?.showQuick()
+    engine()?.selectVenue(flagship, 'Standard')
+    stadium.hide()
     canvas.focus()
   }
   function setup() {
@@ -213,6 +223,9 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   button('leave').onclick = exit
   button('toss').onclick = () => {
     powerReason = ''
+    const matchStadium = stadium.apply(seed)
+    venue = matchStadium.venue
+    select('matchCamera').value = 'Pitch'
     g = new QuickMatch(
       {
         ...menu.selected(),
@@ -221,9 +234,10 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         autoRun: !select('running').selectedIndex,
         featherPower: select('powerMode').value === 'on',
         autoField: !select('fielding').selectedIndex,
+        environment: matchStadium.atmosphere,
         seed
       },
-      engine()!.radius
+      venue.boundary
     )
     seed += 1000
     el('intro').innerHTML = g.selections
@@ -235,6 +249,12 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     const won = g.winner === g.options.team
     el('matchSetup').hidden = true
     el('coin').hidden = false
+    label('matchVenue', venue.name)
+    label(
+      'cardVenue',
+      venue.name + ' · ' + matchStadium.atmosphere.pitch + ' · ' + matchStadium.atmosphere.weather
+    )
+    root.dataset.stadium = venue.id
     label('coinResult', won ? 'You won the toss' : club(g.winner).name + ' chose to ' + g.opponentChoice)
     el('acceptToss').hidden = won
     el('batFirst').hidden = el('bowlFirst').hidden = !won
@@ -255,6 +275,10 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   const map = root.querySelector<SVGSVGElement>('#fieldMap')!
   const chosen = () => select('fielder').selectedIndex + 2
   function drawMap(valid = true) {
+    const { x, z } = axes(g.rope)
+    el('mapRope').setAttribute('rx', String(x))
+    el('mapRope').setAttribute('ry', String(z))
+    map.setAttribute('viewBox', `-${x + 3} -${z + 3} ${2 * (x + 3)} ${2 * (z + 3)}`)
     label(
       'placementHint',
       valid

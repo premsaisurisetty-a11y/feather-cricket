@@ -1,3 +1,4 @@
+import { air, inside, validateConditions, type Boundary, type Conditions } from '../environment'
 import { acceleration, powerFor } from '../power/abilities'
 import { chargeFor, PowerMeter, type PowerAction } from '../power/meter'
 import { advance, dt, scripts, type Point } from '../ball'
@@ -26,6 +27,7 @@ export type Options = {
   autoRun: boolean
   autoField: boolean
   featherPower?: boolean
+  environment?: Conditions
 }
 export const defaults: Options = {
   team: teams[0]!,
@@ -42,6 +44,8 @@ export class QuickMatch {
   readonly random: Random
   readonly selections: Lineup[]
   readonly powers: ReadonlyMap<string, PowerMeter>
+  readonly conditions: Conditions | undefined
+  readonly air
   readonly kits
   readonly opponent: string
   readonly winner: string
@@ -85,9 +89,12 @@ export class QuickMatch {
   private readonly cpu
   constructor(
     readonly options: Options = { ...defaults },
-    readonly rope = 57,
+    readonly rope: Boundary = 57,
     rules: CompetitionRules = preset(options.format)
   ) {
+    this.conditions = options.environment ? structuredClone(options.environment) : undefined
+    if (this.conditions) validateConditions(this.conditions)
+    this.air = this.conditions ? air(this.conditions) : undefined
     this.random = new Random(options.seed)
     this.cpu = skill(options.level)
     this.opponent = options.opponent ?? teams.find((t) => t !== options.team)!
@@ -186,11 +193,13 @@ export class QuickMatch {
     ]
     this.field = new Field(
       ids,
-      layout(name, this.card.outsideLimit),
+      layout(name, this.card.outsideLimit, this.rope),
       this.batting ? this.cpu : skill('Normal'),
       new Random(this.bowl.seed),
       this.batting || this.options.autoField,
-      this.rope
+      this.rope,
+      this.conditions,
+      this.air
     )
     this.outside = this.field.outside
   }
@@ -207,7 +216,7 @@ export class QuickMatch {
     const p = this.field.players[index]!
     const radius = Math.hypot(x, z)
     if (
-      radius >= this.rope - 0.5 ||
+      !inside({ x, z }, this.rope, 0.5) ||
       (Math.abs(x) < 2 && Math.abs(z) < 15) ||
       this.field.players.some((q) => p !== q && distance(q, { x, z }) < 1)
     )
@@ -342,7 +351,9 @@ export class QuickMatch {
       'standard',
       this.situation.order % 3 === 1 ? 'technical' : 'balanced',
       this.bowl.ball!,
-      batting(player(this.context.striker).ratings)
+      batting(player(this.context.striker).ratings),
+      this.conditions,
+      this.air
     )
     this.frontFoot = this.field.players[0]!.z < 8.84
   }
@@ -503,8 +514,14 @@ export class QuickMatch {
       this.wide = !shot.impact && (Math.abs(b.x) > 1.04 || b.y > 2.1)
       this.phase = 'Fielding'
     } else if (this.field.holder < 0 && !this.field.flying) {
-      const event = advance(b, this.rope, undefined, 'standard', () =>
-        this.events.push({ kind: 'ground', tick: t })
+      const event = advance(
+        b,
+        this.rope,
+        undefined,
+        'standard',
+        () => this.events.push({ kind: 'ground', tick: t }),
+        this.conditions,
+        this.air
       )
       if (event === 'Four' || event === 'Six') {
         this.events.push({ kind: 'boundary', tick: t + 1, crossed: r.crossed })

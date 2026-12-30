@@ -1,5 +1,24 @@
 # Feather Cricket · Design baseline
 
+## Phase 9 · Playable stadiums
+
+Open **Select stadium** in Quick Match. Browse each live 3D preview, read the rope dimensions and playing conditions, choose **Use stadium**, then confirm the toss. The selection carries to a rematch. The inspector opens at Feather Arena. All venues support both Classic and Feather Power, all five formats, all franchises and six difficulty settings.
+
+| Stadium | Distinctive setting | Default surface and environment |
+| --- | --- | --- |
+| Feather Arena | Modern twin-tier stands and pavilion | Balanced, clear day |
+| Frostwing Stadium | Covered grandstands, icy accents and snowy peaks | Balanced, overcast day |
+| Golden Dunes Arena | Sandstone arches and layered sunset dunes | Dry pitch and slower outfield, haze |
+| Neon Nest Stadium | City skyline, illuminated signs and night roof ribs | Fast pitch and quick outfield, night |
+| Emerald Bowl | Tropical hills, palms and open pavilions | Green pitch, cloudy day |
+| Oceanview Oval | Open seaward terraces and blue coastal water | Balanced, 6 m/s crosswind with bounded gusts |
+| Skycrest Arena | Raised rocky platform against mountain ridges | High bounce, 1,900 m altitude and light wind |
+| Royal Feather Dome | Crown roof, royal banners and ceremony platform | Low bounce, evening |
+
+Each ground has the marked pitch, rope, screens, benches, team tunnels and dressing areas, seating, commentary box, lamps, signage, a numerical scoreboard and an awards platform. Phase 10 owns broadcast graphics and trophy ceremonies. The pitch, weather, wind speed, wind direction, gust and graphics quality are adjustable before the toss. The environment applies to the whole fixture. Light rain affects presentation. There are no revised targets or rain stoppages.
+
+The match camera menu offers Pitch, Bowler, Batter, Field, Aerial and Boundary. Pitch follows the ball during play. While aiming a delivery, the camera temporarily gives the established overhead view so pitch taps still map correctly.
+
 ## Phase 8 · Feather Power
 
 In Quick Match, select **Feather Power On** to give each side its franchise ability. Classic is the default selection. The gallery and team preview show each ability. During play, the HUD shows the meter, activation availability, active effect and remaining cooldown. Press **F** or tap the ability. A clear reason appears if the action is unavailable.

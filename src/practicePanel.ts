@@ -24,7 +24,7 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
   function direction(change = 0) {
     aim = Math.max(-60, Math.min(60, aim + change))
     const angle = strokes[stroke.value as Stroke][0] * hand + aim
-    document.querySelector('output')!.value = String(angle) + '°'
+    document.querySelector<HTMLOutputElement>('#aim')!.value = String(angle) + '°'
     document.querySelector<HTMLElement>('#bearing')!.style.transform = 'rotate(' + angle + 'deg)'
   }
   function draw(p: Practice) {

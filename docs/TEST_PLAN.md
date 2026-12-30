@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 9 · Stadium acceptance
+
+- Verify all catalogue and home-ground references, six anchor positions per stadium, seven pitch presets, exact swept ellipse crossing, boundary saves and catches, bounded placement and deterministic wind and gusts.
+- Complete a fixture at each venue, initialize all five formats there, compare a windy fixture at 30, 60 and 144 Hz, preserve a neutral reference scorecard and replay every recorded ball.
+- The headed venue case previews all eight environments, checks pitch and weather controls, completes a windy Feather Power fixture and a dry Classic rematch, cycles camera anchors and checks the scene returns to five meshes. Preserve all 48 existing cases across Chromium, touch, Firefox and WebKit.
+- Execute clean install, lint, typecheck, headless tests, build and headed browser tests. Run balance and renderer benchmarks separately. See [progress](PROGRESS.md), [performance](PERFORMANCE_REPORT.md) and [balance](BALANCE_REPORT.md).
+
 ## Phase 8 · Feather Power
 
 - Unit trials cover versioned definitions, charge thresholds, duplicate delivery IDs, stale and invalid input, fixed-tick expiry, cooldown across innings IDs, physical launch outcomes, catch and slide limits, and no-ball and free-hit rewards.

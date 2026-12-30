@@ -1,3 +1,5 @@
+import { surface, surfaces, gustAt, type Boundary, type Conditions, type Air } from './environment'
+export { surface } from './environment'
 import { Clock } from './clock'
 
 export type Point = { x: number; y: number; z: number }
@@ -9,10 +11,10 @@ export type Ball = Point & {
   swing?: number
   bounce?: number
   grounded: boolean
+  airTick?: number
 }
 export const dt = 1 / Clock.frequency
 export const radius = 0.036
-export const surface = { gravity: 9.81, drag: 0.09, bounce: 0.62, grip: 0.91, rolling: 4.5 } as const
 export const pitches = {
   standard: surface,
   soft: { ...surface, bounce: 0.48, grip: 0.86 }
@@ -57,7 +59,14 @@ export function sweep(a: Point, b: Point, start: Point, end: Point, half: Point)
   return enter <= exit ? enter : Infinity
 }
 
-export function crossing(a: Point, b: Point, rope: number) {
+export function crossing(a: Point, b: Point, rope: Boundary) {
+  if (typeof rope !== 'number') {
+    return crossing(
+      { x: a.x / rope.x, y: a.y, z: a.z / rope.z },
+      { x: b.x / rope.x, y: b.y, z: b.z / rope.z },
+      1
+    )
+  }
   const x = b.x - a.x,
     z = b.z - a.z
   const c = a.x * a.x + a.z * a.z - rope * rope
@@ -69,7 +78,20 @@ export function crossing(a: Point, b: Point, rope: number) {
 }
 
 // Shared by forward simulation and the bowling inverse launch solver.
-export function flightVelocity(ball: Pick<Ball, 'vx' | 'vy' | 'vz' | 'spin' | 'swing'>) {
+export function flightVelocity(
+  ball: Pick<Ball, 'vx' | 'vy' | 'vz' | 'spin' | 'swing' | 'airTick'>,
+  air?: Air
+) {
+  if (air) {
+    const tick = ball.airTick ?? 0
+    const gust = gustAt(air, tick)
+    const damping = 1 - air.drag * dt
+    ball.vx = (ball.vx + (ball.spin * 0.18 + (ball.swing ?? 0) + air.drag * air.x * gust) * dt) * damping
+    ball.vz = ball.vz * damping + air.drag * air.z * gust * dt
+    ball.vy = ball.vy * damping - surface.gravity * dt
+    ball.airTick = tick + 1
+    return
+  }
   const damping = 1 - surface.drag * dt
   ball.vx = (ball.vx + (ball.spin * 0.18 + (ball.swing ?? 0)) * dt) * damping
   ball.vz *= damping
@@ -79,18 +101,23 @@ export function flightVelocity(ball: Pick<Ball, 'vx' | 'vy' | 'vz' | 'spin' | 's
 export type Blade = { from: Point; to: Point; strike: (offset: number) => void }
 export function advance(
   ball: Ball,
-  rope: number,
+  rope: Boundary,
   blade?: Blade,
   pitch: keyof typeof pitches = 'standard',
-  onBounce?: (point: Point) => void
+  onBounce?: (point: Point) => void,
+  conditions?: Conditions,
+  air?: Air
 ) {
-  const p = pitches[pitch]
+  const onStrip = !conditions || (Math.abs(ball.x) <= 1.525 && Math.abs(ball.z) <= 11.4)
+  const p = conditions ? (onStrip ? surfaces[conditions.pitch] : surface) : pitches[pitch]
+  const rollingResistance = onStrip ? p.rolling : conditions!.rolling
+
   const rolling = ball.y <= radius && ball.vy === 0
   if (rolling) {
-    const damping = Math.max(0, 1 - (p.rolling * dt) / (Math.hypot(ball.vx, ball.vz) || 1))
+    const damping = Math.max(0, 1 - (rollingResistance * dt) / (Math.hypot(ball.vx, ball.vz) || 1))
     ball.vx *= damping
     ball.vz *= damping
-  } else flightVelocity(ball)
+  } else flightVelocity(ball, air)
   let remaining = dt
   // At most one ground and one bat response before a terminal event.
   for (let i = 0; i < 4 && remaining > 0; i++) {
@@ -119,13 +146,16 @@ export function advance(
     remaining *= 1 - t
     if (floor <= boundary + 1e-9 && floor <= 1 && floor <= Math.min(wicket, bat)) {
       ball.y = radius
+      const strip = !conditions || (Math.abs(ball.x) <= 1.525 && Math.abs(ball.z) <= 11.4)
+      const bounce = conditions ? (strip ? surfaces[conditions.pitch] : surface) : p
+      const grip = strip ? bounce.grip : conditions!.grip
       onBounce?.({ x: ball.x, y: radius, z: ball.z })
       ball.grounded = true
       if (ball.swing) ball.swing = 0
-      ball.vy = ball.vy > -0.95 ? 0 : -ball.vy * p.bounce * (ball.bounce ?? 1)
-      ball.vx = ball.vx * p.grip + ball.spin * 0.55
+      ball.vy = ball.vy > -0.95 ? 0 : -ball.vy * bounce.bounce * (ball.bounce ?? 1)
+      ball.vx = ball.vx * grip + ball.spin * bounce.turn
       ball.spin *= 0.3
-      ball.vz *= p.grip
+      ball.vz *= grip
     }
     if (t === boundary) return ball.grounded ? 'Four' : 'Six'
     if (t === wicket) return 'Stumps'

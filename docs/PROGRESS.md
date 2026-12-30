@@ -1,5 +1,19 @@
 # Development progress
 
+## Phase 9 · Stadiums
+
+**Status** · Eight selectable environments passed technical acceptance.
+
+1. **Implemented** · Live stadium selection, all eight venues, three quality levels, six match views, versioned arena loading, shared elliptical ropes, pitch and outfield presets, weather, seeded wind, altitude drag, scoreboard, responsive crowd and match-end resource cleanup.
+2. **Created** · src/core/environment.ts, src/core/venues.ts, src/venuePanel.ts, src/stadiums/venues.ts, tests/venueFixture.ts, tests/bench/venues.ts, tests/{unit,integration}/venues.test.ts and tests/e2e/venues.spec.ts.
+3. **Modified** · Shared ball and match integration, fielding, batting forecast, scene, camera, asset assembly, quick match UI, benchmark driver and the thirteen requested documentation files. The cricket adjudicator and existing test cases were preserved.
+4. **Baseline** · Verified local and remote Phase 8 at 0c2a3f4be7c6c2ff51c9ca119d7db771dcf08515. Created phase-9-stadiums from that commit. Baseline build passed, 172/172 headless and 48/48 headed browser in 10.1 minutes.
+5. **Final** · Node 24.22.3. npm ci, npm run lint, npm run typecheck, npm test (179/179), npm run build passed. The headed matrix with tracing off passed 50 of 52 in 14.1 minutes across Chromium desktop, touch emulation, Firefox and WebKit. Chromium batting timing and a Firefox Showcase toss timeout failed in that run. All 12 batting and bowling cases passed the follow-up across the four projects after aligning the test clock with visible markers. Firefox Showcase passed three consecutive isolated runs on the same build. Together these runs cover all 52 cases. Early verification found unused declarations and a redundant narrowed condition. Fixed those before final verification. Initial headed runs caught reversed camera angles, a duplicate output selector affecting batting aim, and timing-sensitive keyboard and pointer bowling checks under tracing. Corrected the camera and aim target, and synchronized the tests with the visible release window while retaining the input and checks.
+6. **Physics** · Completed fixtures at all eight venues and initialized every format. Tested 30, 60 and 144 Hz with the same seeded windy match, adjudicated replay and neutral Phase 8 scores. Browser cases traverse all venue previews, Classic and Power, two pitches, weather controls, rematches and scene cleanup.
+7. **Measurements** · See [paired venue results](BALANCE_REPORT.md) and [isolated software benchmark](PERFORMANCE_REPORT.md). A7 hardware approval remains open.
+8. **Assets and limits** · Original interim geometry, scoreboard, visual crowd, signage and weather. No paid services. [Asset inventory](ASSET_MANIFEST.md) and [known issues](KNOWN_ISSUES.md) track production work. A3, A4 and A7 remain undecided.
+9. **Next gate** · Phase 10 Presentation requires separate authorization. The remaining game specification is preserved.
+
 ## Phase 8 · Feather Power
 
 **Status** · Twelve powers and Classic mode passed technical acceptance.

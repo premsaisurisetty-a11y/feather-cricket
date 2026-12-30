@@ -536,3 +536,114 @@ main:has(#match:not([hidden])) h1 {
     display: none;
   }
 }
+
+#match #venuePicker {
+  left: auto;
+  right: 12px;
+  transform: translateY(-50%);
+  width: min(390px, 54vw);
+  max-height: 92dvh;
+  padding: 13px;
+  text-align: left;
+  touch-action: pan-y;
+}
+#match #venueTitle {
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+#venueDescription,
+#venueInfo {
+  font-size: 12px;
+  margin: 4px 0 8px;
+  color: #cee8fa;
+}
+#venueList,
+.venueOptions,
+.windSettings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#match #venueList button {
+  border-left: 3px solid var(--venue-accent);
+  min-height: 38px;
+  padding: 3px 6px;
+  text-align: left;
+  font-size: 12px;
+}
+#match #venueList button[aria-pressed='true'],
+#match #useVenue {
+  background: var(--lime);
+  color: var(--ink);
+}
+.venueOptions,
+.windSettings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 7px;
+  font-size: 12px;
+}
+#match .venueOptions select {
+  width: 100%;
+  padding: 0 4px;
+  min-height: 34px;
+  font-size: 12px;
+}
+.windSettings {
+  border: 1px solid #92b6d067;
+  margin-inline: 0;
+  padding: 4px;
+  border-radius: 8px;
+}
+.windSettings input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--lime);
+}
+.venueActions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  background: #142d4a;
+}
+#match #matchCamera {
+  position: absolute;
+  top: calc(var(--gap) + var(--size) + 6px);
+  right: var(--left);
+  min-height: 34px;
+  font-size: 12px;
+  padding: 0 6px;
+}
+#matchVenue,
+#cardVenue {
+  color: #c6e9fc;
+  font-size: 12px;
+}
+main:has(canvas[data-weather='Light rain']:not([data-quality='Low']))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.12;
+  background: repeating-linear-gradient(107deg, transparent 0 39px, #a8d7ed 41px, transparent 42px 75px);
+  animation: rain-drift 1.3s linear infinite;
+}
+@keyframes rain-drift {
+  to {
+    background-position: 72px 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main::after {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 700px) {
+  #venueList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

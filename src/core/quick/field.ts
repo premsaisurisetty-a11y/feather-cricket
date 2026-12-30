@@ -1,3 +1,4 @@
+import { inside, limitToRope, type Boundary, type Conditions, type Air } from '../environment'
 import { players } from '../teams/clubs'
 import { effect } from '../teams/players'
 import { advance, dt, flightVelocity, type Ball } from '../ball'
@@ -18,8 +19,7 @@ export const formations = {
 } as const
 export type Formation = keyof typeof formations
 export const distance = (a: Target, b: Target) => Math.hypot(a.x - b.x, a.z - b.z)
-const center = { x: 0, z: 0 }
-export function layout(name: Formation, limit: number) {
+export function layout(name: Formation, limit: number, rope: Boundary = 57) {
   const [deep, rotation, shift] = formations[name]
   const places = [
     { x: 0.45, z: 14 },
@@ -31,7 +31,7 @@ export function layout(name: Formation, limit: number) {
   for (const [i, value] of angles.entries()) {
     const angle = ((value + rotation) * Math.PI) / 180
     const radius = i < Math.min(limit, deep) ? 50 : 20 + shift
-    places.push({ x: radius * Math.sin(angle), z: radius * Math.cos(angle) })
+    places.push(limitToRope({ x: radius * Math.sin(angle), z: radius * Math.cos(angle) }, rope, 2))
   }
   return places
 }
@@ -58,7 +58,8 @@ export class Fielder {
     readonly id: string,
     public x: number,
     public z: number,
-    readonly speed: number
+    readonly speed: number,
+    readonly rope: Boundary = 57
   ) {}
   move(to: Target, others: Fielder[], dive = false, boost = 0) {
     const d = distance(this, to)
@@ -66,13 +67,20 @@ export class Fielder {
     this.dx = (to.x - this.x) / (d || 1)
     this.dz = (to.z - this.z) / (d || 1)
     const next = { x: this.x + step * this.dx, z: this.z + step * this.dz }
-    if (distance(next, center) > 56.65 || others.some((f) => f !== this && distance(f, next) < 0.78))
+    if (!inside(next, this.rope, 0.35) || others.some((f) => f !== this && distance(f, next) < 0.78))
       return
     this.x = next.x
     this.z = next.z
   }
 }
-export function predict(ball: Ball, players: Fielder[], delay: number, rope = 57) {
+export function predict(
+  ball: Ball,
+  players: Fielder[],
+  delay: number,
+  rope: Boundary = 57,
+  conditions?: Conditions,
+  air?: Air
+) {
   const b = { ...ball }
   let best = Infinity,
     index = 0,
@@ -80,9 +88,17 @@ export function predict(ball: Ball, players: Fielder[], delay: number, rope = 57
     threat = false
   let landing: Target | undefined
   for (let tick = 1; tick <= 480; tick++) {
-    const event = advance(b, rope, undefined, 'standard', (hit) => {
-      landing ??= hit
-    })
+    const event = advance(
+      b,
+      rope,
+      undefined,
+      'standard',
+      (hit) => {
+        landing ??= hit
+      },
+      conditions,
+      air
+    )
     if (event === 'Four' || event === 'Six') {
       threat = true
       break
@@ -183,7 +199,9 @@ export class Field {
     readonly ability: Skill,
     private random: Random,
     public assisted: boolean,
-    readonly rope = 57
+    readonly rope: Boundary = 57,
+    readonly conditions?: Conditions,
+    readonly air?: Air
   ) {
     if (
       ids.length !== 11 ||
@@ -191,7 +209,7 @@ export class Field {
       places.some(
         (p, i) =>
           !Number.isFinite(p.x + p.z) ||
-          distance(p, center) >= rope ||
+          !inside(p, rope) ||
           places.slice(0, i).some((q) => distance(p, q) < 0.8)
       )
     )
@@ -202,12 +220,13 @@ export class Field {
           id,
           places[i]!.x,
           places[i]!.z,
-          7.65 * (1 + 0.08 * effect(players.get(id)?.ratings.agility))
+          7.65 * (1 + 0.08 * effect(players.get(id)?.ratings.agility)),
+          rope
         )
     )
   }
   get outside() {
-    return this.players.filter((p) => distance(p, center) > 27.4).length
+    return this.players.filter((p) => Math.hypot(p.x, p.z) > 27.4).length
   }
   get selected() {
     return this.players[this.holder >= 0 ? this.holder : this.primary]!
@@ -219,7 +238,14 @@ export class Field {
     return f.seconds + 0.21 + Math.min(...ends.map((e) => distance(f.point, wicket(e)))) / 29
   }
   private assign(b: Ball) {
-    const f = predict(b, this.players, Math.max(0, this.ability.fieldDelay - this.age), this.rope)
+    const f = predict(
+      b,
+      this.players,
+      Math.max(0, this.ability.fieldDelay - this.age),
+      this.rope,
+      this.conditions,
+      this.air
+    )
     this.forecast = f
     this.primary = f.index
     this.backup = f.backup
@@ -274,6 +300,7 @@ export class Field {
     protectedBall: boolean
   ) {
     const p = this.players[i]!
+    if (!inside(p, this.rope) || !inside(b, this.rope)) return false
     const d = distance(b, p)
     const aerial = air && this.power?.player === p.id ? (this.power.aerial ?? 0) : 0
     const slide =
@@ -316,18 +343,17 @@ export class Field {
       }
     }
     if (slide) this.powerApplied = true
-    this.action =
-      distance(b, center) > 53
-        ? 'Save'
-        : extended
-          ? b.y < 0.3
-            ? 'Slide'
-            : 'Dive'
-          : i === 1
-            ? 'Keeper collection'
-            : b.y < 0.35
-              ? 'Stop'
-              : 'Collect'
+    this.action = !inside(b, this.rope, 4)
+      ? 'Save'
+      : extended
+        ? b.y < 0.3
+          ? 'Slide'
+          : 'Dive'
+        : i === 1
+          ? 'Keeper collection'
+          : b.y < 0.35
+            ? 'Stop'
+            : 'Collect'
     p.action = i === 1 ? 'Collect' : (this.action as Action)
     this.holder = i
     this.primary = i
@@ -403,7 +429,7 @@ export class Field {
       return false
     }
     if (this.flying) {
-      const result = advance(b, this.rope)
+      const result = advance(b, this.rope, undefined, 'standard', undefined, this.conditions, this.air)
       this.flying--
       if (result === 'Stumps') {
         const end = b.z < 0 ? 'striker' : 'nonStriker'

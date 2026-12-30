@@ -7,7 +7,7 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 7 · Complete Teams** brings 12 franchises and 180 fictional players into Quick Match against six AI levels. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 9 · Stadiums** brings eight playable 3D venues and configurable conditions to Quick Match. The game includes 12 franchises, six AI levels, Classic mode and Feather Power. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
 
 ## Inspect the athletes
 
@@ -22,6 +22,8 @@ Run `npm test -- tests/unit/rules.test.ts tests/integration/match.test.ts` under
 Create a MatchManager with a stable match ID, two teams containing ordered player IDs and eligible bowling IDs, and a versioned preset. Call setup, toss, confirm and startInnings. Each prepare returns the only active delivery context. Supply observations through fromPhysics or EvidenceRecorder, then resolve once. Use snapshot for the scorecard and replay for an isolated historical entry. Start the next innings only at INNINGS_BREAK. See [architecture](docs/ARCHITECTURE.md) and [proposed rules](docs/KNOWN_ISSUES.md).
 
 ## Play Quick Match
+
+Choose **Select stadium** to preview all eight venues and tune the pitch, weather, wind and quality. Use the stadium, then confirm the toss. The camera menu offers six views. Pitch follows play automatically, and bowling aim uses the overhead view. The rules and scorecard still follow the selected format.
 
 Open **Quick Match** and use **All franchises** to compare clubs. Pick a rival, kit, format, difficulty and assists. The rival changes strips automatically for contrast. **Rival XI** shows their lineup.
 

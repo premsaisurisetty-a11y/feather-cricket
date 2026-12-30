@@ -1,5 +1,24 @@
 # Phase 7 franchise balance study
 
+## Phase 9 · Venue comparison
+
+Each of the eight venues played twelve Quick Cricket fixtures. Six seeds (13, 51, 307, 512, 614 and 1379) ran with Classic and Feather Power using the same two squads, default Normal difficulty, ideal straight drives and centred release. The human fixture never pressed power. The AI could spend earned charge in enabled fixtures. Totals include both innings. Changes compare the winner or tie to the same fixture at Feather Arena.
+
+| Venue | Matches | User wins | Ties | Runs | Wickets | Fours | Sixes | Catches | Changed results |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Feather Arena | 12 | 0 | 2 | 144 | 110 | 16 | 0 | 90 | 0 |
+| Frostwing Stadium | 12 | 0 | 2 | 144 | 110 | 16 | 0 | 90 | 0 |
+| Golden Dunes Arena | 12 | 8 | 0 | 86 | 122 | 4 | 0 | 100 | 8 |
+| Neon Nest Stadium | 12 | 2 | 0 | 136 | 118 | 16 | 0 | 90 | 4 |
+| Emerald Bowl | 12 | 4 | 0 | 170 | 124 | 18 | 0 | 100 | 4 |
+| Oceanview Oval | 12 | 2 | 0 | 134 | 128 | 12 | 0 | 94 | 4 |
+| Skycrest Arena | 12 | 2 | 2 | 169 | 119 | 19 | 0 | 96 | 6 |
+| Royal Feather Dome | 12 | 2 | 1 | 105 | 109 | 10 | 0 | 93 | 5 |
+
+Ground size, pitch, outfield and wind vary together under venue defaults. This sample captures the whole venue effect under one input style. It cannot isolate individual parameters or establish fair competitive settings. The seeded comparisons also do not assess player adjustment to visibility, ground size or breeze. Verify with broader human play before changing A3.
+
+Reproduce after install with `npx tsc --ignoreConfig --target es2022 --module commonjs --strict --skipLibCheck --outDir /tmp/fc9-bench tests/bench/venues.ts` and `node /tmp/fc9-bench/tests/bench/venues.js`.
+
 ## Phase 8 · Paired Classic and Feather Power trials
 
 Ran 144 matched pairs (288 complete matches). Each pair used the same lineup, opponent, seed and human input schedule. Each club occupied the controlled side in 12 pairs. Each regime rotated to a different opponent. Seeds were 51, 307 and 1379. Equal conditions within each pair included the same toss choice, difficulty and standard arena.

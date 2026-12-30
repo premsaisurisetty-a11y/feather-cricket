@@ -1,3 +1,5 @@
+import { type Venue, type Camera } from '../core/venues'
+import { type Conditions, type Quality } from '../core/environment'
 import { cue, type Cue } from '../characters/match'
 import type { Preview } from '../characters/show'
 import { Engine } from '@babylonjs/core/Engines/engine'
@@ -188,6 +190,17 @@ export class GameEngine {
       this.frames = 0
       this.lastReport = now
     }
+  }
+
+  selectVenue(venue: Venue, quality: Quality, conditions?: Conditions) {
+    this.current?.setVenue(venue, quality, conditions)
+    this.canvas.dataset.weather = conditions?.weather ?? venue.conditions.weather
+    this.canvas.dataset.quality = quality
+    this.dirty = true
+  }
+  selectMatchCamera(view: Camera) {
+    this.current?.selectCamera(view)
+    this.dirty = true
   }
 
   select(view?: View) {

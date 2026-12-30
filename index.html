@@ -80,12 +80,30 @@
           <label>Running<select id="running"><option>Assisted</option><option>Manual</option></select></label>
           <label>Fielding<select id="fielding"><option>Assisted</option><option>Manual</option></select></label>
           <label>Feather Power<select id="powerMode"><option value="off">Off · Classic</option><option value="on">On</option></select></label>
+          <button id="venueOpen" type="button" aria-label="Select stadium">Feather Arena</button>
           <button id="browse">All franchises</button>
           <button id="rosterOpen">Edit XI</button>
           <button id="opponentOpen">Rival XI</button>
           <button id="toss">Confirm XI &amp; toss</button>
         </div>
       </div>
+      <section class="sheet" id="venuePicker" aria-labelledby="venueTitle" hidden>
+        <h2 id="venueTitle"></h2>
+        <p id="venueDescription"></p>
+        <p id="venueInfo"></p>
+        <div id="venueList" role="group" aria-label="Stadiums"></div>
+        <div class="venueOptions">
+          <label>Pitch<select id="pitchProfile"></select></label>
+          <label>Weather<select id="venueWeather"></select></label>
+          <label>Quality<select id="venueQuality"></select></label>
+        </div>
+        <fieldset class="windSettings"><legend>Wind <output id="windLabel"></output></legend>
+          <label>Speed<input id="windSpeed" type="range" min="0" max="12" step=".1"></label>
+          <label>Direction<input id="windDirection" type="range" min="0" max="360" step="1"></label>
+          <label>Gust<input id="windGust" type="range" min="0" max="4" step=".1"></label>
+        </fieldset>
+        <div class="venueActions"><button id="cancelVenue">Back</button><button id="useVenue">Use stadium</button></div>
+      </section>
       <section id="catalog" class="sheet" hidden><small>THE LEAGUE · CHOOSE YOUR SIDE</small>
         <div id="clubCards"></div><button id="closeCatalog">Back</button>
       </section>
@@ -101,7 +119,8 @@
         <button id="acceptToss">Continue</button>
       </div>
       <div id="matchHUD" hidden>
-        <div id="strip"><strong id="total"></strong><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
+        <select id="matchCamera" aria-label="Match camera"></select>
+        <div id="strip"><span id="matchVenue"></span><strong id="total"></strong><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
         <aside id="featherHUD" hidden aria-label="Feather Power">
           <button id="feather" aria-describedby="featherReason"><span id="featherIcon" aria-hidden="true"></span> <span id="featherName"></span> <span class="keyHint">· F</span></button>
           <div class="charge"><meter id="featherMeter" value="0" min="0" max="100" aria-label="Feather Power charge"></meter><span id="featherPercent">0%</span></div>
@@ -136,7 +155,7 @@
         <small>FIELD PLACEMENT</small>
         <p id="placementHint">Choose a fielder and tap inside the rope.</p>
         <svg id="fieldMap" viewBox="-60 -60 120 120" aria-label="Field from bowler’s end">
-          <circle r="57" fill="#348259" stroke="white"/>
+          <ellipse id="mapRope" rx="57" ry="57" fill="#348259" stroke="white"/>
           <circle r="27.4" fill="#53a866" stroke="#d5f4cf" stroke-dasharray="2 2"/>
           <rect x="-1.6" y="-10" width="3.2" height="20" fill="#f3c77c"/>
           <g></g>
@@ -146,7 +165,7 @@
       </section>
       <article class="sheet" id="matchCard" hidden>
         <small>QUICK MATCH · SCORECARD</small>
-        <h2 id="cardTitle"></h2><div id="cards"></div>
+        <h2 id="cardTitle"></h2><p id="cardVenue"></p><div id="cards"></div>
         <button id="backCard">Back</button><button id="again">Rematch</button>
       </article>
       <button id="leave">Exit match</button>

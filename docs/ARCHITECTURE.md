@@ -1,5 +1,14 @@
 # Technical architecture proposal
 
+## Phase 9 · Venue and physics
+
+- `core/venues.ts` stores eight typed venues with validated stable IDs, franchise home grounds, quality profiles and camera anchors. `core/environment.ts` owns boundary, surface and wind data. The existing Phase 1 arena JSON lease still handles initial boot and retry. Additional venues use geometry generated from the bundled catalogue.
+- `ball.advance` solves ellipse crossings by scaling the swept segment into a unit circle. The rope mesh samples the same axes 192 times. Placement, field movement, boundary saves and catch eligibility use the same inside test. The placement map shows the selected ellipse. Existing 27.4 m fielding restrictions remain circular.
+- Batting forecasts, live deliveries, field prediction, returns and boundary checks share the same integrator and conditions. The strip uses its selected impact coefficients inside 1.525 × 11.4 m half widths. Bounce coefficients span 0.49–0.72, pace retention 0.83–0.95 and lateral spin response 0.45–0.79. Outside the strip, grip spans 0.80–0.98 and rolling deceleration 3–7 m/s². Scoring still comes from the Phase 4 rules engine.
+- Wind applies a horizontal velocity term proportional to drag and the chosen wind vector. 0° blows toward positive field length and 90° toward positive width. Gusts vary by seeded harmonics evaluated on the ball's simulation ticks, never wall time. Forecasts clone that tick counter. Altitude reduces drag by 2.6% per kilometre within the supported 0–3,000 m range. The release solver aims for calm conditions, so wind and altitude can move the realised landing.
+- `SceneManager` builds and disposes five static mesh batches. Each replacement completes before the previous batch is disposed. Spectators share batched silhouettes and vertex animation, with kit tint uniforms and bursts following wickets and boundaries. Digital signage and the runs display use the single existing shader. Low quality uses fewer sectors and crowd samples and suppresses motion. Lighting changes palette and brightness without shadows or post-processing.
+- `venuePanel.ts` holds the draft and applies a fixture seed and validated configuration at the toss. Simulation stays independent of Babylon and DOM state. Venue names and settings are displayed alongside, outside the rules-owned scorecard history.
+
 ## Phase 8 · Deterministic franchise abilities
 
 - `core/power/abilities.ts` defines versioned data and discriminated modifiers. `meter.ts` owns per-side charge, eligibility response, expiry, cooldown and use counts. QuickMatch supplies the acting player and phase from the current lineup, field and rules context. The browser and CPU call the same activation path.

@@ -25,6 +25,14 @@ try {
   const hasPower = await page.locator('#powerMode').count()
   if (hasPower) await page.selectOption('#powerMode', mode)
   if (!hasPower && mode === 'on') throw Error('This build has no Feather Power')
+  const venue = argv[4]
+  const quality = argv[5]
+  if (venue) {
+    await page.click('#venueOpen')
+    await page.click(`[data-venue="${venue}"]`)
+    if (quality) await page.selectOption('#venueQuality', quality)
+    await page.click('#useVenue')
+  }
   await page.selectOption('#side', 'royals')
   await page.selectOption('#rival', 'strikers')
   await page.selectOption('#format', 'Quick Cricket')

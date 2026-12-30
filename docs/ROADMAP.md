@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 8 Feather Power passed [technical verification](PROGRESS.md). See [paired replay and balance trials](BALANCE_REPORT.md) and [performance](PERFORMANCE_REPORT.md). A3, A4 and A7 remain open. Phase 9 requires separate approval.
+**Current gate** · Phase 9 Stadiums passed [technical verification](PROGRESS.md). See [paired venue trials](BALANCE_REPORT.md) and [performance](PERFORMANCE_REPORT.md). A3, A4 and A7 remain open. Phase 10 requires separate approval.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

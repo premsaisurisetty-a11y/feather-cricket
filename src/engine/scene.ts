@@ -1,3 +1,8 @@
+import { Color3 } from '@babylonjs/core/Maths/math.color'
+import type { Mesh } from '@babylonjs/core/Meshes/mesh'
+import { flagship, type Venue, type Camera } from '../core/venues'
+import { axes, type Conditions, type Quality } from '../core/environment'
+import { venueStands, venueLandscape, fixtures } from '../stadiums/venues'
 import type { Cue } from '../characters/match'
 import { Studio, type Preview } from '../characters/show'
 import { Scene } from '@babylonjs/core/scene'
@@ -8,7 +13,7 @@ import { createMaterial } from '../stadiums/geometry'
 import { pitch, wickets, outfield } from '../stadiums/pitch'
 import { landscape, arena } from '../stadiums/arena'
 import { Orbit } from '../camera/orbit'
-import type { AssetManager } from './assets'
+import type { AssetManager, Ground } from './assets'
 
 import { BattingView } from './batting'
 import type { Practice } from '../core/practice'
@@ -33,6 +38,52 @@ export class SceneManager {
   private bowling?: BowlingView
   private batting?: BattingView
   radius = 57
+  private ground?: Ground
+  private scenery: Mesh[] = []
+  private venue = flagship
+  private quality: Quality = 'Standard'
+  private cameraView: Camera = 'Pitch'
+  private crowdUntil = -1
+  private lastCheer: unknown
+  selectCamera(view: Camera) {
+    this.cameraView = view
+  }
+  setVenue(venue: Venue, quality: Quality, conditions: Conditions = venue.conditions) {
+    if (!this.ground) return
+    if (!this.scenery.length || venue !== this.venue || quality !== this.quality) {
+      const ground = this.ground
+      const classicGeometry = venue === flagship && quality === 'Standard'
+      const groups = {
+        sky: classicGeometry ? landscape() : venueLandscape(venue, quality),
+        field: outfield(ground, venue),
+        stadium: fixtures(venue, classicGeometry ? arena(ground) : venueStands(venue, quality)),
+        pitch: pitch(venue.colors.pitch),
+        wickets: wickets()
+      }
+      const replacement: Mesh[] = []
+      try {
+        for (const [name, geometry] of Object.entries(groups))
+          replacement.push(geometry.build(this.scene, name, this.material))
+      } catch (error) {
+        replacement.forEach((mesh) => mesh.dispose())
+        throw error
+      }
+      this.scenery.forEach((mesh) => mesh.dispose())
+      this.scenery = replacement
+      this.venue = venue
+      this.quality = quality
+    }
+    this.cameraView = 'Pitch'
+    const obscured = ['Cloudy', 'Overcast', 'Light rain', 'Hazy'].includes(conditions.weather)
+    const sky = Color3.FromHexString(venue.colors.sky)
+    const horizon = Color3.FromHexString(venue.colors.horizon)
+    this.material.setColor3('skyTop', obscured ? Color3.Lerp(sky, horizon, 0.33) : sky)
+    this.material.setColor3('horizon', horizon)
+    this.material.setFloat(
+      'stadiumLight',
+      venue.time === 'Night' ? 0.84 : venue.time === 'Evening' ? 0.94 : 1
+    )
+  }
   readonly orbit = new Orbit()
   readonly scene: Scene
   private readonly camera: FreeCamera
@@ -54,18 +105,10 @@ export class SceneManager {
   async enter(signal: AbortSignal) {
     const { ground, release } = await this.assets.acquire('feather-arena', signal)
     signal.throwIfAborted()
-    this.radius = ground.radius
+    this.radius = axes(flagship.boundary).x
     this.release = release
-    const scenery = {
-      sky: landscape(),
-      field: outfield(ground),
-      stadium: arena(ground),
-      pitch: pitch(),
-      wickets: wickets()
-    }
-    for (const [name, geometry] of Object.entries(scenery)) {
-      geometry.build(this.scene, name, this.material)
-    }
+    this.ground = { ...ground, radius: this.radius }
+    this.setVenue(flagship, 'Standard')
     // Parallel shader compilation may span several frames on WebKit.
     const deadline = performance.now() + 10000
     while (!this.scene.isReady()) {
@@ -86,7 +129,16 @@ export class SceneManager {
     preview?: Preview,
     cue?: Cue
   ) {
-    const { angle, elevation, radius, target, height } = this.orbit.pose
+    const anchor =
+      (game && this.cameraView !== 'Pitch') ||
+      (!game && !practice && !drill && !preview && this.cameraView !== 'Pitch')
+        ? this.venue.cameras[this.cameraView]
+        : this.orbit.pose
+    const view =
+      !game && this.cameraView === 'Aerial'
+        ? { ...anchor, angle: -0.63, elevation: 0.32, radius: 56, height: 1 }
+        : anchor
+    const { angle, elevation, radius, target, height } = view
     const distance = Math.cos(elevation) * radius
     this.camera.position.set(
       Math.sin(angle) * distance,
@@ -121,7 +173,7 @@ export class SceneManager {
     if (game && side) {
       this.side = side
       this.quick ??= new QuickView(this.scene, this.material)
-      this.quick.draw(game, this.camera, clock, cue)
+      this.quick.draw(game, this.camera, clock, cue, this.cameraView !== 'Pitch')
     }
     if (preview) {
       this.studio ??= new Studio()
@@ -134,6 +186,23 @@ export class SceneManager {
       this.studio.dispose()
       delete this.studio
     }
+    if (game?.last && game.last !== this.lastCheer && (game.last.wicket || game.last.boundary))
+      this.crowdUntil = clock + 140
+    this.lastCheer = game?.last
+    this.material.setFloat('sceneTick', clock)
+    this.material.setFloat(
+      'crowdLift',
+      this.quality === 'Low' ? 0 : clock < this.crowdUntil ? 0.25 : 0.04
+    )
+    this.material.setFloat('runs', game?.card.score ?? 0)
+    this.material.setColor3(
+      'homeTint',
+      Color3.FromHexString(game?.kits[game.options.team]?.shirt ?? this.venue.colors.trim)
+    )
+    this.material.setColor3(
+      'awayTint',
+      Color3.FromHexString(game?.kits[game.opponent]?.shirt ?? this.venue.colors.structure)
+    )
     this.material.setVector3('eye', this.camera.position)
     const before = engine._drawCalls.current
     this.scene.render()

@@ -41,7 +41,7 @@ export class QuickView {
     this.target = build(ring('#007ded', 0.39), 'aim')
     this.all = [this.indicator, this.target, this.ball]
   }
-  draw(g: QuickMatch, camera: FreeCamera, clock: number, cue?: Cue) {
+  draw(g: QuickMatch, camera: FreeCamera, clock: number, cue?: Cue, fixedCamera = false) {
     const aiming = !g.batting && g.phase === 'Prepare'
     const s = g.shot
     const field = g.field
@@ -140,6 +140,7 @@ export class QuickView {
       camera.setTarget(new Vector3(0, 0, overhead.centre))
       return
     }
+    if (fixedCamera) return
     const follow = Math.min(1, field.age / 40)
     const batting = g.batting
     const eye = new Vector3(batting ? 1.4 : 2, batting ? 2.5 : 4, batting ? -15 : 17)

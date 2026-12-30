@@ -1,6 +1,4 @@
 import { test, expect } from '@playwright/test'
-import { Practice } from '../../src/core/practice'
-import { scripts } from '../../src/core/ball'
 
 test('batting practice • time a six, pause, miss and return to inspection', async ({ page }, info) => {
   const errors: string[] = []
@@ -32,13 +30,27 @@ test('batting practice • time a six, pause, miss and return to inspection', as
       }
     }, count)
   }
+  async function toContact() {
+    await page.evaluate(async () => {
+      const marker = document.querySelector<HTMLElement>('#meter i')!
+      let now = performance.now()
+      performance.now = () => now
+      for (let frame = 0; frame < 120; frame++) {
+        const remaining = 72 - parseFloat(marker.style.left)
+        if (remaining <= 0) return
+        now += Math.min(8, remaining) * 1000 / 120
+        await new Promise(requestAnimationFrame)
+      }
+      throw Error('Batting marker did not reach contact')
+    })
+  }
   await play()
   await ticks(24)
   await press('#pause')
   await ticks(60)
   await press('#action')
   await page.evaluate(() => new Promise(requestAnimationFrame))
-  await ticks(new Practice(scripts[0]).target - 24)
+  await toContact()
   await play()
   const feedback = page.locator('#outcome')
   await expect(feedback).toHaveText('Perfect')
@@ -54,7 +66,7 @@ test('batting practice • time a six, pause, miss and return to inspection', as
   if (touch) await page.selectOption('#stroke', 'Defensive block')
   else await page.keyboard.press('s')
   await play()
-  await ticks(new Practice(scripts[0]).target)
+  await toContact()
   await play()
   await ticks(360)
   await expect(feedback).toHaveText('Perfect · Block · Stopped')

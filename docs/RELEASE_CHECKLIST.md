@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 9 internal gate
+
+- [x] Verify Phase 8 and preserve earlier branches and test cases.
+- [x] Verify all venues, adjustable conditions, gameplay and camera views across Classic and Feather Power.
+- [x] Complete headless, headed browser, build and separate benchmark checks. See [progress](PROGRESS.md).
+- [ ] Resolve A3 competition policy, A4 production art and audio and A7 physical-device checks separately.
+- [ ] Obtain explicit approval before Phase 10.
+
 ## Phase 8 internal gate
 
 - [x] Verify Phase 7 parent and preserve earlier branch history.

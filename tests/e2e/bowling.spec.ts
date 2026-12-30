@@ -61,7 +61,18 @@ test('bowling • aim, pause, time a release, review and switch modes', async ({
   await ticks(120)
   await press('#action')
   await ticks(0)
-  await ticks(centreTick)
+  await page.evaluate(async (center) => {
+    const marker = document.querySelector<HTMLElement>('#release i')!
+    let now = performance.now()
+    performance.now = () => now
+    for (let i = 0; i <= center; i++) {
+      const remaining = center - Math.round(parseFloat(marker.style.left) * center / 50)
+      if (remaining <= 0) return
+      now += Math.min(remaining, 8) * 1000 / 120
+      await new Promise(requestAnimationFrame)
+    }
+    throw Error('Release marker did not reach the centre')
+  }, centreTick)
   await play()
   await stage('BALL_RELEASED')
   await expect(page.locator('#message')).toContainText('Perfect')
@@ -122,11 +133,17 @@ test('complete a pointer-only overarm delivery after dragging the target', async
   await expect(page.locator('#marks')).not.toContainText('-3.30')
   await tap('#execute')
   await tap('#execute')
-  // Watch each animation frame and never let auto-wait click Next ball after expiry.
-  await page.waitForFunction(() => document.querySelector('#execute')?.textContent === 'Release')
+  // Hold the simulated time after Release appears while Playwright dispatches the real pointer input.
+  await page.waitForFunction(() => {
+    if (document.querySelector('#execute')?.textContent !== 'Release') return false
+    const at = performance.now()
+    performance.now = () => at
+    return true
+  })
   const release = page.getByRole('button', { name: 'Release', exact: true })
   if (touch) await release.tap()
   else await release.click()
+  await page.evaluate(() => Reflect.deleteProperty(performance, 'now'))
   await expect(page.locator('#execute')).toHaveText('Next ball')
   await expect(page.locator('#history li')).toContainText('Leg-spin')
   await expect(page.locator('#marks')).toContainText('Actual')

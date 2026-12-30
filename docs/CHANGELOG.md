@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 9 Stadiums
+
+- Added eight selectable and playable stadiums with live previews, home grounds, three quality levels and six match camera anchors.
+- Added validated elliptical ropes, pitch and outfield profiles, deterministic wind and gusts, altitude drag, weather presentation and venue scorecards.
+- Added batched bird crowds, score and sign effects, lifecycle tests, seeded environment trials and cross-browser venue play.
+
 ## Unreleased · Phase 8 Feather Power
 
 - Added twelve franchise abilities, explicit keyboard and touch activation, per-side event charge, deterministic cooldowns, AI use and a Classic quick match option.

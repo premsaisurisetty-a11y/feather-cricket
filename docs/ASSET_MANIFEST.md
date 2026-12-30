@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 9 · Venue source
+
+Eight original procedural settings share five disposable geometry groups. Geometry comes from src/stadiums/arena.ts, pitch.ts and venues.ts. The catalogue supplies architecture, colours, rope dimensions, atmospheres and camera anchors. Team tint, spectator motion, lighting, signs and scoreboard numeral masks are shader uniforms and geometry. Light rain uses CSS. No new font, texture, model or audio downloads. These assets are provisional for A4.
+
 ## Phase 8 · Feather Power feedback
 
 Twelve original symbol assignments in `src/core/power/abilities.ts` use the existing system font. The match HUD uses CSS for activation, filled meter and cooldown, plus live status labels for results. No downloadable icons, audio assets or particle meshes. Track final cues in Phase 10.

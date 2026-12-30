@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 9 · Environmental review
+
+- Original geometry, 3D crowds, scoreboard digits, roofs, coastal water and weather are interim. Crowd motion is batched. Light rain is decorative. There are no licensed recordings or production ceremonies. Final art and audio approval remains A4.
+- Wind and altitude are arcade approximations. Rain is visual and never changes scoring policy. Review environmental effects and pitch balance before A3 competition policy approval.
+- Feather Arena software rendering slowed 21.4% in the one-match Phase 8 comparison. Oceanview Low outperformed Standard in the sampled workload. See [rendering evidence](PERFORMANCE_REPORT.md).
+- Software and touch emulation cover technical behaviour. Physical visibility, sustained thermals and frame pacing still require A7 testing. The Vite large-entry warning persists.
+
 ## Phase 8 · Power playtest
 
 - The interface uses original typographic symbols and CSS for active, charged and cooldown feedback. Phase 10 still needs final cues, effects and audio review.
