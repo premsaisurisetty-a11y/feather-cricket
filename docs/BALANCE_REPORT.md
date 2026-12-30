@@ -1,5 +1,9 @@
 # Phase 7 franchise balance study
 
+## Phase 10 · Score preservation
+
+Broadcast fields read the cricket snapshot. Captions, awards, cameras and replay never award runs or wickets. The presentation tests compare score displays before and after replay skip and verify that recording leaves the original match snapshot intact. Performance samples compare the same control schedule across builds and preference settings. Phase 10 does not rebalance clubs or playing conditions.
+
 ## Phase 9 · Venue comparison
 
 Each of the eight venues played twelve Quick Cricket fixtures. Six seeds (13, 51, 307, 512, 614 and 1379) ran with Classic and Feather Power using the same two squads, default Normal difficulty, ideal straight drives and centred release. The human fixture never pressed power. The AI could spend earned charge in enabled fixtures. Totals include both innings. Changes compare the winner or tie to the same fixture at Feather Arena.

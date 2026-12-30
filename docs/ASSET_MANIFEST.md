@@ -1,5 +1,16 @@
 # Asset manifest and acquisition plan
 
+## Phase 10 · Presentation assets
+
+| File | Source and creator | Status and use |
+| --- | --- | --- |
+| public/audio/pavilion.mp3 | Original instrumental generated for this project with Sound, trimmed and encoded from the supplied WAV | Provisional menu loop, subject to A4. No commercial recording or third-party brand. Intended for the game menu. Production approval is pending |
+| src/presentation/audio.ts | Original synthesis parameters written for Feather Cricket | Temporary bat, bounce, stumps, catch, run-out, crowd, results, trophy, menu and commentary alerts. No sampled recordings |
+| src/presentation/broadcast.ts | Original project commentary and rules-derived labels | Caption system. No voice asset advertised |
+| src/presentation/interface.css | Original project styling and existing Feather Cricket mark | Splash and broadcast presentation. No new fonts or logo downloads |
+
+No external attribution is requested for the original source assets. Retain the Sound source files privately. They are outside the production bundle.
+
 ## Phase 9 · Venue source
 
 Eight original procedural settings share five disposable geometry groups. Geometry comes from src/stadiums/arena.ts, pitch.ts and venues.ts. The catalogue supplies architecture, colours, rope dimensions, atmospheres and camera anchors. Team tint, spectator motion, lighting, signs and scoreboard numeral masks are shader uniforms and geometry. Light rain uses CSS. No new font, texture, model or audio downloads. These assets are provisional for A4.

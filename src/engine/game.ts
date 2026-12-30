@@ -1,4 +1,7 @@
-import { type Venue, type Camera } from '../core/venues'
+import { Recorder, ReplayClock, stride, type Clip } from '../presentation/replay'
+import type { Sound } from '../presentation/audio'
+import { pixelScale, preferred, type Preferences } from '../presentation/preferences'
+import { type Venue, type BroadcastCamera } from '../core/venues'
 import { type Conditions, type Quality } from '../core/environment'
 import { cue, type Cue } from '../characters/match'
 import type { Preview } from '../characters/show'
@@ -25,8 +28,52 @@ export class GameEngine {
   private cue: Cue
   quick: QuickMatch | undefined
   onQuick?: () => void
+  onDelivery?: (result: ReturnType<Recorder['finish']>) => void
+  onSound?: (cue: Sound) => void
+  onReplayProgress?: (percent: number) => void
+  onReplayEnd?: () => void
+  recorder: Recorder | undefined
+  playback: { clip: Clip; clock: ReplayClock; angle: string; previous?: string } | undefined
+  preferences: Preferences = { ...preferred }
+  private eventsSeen = 0
+  private eventDelivery = ''
+  private renderUntil = -1
+  private uiMs = 0
+  private visualMs = 0
+  private measuredFrames = 0
+  private quality: Quality = 'Standard'
+  setPreferences(value: Preferences) {
+    this.preferences = value
+    this.quality = value.quality
+    if (this.current) this.current.preferences = value
+    this.resizeCanvas()
+  }
+  playReplay(clip: Clip) {
+    if (!this.quick || this.quick.moving || !this.preferences.presentation) return false
+    this.playback = {
+      clip,
+      clock: new ReplayClock(clip.frames.length / stride),
+      angle: this.preferences.motion ? 'Wide' : 'Follow'
+    }
+    this.suspend('replay')
+    return true
+  }
+  stopReplay() {
+    if (!this.playback) return
+    this.playback = undefined
+    this.resume('replay')
+    if (this.clock.paused) this.current?.render(undefined, undefined, this.quick, this.clock.tick)
+    this.onReplayEnd?.()
+  }
   showQuick(value?: QuickMatch) {
     this.controls.reset()
+    if (value !== this.quick) {
+      this.stopReplay()
+      this.recorder = value ? new Recorder(this.preferences.presentation) : undefined
+      this.eventDelivery = ''
+      this.renderUntil = -1
+      this.measuredFrames=this.uiMs=this.visualMs=0
+    }
     this.quick = value
     this.cue = value?.shot ? cue(value) : undefined
     this.dirty = true
@@ -101,9 +148,10 @@ export class GameEngine {
       1.75,
       Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight))
     )
+    const factor = pixelScale(this.quality)
     this.engine.setSize(
-      Math.round(this.canvas.clientWidth * scale),
-      Math.round(this.canvas.clientHeight * scale)
+      Math.round(this.canvas.clientWidth * scale * factor),
+      Math.round(this.canvas.clientHeight * scale * factor)
     )
     this.dirty = true
     if (this.clock.paused)
@@ -118,6 +166,7 @@ export class GameEngine {
     const controller = new AbortController()
     this.loading = controller
     const next = new SceneManager(this.engine, this.assets)
+    next.preferences = this.preferences
     this.current = next
     try {
       const name = await next.enter(controller.signal)
@@ -135,8 +184,27 @@ export class GameEngine {
   }
 
   private readonly frame = () => {
-    if (this.clock.paused || !this.current) return
+    if (!this.current) return
     const now = performance.now()
+    const playback = this.playback
+    if (playback && this.quick) {
+      if (document.hidden) return
+      const complete = playback.clock.step(now)
+      const pose = `${playback.clock.position}:${playback.angle}`
+      if (playback.previous === pose && !this.dirty) return
+      playback.previous = pose
+      this.dirty = false
+      this.current.render(undefined, undefined, this.quick, this.clock.tick, undefined, undefined, {
+        clip: playback.clip,
+        position: playback.clock.position,
+        angle: playback.angle,
+        reduced: this.preferences.motion
+      })
+      this.onReplayProgress?.((100 * playback.clock.position) / Math.max(1, playback.clock.length - 1))
+      if (complete) this.stopReplay()
+      return
+    }
+    if (this.clock.paused) return
     const scene = this.current
     const moving = this.quick?.moving
     this.clock.frame(now, () => {
@@ -148,11 +216,31 @@ export class GameEngine {
         return
       }
       if (this.quick) {
-        this.dirty = true
-        if (this.quick.moving) {
-          this.quick.step()
-          this.cue ??= cue(this.quick)
-        }
+        const game = this.quick
+        if (game.moving) {
+          this.dirty = true
+          if (game.context.deliveryId !== this.eventDelivery) {
+            this.eventDelivery = game.context.deliveryId
+            this.eventsSeen = 0
+            this.recorder?.begin(game)
+          }
+          game.step()
+          this.cue ??= cue(game)
+          this.recorder?.observe(game, this.clock.tick)
+          while (this.eventsSeen < game.events.length) {
+            const event = game.events[this.eventsSeen++]!
+            if (event.kind === 'bat') this.onSound?.('bat')
+            else if (event.kind === 'ground' && Math.abs(game.shot?.ball.vy ?? 0) > 1)
+              this.onSound?.('bounce')
+            else if (event.kind === 'break') this.onSound?.(event.by === 'ball' ? 'stumps' : 'runout')
+          }
+          if (!game.moving && this.recorder) {
+            const result = this.recorder.finish(game, this.clock.tick)
+            this.onDelivery?.(result)
+            this.renderUntil =
+              this.clock.tick + (this.preferences.motion || !this.preferences.presentation ? 0 : 110)
+          }
+        } else if (this.clock.tick < this.renderUntil) this.dirty = true
         return
       }
       if (this.bowling) {
@@ -178,8 +266,16 @@ export class GameEngine {
     if (this.dirty) {
       if (this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
+      const beforeUI = performance.now()
       if (moving) this.onQuick?.()
+      const hudCost = performance.now() - beforeUI
+      const beforeScene = performance.now()
       scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
+      if(moving){
+        const n=++this.measuredFrames
+        this.uiMs+=(hudCost-this.uiMs)/n
+        this.visualMs+=(performance.now()-beforeScene-this.visualMs)/n
+      }
       this.cue = undefined
       if (this.preview) document.getElementById('rigReport')!.textContent = this.preview.diagnostic
       this.dirty = false
@@ -194,12 +290,17 @@ export class GameEngine {
 
   selectVenue(venue: Venue, quality: Quality, conditions?: Conditions) {
     this.current?.setVenue(venue, quality, conditions)
+    if (quality !== this.quality) {
+      this.quality = quality
+      this.resizeCanvas()
+    }
     this.canvas.dataset.weather = conditions?.weather ?? venue.conditions.weather
     this.canvas.dataset.quality = quality
     this.dirty = true
   }
-  selectMatchCamera(view: Camera) {
+  selectMatchCamera(view: BroadcastCamera) {
     this.current?.selectCamera(view)
+    this.renderUntil = this.clock.tick + (this.preferences.motion ? 1 : 60)
     this.dirty = true
   }
 
@@ -244,13 +345,16 @@ export class GameEngine {
       angle: stage?.orbit.pose.angle.toFixed(3),
       distance: stage?.orbit.pose.radius.toFixed(2),
       draws: stage?.draws,
+      'HUD ms': this.uiMs.toFixed(3),
+      'scene ms': this.visualMs.toFixed(3),
       scenes: this.engine.scenes.length,
       assets: this.assets.size,
       meshes: stage?.scene.meshes.length ?? 0,
       materials: stage?.scene.materials.length ?? 0,
       'pose ms': stage?.poseCost.toFixed(3),
       geometries: stage?.scene.getGeometries().length,
-      textures: this.engine.getLoadedTexturesCache().length
+      textures: this.engine.getLoadedTexturesCache().length,
+      'replay bytes': this.recorder?.bytes ?? 0
     }
   }
 

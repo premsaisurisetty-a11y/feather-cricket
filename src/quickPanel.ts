@@ -1,5 +1,8 @@
+import { Commentary, abbreviation, award, scoreboard } from './presentation/broadcast'
+import { preferences, audio } from './presentation/shell'
+import type { Clip } from './presentation/replay'
 import { venuePanel } from './venuePanel'
-import { flagship, cameraNames, type Camera } from './core/venues'
+import { flagship, cameraNames, type BroadcastCamera } from './core/venues'
 import { axes } from './core/environment'
 import { franchises } from './franchises'
 import { club, player } from './core/teams/clubs'
@@ -78,12 +81,58 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   const menu = franchises()
   const stadium = venuePanel(engine)
   let venue = flagship
-  options('matchCamera', cameraNames)
+  options('matchCamera', [
+    ...cameraNames,
+    'Behind wicket',
+    'Ball follow',
+    'Player',
+    'Celebration',
+    'Trophy'
+  ])
   select('matchCamera').onchange = () =>
-    engine()?.selectMatchCamera(select('matchCamera').value as Camera)
+    engine()?.selectMatchCamera(select('matchCamera').value as BroadcastCamera)
   let seed = defaults.seed
   let g: QuickMatch
   let powerReason = ''
+  let captions = new Commentary()
+  let fromCard = false
+  let lastCrests = ''
+  let commentaryText = ''
+  const chooseReplay = (clip: Clip, card = false) => {
+    const game = engine()
+    if (!game?.playReplay(clip)) return
+    fromCard = card
+    el('matchHUD').hidden = true
+    el('matchCard').hidden = true
+    el('replayHUD').hidden = false
+    label(
+      'replayTitle',
+      clip.kinds.length ? 'Replay · ' + clip.kinds.join(' / ') : 'Replay · Last delivery'
+    )
+    select('replaySpeed').value = '1'
+    select('replayAngle').value = preferences.motion ? 'Wide' : 'Follow'
+    label('replayPause', 'Pause replay')
+    button('replaySkip').focus()
+  }
+  button('replaySkip').onclick = () => engine()?.stopReplay()
+  button('replayPause').onclick = () => {
+    const clock = engine()?.playback?.clock
+    if (!clock) return
+    clock.paused = !clock.paused
+    label('replayPause', clock.paused ? 'Resume replay' : 'Pause replay')
+  }
+  select('replaySpeed').onchange = () => {
+    const clock = engine()?.playback?.clock
+    if (clock) clock.speed = Number(select('replaySpeed').value)
+  }
+  select('replayAngle').onchange = () => {
+    const playback = engine()?.playback
+    if (playback) playback.angle = select('replayAngle').value
+  }
+  button('lastReplay').onclick = () => {
+    const clip = engine()?.recorder?.latest
+    if (clip) chooseReplay(clip)
+  }
   const open = () => !root.hidden
   const live = () => open() && active() && !el('matchHUD').hidden
   function draw() {
@@ -91,6 +140,33 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     const { phase, card: s, field: f, batting: bat, bowl: b, shot: p, last: d, runners: r } = g
     if (root.dataset.phase !== phase) powerReason = ''
     root.dataset.phase = phase
+    const enabled = preferences.presentation
+    const data = scoreboard(g)
+    const crests = data.batting + '/' + data.fielding
+    if (crests !== lastCrests) {
+      lastCrests = crests
+      for (const [target, id] of [
+        ['batCrest', data.batting],
+        ['bowlCrest', data.fielding]
+      ] as const) {
+        el(target).innerHTML = club(id).crest
+        el(target).setAttribute('aria-label', club(id).name)
+        el(target).setAttribute('role', 'img')
+      }
+    }
+    el('batCrest').hidden = el('bowlCrest').hidden = !enabled
+    el('broadcastFigures').hidden = !enabled
+    label(
+      'broadcastFigures',
+      `${abbreviation(data.batting)} · ${data.batter} ${data.battingLine} · ${data.bowler} ${data.bowlingLine}`
+    )
+    el('commentaryLine').hidden = !enabled || !preferences.captions || !commentaryText
+    label('commentaryLine', commentaryText)
+    el('lastReplay').hidden =
+      !enabled ||
+      g.moving ||
+      !engine()?.recorder?.latest ||
+      !['Review', 'Break', 'Result'].includes(phase)
     const meter = g.powers.get(g.options.team)!
     el('featherHUD').hidden = !meter.enabled
     if (meter.enabled) {
@@ -133,8 +209,9 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     )
     label(
       'chase',
-      (s.target ? `Target ${s.target} · Required ${s.requiredRate?.toFixed(2)}` : '') +
-        (s.freeHit ? '  FREE HIT' : '')
+      (s.target
+        ? `Target ${s.target} · ${data.needed} needed off ${data.left} · Required ${s.requiredRate?.toFixed(2)}`
+        : '') + (s.freeHit ? '  FREE HIT' : '')
     )
     el('attack').hidden = !bat || !(prep || run || play)
     el('defend').hidden = bat || !prep
@@ -203,6 +280,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   }
   function exit() {
     if (!open()) return
+    engine()?.stopReplay()
     if (!el('matchCard').hidden) engine()?.resume('card')
     root.hidden = true
     engine()?.showQuick()
@@ -216,13 +294,61 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     root.hidden = false
     el('placements').hidden = true
     menu.setup()
+    if (!preferences.assisted) {
+      select('running').selectedIndex = 1
+      select('fielding').selectedIndex = 1
+    }
     el('coin').hidden = el('matchHUD').hidden = el('matchCard').hidden = true
-    engine()!.onQuick = draw
+    const game = engine()!
+    game.onQuick = draw
+    game.onReplayProgress = (percent) => {
+      ;(el('replayProgress') as HTMLProgressElement).value = percent
+    }
+    game.onReplayEnd = () => {
+      el('replayHUD').hidden = true
+      el('matchCard').hidden = !fromCard
+      el('matchHUD').hidden = fromCard
+      if (!fromCard) draw()
+      ;(fromCard ? el('highlights').querySelector('button') : button('lastReplay'))?.focus()
+    }
+    game.onDelivery = ({ entry, evidence }) => {
+      const { facts, decision } = entry
+      const s = g.card
+      const batter = s.battingCard.find((p) => p.player === facts.striker)
+      const mark =
+        batter &&
+        decision.bat > 0 &&
+        [50, 100].find((n) => batter.runs >= n && batter.runs - decision.bat < n)
+      const matchResult = g.snapshot.result
+      commentaryText = captions.delivery(facts, decision, evidence, {
+        finalOver: s.rules.overs * 6 - s.balls < 6,
+        ...(s.requiredRate == null ? {} : { rate: s.requiredRate }),
+        ...(mark ? { milestone: player(facts.striker).name + ' reaches ' + mark + '.' } : {}),
+        ...(matchResult
+          ? {
+              result:
+                matchResult.winner === g.options.team
+                  ? 'Victory. ' + result(g)
+                  : matchResult.winner
+                    ? 'Defeat. ' + result(g)
+                    : result(g)
+            }
+          : {})
+      })
+      if (preferences.presentation && (decision.boundary || decision.wicket || matchResult))
+        audio.play('commentary')
+      if (decision.wicket?.kind === 'caught') audio.play('catch')
+      if (decision.boundary) audio.play(decision.boundary === 6 ? 'six' : 'four')
+      else if (decision.wicket) audio.play(g.batting ? 'disappointment' : 'applause')
+      if (matchResult?.winner) audio.play(matchResult.winner === g.options.team ? 'victory' : 'defeat')
+    }
   }
   button('quick').onclick = button('again').onclick = setup
   button('leave').onclick = exit
-  button('toss').onclick = () => {
+  bindTap(button('toss'), () => {
     powerReason = ''
+    commentaryText = ''
+    captions = new Commentary()
     const matchStadium = stadium.apply(seed)
     venue = matchStadium.venue
     select('matchCamera').value = 'Pitch'
@@ -258,7 +384,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     label('coinResult', won ? 'You won the toss' : club(g.winner).name + ' chose to ' + g.opponentChoice)
     el('acceptToss').hidden = won
     el('batFirst').hidden = el('bowlFirst').hidden = !won
-  }
+  })
   for (const id of ['batFirst', 'bowlFirst', 'acceptToss'])
     button(id).onclick = () => {
       g.toss(id === 'batFirst' ? 'bat' : 'bowl')
@@ -316,6 +442,32 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   function card() {
     engine()?.suspend('card')
     scorecard(g)
+    const prize = award(g.snapshot)
+    el('matchAward').hidden = !g.snapshot.result || !prize
+    if (prize)
+      label(
+        'matchAward',
+        `Player of the Match · ${player(prize.player).name} · ${prize.runs} runs · ${prize.wickets} wickets`
+      )
+    button('ceremony').hidden = !g.snapshot.result?.winner || !preferences.presentation
+    const list = el('highlights')
+    list.replaceChildren()
+    if (preferences.presentation)
+      for (const clip of engine()?.recorder?.archive ?? []) {
+        const control = document.createElement('button')
+        control.textContent = clip.kinds.join(' / ')
+        control.onclick = () => chooseReplay(clip, true)
+        list.append(control)
+      }
+  }
+  button('ceremony').onclick = () => {
+    el('matchCard').hidden = true
+    el('matchHUD').hidden = false
+    audio.play('trophy')
+    select('matchCamera').value = 'Trophy'
+    engine()?.selectMatchCamera('Trophy')
+    engine()?.resume('card')
+    refresh()
   }
   function go() {
     if (g.phase === 'Prepare') g.begin()

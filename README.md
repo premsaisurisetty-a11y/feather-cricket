@@ -7,7 +7,7 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 9 · Stadiums** brings eight playable 3D venues and configurable conditions to Quick Match. The game includes 12 franchises, six AI levels, Classic mode and Feather Power. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 10 · Presentation** adds the studio menu, ten tutorials, settings, commentary and score-preserving replay to the eight playable stadiums. The game includes 12 franchises, six AI levels, Classic mode and Feather Power. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
 
 ## Inspect the athletes
 

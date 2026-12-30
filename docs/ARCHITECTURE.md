@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 10 · UI, broadcast and replay
+
+- `src/presentation/preferences.ts` validates local non-sensitive preferences. `shell.ts` owns the title splash, settings, credits and interactive lesson controller. Original practice and match entry points remain the actions that launch lessons.
+- `broadcast.ts` reads the Quick Match snapshot, delivery adjudication and physical evidence. Caption selection is deterministic from the delivery index and clips are deduplicated by delivery ID. Awards derive from existing scorecard figures. Neither captions nor replays submit rule events.
+- `replay.ts` packs ball position and 13 players' positions, orientation and action phase into Float32 samples. Every fifth fixed tick records one frame. The 152-frame ring keeps up to roughly six seconds of the delivery. Archives retain up to eight highlights plus the latest delivery. The numeric-buffer allocation is bounded below 0.42 MB including the work ring. The engine pauses the live clock and renders stored samples through its existing meshes. Replays preserve kit and player IDs and need no physics rerun.
+- `audio.ts` resumes an audio context after a trusted gesture. Master and four independent channels apply validated gain. The menu track is lazy-loaded and the temporary cue synthesizer limits concurrent voices. Caption text and event tones are independent. The audio system never dispatches controls.
+- Broadcast accents use the current kit, existing rigs and lightweight CSS. Standard and Low render fewer pixels, the night palette and stadium geometry are preserved, and idle Quick Match views redraw only for input, transitions or a short celebration. Diagnostics report last HUD and scene CPU intervals and retained replay bytes.
+
 ## Phase 9 · Venue and physics
 
 - `core/venues.ts` stores eight typed venues with validated stable IDs, franchise home grounds, quality profiles and camera anchors. `core/environment.ts` owns boundary, surface and wind data. The existing Phase 1 arena JSON lease still handles initial boot and retry. Additional venues use geometry generated from the bundled catalogue.

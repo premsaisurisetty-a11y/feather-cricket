@@ -1,6 +1,7 @@
+import type { Clip } from '../presentation/replay'
 import { Color3 } from '@babylonjs/core/Maths/math.color'
 import type { Mesh } from '@babylonjs/core/Meshes/mesh'
-import { flagship, type Venue, type Camera } from '../core/venues'
+import { flagship, type Venue, type BroadcastCamera } from '../core/venues'
 import { axes, type Conditions, type Quality } from '../core/environment'
 import { venueStands, venueLandscape, fixtures } from '../stadiums/venues'
 import type { Cue } from '../characters/match'
@@ -42,10 +43,19 @@ export class SceneManager {
   private scenery: Mesh[] = []
   private venue = flagship
   private quality: Quality = 'Standard'
-  private cameraView: Camera = 'Pitch'
+  private cameraView: BroadcastCamera = 'Pitch'
+  preferences = { motion: false, shake: false, presentation: true }
+  private priorEye: Vector3 | undefined
+  private cameraBlend = 0
   private crowdUntil = -1
   private lastCheer: unknown
-  selectCamera(view: Camera) {
+  private homeTint = ''
+  private awayTint = ''
+  selectCamera(view: BroadcastCamera) {
+    if (view !== this.cameraView && !this.preferences.motion) {
+      this.priorEye = this.camera.position.clone()
+      this.cameraBlend = 0
+    }
     this.cameraView = view
   }
   setVenue(venue: Venue, quality: Quality, conditions: Conditions = venue.conditions) {
@@ -127,12 +137,21 @@ export class SceneManager {
     game?: QuickMatch,
     clock = 0,
     preview?: Preview,
-    cue?: Cue
+    cue?: Cue,
+    playback?: { clip: Clip; position: number; angle: string; reduced: boolean }
   ) {
+    const cameraMap = {
+      'Behind wicket': { angle: 0.17, elevation: 0.21, radius: 5.8, target: -7.4, height: 1 },
+      'Ball follow': this.venue.cameras.Pitch,
+      Player: { angle: 0.58, elevation: 0.17, radius: 5.7, target: -8.6, height: 1 },
+      Celebration: { angle: 2.8, elevation: 0.22, radius: 16, target: -5, height: 1.2 },
+      Trophy: { angle: 2.97, elevation: 0.19, radius: 9, target: 0, height: 1.3 },
+      ...this.venue.cameras
+    }
     const anchor =
       (game && this.cameraView !== 'Pitch') ||
       (!game && !practice && !drill && !preview && this.cameraView !== 'Pitch')
-        ? this.venue.cameras[this.cameraView]
+        ? cameraMap[this.cameraView]
         : this.orbit.pose
     const view =
       !game && this.cameraView === 'Aerial'
@@ -173,8 +192,38 @@ export class SceneManager {
     if (game && side) {
       this.side = side
       this.quick ??= new QuickView(this.scene, this.material)
-      this.quick.draw(game, this.camera, clock, cue, this.cameraView !== 'Pitch')
+      if (playback)
+        this.quick.drawReplay(
+          game,
+          this.camera,
+          playback.clip,
+          playback.position,
+          playback.angle,
+          playback.reduced
+        )
+      else
+        this.quick.draw(
+          game,
+          this.camera,
+          clock,
+          cue,
+          this.cameraView !== 'Pitch' && this.cameraView !== 'Ball follow',
+          this.cameraView === 'Trophy'
+        )
     }
+    if (this.priorEye) {
+      if ((game?.phase === 'Prepare' && !game.batting) || this.preferences.motion || playback)
+        this.priorEye = undefined
+      else {
+        this.cameraBlend = Math.min(1, this.cameraBlend + 0.17)
+        this.camera.position.copyFrom(
+          Vector3.Lerp(this.priorEye, this.camera.position, this.cameraBlend)
+        )
+        if (this.cameraBlend === 1) this.priorEye = undefined
+      }
+    }
+    if (cue?.kind === 'impact' && this.preferences.shake && !this.preferences.motion && !playback)
+      this.camera.position.x += 0.035
     if (preview) {
       this.studio ??= new Studio()
       try {
@@ -192,17 +241,23 @@ export class SceneManager {
     this.material.setFloat('sceneTick', clock)
     this.material.setFloat(
       'crowdLift',
-      this.quality === 'Low' ? 0 : clock < this.crowdUntil ? 0.25 : 0.04
+      this.quality === 'Low' || this.preferences.motion || !this.preferences.presentation
+        ? 0
+        : clock < this.crowdUntil
+          ? 0.25
+          : 0.04
     )
     this.material.setFloat('runs', game?.card.score ?? 0)
-    this.material.setColor3(
-      'homeTint',
-      Color3.FromHexString(game?.kits[game.options.team]?.shirt ?? this.venue.colors.trim)
-    )
-    this.material.setColor3(
-      'awayTint',
-      Color3.FromHexString(game?.kits[game.opponent]?.shirt ?? this.venue.colors.structure)
-    )
+    const home=game?.kits[game.options.team]?.shirt??this.venue.colors.trim
+    const away=game?.kits[game.opponent]?.shirt??this.venue.colors.structure
+    if(home!==this.homeTint){
+      this.homeTint=home
+      this.material.setColor3('homeTint',Color3.FromHexString(home))
+    }
+    if(away!==this.awayTint){
+      this.awayTint=away
+      this.material.setColor3('awayTint',Color3.FromHexString(away))
+    }
     this.material.setVector3('eye', this.camera.position)
     const before = engine._drawCalls.current
     this.scene.render()

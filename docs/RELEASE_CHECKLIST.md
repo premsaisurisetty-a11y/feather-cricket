@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 10 internal gate
+
+- [x] Verify Phase 9 and preserve all prior browser and simulation cases.
+- [x] Exercise accessible menu, tutorials, captions, audio channels, match outcome, replay and score integrity.
+- [x] Complete the full browser matrix in one run and record isolated performance results.
+- [ ] Resolve A3 competition policy, A4 production art and audio and A7 device certification.
+- [ ] Obtain explicit Phase 11 approval.
+
 ## Phase 9 internal gate
 
 - [x] Verify Phase 8 and preserve earlier branches and test cases.

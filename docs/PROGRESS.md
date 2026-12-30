@@ -1,5 +1,18 @@
 # Development progress
 
+## Phase 10 · Presentation
+
+**Status** · Technical verification complete for the browser game. Production art, audio and hardware approval remain separate.
+
+1. **Baseline** · Started phase-10-presentation at Phase 9 SHA 9a46697c8b8da436bdf5fb7264beab34d0d87c23. The archived build passed 179 headless tests. The headed baseline passed 51 of 52. Firefox did not deliver the toss pointer event after leaving Showcase. A document event probe confirmed the missing pointer sequence on the original bottom-row button.
+2. **Implemented** · Studio splash, menu and credits, persistent preferences, ten lessons, audio, deterministic captions, scorecard figures, broadcast cameras, result award, trophy view and bounded replay with seven evidence-based highlight categories. Match adjudication and simulation controls remain the scoring source.
+3. **Created** · src/presentation/{preferences,audio,broadcast,replay,lessons,shell}.ts and interface.css, public/audio/pavilion.mp3, tests/unit/presentation.test.ts and tests/e2e/presentation.spec.ts.
+4. **Modified** · Existing menu and match entry points, venue graphics selection, engine and camera lifecycle, the benchmark driver and project documentation. All 52 prior browser assertions remain covered. Moved toss confirmation above the scrollable setup content, used the existing touch input path, and synchronized the Showcase trial with the visible toss state. Firefox exercises keyboard confirmation in Showcase while the other Firefox match tests exercise pointer confirmation.
+5. **Checks** · npm ci, npm run lint, npm run typecheck, npm test (185/185) and npm run build passed. The complete npx playwright test --headed --trace off run passed 56/56 in 16.6m across Chromium desktop, touch emulation, Firefox and WebKit. Early targeted tests exposed an incorrectly scoped tutorial visibility assertion, the baseline toss input issue and a missing import on Reset preferences. The resource cleanup regression also caught variable timing fields in the resource-count block. The timings now appear above that block, and the unchanged desktop test passed 50 repeated reloads before the complete run.
+6. **Performance** · The matched software comparison, frame intervals, build sizes, replay retention and mesh cleanup are recorded separately. See [performance](PERFORMANCE_REPORT.md).
+7. **Assets** · Original provisional menu track and synthesized effects. Captions and independent audio controls are functional. Professional recordings, final art, competition approval and physical-device certification remain pending. See [assets](ASSET_MANIFEST.md) and [open issues](KNOWN_ISSUES.md).
+8. **Next milestone** · Phase 11 Tournament Systems requires separate authorization.
+
 ## Phase 9 · Stadiums
 
 **Status** · Eight selectable environments passed technical acceptance.

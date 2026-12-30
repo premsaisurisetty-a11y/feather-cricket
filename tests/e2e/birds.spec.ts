@@ -32,7 +32,10 @@ test('inspect rigs, equipment, contact and repeated match cleanup', async ({ pag
   await press('leaveStudio')
   for (let i = 0; i < 2; i++) {
     await press('quick')
-    await press('toss')
+    await page.locator('#toss').scrollIntoViewIfNeeded()
+    if (info.project.name === 'firefox') await page.locator('#toss').press('Enter')
+    else await press('toss')
+    await expect(page.locator('#coin')).toBeVisible()
     await press(i ? 'acceptToss' : 'bowlFirst')
     await page.keyboard.press('i')
     await expect(page.locator('pre')).toContainText(/meshes\s+21\b/)

@@ -1,3 +1,5 @@
+import { actions } from '../characters/rig'
+import { stride, type Clip } from '../presentation/replay'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector'
 import type { FreeCamera } from '@babylonjs/core/Cameras/freeCamera'
 import type { Scene } from '@babylonjs/core/scene'
@@ -41,7 +43,14 @@ export class QuickView {
     this.target = build(ring('#007ded', 0.39), 'aim')
     this.all = [this.indicator, this.target, this.ball]
   }
-  draw(g: QuickMatch, camera: FreeCamera, clock: number, cue?: Cue, fixedCamera = false) {
+  draw(
+    g: QuickMatch,
+    camera: FreeCamera,
+    clock: number,
+    cue?: Cue,
+    fixedCamera = false,
+    trophy = false
+  ) {
     const aiming = !g.batting && g.phase === 'Prepare'
     const s = g.shot
     const field = g.field
@@ -65,7 +74,13 @@ export class QuickView {
         actor?.dispose()
         actor = this.actors[i] = new CharacterRenderer(this.scene, this.material, c, i >= 2 && i < 11)
       }
-      const [action, t] = motion(g, i, clock, this.review, this.entrance)
+      const lift =
+        trophy &&
+        g.snapshot.result?.winner === (p ? g.card.fielding : g.card.batting) &&
+        (i === 0 || i === 11)
+      const [action, t] = lift
+        ? ['Trophy lifting' as const, clock % 180]
+        : motion(g, i, clock, this.review, this.entrance)
       const m = actor.mesh
       m.position.set(x, 0, z)
       const moving = p ? ['Chase', 'Cover', 'Dive', 'Slide'].includes(p.action) : r?.direction
@@ -151,6 +166,52 @@ export class QuickView {
       Vector3.Lerp(eye, new Vector3(center.x, 17 + scale * 14, center.z + (batting ? -18 : 18)), follow)
     )
     camera.setTarget(Vector3.Lerp(focus, center, follow))
+  }
+  drawReplay(
+    g: QuickMatch,
+    camera: FreeCamera,
+    clip: Clip,
+    frame: number,
+    angle: string,
+    reduced: boolean
+  ) {
+    const index = Math.floor(frame)
+    const offset = index * stride,
+      next = Math.min(offset + stride, clip.frames.length - stride)
+    const fraction = reduced ? 0 : frame - index
+    const data = clip.frames
+    const position = (i: number) => data[offset + i]! + (data[next + i]! - data[offset + i]!) * fraction
+    const x = position(0),
+      y = position(1),
+      z = position(2)
+    this.target.setEnabled(false)
+    this.indicator.setEnabled(false)
+    this.ball.position.set(x, y, z)
+    this.ball.scaling.setAll(2.4)
+    for (let i = 0; i < clip.players.length; i++) {
+      const id = clip.players[i]!
+      let actor = this.actors[i]
+      if (actor?.c.playerId !== id) {
+        actor?.dispose()
+        actor = this.actors[i] = new CharacterRenderer(
+          this.scene,
+          this.material,
+          uniform(id, i, g),
+          i >= 2 && i < 11
+        )
+      }
+      const at = 3 + i * 5
+      actor.mesh.position.set(position(at), 0, position(at + 1))
+      actor.mesh.rotation.y = position(at + 2)
+      actor.draw(actions[data[offset + at + 3]!] ?? 'Idle', position(at + 4), 3, frame * 5)
+    }
+    if (angle === 'Wide') camera.position.set(12, 46, -33)
+    else if (angle === 'Reverse') camera.position.set(-9 + x * 0.32, 8, z + 16)
+    else camera.position.set(5 + x * 0.44, Math.min(23, 9 + y * 0.8), z - 16)
+    camera.setTarget(
+      new Vector3(angle === 'Wide' ? x * 0.35 : x, Math.min(4, y * 0.6), angle === 'Wide' ? z * 0.55 : z)
+    )
+    camera.fov = 0.92
   }
   dispose() {
     for (const a of this.actors) a.dispose()

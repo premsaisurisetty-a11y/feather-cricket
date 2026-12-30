@@ -3,6 +3,8 @@ import { clubs } from './teams/clubs'
 export type Architecture =
   'flagship' | 'alpine' | 'desert' | 'metro' | 'tropical' | 'coastal' | 'summit' | 'royal'
 export type Camera = 'Pitch' | 'Bowler' | 'Batter' | 'Field' | 'Aerial' | 'Boundary'
+export type BroadcastCamera =
+  Camera | 'Behind wicket' | 'Ball follow' | 'Player' | 'Celebration' | 'Trophy'
 export interface CameraAnchor {
   angle: number
   elevation: number

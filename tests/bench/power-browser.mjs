@@ -1,7 +1,9 @@
-/* global document, performance, requestAnimationFrame, console, Event */
+/* global document, performance, requestAnimationFrame, console, Event, localStorage */
 import { chromium } from '@playwright/test'
 import { argv } from 'node:process'
 
+const presentation=argv[6] !== 'bare'
+const fixed=argv[7] === 'fixed'
 const mode = argv[2] === 'on' ? 'on' : 'off'
 const matchesPerMode = Number(argv[3] ?? 3)
 if (!Number.isSafeInteger(matchesPerMode) || matchesPerMode < 1)
@@ -10,8 +12,11 @@ const browser = await chromium.launch({ headless: false, args: ['--enable-unsafe
 try {
   const page = await browser.newPage({ viewport: { width: 844, height: 390 } })
   const cdp = await page.context().newCDPSession(page)
+  await page.addInitScript(presentation=>localStorage.setItem('feather-presentation-v1',JSON.stringify({presentation})),presentation)
+  const loadingAt=performance.now()
   await page.goto('http://127.0.0.1:4175')
   await page.waitForSelector('#name:not(:empty)')
+  const loadingMs=performance.now()-loadingAt
   async function report() {
     await cdp.send('HeapProfiler.collectGarbage')
     const { usedSize } = await cdp.send('Runtime.getHeapUsage')
@@ -41,16 +46,19 @@ try {
   for (let i = 0; i < matchesPerMode; i++) {
     await page.click('#toss')
     await page.locator('#bowlFirst:visible,#acceptToss:visible').click()
-    const data = await page.evaluate(async () => {
+    const data = await page.evaluate(async fixed => {
       const get = (id) => document.getElementById(id)
       const root = get('match'),
         go = get('go')
-      const start = performance.now()
+      const actual = performance.now.bind(performance)
+      const start = actual()
+      let time=start
+      if(fixed)performance.now=()=>time
       const samples = [],
         active = []
       let balls = 0,
         activations = 0
-      while (root.dataset.phase !== 'Result' && performance.now() - start < 180000) {
+      while (root.dataset.phase !== 'Result' && actual() - start < 180000) {
         const phase = root.dataset.phase
         const visible = !get('window').hidden
         const mark = parseFloat(document.querySelector('#window i').style.left)
@@ -71,26 +79,30 @@ try {
           (visible && mark >= 46 && !go.hidden && !go.disabled)
         )
           go.click()
-        const at = performance.now()
+        const at = actual()
+        if(fixed)time+=1000*(visible?4:15)/120
         const powered = get('featherHUD')?.dataset.state === 'active'
         await new Promise(requestAnimationFrame)
         if (['Run-up', 'Batting', 'Fielding'].includes(phase)) {
-          const elapsed = performance.now() - at
+          const elapsed = actual() - at
           samples.push(elapsed)
           if (powered) active.push(elapsed)
         }
       }
+      if(fixed)Reflect.deleteProperty(performance,'now')
       if (root.dataset.phase !== 'Result') throw Error('Match timed out')
       const summarize = (values) => {
         const sorted = values.slice().sort((a, b) => a - b)
         return {
           frames: sorted.length,
           ms: sorted.reduce((a, b) => a + b, 0),
-          p95: sorted[Math.floor(0.95 * (sorted.length - 1))] ?? 0
+          p50: sorted[Math.floor(0.50 * (sorted.length - 1))] ?? 0,
+          p95: sorted[Math.floor(0.95 * (sorted.length - 1))] ?? 0,
+          p99: sorted[Math.floor(0.99 * (sorted.length - 1))] ?? 0
         }
       }
       return { balls, activations, flight: summarize(samples), powered: summarize(active) }
-    })
+    },fixed)
     matches.push({ ...data, ...(await report()) })
     if (i + 1 < matchesPerMode) {
       await page.click('#go')
@@ -98,7 +110,7 @@ try {
     }
   }
   await page.click('#leave')
-  console.log(JSON.stringify({ mode, matches, exit: await report() }, null, 2))
+  console.log(JSON.stringify({ mode, presentation, fixed, loadingMs, matches, exit: await report() }, null, 2))
 } finally {
   await browser.close()
 }

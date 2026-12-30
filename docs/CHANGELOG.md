@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 10 Presentation
+
+- Added the studio splash, settings, credits, lessons, broadcast score strip, event captions, audio controls and match awards.
+- Added a standalone playback clock, alternate replay views, slow motion, skip and seven evidence-based highlight categories.
+- Preserved authoritative scoring while improving idle redraw work and quality-dependent framebuffer size.
+
 ## Unreleased · Phase 9 Stadiums
 
 - Added eight selectable and playable stadiums with live previews, home grounds, three quality levels and six match camera anchors.

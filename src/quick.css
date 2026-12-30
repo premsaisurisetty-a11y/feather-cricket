@@ -316,8 +316,15 @@ main:has(#match:not([hidden])) h1 {
   padding: 0 5px;
   background: #24527a;
 }
+#matchSetup .setupActions {
+  display: flex;
+  margin: 3px 0 7px;
+}
+#matchSetup .setupActions button {
+  min-height: 36px;
+}
 #matchSetup #toss {
-  grid-column: span 2;
+  width: 100%;
   background: var(--lime);
 }
 #teamSummary,

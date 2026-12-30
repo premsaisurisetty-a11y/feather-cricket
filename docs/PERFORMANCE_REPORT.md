@@ -1,5 +1,21 @@
 # Phase 1 · Engine observations
 
+## Phase 10 · Broadcast performance
+
+Before presentation changes, the Phase 9 baseline showed a slow software rendering path with approximately 0.53 ms of character pose CPU work and no large change in mesh count. That pointed to measuring the rest of the draw and UI workload. The implementation kept the stadium and species assets, reduced the Standard framebuffer to 90% linear scale and Low to 72%, updated tint uniforms only on change, and stopped redundant idle and paused-replay redraws. No post-processing or new stadium render passes were added.
+
+Rebuilt the Phase 9 reference and Phase 10 candidate and used headed Chromium SwiftShader on the same Linux Xvfb display at 844 × 390. The first Hard Quick Cricket match in each process used the same teams, toss seed and menu inputs. Timing inputs follow the visible threshold, so delivery counts may differ as frames land on different ticks. Standard was selected throughout. Phase 10's Standard framebuffer uses a smaller backing resolution. The benchmark ran separately from browser regressions.
+
+| Build | Balls | Callbacks/s | p50/p95/p99 ms | Framebuffer | Pose ms/frame | HUD ms | Scene ms | Audio ms | Result draws | Result meshes | Replay bytes | Load s | Exit meshes | Exit JS heap bytes |
+| --- | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 9 archive | 24 | 11.16 | 88.8/164.2/220.4 | 844 × 390 | 0.711 | — | — | — | 10 | 21 | — | 0.57 | 5 | 17,654,652 |
+| Phase 10 broadcast off | 17 | 12.06 | 82.8/155.9/209.6 | 760 × 351 | 0.674 | 0.265 | 1.805 | 0.200 | 10 | 21 | 0 | 0.93 | 5 | 17,317,156 |
+| Phase 10 broadcast on | 17 | 13.83 | 69.0/128.2/174.0 | 760 × 351 | 0.591 | 0.228 | 1.591 | 0.000 | 10 | 21 | 136816 | 0.52 | 5 | 18,444,492 |
+
+Broadcast-on measured +23.9% callback throughput versus Phase 9 and +14.7% versus broadcast-off in the first-match samples. HUD and scene CPU timings are means over active match frames, excluding asynchronous GPU completion. Audio time covers scheduling the last cue, excluding ongoing device-side processing and music decode. The broadcast-on rematch measured 13.61 callbacks/s and retained 172,720 bytes of replay data at its result. After exit it retained zero replay bytes and five meshes. Broadcast-on exit heap follows two matches. The Phase 9 and broadcast-off exits follow one. Cue scheduling sometimes fell below timer resolution. These short observations cannot establish long-session stability or physical-device performance.
+
+The Vite entry changed from 1,151.10 kB minified and 299.97 kB gzip to 1,173.55 kB and 308.00 kB. The 96 kbps menu MP3 is a separate lazy-loaded asset. The existing chunk warning remains. See [the benchmark driver](../tests/bench/power-browser.mjs). A7 remains open.
+
 ## Phase 9 · Stadium rendering
 
 Measured separately from the regression suite. Archived Phase 8 build and Phase 9 build were served in turn on port 4175, using the same headed Chromium SwiftShader and Linux Xvfb display at 844 × 390. One Hard Quick Cricket match per row used the same two sides and the same release and swing thresholds. The live callbacks can land on different ticks. The match sample is small and each venue uses different playing conditions.

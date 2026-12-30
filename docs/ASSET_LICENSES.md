@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 10
+
+The menu music was generated for Feather Cricket using Sound. Effects and caption copy are original procedural and text assets. No commercial sports branding, recordings, third-party samples or voice impersonations were used. No additional public redistribution license is declared. Production usage remains subject to A4. The MP3 is a temporary workspace and repository game asset.
+
 ## Phase 9
 
 All stadium geometry, signage, digital score glyphs and weather styling are original project code. The renderer reuses Babylon.js under the existing dependency license. No downloaded stadium art, licensed properties, paid assets or recordings were added.

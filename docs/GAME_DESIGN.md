@@ -1,5 +1,15 @@
 # Feather Cricket · Design baseline
 
+## Phase 10 · Broadcast presentation
+
+The Small Potato Studios splash leads to the Feather Cricket title and the playable menu. Quick Match, batting, bowling, Character Showcase, settings, ten lessons and credits are available. Settings remember the user's volume, captions, motion, camera shake, graphics, assistance and broadcast preferences on the same browser.
+
+Quick Match displays crests, team abbreviations, the current batter and bowler, source scorecard figures, the chase and free-hit state. Commentary appears as captions. Its optional sound channel plays a short cue on major events. Quick Match can finish in Classic or with Feather Power. The playback, result card and trophy view are optional.
+
+Replay last ball is available on review screens. Recordings label only qualifying deliveries. The scorecard lists saved Four, Six, Wicket, Diving catch, Close run-out, Feather Power and Match winner clips. Watch, pause, choose a camera or half/quarter speed, or skip. The live innings resumes at its previous state.
+
+Player of the Match is selected from the recorded totals across innings. Rank by runs plus fifteen points per bowler-credited wicket plus one per boundary, with stable player ID order resolving ties. The result shows the margin and both innings cards.
+
 ## Phase 9 · Playable stadiums
 
 Open **Select stadium** in Quick Match. Browse each live 3D preview, read the rope dimensions and playing conditions, choose **Use stadium**, then confirm the toss. The selection carries to a rematch. The inspector opens at Feather Arena. All venues support both Classic and Feather Power, all five formats, all franchises and six difficulty settings.

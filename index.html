@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102441">
-  <title>Feather Cricket · Practice Ground</title>
+  <title>Feather Cricket</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
   <main>
+    <div id="studioSplash" role="status"><img src="./mark.svg" alt=""><strong>Small Potato Studios</strong><span>Feather Cricket</span></div>
     <canvas tabindex="0" aria-label="3D practice ground. Drag or use arrow keys to orbit. Pinch, scroll or use plus and minus to zoom."></canvas>
     <header>
       <h1><img src="./mark.svg" alt=""><span>Feather<br><strong>Cricket</strong></span></h1>
@@ -50,6 +51,9 @@
     </footer>
     <button id="quick">Quick Match</button>
     <button id="birds">Character Showcase</button>
+    <div id="menuPanel" aria-label="Game menu">
+      <button id="settings">Settings</button><button id="tutorials">Tutorials</button><button id="credits">Credits</button>
+    </div>
     <section id="studio" hidden>
       <button id="leaveStudio">Back to stadium</button>
       <div id="consoleBird">
@@ -71,6 +75,7 @@
         <h2>Quick Match</h2>
         <div id="teamSummary"></div>
         <div id="squadNote" role="status"></div>
+        <div class="setupActions"><button id="toss">Confirm XI &amp; toss</button></div>
         <div class="pairs">
           <label>Your team<select id="side"></select></label>
           <label>Opponent<select id="rival"></select></label>
@@ -84,7 +89,6 @@
           <button id="browse">All franchises</button>
           <button id="rosterOpen">Edit XI</button>
           <button id="opponentOpen">Rival XI</button>
-          <button id="toss">Confirm XI &amp; toss</button>
         </div>
       </div>
       <section class="sheet" id="venuePicker" aria-labelledby="venueTitle" hidden>
@@ -120,7 +124,7 @@
       </div>
       <div id="matchHUD" hidden>
         <select id="matchCamera" aria-label="Match camera"></select>
-        <div id="strip"><span id="matchVenue"></span><strong id="total"></strong><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
+        <div id="strip"><span id="matchVenue"></span><div class="broadcastScore"><span id="batCrest"></span><strong id="total"></strong><span id="bowlCrest"></span></div><span id="broadcastFigures"></span><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
         <aside id="featherHUD" hidden aria-label="Feather Power">
           <button id="feather" aria-describedby="featherReason"><span id="featherIcon" aria-hidden="true"></span> <span id="featherName"></span> <span class="keyHint">· F</span></button>
           <div class="charge"><meter id="featherMeter" value="0" min="0" max="100" aria-label="Feather Power charge"></meter><span id="featherPercent">0%</span></div>
@@ -150,6 +154,8 @@
           <button id="go">Play</button>
         </div>
         <button id="card">Scorecard</button>
+        <button id="lastReplay" hidden>Replay last ball</button>
+        <div id="commentaryLine" role="status" aria-live="polite" hidden></div>
       </div>
       <section class="sheet" id="placements" hidden>
         <small>FIELD PLACEMENT</small>
@@ -165,7 +171,9 @@
       </section>
       <article class="sheet" id="matchCard" hidden>
         <small>QUICK MATCH · SCORECARD</small>
-        <h2 id="cardTitle"></h2><p id="cardVenue"></p><div id="cards"></div>
+        <h2 id="cardTitle"></h2><p id="cardVenue"></p><p id="matchAward" hidden></p>
+        <button id="ceremony" hidden>Show trophy</button>
+        <section id="highlights" aria-label="Recorded highlights"></section><div id="cards"></div>
         <button id="backCard">Back</button><button id="again">Rematch</button>
       </article>
       <button id="leave">Exit match</button>
@@ -204,10 +212,55 @@
         <button id="swing">Bowl · Space</button>
       </div>
     </section>
+    <section id="replayHUD" hidden aria-label="Replay controls">
+      <strong id="replayTitle">Replay</strong><progress id="replayProgress" max="100" value="0" aria-label="Replay position"></progress>
+      <button id="replayPause">Pause replay</button>
+      <label>Speed<select id="replaySpeed"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></label>
+      <label>Camera<select id="replayAngle"><option>Follow</option><option>Wide</option><option>Reverse</option></select></label>
+      <button id="replaySkip">Skip replay</button>
+    </section>
+    <section id="training" aria-label="Active tutorial" hidden>
+      <p id="trainingTask" role="status"></p><button id="trainingRetry">Retry lesson</button><button id="trainingClose">Skip lesson</button>
+    </section>
     <dialog id="overlay" aria-labelledby="heading">
       <h2 id="heading">Loading stadium…</h2>
-      <p id="detail"></p>
+      <p id="detail"></p><progress id="loadingProgress" aria-label="Loading stadium"></progress>
       <button id="action" hidden></button>
+    <section id="studioDialog" hidden>
+      <div class="dialogHead"><h2 id="studioDialogTitle"></h2><button id="studioDialogClose">Close</button></div>
+      <section id="settingsPanel">
+        <div class="prefGrid">
+          <label>Master volume <output id="read-master"></output><input id="pref-master" type="range" min="0" max="100" value="50"></label>
+          <label>Music <output id="read-music"></output><input id="pref-music" type="range" min="0" max="100" value="50"></label>
+          <label>Commentary <output id="read-commentary"></output><input id="pref-commentary" type="range" min="0" max="100" value="50"></label>
+          <label>Crowd <output id="read-crowd"></output><input id="pref-crowd" type="range" min="0" max="100" value="50"></label>
+          <label>Cricket effects <output id="read-effects"></output><input id="pref-effects" type="range" min="0" max="100" value="50"></label>
+
+          <label>Graphics<select id="pref-quality"><option>Low</option><option>Standard</option><option>High</option></select></label>
+        </div>
+        <div class="prefSwitches">
+          <label><input id="pref-mute" type="checkbox">Mute all audio</label>
+          <label><input id="pref-motion" type="checkbox">Reduced motion</label>
+          <label><input id="pref-shake" type="checkbox">Camera shake</label>
+          <label><input id="pref-captions" type="checkbox">Commentary captions</label>
+          <label><input id="pref-assisted" type="checkbox">Gameplay assistance</label>
+          <label><input id="pref-presentation" type="checkbox">Broadcast effects and replays</label>
+
+        </div>
+        <div class="prefReset"><button id="resetPrefs">Restore defaults</button>
+          <span id="confirmPrefs" hidden><span>Restore all presentation settings?</span><button id="resetYes">Restore</button><button id="resetNo">Cancel</button></span>
+        </div>
+      </section>
+      <section id="lessonPanel" hidden>
+        <div id="lessonList" aria-label="Tutorial lessons"></div>
+        <h3 id="lessonTitle"></h3><p id="lessonGuide"></p><p id="lessonCompletion" role="status"></p>
+        <button id="lessonPlay">Play lesson</button>
+        <div id="lessonAnswer" hidden><button id="lessonYes">Yes</button><button id="lessonNo">No</button></div>
+      </section>
+      <section id="creditsPanel" hidden><p>Feather Cricket · Small Potato Studios</p>
+        <p>Original game, grounds, bird rigs and broadcast presentation. Built with Babylon.js and TypeScript. Music and cue assets are provisional.</p></section>
+    </section>
+
     </dialog>
   </main>
   <script type="module" src="./src/main.ts"></script>

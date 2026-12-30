@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 10 · Presentation
+
+- Keep all 179 Phase 9 headless tests and all 52 browser cases. Verify settings validation, safe locked audio, event classifications, caption deduplication, scoreboard sources, awards, replay state and bounded memory, and lesson progression.
+- Run targeted Chromium, touch, Firefox and WebKit coverage for splash, settings persistence, keyboard and touch inputs, lessons, both innings, captions and replay without score mutation. Run the complete headed matrix together after targeted tests.
+- Test the difficult timing paths by advancing the existing simulation clock and observing its visible meter or screen transition. Preserve the real keyboard or pointer inputs and original assertions.
+- Run the independent rendering comparison with the same viewport and fixed input schedule on Phase 9 and Phase 10. Report intervals and outcomes with presentation enabled and disabled. Keep A7 physical-device tests separate.
+
 ## Phase 9 · Stadium acceptance
 
 - Verify all catalogue and home-ground references, six anchor positions per stadium, seven pitch presets, exact swept ellipse crossing, boundary saves and catches, bounded placement and deterministic wind and gusts.

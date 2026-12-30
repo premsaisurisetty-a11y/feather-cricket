@@ -1,3 +1,5 @@
+import { audio, shell } from './presentation/shell'
+import './presentation/interface.css'
 import { studioPanel } from './characters/panel'
 import { quickPanel } from './quickPanel'
 import { bowlingPanel } from './bowlingPanel'
@@ -7,7 +9,7 @@ import { GameEngine } from './engine/game'
 import { presets, type View } from './camera/orbit'
 
 const canvas = document.querySelector('canvas')!
-const dialog = document.querySelector('dialog')!
+const dialog = document.querySelector<HTMLDialogElement>('#overlay')!
 const action = document.querySelector<HTMLButtonElement>('#action')!
 const stats = document.querySelector<HTMLButtonElement>('#stats')!
 const metrics = document.querySelector<HTMLElement>('#metrics')!
@@ -28,9 +30,11 @@ const quick = quickPanel(
   () => mode === 'active'
 )
 const studio = studioPanel(() => game)
+const presentation = shell(() => game)
 function overlay(title: string, detail: string, label = '') {
   document.querySelector('#heading')!.textContent = title
   document.querySelector('#detail')!.textContent = detail
+  document.getElementById('loadingProgress')!.hidden=title!=='Loading stadium…'
   action.hidden = !label
   action.textContent = label
   dialog.showModal()
@@ -65,6 +69,8 @@ async function load() {
     document.querySelector('#name')!.textContent = name
     select('Pitch')
     mode = 'active'
+    game.onSound = (cue) => audio.play(cue)
+    presentation.ready()
     dialog.close()
     canvas.focus()
   } catch (error) {
@@ -100,7 +106,7 @@ function pause() {
 
 function report() {
   if (metrics.hidden || !game) return
-  metrics.querySelector('pre')!.textContent = Object.entries(game.diagnostics())
+  metrics.querySelector('pre')!.textContent = Object.entries({'audio ms':audio.scheduleMs.toFixed(3),...game.diagnostics()})
     .map(([key, value]) => key.padEnd(13) + value)
     .join('\n')
 }
@@ -123,12 +129,18 @@ stats.onclick = diagnostics
 action.onclick = () => (mode === 'failed' ? void load() : pause())
 dialog.oncancel = (event) => {
   event.preventDefault()
-  if (mode === 'paused') pause()
+  if (dialog.dataset.panel === 'shell') dialog.close()
+  else if (mode === 'paused') pause()
 }
 
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key) - 1]
+  if (document.querySelector('#overlay[data-panel=shell][open]')) return
+  if (game?.playback) {
+    if (event.key === 'Escape') game.stopReplay()
+    return
+  }
   if (!studio.open() && !quick.open() && !bowling.open() && !panel.open && view) select(view)
   if (!studio.open() && !quick.open() && !bowling.open() && !panel.open && event.code === 'KeyR')
     game?.select()
@@ -139,7 +151,10 @@ window.addEventListener('keydown', (event) => {
   }
 })
 
-const timer = window.setInterval(report, 200)
+const timer = window.setInterval(() => {
+  report()
+  presentation.report()
+}, 170)
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return
   clearInterval(timer)

@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 10 · Presentation limits
+
+- The menu track and original procedural effects are provisional. Commentary uses caption text and an optional short event tone. Professional recordings and final asset approvals remain A4.
+- Replay stores a bounded visual window of the last delivery and up to eight qualifying highlights. Long clips may begin after the run-up. The playback estimates motion between samples.
+- Low and Standard use a smaller framebuffer. High retains full resolution. Hardware throughput, thermal load and accessibility still require A7 physical-device review. The Vite entry-size warning persists.
+- Awards and pressure captions follow the current arcade rules. A3 competition policy remains open.
+
 ## Phase 9 · Environmental review
 
 - Original geometry, 3D crowds, scoreboard digits, roofs, coastal water and weather are interim. Crowd motion is batched. Light rain is decorative. There are no licensed recordings or production ceremonies. Final art and audio approval remains A4.

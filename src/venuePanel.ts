@@ -1,3 +1,4 @@
+import { preferences } from './presentation/shell'
 import {
   axes,
   qualities,
@@ -20,7 +21,7 @@ const range = (id: string) => node(id) as HTMLInputElement
 export function venuePanel(engine: () => GameEngine | undefined) {
   let selected = flagship
   let preview = selected
-  let quality: Quality = 'Standard'
+  let quality: Quality | undefined
   let conditions = selected.conditions
   const panel = node('venuePicker')
   const cards = node('venueList')
@@ -99,12 +100,12 @@ export function venuePanel(engine: () => GameEngine | undefined) {
     node('matchSetup').hidden = false
     label.textContent = selected.name
     label.setAttribute('aria-label', 'Select stadium · ' + selected.name)
-    engine()?.selectVenue(selected, quality, conditions)
+    engine()?.selectVenue(selected, quality ?? preferences.quality, conditions)
     label.focus()
   }
   bindTap(label, () => {
     preview = selected
-    write(conditions, quality)
+    write(conditions, quality ?? preferences.quality)
     node('matchSetup').hidden = true
     panel.hidden = false
     refresh()
@@ -118,7 +119,7 @@ export function venuePanel(engine: () => GameEngine | undefined) {
     },
     apply(seed: number) {
       const atmosphere = { ...conditions, seed }
-      engine()?.selectVenue(selected, quality, atmosphere)
+      engine()?.selectVenue(selected, quality ?? preferences.quality, atmosphere)
       return { venue: selected, atmosphere }
     }
   }
