@@ -52,7 +52,7 @@
     <button id="quick">Quick Match</button>
     <button id="birds">Character Showcase</button>
     <div id="menuPanel" aria-label="Game menu">
-      <button id="settings">Settings</button><button id="tutorials">Tutorials</button><button id="credits">Credits</button>
+      <button id="tournaments">Tournament Hub</button><button id="settings">Settings</button><button id="tutorials">Tutorials</button><button id="credits">Credits</button>
     </div>
     <section id="studio" hidden>
       <button id="leaveStudio">Back to stadium</button>
@@ -69,6 +69,7 @@
         <p id="rigReport"></p>
       </div>
     </section>
+    <section id="tournamentHub" aria-labelledby="tournamentTitle" hidden></section>
     <section id="match" hidden aria-label="Quick Match">
       <div id="matchSetup" class="sheet">
         <small>FEATHER ARENA · SINGLE PLAYER</small>
@@ -118,7 +119,7 @@
         <div id="roster"></div><div class="decide"><button id="cancelXI">Back</button><button id="resetXI">Reset XI</button><button id="confirmXI">Confirm XI</button></div>
       </section>
       <div id="coin" class="sheet" hidden>
-        <small>THE TOSS</small><div id="intro"></div><h2 id="coinResult"></h2>
+        <small id="fixtureType">THE TOSS</small><div id="intro"></div><h2 id="coinResult"></h2>
         <button id="batFirst">Bat first</button> <button id="bowlFirst">Bowl first</button>
         <button id="acceptToss">Continue</button>
       </div>
@@ -170,11 +171,11 @@
         <button id="doneField">Done</button>
       </section>
       <article class="sheet" id="matchCard" hidden>
-        <small>QUICK MATCH · SCORECARD</small>
+        <small id="scorecardLabel">QUICK MATCH · SCORECARD</small>
         <h2 id="cardTitle"></h2><p id="cardVenue"></p><p id="matchAward" hidden></p>
         <button id="ceremony" hidden>Show trophy</button>
         <section id="highlights" aria-label="Recorded highlights"></section><div id="cards"></div>
-        <button id="backCard">Back</button><button id="again">Rematch</button>
+        <button id="backCard">Back</button><button id="again">Rematch</button><button id="competitionDone" hidden>Return to Tournament Hub</button>
       </article>
       <button id="leave">Exit match</button>
     </section>

@@ -2,6 +2,7 @@ import { audio, shell } from './presentation/shell'
 import './presentation/interface.css'
 import { studioPanel } from './characters/panel'
 import { quickPanel } from './quickPanel'
+import { tournamentPanel } from './tournamentPanel'
 import { bowlingPanel } from './bowlingPanel'
 import { bindTap } from './input/tap'
 import { practicePanel } from './practicePanel'
@@ -29,6 +30,7 @@ const quick = quickPanel(
   () => game,
   () => mode === 'active'
 )
+const tournament = tournamentPanel(quick.startCompetition)
 const studio = studioPanel(() => game)
 const presentation = shell(() => game)
 function overlay(title: string, detail: string, label = '') {
@@ -52,6 +54,7 @@ function select(view: View) {
 }
 
 async function load() {
+  tournament.reset()
   studio.exit()
   quick.exit()
   bowling.exit()
@@ -136,7 +139,7 @@ dialog.oncancel = (event) => {
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key) - 1]
-  if (document.querySelector('#overlay[data-panel=shell][open]')) return
+  if (tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
   if (game?.playback) {
     if (event.key === 'Escape') game.stopReplay()
     return

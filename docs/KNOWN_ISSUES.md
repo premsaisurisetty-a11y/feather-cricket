@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 11 · Competition limits
+
+- A3 and A5 remain pending. Review group seeding, leg count, venue assignment, points, seeded final table tie-break, power eligibility and indefinitely repeated knockout Super Overs. The simulation has a finite tick budget to report a stalled headless fixture; the user can retry its uncommitted slot.
+- The prototype supports fixed shorter match formats and the rules engine's abandonment outcome. Dynamic rain reductions, revised chase targets and DLS-style scoring are outside the current arcade rules. Exiting a live fixture cancels the incomplete attempt and preserves completed fixtures. A knockout abandonment requires a replay before advancing.
+- Tournament statistics exclude tie-breaks and abandoned fixtures. A catch or run-out without an identified defensive player receives no individual fielding credit. The season keeps a local evidence journal and returns unfinished fixtures to the toss when restored.
+- Session bests and seasons live in memory. Closing or reloading the page loses them. Phase 12 will own durable records and migrations. Interim competition marks, trophy art and existing audio remain subject to A4. A7 device certification remains open.
+
 ## Phase 10 · Presentation limits
 
 - The menu track and original procedural effects are provisional. Commentary uses caption text and an optional short event tone. Professional recordings and final asset approvals remain A4.
@@ -54,7 +61,7 @@ The Phase 4 implementation supplies a selectable, versioned proposal. Authorizin
 
 1. Approve or amend [format limits](GAME_DESIGN.md), integer powerplay lengths for shortened formats, two outside early and five thereafter, field breaches as no-balls, and the ban on consecutive overs. The proposal scales bowler quota by rounding one fifth up. Smaller rosters cap wickets at lineup size minus one.
 2. Confirm one-run wide and no-ball awards, free hits for all no-balls, balls-faced convention, automatic decisions without appeals, and the [event priority and evidence contract](ARCHITECTURE.md). The supported penalty is one explicit five-run batting-side award per delivery. Sanction detection and awards to the fielding side remain outside this preset.
-3. Decide which competitions accept ties, cap repeat rounds or require a winner. Default zero extra rounds accepts a tie. A positive integer permits that many additional pairs, while repeat continues until a winner or abandonment. A new pair reverses starting order, resets eligibility and uses six balls and two wickets per side. This replaces the Blast countback procedure. No tournament default is being assigned.
+3. Decide which competitions accept ties, cap repeat rounds or require a winner. Default zero extra rounds accepts a tie. A positive integer permits that many additional pairs, while repeat continues until a winner or abandonment. A new pair reverses starting order, resets eligibility and uses six balls and two wickets per side. This replaces the Blast countback procedure. Phase 11 supplies a proposed tournament default for review.
 
 **Limits**. Input supplies toss outcome, contact classification, wide eligibility, catch fairness, projection and crease evidence. The engine supports the six planned dismissals. Weather target revisions, mid-innings substitutions, short-run adjudication, misconduct proceedings and complete international playing conditions are outside this arcade proposal. Pause preserves play. Abandonment records its own outcome without a winner. Retained history grows with the number of deliveries and repeat rounds. Phase 5 supplies live evidence within the limits above.
 
@@ -81,7 +88,7 @@ Phase 0 identified planning risks. Runtime defects require a build to reproduce.
 
 ## Owner approval register
 
-The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner subsequently authorized Phases 2, 3 and 4 independently.
+The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gates. The owner has authorized development through Phase 11 in separate milestone requests.
 
 | ID | Decision and recommendation | Needed by |
 | --- | --- | --- |

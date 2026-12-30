@@ -1,0 +1,96 @@
+main:has(#tournamentHub:not([hidden])) :is(header:not(.competitionHeader), footer, #batting, #bowling, #quick, #birds, #menuPanel, #stats) {
+  display: none;
+}
+#menuPanel {
+  max-width: calc(100% - 2 * var(--left));
+  flex-wrap: wrap;
+}
+#tournamentHub {
+  position: absolute;
+  inset: 4% max(3%, calc((100vw - 980px) / 2));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #122842;
+  color: #f2f8ff;
+  border: 1px solid #6490ac;
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 26px);
+  z-index: 3;
+  touch-action: pan-y;
+}
+#tournamentHub :is(button, select, input[type=number]) {
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid #6689aa;
+  border-radius: 9px;
+  background: #244565;
+  color: #fff;
+  font: inherit;
+  touch-action: manipulation;
+}
+#tournamentHub button:disabled { opacity: .48 }
+#tournamentHub :is(.competitionPrimary, [aria-pressed=true]) {
+  background: #cdff59;
+  color: #132338;
+}
+#tournamentHub :is(button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid #ffda79;
+  outline-offset: 2px;
+}
+#tournamentHub :is(p, h3) { margin: 8px 0; line-height: 1.4 }
+#tournamentHub :is(nav, section, details) { margin-top: 14px }
+.competitionHeader, .competitionActions, .competitionTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.competitionHeader { justify-content: space-between; position: static }
+.competitionHeader h2 { font-size: clamp(22px, 5vw, 34px); margin: 0 }
+.competitionChoices, .competitionSetup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 217px), 1fr));
+  gap: 10px;
+}
+.competitionChoices button { text-align: left; padding: 12px !important }
+.competitionChoices strong, .competitionSetup label, .competitionSetup :is(select, input) { display: block }
+.competitionChoices span { display: block; font-size: 14px; margin-top: 5px }
+.competitionSetup :is(select, input) { width: 100%; margin-top: 4px }
+.competitionDetails, .competitionTrophy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.competitionDetails svg, .competitionTrophy svg { width: 58px; height: 58px; flex: none }
+.competitionTrophy { border-block: 1px solid #dcb968; color: #ffd269 }
+.competitionTrophy div svg { float: left; margin-right: 10px }
+.fixtureList { list-style: none; padding: 0 }
+.fixtureList li, .tournamentNext {
+  display: grid;
+  gap: 6px;
+  border: 1px solid #4d6c86;
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+.fixtureList li { grid-template-columns: 1fr 1.5fr 1fr; align-items: center }
+.fixtureList li span, .tournamentNext span { font-size: 13px }
+.fixtureList .currentFixture { border-color: #cdff59 }
+.delegate { min-height: 44px; display: inline-flex; align-items: center; gap: 7px }
+.delegate input { width: 20px; height: 20px; accent-color: #cdff59 }
+.competitionTable { overflow: auto; touch-action: pan-x pan-y }
+.competitionTable table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap }
+.competitionTable :is(td, th) { border-bottom: 1px solid #526d87; padding: 6px; text-align: right }
+.competitionTable :is(td, th):first-child { text-align: left }
+.competitionTable [data-qualifies=true] { background: #193f40 }
+@media (max-width: 480px) {
+  .fixtureList li { grid-template-columns: 1fr }
+}
+
+.competitionMark { width: 36px; height: 36px; vertical-align: middle; margin-right: 7px; }
+.competitionMark path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.competitionMark[data-mark=league] { color: #ffd269 }
+.competitionMark[data-mark=cup] { color: #75e9e1 }
+.competitionMark[data-mark=super] { color: #dab5ff }
+.competitionMark[data-mark=six] { color: #e7f789 }

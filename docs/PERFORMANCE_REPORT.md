@@ -1,5 +1,25 @@
 # Phase 1 · Engine observations
 
+## Phase 11 · Tournament throughput and lifecycle
+
+Benchmarks ran separately from regression testing in Node 24.22.3 and headed Chromium SwiftShader on Linux Xvfb. All five headless seasons used the default Quick Cricket format and Normal difficulty with both sides AI-controlled. Initialization includes configuration validation and initial fixture generation. The per-fixture commit timing includes re-adjudicating the evidence and reading the standings. State sizes include the versioned JSON evidence journal and gzip compression measured offline. Browser play keeps the state in memory.
+
+| Season, seed, rules | Fixtures | Init ms | Fixtures/s | Commit and table ms/fixture | Restore ms | JSON bytes | Gzip bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| League, 51, Classic | 69 | 0.70 | 35.07 | 0.95 | 48.51 | 983,033 | 62,292 |
+| League, 51, Power | 69 | 0.32 | 33.85 | 0.83 | 46.96 | 989,862 | 62,718 |
+| Cup, 51, Classic | 19 | 0.18 | 28.06 | 0.86 | 14.42 | 266,501 | 17,466 |
+| Cup, 51, Power | 19 | 0.13 | 31.06 | 0.86 | 14.46 | 266,427 | 17,505 |
+| League, 761, Classic | 69 | 0.28 | 31.66 | 0.96 | 45.78 | 995,938 | 63,018 |
+
+The Node process measured 4.77 MB heap before its first season, 11.89–12.01 MB with a completed league plus JSON retained, 7.92–7.94 MB for the Cup equivalents, and 6.25 MB after the five samples and GC. This includes warmed module and engine data.
+
+In the 844 × 390 browser sample, opening a new league from setup to the next animation frame took 7.8 ms. Delegating all 69 fixtures took 2.06 s. Over 124 animation intervals during the batch, p50 was 16.7 ms, p95 was 19.6 ms, and the maximum was 33.5 ms. Chromium delivered no long-task observations in that sample. Main-target JavaScript heap after GC measured 9.36 MB on entry, 11.52 MB after the final, 11.56 MB back at the stadium with the completed season intentionally available, and 10.27 MB after restarting the season. These figures exclude worker and GPU memory. Back at the stadium, diagnostics showed one scene, five meshes, zero textures and zero replay bytes. The worker terminates when the batch completes or the user leaves. Match scenes are opened individually.
+
+The Vite entry is 1,202.72 kB minified and 318.51 kB gzip, up 29.17 kB and 10.51 kB from Phase 10. The on-demand worker is 65.70 kB minified and 25.79 kB gzip. The entry-size warning persists. The browser figures measure Hub work during a software-rendered session. A7 physical-device certification and sustained live-match performance are outside this sample.
+
+Reproduce headless with `npx rolldown tests/bench/tournaments.ts --platform node --format esm --file /tmp/feather-tournaments.mjs`, then `node --expose-gc /tmp/feather-tournaments.mjs`. Serve the production build on port 4175 and run `node tests/bench/tournament-browser.mjs` for the separate headed sample.
+
 ## Phase 10 · Broadcast performance
 
 Before presentation changes, the Phase 9 baseline showed a slow software rendering path with approximately 0.53 ms of character pose CPU work and no large change in mesh count. That pointed to measuring the rest of the draw and UI workload. The implementation kept the stadium and species assets, reduced the Standard framebuffer to 90% linear scale and Low to 72%, updated tint uniforms only on change, and stopped redundant idle and paused-replay redraws. No post-processing or new stadium render passes were added.

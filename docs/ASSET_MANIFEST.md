@@ -1,5 +1,15 @@
 # Asset manifest and acquisition plan
 
+## Phase 11 · Competition presentation
+
+| Asset | Source and use |
+| --- | --- |
+| Four competition marks | Original inline vector paths in `src/tournamentPanel.ts` for Premier League, World Cup, Super Over and Six Challenge. Interim identity artwork. |
+| Golden Feather trophy | Original inline vector cup and feather in the Hub. Rendered for the single confirmed champion. Uses the team's existing crest. |
+| Fixture and award presentation | Existing franchise seals, match introduction, scorecards, browser replay and trophy audio cue. No new music or commercial media. |
+
+Production art and audio remain open under A4.
+
 ## Phase 10 · Presentation assets
 
 | File | Source and creator | Status and use |

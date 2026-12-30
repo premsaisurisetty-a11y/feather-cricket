@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 11 · Tournament checks
+
+- The headless tournament suite verifies seeded 66-fixture schedules, alternate legs, full league and cup completions, pool segregation, qualification, bracket progression, final uniqueness, active fixture ownership, cancelled and abandoned fixtures, duplicate results and restore via delivery replay. Numerical cases cover all-out quotas, reduced allocated overs, actual chasing balls, ties, abandonments and the exclusion of Super Overs. Fielding and player totals reconcile with the scorecard.
+- Standalone Super Over tests use real MatchManager transitions for ties and successive repeat rounds. Six Challenge tests inspect each bowling, formation, pitch or wind modifier and ensure only legal deliveries use the allowance. Best scores require a completed registered innings.
+- The browser suite covers all four competition cards, franchise selection, playing a live league fixture, standings and player statistics, deterministic delegation to the final, Cup group and knockout screens, two trophy ceremonies, restart, Super Over rematch, windy Six Challenge and a same-seed retry. It uses the visible delivery meter and authoritative controls. Chromium desktop uses keyboard entry and the touch project uses taps on the primary controls.
+- Retain all 185 Phase 10 headless cases and all 56 Phase 10 browser cases. Run the expanded headed suite with Chromium desktop, touch emulation, Firefox and WebKit in a single run. Confirm cleanup via the stadium diagnostics after returning from a live fixture. The final gate passed 205 headless and 64 headed browser cases. [Observed results](PROGRESS.md)
+
 ## Phase 10 · Presentation
 
 - Keep all 179 Phase 9 headless tests and all 52 browser cases. Verify settings validation, safe locked audio, event classifications, caption deduplication, scoreboard sources, awards, replay state and bounded memory, and lesson progression.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Phase 11 Tournament Systems
+
+- Added the 12-franchise Feather Premier League, Feather World Cup, standalone Super Over and Six Challenge to the Tournament Hub.
+- Added seeded group schedules and knockout brackets, live and delegated fixtures, regulation NRR and player statistics, results, champion trophies and validated versioned session state.
+- Added original competition marks, six physics-backed challenge variants, session bests and one-click retries. Retained the shared match presentation, replay and cricket rules.
+- Added headless competition and browser journeys. See [verification and measured results](PROGRESS.md). A3, A4, A5 and A7 remain pending.
+
 ## Unreleased · Phase 10 Presentation
 
 - Added the studio splash, settings, credits, lessons, broadcast score strip, event captions, audio controls and match awards.

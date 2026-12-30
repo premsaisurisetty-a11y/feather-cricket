@@ -120,10 +120,10 @@ export class Running {
     return success ? 'run' : 'returned'
   }
   // Grounding is sampled after movement and before the physical break at this tick.
-  evidence(end: End, tick: number, by: 'keeper' | 'fielder'): Event[] {
+  evidence(end: End, tick: number, by: 'keeper' | 'fielder', fielder?: string): Event[] {
     return [
       { kind: 'grounded', tick, end, safe: this.safe(end) },
-      { kind: 'break', tick, end, by, fair: true, phase: 'later', crossed: this.crossed }
+      { kind: 'break', tick, end, by, ...(fielder ? { fielder } : {}), fair: true, phase: 'later', crossed: this.crossed }
     ]
   }
 }

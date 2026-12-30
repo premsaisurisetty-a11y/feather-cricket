@@ -132,6 +132,10 @@ export class MatchManager {
     this.require('DELIVERY_ACTIVE')
     const f = structuredClone(input)
     const s = this.current
+    const fielders = this.teams.find(({ id }) => id === s.fielding)!.order
+    for (const e of f.events)
+      if ((e.kind === 'catch' || e.kind === 'break') && e.fielder !== undefined)
+        check(fielders.includes(e.fielder), 'Fielder is outside the defending XI')
     const d = adjudicate(
       f,
       this.active!,

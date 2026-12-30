@@ -7,7 +7,15 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 10 · Presentation** adds the studio menu, ten tutorials, settings, commentary and score-preserving replay to the eight playable stadiums. The game includes 12 franchises, six AI levels, Classic mode and Feather Power. [Balance trials](docs/BALANCE_REPORT.md) cover all ordered pairings. Stadium inspection and both practice drills remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 11 · Tournament Systems** adds the Feather Premier League, World Cup, standalone Super Over and Six Challenge. Quick Match still offers 12 franchises, eight stadiums, six difficulties, Classic and Feather Power. Stadium inspection, Character Showcase, both practice drills, tutorials and replays remain available. [Acceptance evidence](docs/PROGRESS.md)
+
+## Play a competition
+
+Open **Tournament Hub** from the stadium. Pick the league or cup, then choose your franchise, format, difficulty, seed and playing rules. View Fixtures, Standings, Bracket or Player statistics as the season advances. **Simulate to my next fixture** plays the other teams through the same cricket engine. **Play fixture** opens the toss and normal batting, bowling and fielding controls. You can explicitly delegate your own fixtures to the same AI. Returning to the hub or stadium keeps each season for the current page session. **Restart competition** starts a fresh season with its original setup.
+
+Choose **Super Over** for six legal balls and two wickets per side. Select your opening pair, preferred bowler and policy for tied matches. Choose **Six Challenge** for 6, 12 or 30 legal deliveries of spin, pace, yorkers, power hitting, precision or wind. Replay your setup to beat its session best.
+
+The league and cup use proposed points, qualification and tie-break policies. A3 and A5 remain open. The tournament engine can export and validate a versioned state. Browser-session storage and migrations belong to Phase 12. [Competition design](docs/GAME_DESIGN.md)
 
 ## Inspect the athletes
 
@@ -97,6 +105,7 @@ Open the local URL Vite prints. On Windows PowerShell you can use npm.cmd for ea
 
 ```sh
 npm run lint
+npm run typecheck
 npm test
 npm run build
 npx playwright install chromium firefox webkit

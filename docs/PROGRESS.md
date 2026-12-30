@@ -1,5 +1,18 @@
 # Development progress
 
+## Phase 11 · Tournament Systems
+
+**Status** · Phase 11 passed technical acceptance. Production art, audio, competition policy and physical-device approval remain separate.
+
+1. **Baseline** · Verified the local and remote Phase 10 SHA `fa0a2db2b10a3ee4a075ea6f6e32250163475a3d` and branched directly to `phase-11-tournaments`. A clean `npm ci` and all 185 baseline headless cases passed. Remote `main` was `aa89744a4e7d5e432d0d60bb597844030977cadd`.
+2. **Competition** · The 12-franchise League plays 66 group fixtures, then semifinals and a final. The Cup uses four seeded groups and a seven-game knockout bracket. Standalone Super Over provides regulation limits, player selection, tie policy and rematch. Six Challenge offers six modifiers and three legal-delivery limits.
+3. **Scoring and state** · Existing Quick Match and MatchManager own outcomes. AI fixtures use the same gameplay in a worker. Match evidence is replay-validated on the main thread. Regulation standings and player records use authoritative scorecards, terminal wicket evidence and legal-ball NRR. Tournament state exports to a validated, versioned journal. A pending fixture resumes at its original toss. A3 and A5 configuration defaults are proposals.
+4. **Created** · `src/core/tournaments/`, Tournament Hub and styles, competition unit and browser suites, and two reproducible benchmark drivers. **Modified** · Quick Match and its shell entry, event attribution, the shared match panel and the requested documentation. All 185 prior headless cases and 56 prior browser cases remain in the suite.
+5. **Checks** · `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` (205/205) and `npm run build` passed. Two new Chromium desktop journeys passed in an isolated run. An initial browser sweep was stopped after ten passes to fix a retained reference after restarting a completed season. Initial type and lint checks found writable statistics typing, a missing ball field in a test and benchmark globals. Those were corrected. The final `npx playwright test --headed --trace off --reporter=list` passed 64/64 in one uninterrupted 20.8-minute run, with 16 passing cases each on Chromium desktop, touch emulation, Firefox and WebKit. Node 24.22.3 and Linux Xvfb were used.
+6. **Measurements** · The independent benchmark processed 28.06–35.07 fixtures/s headlessly. The 69-fixture browser sample completed in 2.06 s. The league state stayed below 1 MB of JSON in the sampled seasons. The production entry grew by 29.17 kB minified. See [performance](PERFORMANCE_REPORT.md) and [competition samples](BALANCE_REPORT.md).
+7. **Assets and remaining approvals** · Original interim tournament marks and a vector trophy reuse existing franchise art, audio and replays. No paid or external assets. A3, A4, A5 and A7 remain pending. Persistent progression and migrations are Phase 12 scope.
+8. **Next gate** · Phase 12 Career and Progression requires separate authorization.
+
 ## Phase 10 · Presentation
 
 **Status** · Technical verification complete for the browser game. Production art, audio and hardware approval remain separate.

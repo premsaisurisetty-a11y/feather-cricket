@@ -183,6 +183,7 @@ export class Field {
   held = 0
   relay = -1
   throws = 0
+  thrower: string | undefined
   flying = 0
   receiving: End = 'striker'
   action = 'In play'
@@ -338,7 +339,7 @@ export class Field {
         if (aerial) this.powerApplied = true
         p.action = 'Catch'
         this.action = 'Catch'
-        events.push({ kind: 'catch', tick, controlled: true, fair: true })
+        events.push({ kind: 'catch', tick, controlled: true, fair: true, fielder: p.id })
         return true
       }
     }
@@ -385,6 +386,7 @@ export class Field {
       (1.35 - this.ability.precision * 0.55)
     this.flying = launchThrow(b, destination, miss, this.relay >= 0)
     this.throws++
+    this.thrower = p.id
     events.push({ kind: 'throw', tick, crossed: r.crossed })
     p.action = this.relay >= 0 ? 'Relay' : 'Throw'
     this.action = this.relay >= 0 ? 'Relay' : d < 16 ? 'Short throw' : 'Long throw'
@@ -413,7 +415,7 @@ export class Field {
         b.z += (to.z - b.z) * Math.min(1, 0.18 / reach)
         b.y += clamp(0.64 - b.y, -0.23, 0.23)
         if (distance(b, to) > 0.11 || b.y > 0.75) return false
-        events.push(...r.evidence(end, tick, p === this.players[1] ? 'keeper' : 'fielder'))
+        events.push(...r.evidence(end, tick, p === this.players[1] ? 'keeper' : 'fielder', p.id))
         this.action = 'Wicket broken'
         return true
       }
@@ -433,7 +435,7 @@ export class Field {
       this.flying--
       if (result === 'Stumps') {
         const end = b.z < 0 ? 'striker' : 'nonStriker'
-        events.push(...r.evidence(end, tick, 'fielder'))
+        events.push(...r.evidence(end, tick, 'fielder', this.thrower))
         this.action = 'Direct hit'
         return true
       }

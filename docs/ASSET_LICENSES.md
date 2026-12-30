@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 11
+
+Small Potato Studios project source supplies the original competition vector paths, trophy and styles. The Hub reuses the Phase 7 franchise crests and Phase 10 trophy cue, replay and audio settings under their existing ledger entries. No new dependency, external branding, recording, asset purchase or license. Production approval remains A4.
+
 ## Phase 10
 
 The menu music was generated for Feather Cricket using Sound. Effects and caption copy are original procedural and text assets. No commercial sports branding, recordings, third-party samples or voice impersonations were used. No additional public redistribution license is declared. Production usage remains subject to A4. The MP3 is a temporary workspace and repository game asset.

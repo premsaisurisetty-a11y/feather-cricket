@@ -1,5 +1,14 @@
 # Technical architecture proposal
 
+
+## Phase 11 · Competition boundaries
+
+- `core/tournaments/config.ts` validates versioned proposals, selects fixture venues and builds Quick Match with the franchise XIs and an existing rules preset. The schedule rotates seeded entries through round-robin pools, with byes for odd-sized groups. Fixture IDs encode competition seed, stage, round and slot within a season. The last group result unlocks the bracket, and each knockout round must finish before the next appears.
+- `TournamentManager` binds a played fixture to the exact activated Quick Match and consumes its terminal MatchManager snapshot. Delegated and non-player fixtures run Quick Match with both sides controlled by the existing AI. A lazy browser worker performs fixed steps and returns delivery evidence. The main thread re-adjudicates the evidence through MatchManager before committing. Leaving or stopping terminates the worker and releases its unfinished fixture.
+- `stats.ts` derives results and player totals from terminal scorecards. Overs use integer legal-ball counts. Catch or run-out credit follows the wicket event at the adjudicated dead tick. A direct hit credits the thrower. A ball carried to a wicket credits the player who breaks it. MatchManager validates defending XI membership. Legacy evidence without a fielder still adjudicates with no individual fielding credit.
+- `tournament-state-v1` exports rules, seed, selected franchise, an ordered evidence journal and an optional active fixture ID. Restore reconstructs the schedule, replays the delivery contexts, validates each result and derives tables, statistics and champion. It rejects stale IDs, duplicate results, illegal transitions and unsupported versions. An unfinished fixture restarts from its seeded toss. Profile storage, backups and migration are Phase 12 scope.
+- The Hub lazily opens one match with the Phase 10 introduction, broadcast, replay and scorecard. Six Challenge reads its completed first innings at the authoritative innings break. Scenario modifiers configure existing bowling and venue inputs. Session bests are indexed separately from tournament records.
+
 ## Phase 10 · UI, broadcast and replay
 
 - `src/presentation/preferences.ts` validates local non-sensitive preferences. `shell.ts` owns the title splash, settings, credits and interactive lesson controller. Original practice and match entry points remain the actions that launch lessons.
@@ -185,7 +194,7 @@ Names below specify responsibilities and intended TypeScript signatures. Inputs 
 | CameraManager | select(event, preferences), sample(view, alpha) → Pose | Maintain safe sight lines, reduced motion, broadcast cuts and replay angles |
 | AudioManager | unlock(), play(event), mix(settings), suspend(), dispose() | User gesture startup, four buses, commentary priority, subtitle cues and interruption |
 | ReplayManager | record(frame, events), clip(eventId), seek(clip, tick) → View | Bounded snapshot buffer, highlight retention, isolated playback |
-| TournamentManager | schedule(format, seed), commit(fixtureId, result) → Table | Fixtures, points, NRR, brackets, player leaders and trophy |
+| TournamentManager | new(rules, seed, franchise), activate(id), commit(game), export(), restore(state) | Seeded fixtures, validated results, group tables, brackets, regulation player leaders and champion |
 | CareerManager | create(profile), train(skill), advance(result, goals) → Career | Team choice, stages, objective evaluation, captaincy, awards and Hall of Fame |
 | Customization | fit(rig, items, inventory) → Appearance | Check slots and compatible proportions. Hit volumes come from simulation |
 | ProgressionManager | award(resultId, events, profile) → Grant | Idempotent XP, cosmetic currency, unlocks, achievements and high scores |

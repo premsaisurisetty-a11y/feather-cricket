@@ -1782,7 +1782,20 @@ Implement complete UI, audio, commentary, replays, celebrations and sports broad
 
 ## Phase 11: Tournament Systems
 
-Implement Feather Premier League, World Cup, Super Over and challenges.
+Phase 11 implements the four modes in the Tournament Hub. Competition rules are versioned as `tournament-v1` and remain proposals under A3 and A5.
+
+| Mode | Proposed playable configuration |
+| --- | --- |
+| Feather Premier League | Twelve franchises, a seeded single round robin with 66 games, top four into 1 vs 4 and 2 vs 3 semifinals, then a championship final. The home franchise supplies the venue. |
+| Feather World Cup | Twelve franchises shuffled by seed into four groups of three, three fixtures per group. Two teams per group reach cross-group quarterfinals, then semifinals and final. The fixture seed selects a venue without considering home grounds. |
+| Super Over | Select a franchise, opponent, opening pair, preferred bowler, venue, difficulty and Classic or Feather Power. The rules engine applies six legal balls and a two-wicket cap. Choose a tie or repeated Super Overs. |
+| Six Challenge | Choose spin, pace, yorker, power hitting, precision or wind, with 6, 12 or 30 legal deliveries. A ten-wicket cap still applies. Runs include extras and come from the completed innings. Session bests use challenge version, ID, legal-ball limit, teams, venue, difficulty and playing rules. Retry uses the same seed. |
+
+Both tournament presets default to two-over Quick Cricket at Normal difficulty and Classic rules. All supported match lengths and six difficulties are selectable. Policy data can specify one or two round-robin legs, group counts, qualification slots, venue selection and permitted points. Group points default to 2 for a win, 0 for a loss, 1 for a tie and 1 for an abandonment. Teams rank by points, net run rate and then seeded order. Group ties stand by default. Knockouts repeat the existing Super Over procedure until a winner. Every visible trophy reflects one final winner.
+
+The Six Challenge changes the bowlers' chosen delivery templates, effort or formation and can change pitch or wind through the existing venue system. Neither the challenge nor Feather Power bypasses adjudication. Fielding, running, bowling and batting still follow Quick Match. AI fixtures use the same simulation, including ratings and difficulty.
+
+Net run rate uses aggregate runs and legal balls. Count a team's entire allocated innings if all out, and its actual legal deliveries otherwise. Shorter presets use their own quotas. Include regulation innings of ties, exclude abandoned matches, and keep tie-break runs and wickets separate. Tournament player leaders aggregate regulation scoring and adjudicated fielding evidence, including only identified catchers and run-out actors. Dismissals and all averages use official scorecard denominators.
 
 ## Phase 12: Career and Progression
 

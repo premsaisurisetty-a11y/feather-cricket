@@ -2,7 +2,7 @@ import { Commentary, abbreviation, award, scoreboard } from './presentation/broa
 import { preferences, audio } from './presentation/shell'
 import type { Clip } from './presentation/replay'
 import { venuePanel } from './venuePanel'
-import { flagship, cameraNames, type BroadcastCamera } from './core/venues'
+import { flagship, cameraNames, type BroadcastCamera, type Venue } from './core/venues'
 import { axes } from './core/environment'
 import { franchises } from './franchises'
 import { club, player } from './core/teams/clubs'
@@ -38,8 +38,8 @@ function result(g: QuickMatch) {
         (r.margin === 1 ? r.kind.slice(0, -1) : r.kind)
       : 'Match tied'
 }
-function scorecard(g: QuickMatch) {
-  label('cardTitle', result(g))
+function scorecard(g: QuickMatch, title: string) {
+  label('cardTitle', title)
   el('cards').innerHTML = g.snapshot.innings
     .map(
       (s) => `
@@ -64,6 +64,15 @@ function scorecard(g: QuickMatch) {
   el('matchHUD').hidden = true
   el('matchCard').scrollTop = 0
 }
+export interface CompetitionMatch {
+  title: string
+  game: QuickMatch
+  venue: Venue
+  finish?: (game: QuickMatch) => string
+  rematch?: () => void
+  return: (completed: boolean) => void
+}
+
 export function quickPanel(engine: () => GameEngine | undefined, active: () => boolean) {
   const root = el('match'),
     canvas = document.querySelector('canvas')!
@@ -93,6 +102,8 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     engine()?.selectMatchCamera(select('matchCamera').value as BroadcastCamera)
   let seed = defaults.seed
   let g: QuickMatch
+  let competition: CompetitionMatch | undefined
+  let completion: string | undefined
   let powerReason = ''
   let captions = new Commentary()
   let fromCard = false
@@ -135,6 +146,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   }
   const open = () => !root.hidden
   const live = () => open() && active() && !el('matchHUD').hidden
+  const challengeDone = () => !!g.options.challenge && g.phase === 'Break'
   function draw() {
     if (!live()) return
     const { phase, card: s, field: f, batting: bat, bowl: b, shot: p, last: d, runners: r } = g
@@ -213,6 +225,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         ? `Target ${s.target} · ${data.needed} needed off ${data.left} · Required ${s.requiredRate?.toFixed(2)}`
         : '') + (s.freeHit ? '  FREE HIT' : '')
     )
+    if (g.options.challenge) label('chase', `${s.balls} / ${s.rules.overs * 6} legal balls`)
     el('attack').hidden = !bat || !(prep || run || play)
     el('defend').hidden = bat || !prep
     el('runningKeys').hidden = !bat || !field
@@ -230,7 +243,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
           : play
             ? 'Swing'
             : phase === 'Break'
-              ? 'Next innings'
+              ? challengeDone() ? 'View scorecard' : 'Next innings'
               : phase === 'Result'
                 ? 'View scorecard'
                 : 'Next ball'
@@ -269,7 +282,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
           : phase === 'Result'
             ? result(g)
             : phase === 'Break'
-              ? 'Innings break · Target ' + (s.score + 1)
+              ? challengeDone() ? completion ?? 'Challenge complete' : 'Innings break · Target ' + (s.score + 1)
               : `${feedback} · ${f.action === 'In play' ? 'Ball dead' : f.action} · ${last}`
     const event = d?.wicket ? s.fielding : d?.boundary ? s.batting : undefined
     label('playInfo', event && phase === 'Review' ? info + ' · ' + club(event).celebration : info)
@@ -278,15 +291,27 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     engine()?.showQuick(g)
     draw()
   }
-  function exit() {
+  function exit(returnToHub = false) {
     if (!open()) return
     engine()?.stopReplay()
     if (!el('matchCard').hidden) engine()?.resume('card')
+    const fixture = competition
+    const completed = completion !== undefined || g?.phase === 'Result'
+    competition = undefined
+    completion = undefined
     root.hidden = true
+    const game = engine()
+    if (game) {
+      delete game.onQuick
+      delete game.onDelivery
+      delete game.onReplayProgress
+      delete game.onReplayEnd
+    }
     engine()?.showQuick()
     engine()?.selectVenue(flagship, 'Standard')
     stadium.hide()
     canvas.focus()
+    if (returnToHub) fixture?.return(completed)
   }
   function setup() {
     exit()
@@ -299,6 +324,9 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       select('fielding').selectedIndex = 1
     }
     el('coin').hidden = el('matchHUD').hidden = el('matchCard').hidden = true
+    wire()
+  }
+  function wire() {
     const game = engine()!
     game.onQuick = draw
     game.onReplayProgress = (percent) => {
@@ -320,6 +348,8 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
         decision.bat > 0 &&
         [50, 100].find((n) => batter.runs >= n && batter.runs - decision.bat < n)
       const matchResult = g.snapshot.result
+      if (competition?.finish && completion === undefined && (matchResult || challengeDone()))
+        completion = competition.finish(g)
       commentaryText = captions.delivery(facts, decision, evidence, {
         finalOver: s.rules.overs * 6 - s.balls < 6,
         ...(s.requiredRate == null ? {} : { rate: s.requiredRate }),
@@ -344,7 +374,8 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     }
   }
   button('quick').onclick = button('again').onclick = setup
-  button('leave').onclick = exit
+  button('leave').onclick = () => exit(true)
+  button('competitionDone').onclick = () => exit(true)
   bindTap(button('toss'), () => {
     powerReason = ''
     commentaryText = ''
@@ -366,6 +397,30 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       venue.boundary
     )
     seed += 1000
+    introduce(venue, matchStadium.atmosphere)
+  })
+  function startCompetition(fixture: CompetitionMatch) {
+    exit()
+    competition = fixture
+    completion = undefined
+    g = fixture.game
+    venue = fixture.venue
+    const conditions = g.conditions ?? venue.conditions
+    powerReason = commentaryText = ''
+    captions = new Commentary()
+    root.hidden = false
+    for (const id of ['placements', 'matchHUD', 'matchCard', 'replayHUD', 'squad', 'catalog'])
+      el(id).hidden = true
+    if (!el('metrics').hidden) button('stats').click()
+    select('matchCamera').value = 'Pitch'
+    engine()?.selectVenue(venue, preferences.quality, conditions)
+    wire()
+    introduce(venue, conditions)
+    if (g.options.challenge) button('acceptToss').focus()
+    else button(g.winner === g.options.team ? 'batFirst' : 'acceptToss').focus()
+  }
+  function introduce(venue: Venue, atmosphere: Venue['conditions']) {
+    label('fixtureType', competition?.title ?? 'THE TOSS')
     el('intro').innerHTML = g.selections
       .map((l) => {
         const c = club(l.id)
@@ -378,13 +433,15 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     label('matchVenue', venue.name)
     label(
       'cardVenue',
-      venue.name + ' · ' + matchStadium.atmosphere.pitch + ' · ' + matchStadium.atmosphere.weather
+      venue.name + ' · ' + atmosphere.pitch + ' · ' + atmosphere.weather
     )
     root.dataset.stadium = venue.id
     label('coinResult', won ? 'You won the toss' : club(g.winner).name + ' chose to ' + g.opponentChoice)
-    el('acceptToss').hidden = won
-    el('batFirst').hidden = el('bowlFirst').hidden = !won
-  })
+    el('acceptToss').hidden = won && !g.options.challenge
+    el('batFirst').hidden = el('bowlFirst').hidden = !won || !!g.options.challenge
+    label('acceptToss', g.options.challenge ? 'Start challenge' : 'Continue')
+    if (g.options.challenge) label('coinResult', 'Bat first and set your score')
+  }
   for (const id of ['batFirst', 'bowlFirst', 'acceptToss'])
     button(id).onclick = () => {
       g.toss(id === 'batFirst' ? 'bat' : 'bowl')
@@ -441,7 +498,13 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   }
   function card() {
     engine()?.suspend('card')
-    scorecard(g)
+    scorecard(g, completion ?? result(g))
+    label('scorecardLabel', (competition?.title ?? 'Quick Match') + ' · Scorecard')
+    el('competitionDone').hidden = !competition || !(g.snapshot.result || challengeDone())
+    const rematch = competition?.rematch
+    el('again').hidden = competition ? !rematch || !(g.snapshot.result || challengeDone()) : !g.snapshot.result
+    label('again', challengeDone() ? 'Retry' : 'Rematch')
+    button('again').onclick = rematch ?? setup
     const prize = award(g.snapshot)
     el('matchAward').hidden = !g.snapshot.result || !prize
     if (prize)
@@ -473,7 +536,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     if (g.phase === 'Prepare') g.begin()
     else if (g.phase === 'Run-up' && !g.batting) g.release()
     else if (g.phase === 'Batting') g.swing()
-    else if (g.phase === 'Result') card()
+    else if (g.phase === 'Result' || challengeDone()) card()
     else g.next()
   }
   const aim = (n: number) => (g.plan.aim = clamp(g.plan.aim + n, -60, 60))
@@ -589,5 +652,5 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       if (!e.repeat) button(id).click()
     }
   })
-  return { exit, open }
+  return { exit, open, startCompetition }
 }

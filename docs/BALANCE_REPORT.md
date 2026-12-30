@@ -1,5 +1,19 @@
 # Phase 7 franchise balance study
 
+## Phase 11 · Seeded competition samples
+
+The isolated competition benchmark played 245 Quick Cricket fixtures across three complete League seasons and two complete Cups. Conditions follow the proposed home and seed-assigned venue policies. Both sides used the existing Normal AI, franchise ratings and the same seed within each Classic/Power pair. Runs and wickets below are regulation totals. Tie-break action does not enter the standings or player leaderboards.
+
+| Competition | Seed | Playing rules | Fixtures | Champion | Runs | Wickets |
+| --- | ---: | --- | ---: | --- | ---: | ---: |
+| League | 51 | Classic | 69 | Sparrow Superstars | 931 | 336 |
+| League | 51 | Feather Power | 69 | Sparrow Superstars | 920 | 334 |
+| Cup | 51 | Classic | 19 | Owl Guardians | 242 | 91 |
+| Cup | 51 | Feather Power | 19 | Owl Guardians | 258 | 92 |
+| League | 761 | Classic | 69 | Eagle Titans | 1,006 | 353 |
+
+These samples establish that complete seasons progress using actual play and that changing the seed or enabling powers can change aggregate outcomes. Five short AI seasons are insufficient to infer human balance or sign off A3 or A5. Keep qualification, venue assignment, format length and power eligibility in the next competition policy review. [Benchmark method](PERFORMANCE_REPORT.md)
+
 ## Phase 10 · Score preservation
 
 Broadcast fields read the cricket snapshot. Captions, awards, cameras and replay never award runs or wickets. The presentation tests compare score displays before and after replay skip and verify that recording leaves the original match snapshot intact. Performance samples compare the same control schedule across builds and preference settings. Phase 10 does not rebalance clubs or playing conditions.

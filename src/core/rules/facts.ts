@@ -7,10 +7,11 @@ export type Event = { tick: number } & (
   | { kind: 'lbw'; pitch: Line | 'full'; impact: Line; hits: boolean }
   | { kind: 'boundary'; crossed?: boolean }
   | { kind: 'throw'; crossed: boolean }
-  | { kind: 'catch'; controlled: boolean; fair: boolean }
+  | { kind: 'catch'; controlled: boolean; fair: boolean; fielder?: string }
   | { kind: 'grounded'; end: End; safe: boolean }
   | {
       kind: 'break'
+      fielder?: string
       end: End
       by: 'ball' | 'keeper' | 'fielder' | 'batter'
       fair: boolean
@@ -87,6 +88,8 @@ export function validate(f: DeliveryFacts, c: Context) {
     if (e.kind === 'throw') flags(e.crossed)
     if (e.kind === 'boundary' && e.crossed !== undefined) flags(e.crossed)
     if (e.kind === 'catch') flags(e.controlled, e.fair)
+    if ((e.kind === 'catch' || e.kind === 'break') && e.fielder !== undefined)
+      check(typeof e.fielder === 'string' && e.fielder.trim(), 'Invalid fielder ID')
     if (e.kind === 'break' || e.kind === 'grounded') {
       check(['striker', 'nonStriker'].includes(e.end), 'Invalid end')
       if (e.kind === 'grounded') flags(e.safe)
