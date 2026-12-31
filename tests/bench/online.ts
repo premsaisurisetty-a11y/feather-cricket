@@ -24,6 +24,12 @@ if (process.argv[2] === 'bench-worker') {
   const host = await boot(Number(process.argv[3]))
   const loop = monitorEventLoopDelay({ resolution: 10 })
   loop.enable()
+  let closing = false
+  process.once('disconnect', () => {
+    if (closing) return
+    loop.disable()
+    void host.close()
+  })
   process.on('message', async (request) => {
     if (request === 'sample') {
       globalThis.gc?.()
@@ -31,7 +37,8 @@ if (process.argv[2] === 'bench-worker') {
       process.send?.({ ...host.metrics(), heap: process.memoryUsage().heapUsed, cpu: cpu.user + cpu.system,
         eventLoopP95Ms: loop.percentile(95) / 1e6 })
       loop.reset()
-    } else if (request === 'close') {
+    } else if (request === 'close' && !closing) {
+      closing = true
       await host.close()
       process.send?.(host.metrics())
       loop.disable()
@@ -44,10 +51,27 @@ type Counters = ReturnType<Awaited<ReturnType<typeof boot>>['metrics']>
 type Sample = Counters & { heap: number; cpu: number; eventLoopP95Ms: number }
 async function bootWorker(maxClients: number) {
   const child = fork(fileURLToPath(import.meta.url), ['bench-worker', String(maxClients)], { silent: false })
-  async function response<T>(request?: string): Promise<T> {
-    const result = once(child, 'message')
-    if (request) child.send(request)
-    return (await result)[0] as T
+  function response<T>(request?: string): Promise<T> {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        cleanup()
+        child.kill()
+        reject(Error('Benchmark server failed to reply'))
+      }, 8000)
+      const cleanup = () => {
+        clearTimeout(timer)
+        child.off('message', onMessage)
+        child.off('exit', onExit)
+        child.off('error', onError)
+      }
+      const onMessage = (message: unknown) => { cleanup(); resolve(message as T) }
+      const onError = (error: Error) => { cleanup(); reject(error) }
+      const onExit = () => onError(Error('Benchmark server exited before replying'))
+      child.once('message', onMessage)
+      child.once('exit', onExit)
+      child.once('error', onError)
+      if (request) child.send(request)
+    })
   }
   const url = await response<string>()
   return {
@@ -118,10 +142,12 @@ async function client(url: string, delay = 0, jitter = false, drop = false, resu
     }
     deliver(message, at)
   })
-  function until<K extends ServerMessage['type']>(type: K) {
+  function until<K extends ServerMessage['type']>(type: K,
+      accept: (msg: Extract<ServerMessage, { type: K }>) => boolean = () => true) {
     return new Promise<Extract<ServerMessage, { type: K }>>((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('No ' + type)), 5000)
       const listener = (msg: ServerMessage) => {
+        if (!accept(msg as Extract<ServerMessage, { type: K }>)) return
         clearTimeout(timer)
         listeners.set(type, listeners.get(type)!.filter((fn) => fn !== listener))
         resolve(msg as Extract<ServerMessage, { type: K }>)
@@ -150,10 +176,10 @@ async function client(url: string, delay = 0, jitter = false, drop = false, resu
 }
 type Client = Awaited<ReturnType<typeof client>>
 async function room(a: Client, b: Client) {
-  const lobby = a.until('lobby')
+  const lobby = a.until('lobby', (m) => !!m.lobby?.code)
   a.send({ type: 'create', settings: defaultSettings })
   const { lobby: la } = await lobby
-  const join = b.until('lobby')
+  const join = b.until('lobby', (m) => !!m.lobby?.members[1])
   b.send({ type: 'join', code: la!.code })
   await join
   const starts = [a.until('start'), b.until('start')]

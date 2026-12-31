@@ -6,6 +6,19 @@ The controlled browser comparison uses headed Chromium with SwiftShader at 844 Ã
 
 Run `tests/bench/optimization-parity.ts` from both source trees with the project's Rolldown binary and compare stdout with `diff -u`. To compare the network, run `tests/bench/online.ts` from each source tree with the same `FEATHER_SOAK_SECONDS`. The measured server runs in a separate child process from the load generator. Use `--external ws` when bundling the driver to `node_modules/.cache/` and pass `--expose-gc` to Node. The harness measures wire bytes, serialization and simulation time, scheduler delay, the server's CPU and post-collection heap, and complete matches and rematches where the run reaches those states. Round-trip delay and snapshot skips are applied at the harness boundary.
 
+### Graphics presets
+
+| Setting | Low | Standard | High |
+| --- | --- | --- | --- |
+| Fixed scale relative to DPR and pixel cap | 0.72 | 0.90 | 1.00 |
+| Minimum adaptive scale | 0.50 | 0.64 | 0.77 |
+| DPR cap and pixel budget before scaling | 1.25 and 1.10 Mpx | 1.50 and 2.10 Mpx | 1.75 and 2.60 Mpx |
+| Near / far ordinary fielder pose interval | 8 / 16 ticks | 5 / 12 ticks | 4 / 8 ticks |
+| Spectator density multiplier on authored venue | 0.45 | 0.80 | 1.00 |
+| Ground grain | Broad layer | Broad and fine layers | Broad, fine and pitch-wear layers |
+
+Contact participants use the full pose path. Geometry caps follow the venue presets. Lighting and shadows use the existing stylized stadium shaders, the context requests WebGL antialiasing, and the game has no runtime texture packs or postprocessing stack. Replay effects and weather visuals still follow the existing presentation and venue settings. The adaptive algorithm uses a visible frame budget of 33.3 ms in Low and 16.7 ms in Standard and High, with a 33.3 ms target during online presentation. These are adjustment settings. They do not certify achieved FPS.
+
 ### A7 physical certification
 
 | Device class | Workload and preset | Status |
