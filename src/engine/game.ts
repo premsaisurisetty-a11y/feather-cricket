@@ -8,7 +8,7 @@ import type { Preview } from '../characters/show'
 import { Engine } from '@babylonjs/core/Engines/engine'
 import { Clock } from '../core/clock'
 import { Controls } from '../input/controls'
-import { SceneManager } from './scene'
+import { SceneManager, type NetworkView } from './scene'
 import { AssetManager } from './assets'
 import type { View } from '../camera/orbit'
 
@@ -22,6 +22,16 @@ export class GameEngine {
   preview: Preview | undefined
   showPreview(s?: Preview) {
     this.preview = s
+    this.controls.reset()
+    this.dirty = true
+  }
+  private network: ((now: number) => NetworkView | undefined) | undefined
+  private networkTick = -1
+  private networkAt = -Infinity
+  showNetwork(read?: (now: number) => NetworkView | undefined) {
+    this.network = read
+    this.networkTick = -1
+    this.networkAt = -Infinity
     this.controls.reset()
     this.dirty = true
   }
@@ -206,6 +216,18 @@ export class GameEngine {
       return
     }
     if (this.clock.paused) return
+    if (this.network) {
+      if (now - this.networkAt < 1000 / 30 && !this.dirty) return
+      this.networkAt = now
+      const view = this.network(now)
+      if (view || this.dirty || this.networkTick !== -1) {
+        this.networkTick = view?.tick ?? -1
+        this.current.render(undefined, undefined, undefined, this.networkTick,
+          undefined, undefined, undefined, view)
+        this.dirty = false
+      }
+      return
+    }
     const scene = this.current
     const moving = this.quick?.moving
     this.clock.frame(now, () => {

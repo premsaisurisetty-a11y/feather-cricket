@@ -24,6 +24,18 @@ import type { Bowling } from '../core/bowling'
 
 import type { QuickMatch } from '../core/quick/game'
 import { QuickView } from './quick'
+export interface NetworkView {
+  clip: Clip
+  position: number
+  angle: string
+  kit: import('../characters/match').Uniforms
+  side: string
+  runs: number
+  tick: number
+  colors: [string, string]
+  aim?: { x: number; z: number } | null
+  selected?: string
+}
 export class SceneManager {
   private studio?: Studio
   draws = 0
@@ -138,7 +150,8 @@ export class SceneManager {
     clock = 0,
     preview?: Preview,
     cue?: Cue,
-    playback?: { clip: Clip; position: number; angle: string; reduced: boolean }
+    playback?: { clip: Clip; position: number; angle: string; reduced: boolean },
+    network?: NetworkView
   ) {
     const cameraMap = {
       'Behind wicket': { angle: 0.17, elevation: 0.21, radius: 5.8, target: -7.4, height: 1 },
@@ -184,12 +197,17 @@ export class SceneManager {
       this.bowling.dispose()
       delete this.bowling
     }
-    const side = game?.snapshot.innings.at(-1)?.batting
+    const side = network ? 'online/' + network.side : game?.snapshot.innings.at(-1)?.batting
     if (this.quick && this.side !== side) {
       this.quick.dispose()
       delete this.quick
     }
-    if (game && side) {
+    if (network && side) {
+      this.side = side
+      this.quick ??= new QuickView(this.scene, this.material)
+      this.quick.drawReplay(network.kit, this.camera, network.clip, network.position, network.angle,
+        this.preferences.motion, network.aim, network.selected, network.tick)
+    } else if (game && side) {
       this.side = side
       this.quick ??= new QuickView(this.scene, this.material)
       if (playback)
@@ -247,9 +265,9 @@ export class SceneManager {
           ? 0.25
           : 0.04
     )
-    this.material.setFloat('runs', game?.card.score ?? 0)
-    const home=game?.kits[game.options.team]?.shirt??this.venue.colors.trim
-    const away=game?.kits[game.opponent]?.shirt??this.venue.colors.structure
+    this.material.setFloat('runs', network?.runs ?? game?.card.score ?? 0)
+    const home=network?.colors[0]??game?.kits[game.options.team]?.shirt??this.venue.colors.trim
+    const away=network?.colors[1]??game?.kits[game.opponent]?.shirt??this.venue.colors.structure
     if(home!==this.homeTint){
       this.homeTint=home
       this.material.setColor3('homeTint',Color3.FromHexString(home))

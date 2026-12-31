@@ -34,6 +34,25 @@ export class ReplayClock {
   }
 }
 
+export function writePose(g: QuickMatch, tick: number, frame: number[] | Float32Array, i = 0, review = 0, entrance = 145) {
+  const b = g.shot?.ball
+  frame[i++] = b?.x ?? g.field.players[0]!.x
+  frame[i++] = b?.y ?? 1.4
+  frame[i++] = b?.z ?? g.field.players[0]!.z
+  for (let n = 0; n < 13; n++) {
+    const f = g.field.players[n],
+      r = g.runners.pair[n - 11]
+    const x = f?.x ?? (n === 11 ? -0.67 : 1.32)
+    const z = f?.z ?? r!.z
+    const [action, at] = motion(g, n, tick, review, entrance)
+    frame[i++] = x
+    frame[i++] = z
+    frame[i++] = n === 11 ? 0 : n === 12 ? Math.PI : Math.atan2(-x, -8.6 - z)
+    frame[i++] = actions.indexOf(action)
+    frame[i++] = at
+  }
+}
+
 export class Recorder {
   readonly archive: Clip[] = []
   latest: Clip | undefined
@@ -65,23 +84,8 @@ export class Recorder {
     if (this.simulated) this.sample(g, 0)
   }
   private sample(g: QuickMatch, tick: number) {
-    let i = (this.count++ % maxFrames) * stride
-    const b = g.shot?.ball
-    this.buffer[i++] = b?.x ?? g.field.players[0]!.x
-    this.buffer[i++] = b?.y ?? 1.4
-    this.buffer[i++] = b?.z ?? g.field.players[0]!.z
-    for (let n = 0; n < 13; n++) {
-      const f = g.field.players[n],
-        r = g.runners.pair[n - 11]
-      const x = f?.x ?? (n === 11 ? -0.67 : 1.32)
-      const z = f?.z ?? r!.z
-      const [action, at] = motion(g, n, tick, 0, 145)
-      this.buffer[i++] = x
-      this.buffer[i++] = z
-      this.buffer[i++] = n === 11 ? 0 : n === 12 ? Math.PI : Math.atan2(-x, -8.6 - z)
-      this.buffer[i++] = actions.indexOf(action)
-      this.buffer[i++] = at
-    }
+    const i = (this.count++ % maxFrames) * stride
+    writePose(g, tick, this.buffer, i)
   }
   observe(g: QuickMatch, tick: number) {
     for (const f of g.field.players) {

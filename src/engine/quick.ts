@@ -10,7 +10,7 @@ import { overhead } from '../core/delivery'
 import type { QuickMatch } from '../core/quick/game'
 
 import { CharacterRenderer } from '../characters/renderer'
-import { motion, uniform, local, type Cue } from '../characters/match'
+import { motion, uniform, local, type Cue, type Uniforms } from '../characters/match'
 function ring(color: string, size: number) {
   const g = new Geometry()
   for (let i = 0; i < 40; i++)
@@ -168,12 +168,15 @@ export class QuickView {
     camera.setTarget(Vector3.Lerp(focus, center, follow))
   }
   drawReplay(
-    g: QuickMatch,
+    g: Uniforms,
     camera: FreeCamera,
     clip: Clip,
     frame: number,
     angle: string,
-    reduced: boolean
+    reduced: boolean,
+    aim?: { x: number; z: number } | null,
+    selected?: string,
+    tick = frame * 5
   ) {
     const index = Math.floor(frame)
     const offset = index * stride,
@@ -184,7 +187,8 @@ export class QuickView {
     const x = position(0),
       y = position(1),
       z = position(2)
-    this.target.setEnabled(false)
+    this.target.setEnabled(!!aim)
+    if (aim) this.target.position.set(aim.x, 0.025, aim.z)
     this.indicator.setEnabled(false)
     this.ball.position.set(x, y, z)
     this.ball.scaling.setAll(2.4)
@@ -203,8 +207,19 @@ export class QuickView {
       const at = 3 + i * 5
       actor.mesh.position.set(position(at), 0, position(at + 1))
       actor.mesh.rotation.y = position(at + 2)
-      actor.draw(actions[data[offset + at + 3]!] ?? 'Idle', position(at + 4), 3, frame * 5)
+      actor.draw(actions[data[offset + at + 3]!] ?? 'Idle', position(at + 4), 3, tick)
+      if (id === selected) {
+        this.indicator.setEnabled(true)
+        this.indicator.position.set(position(at), 0.04, position(at + 1))
+      }
     }
+    if (aim) {
+      camera.position.set(0, overhead.height, overhead.centre + overhead.offset)
+      camera.setTarget(new Vector3(0, 0, overhead.centre))
+      camera.fov = overhead.fov
+      return
+    }
+    if (angle === 'Stance') return
     if (angle === 'Wide') camera.position.set(12, 46, -33)
     else if (angle === 'Reverse') camera.position.set(-9 + x * 0.32, 8, z + 16)
     else camera.position.set(5 + x * 0.44, Math.min(23, 9 + y * 0.8), z - 16)

@@ -1,5 +1,15 @@
 # Verification plan
 
+## Phase 14 · Online verification
+
+Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npx playwright test --headed`. The Playwright configuration starts the static production preview plus a loopback server. Set `FEATHER_E2E_PORT` to change the static port. The complete suite runs Chromium desktop, Chromium touch emulation, Firefox and WebKit.
+
+The independent Node WebSocket integration suite verifies protocol schemas, versions and sizes, health and origin gating, guest negotiation, private joins, room permissions, compatible queues, cancellation, ready checks, command ownership and ordering, server timing, reconnection credential rotation, expiration, abandonment and cleanup. The host fixture drives two innings and verifies both scorecards and the server-held clip. The interpolation fixture verifies epoch transitions and stale snapshot rejection.
+
+Browser cases open independent browser contexts, create and join a room, select franchises, play a match, reload one client to reclaim its seat, compare both results, inspect scorecards and request a reversed rematch. An isolated outage case checks that players can exit Online Multiplayer and open Batting Practice with no working WebSocket.
+
+Run `npm test -- tests/integration/online.test.ts` for the standalone network suite and `npx playwright test --headed tests/e2e/online.spec.ts` for the focused browser suite. The separate benchmark uses real loopback WebSockets with controlled message delay and intentionally skipped snapshots. See [Performance Report](PERFORMANCE_REPORT.md).
+
 ## Phase 13 · Local play gate
 
 - Verify both default profiles, cross-profile collisions, rejected bindings, same-tick action order, duplicate-edge filtering, key release, focus, pointer cancellation and context reset.

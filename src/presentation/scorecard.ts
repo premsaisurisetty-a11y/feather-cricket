@@ -1,7 +1,7 @@
 import { club } from '../core/teams/clubs'
 import type { QuickMatch } from '../core/quick/game'
 
-export function matchResultText(g: QuickMatch) {
+export function matchResultText(g: { snapshot: Pick<QuickMatch['snapshot'], 'result'> }) {
   const r = g.snapshot.result
   return !r
     ? 'Match in progress'
@@ -11,10 +11,13 @@ export function matchResultText(g: QuickMatch) {
         r.margin +
         ' ' +
         (r.margin === 1 ? r.kind.slice(0, -1) : r.kind)
-      : 'Match tied'
+      : r.kind === 'abandoned' ? 'Match abandoned' : 'Match tied'
 }
 const safeName = (name: string) => name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-export function inningsTables(g: QuickMatch) {
+export function inningsTables(g: {
+  snapshot: { innings: import('../core/online/protocol').WireCard[] }
+  profile: QuickMatch['profile']
+}) {
   return g.snapshot.innings
     .map(
       (s) => `

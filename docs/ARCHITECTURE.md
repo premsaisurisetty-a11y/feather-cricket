@@ -1,5 +1,30 @@
 # Technical architecture proposal
 
+## Phase 14 · Protocol and deployment
+
+`server/start.ts` starts the independent Node TypeScript build from `dist-server/start.js`. `server/hub.ts` owns the HTTP health endpoint, origin gate, `ws` transport, guest sessions, room seats, queues, reconnect reservations, lifecycle and metrics. `server/match.ts` hosts the existing DOM-free `LocalMatch`, `QuickMatch` and `MatchManager` on a 120 Hz fixed step. The server TypeScript config excludes DOM libraries. No Babylon modules are part of the server graph.
+
+Protocol v1 is JSON over WebSocket `/online`. `src/core/online/protocol.ts` validates exact field sets and bounded values. Client messages include guest negotiation, room operations, queue operations, ready, command, replay and ping. Server messages include session, lobby, start, snapshot, acknowledgment, commentary, card, clip, completion, errors and ping reply. The 20 Hz snapshot stream also sends immediate phase transitions and reconnect snapshots. Match ID, delivery ID, epoch and monotonically increasing snapshot sequence protect against crossing resets. The client smooths up to six frames and holds the last visual pose during stalls. The timing meter estimates the next server input opportunity from snapshot age and RTT. The client leaves the official score, ball and rule decisions to the server. The non-owning client receives no pending shot, effort or bowling aim from its opponent.
+
+A command includes a match ID, phase, delivery ID, session sequence, unique command ID and requested server tick. The server permits a window of 48 ticks behind and 36 ticks ahead. It schedules at the requested tick or the next available tick and rechecks phase, delivery and role at dispatch. Commands never rewind the match. The shared router applies setting adjustments before fielding and running actions, then Power and play edges, with seat order as a stable tie-break. An accepted acknowledgment confirms dispatch of an intent. The next snapshot or event carries the physical and scoring outcome. Release and swing are mutually exclusive phase edges. The server publishes only authorized clip and scorecard data to occupied seats.
+
+Guest and connection IDs use secure random UUIDs. A 32-byte resume credential is private to its seat, is accepted only when the old connection has detached, and rotates on resume. Invitation codes locate rooms. Membership and seat checks authorize mutations. Private hosts can change settings before the match. Public rooms use matched settings. Clients can change only their own franchise and ready state. The server limits clients, connections per source address, queue membership, message size, messages per second and commands per second. It drops stale visual snapshots during backpressure and closes slow connections at the hard buffer limit. Health reports status and protocol; shutdown logs aggregate metrics. The process does not log invitation codes or resume credentials.
+
+### Server configuration
+
+| Variable | Default | Use |
+| --- | --- | --- |
+| `FEATHER_HOST` | `127.0.0.1` | Private bind address |
+| `FEATHER_PORT` | `3014` | HTTP and WebSocket port |
+| `FEATHER_ORIGINS` | Local Vite origins on ports 3000, 4174 and 5173 | Comma-separated exact web origins |
+| `FEATHER_GRACE_MS` | `30000` | Seat reservation for a temporary disconnect |
+| `FEATHER_IDLE_MS` | `1200000` | Room inactivity limit |
+| `FEATHER_MAX_CLIENTS` | `128` | Process connection cap |
+| `FEATHER_MAX_PER_IP` | `12` | Direct peer-address cap |
+| `FEATHER_PROXY_TARGET` | `http://127.0.0.1:3014` | Vite development and preview upstream |
+
+For deployment, use a reverse proxy that serves `dist/` over HTTPS and passes the original Origin and WebSocket Upgrade headers to the private server. Use your deployment's exact HTTPS origin. Restrict direct access to the Node listener and configure connection and upgrade limits at the proxy. The Node address cap uses the actual TCP peer and applies to the proxy as a whole when one is present. Allow the optional health probe from internal infrastructure. Configure process supervision and preserve room affinity for the lifetime of each match. Guest sessions, queue entries, rooms and replay evidence exist in memory on one process and disappear on shutdown. Durable recovery, shared storage, ranked play and hosting require a separate decision.
+
 ## Phase 13 · Shared-device input
 
 - `LocalInputRouter` validates two disjoint maps of physical key codes. It owns held keys, action edges, pointer ownership and queued semantic intents. Context changes invalidate queued intents and contacts. A held key cannot fire across the new role until it is released. Blur and visibility changes clear active input. Browsers keep native keyboard behavior for focused form controls.

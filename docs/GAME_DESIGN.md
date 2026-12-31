@@ -1,5 +1,13 @@
 # Feather Cricket · Design baseline
 
+## Phase 14 · Online Multiplayer
+
+Two people control the batting and fielding sides of a server-owned Quick Match. Players can join compatible public queues or meet in a private room by code. The private host configures the format, stadium, pitch, weather, fielding assistance and Classic or Feather Power. Each person selects their own franchise. Both ready confirmations are required before the server creates the match.
+
+The player assigned the toss chooses an opening side. The server resolves delivery timing, contact, running, wickets, Power use and score using the existing cricket rules and physics. Both browsers receive the same result, scorecard and replay evidence. An agreed rematch reverses the initial batting side and resets the simulation. Online results grant no career progress or tournament rewards.
+
+The development disconnect policy reserves the seat for 30 seconds and holds the match at its current tick. The same guest can resume with refreshed credentials. Expiration or an explicit mid-match leave leads to an abandoned result with no winner. Competitive rulings, account identity and retention remain A6 decisions.
+
 ## Phase 10 · Broadcast presentation
 
 The Small Potato Studios splash leads to the Feather Cricket title and the playable menu. Quick Match, batting, bowling, Character Showcase, settings, ten lessons and credits are available. Settings remember the user's volume, captions, motion, camera shake, graphics, assistance and broadcast preferences on the same browser.

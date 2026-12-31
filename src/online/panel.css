@@ -1,0 +1,109 @@
+main:has(#onlineMultiplayerPanel:not([hidden])) > :is(header, footer, #quick, #birds, #menuPanel, #metrics) {
+  display: none;
+}
+#onlineMultiplayerPanel {
+  position: absolute;
+  z-index: 6;
+  inset: 4% max(4%, calc((100vw - 860px) / 2)) auto;
+  max-height: 92%;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #507391;
+  border-radius: 16px;
+  background: #10243a;
+  color: #eff8ff;
+}
+#onlineMultiplayerPanel h2, #onlineMultiplayerPanel h3, #onlineMultiplayerPanel p {
+  margin: 0 0 0.35em;
+}
+#onlineMultiplayerPanel button, #onlineMultiplayerPanel select, #onlineMultiplayerPanel input {
+  color: #ecf6ff;
+  font: inherit;
+  background: #234563;
+  border: 1px solid #698ba8;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 5px 9px;
+  touch-action: manipulation;
+}
+#onlineMultiplayerPanel button:disabled { opacity: 0.5; }
+#onlineMultiplayerPanel :focus-visible { outline: 2px solid #d4ff64; outline-offset: 2px; }
+#onlineMultiplayerPanel :is([data-command=start], [data-command=release], [data-command=swing], [data-online=ready]) {
+  background: #c6fd49;
+  color: #112238;
+  font-weight: 800;
+}
+#onlineMultiplayerPanel label { display: inline-grid; gap: 3px; }
+#onlineMultiplayerPanel fieldset { border: 1px solid #507391; border-radius: 8px; }
+.onlineHeader, .onlineRow { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+.onlineHeader { justify-content: space-between; align-items: start; }
+.onlineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 8px;
+  padding: 8px 0;
+}
+.onlineTeam { display: flex; align-items: center; gap: 6px; }
+.onlineTeam svg { width: 38px; height: 38px; }
+#onlineNotice:empty, #onlineWait:empty, #onlineResult:empty { display: none; }
+#onlineConnection { min-width: 130px; font-size: 13px; }
+#onlineMultiplayerPanel.onlineLive {
+  inset: 0;
+  max-height: initial;
+  overflow: visible;
+  padding: 0;
+  pointer-events: none;
+  border: 0;
+  background: transparent;
+}
+.onlineLive .onlineHeader { padding: 4px 8px; background: #10243ae8; }
+.onlineLive .onlineHeader h2 { font-size: clamp(15px, 2.1vw, 24px); }
+.onlineLive :is(button, select, input, details, .onlineSheet) { pointer-events: auto; }
+.onlineStrip, #onlineDeck, .onlineLive #onlineNotice {
+  background: #10243ae8;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.onlineStrip { position: absolute; top: 73px; left: 8px; max-width: min(420px, 92%); font-size: 14px; }
+.onlineLive #onlineNotice { position: absolute; top: 73px; right: 8px; font-size: 13px; max-width: 40%; }
+#onlineDeck {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 95%;
+  font-size: 13px;
+}
+#onlineDeck label { margin: 0 3px 3px 0; }
+#onlineDeck [data-command^=move-] { touch-action: none; }
+#onlineTiming > div {
+  position: relative;
+  height: 8px;
+  margin: 4px 0;
+  background: linear-gradient(90deg, #457092 38%, #e9a640 38% 47%, #bffe44 47% 53%, #e9a640 53% 62%, #457092 62%);
+  border-radius: 4px;
+}
+#onlineTiming i { position: absolute; inset: -2px auto; width: 3px; background: white; }
+#onlineWait { color: #dcf497; font-weight: bold; }
+#onlineResult { color: #d1ff70; font-weight: bold; }
+.onlineHit #onlineCommentary { color: #d1ff70; }
+.onlineSheet {
+  position: fixed;
+  inset: 12% max(4%, calc((100vw - 690px) / 2)) auto;
+  z-index: 7;
+  max-height: 76%;
+  overflow: auto;
+  padding: 12px;
+  background: #10243a;
+  border: 1px solid #698ba8;
+  border-radius: 12px;
+}
+.onlineSheet table { width: 100%; text-align: left; margin: 6px 0; }
+#onlineTables, #onlineClips { margin-top: 8px; }
+@media (max-height: 450px) {
+  #onlineDeck { left: auto; right: 5px; translate: none; max-width: 70%; }
+  .onlineStrip { top: 57px; max-width: 28%; font-size: 12px; }
+  #onlineMultiplayerPanel.onlineLive :is(button, select) { min-height: 34px; }
+}
+#onlineMultiplayerPanel [hidden] { display: none; }

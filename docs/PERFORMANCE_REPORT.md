@@ -1,5 +1,31 @@
 # Phase 1 · Engine observations
 
+## Phase 14 · Online server and snapshot latency
+
+The Node loopback benchmark ran on Node 24.22.3 in a Cloud workspace reporting an AMD EPYC 9V45 CPU and a two-CPU cgroup quota. It measured three seconds per scale after room creation, toss and run-up, using real WebSockets and the 120 Hz scheduler. The per-room CPU figure includes the match host and snapshot serialization. The retained heap figure includes the benchmark clients in the same process and amortizes startup allocations. It is not a server-only memory estimate.
+
+| Rooms | Active clients | Room ticks | Snapshots | Mean ms per room tick | KiB/s per client | Mixed heap KiB per room | Shutdown ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2 | 360 | 120 | 0.15009 | 21.38 | 1381 | 1.20 |
+| 8 | 16 | 2,880 | 976 | 0.03096 | 21.73 | 187 | 0.67 |
+| 32 | 64 | 11,520 | 3,840 | 0.02481 | 21.38 | 62 | 1.15 |
+
+All three samples reported zero slow scheduler frames and zero retained rooms, connections and replay bytes after shutdown. Packet schema validation averaged 4.13 μs over 100,000 type-checked packets. Reconnect plus first resynchronized snapshot took 1.76–6.54 ms in the five local repetitions. The test caps allowed 64 clients from one address for the largest sample. These short tests do not establish production capacity or validate a hosting target.
+
+Each delay case made 12 eligible non-timed gameplay commands. The harness added half the selected delay in each direction for the measured round trip. Snapshot delay is the harness delay from socket receipt to client delivery. The final case also delays snapshots by a cyclic adjustment of up to 28 ms in either direction and skips every eighth snapshot to model application-visible loss. Real WebSockets use ordered TCP, so this case exercises recovery from delayed, missing or stale visual samples at the application boundary.
+
+| Added RTT | Measured RTT p50 / p95 ms | Snapshot delay p50 / p95 ms | Command feedback p50 / p95 ms | Snapshot jitter estimate ms | Older samples dropped |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 ms | 1.3 / 2.76 | 0 / 0 | 9.14 / 41.10 | 2.23 | 0 |
+| 50 ms | 70.39 / 76.15 | 26.30 / 39.68 | 99.96 / 103.09 | 15.26 | 0 |
+| 100 ms | 103.34 / 108.65 | 50.42 / 60.62 | 159.41 / 186.91 | 7.20 | 0 |
+| 200 ms | 201.35 / 206.49 | 100.21 / 130.94 | 304.24 / 311.49 | 26.40 | 0 |
+| 100 ms with jitter and skips | 101.52 / 131.60 | 50.49 / 91.31 | 160.53 / 201.36 | 22.39 | 8 |
+
+All 60 measured commands were accepted. The client holds or interpolates confirmed poses and makes zero authoritative corrections because it does not predict physical outcomes. The snapshot harness observed p95 ball displacement of 3.18–5.22 m between successive rendered sample poses during live motion. That figure includes ordinary ball travel and is not prediction error. A 200 ms path plus browser stalls can make the timing window materially harder even when a non-timed command succeeds. Competitive calibration and physical device measurements remain open.
+
+Reproduce the Node sample with `npx rolldown tests/bench/online.ts --platform node --format esm --external ws --file ./node_modules/.cache/feather-online-bench.mjs` followed by `node --expose-gc ./node_modules/.cache/feather-online-bench.mjs`. For the headed browser measurement, serve the built game and local server on port 4174 and run `node tests/bench/online-browser.mjs`.
+
 ## Phase 13 · Local routing, frame pacing and rematch cleanup
 
 Benchmarks ran separately from regression testing. The Node input microbenchmark submitted two actions from different players and drained them on one fixed tick. It processed 180,000 two-player batches in 45.69 ms, or 0.254 μs per batch. The second benchmark used 40 completed seeded Local Quick Cricket fixtures after five warm-up matches. Across 479,713 ticks, the local gate and router averaged 0.186 μs per tick. The existing simulation averaged 2.131 μs per tick. The routing figure is about 8.7% of simulation time in this sample. There is one authoritative game step per tick. These samples exclude rendering and browser event delivery.

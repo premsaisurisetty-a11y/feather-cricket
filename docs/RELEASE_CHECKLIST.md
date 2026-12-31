@@ -1,12 +1,21 @@
 # Release checklist
 
+## Phase 14 · Online branch and deployment gate
+
+- Verify the exact Phase 13 source commit and preserve all existing branches.
+- Run the full dependency, static analysis, build, headless and four-project headed browser checks. Run the isolated network checks and benchmarks separately.
+- Verify two distinct clients can finish a real match, reclaim a disconnected seat, inspect consistent scorecards and agree to a rematch.
+- Confirm the static game can still enter practice with the WebSocket server unavailable.
+- For a later deployment, verify HTTPS/WSS, exact allowed origins, upgrade routing, private health monitoring, process supervision and resource limits.
+- Obtain A6 approval for competitive disconnect and forfeiture rules and keep A3, A4, A5 and A7 open until separately approved.
+
 ## Phase 13 internal gate
 
 - [x] Verify the Phase 12 parent and Phase 13 authorization.
 - [x] Pass clean install, lint, strict types, 239 headless cases, production build and one uninterrupted 76-case headed matrix.
 - [x] Record command routing, software frame pacing and rematch resource measurements separately.
 - [ ] Review pending A3, A4, A5 and A7 decisions.
-- [ ] Obtain separate authorization before Phase 14 Online Multiplayer.
+- [x] Obtain separate authorization before Phase 14 Online Multiplayer.
 
 ## Phase 12 internal gate
 

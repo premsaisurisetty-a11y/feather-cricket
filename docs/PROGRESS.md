@@ -1,5 +1,13 @@
 # Development progress
 
+## Phase 14 · Online Multiplayer
+
+The source branch and remote `main` both pointed to `7c39336da40523316f8f60a60439a777b3f56a39` before this work. The previously documented `aa89744` was the pre-fast-forward main head. Phase 14 branches from the verified Phase 13 commit.
+
+The Node server supports compatible public queuing, code-based private rooms, distinct franchise selection, host-owned private settings, ready checks, deterministic network matches, shared scorecards, replay clips and rematches. The browser subscribes to snapshots, displays network state and only sends player intentions. A temporary guest can reconnect to a paused match within the configured grace period. An expired or explicitly vacated live seat produces an abandoned result. Offline modes and saves use their existing paths.
+
+The clean Phase 13 baseline passed 239 headless and 76 headed tests. The Phase 14 clean install, lint, type checking, production builds, 249 headless tests and the standalone suite of 10 network tests passed. All eight focused headed cases passed across Chromium desktop, Chromium touch emulation, Firefox and WebKit. The full 84-case candidate regression is the remaining technical acceptance gate. Verification and network measurements are recorded in [Test Plan](TEST_PLAN.md) and [Performance Report](PERFORMANCE_REPORT.md).
+
 ## Phase 13 · Local Multiplayer
 
 **Status** · Phase 13 passed technical acceptance. Competition policy, art and physical-device certification remain separate.

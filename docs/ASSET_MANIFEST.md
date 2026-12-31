@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 14 · Reused presentation assets
+
+Online matches use existing venues, crests, kits, bird rigs, replays, scorecard styles and interface sound effects. The network HUD adds CSS and text. Server snapshots and replay frames are generated from match data. No additional game art or sound files were introduced. Production approval for interim art and audio stays under A4.
+
 ## Phase 13 · Local presentation
 
 Local setup and play reuse the twelve franchise crests, eight playable stadiums, procedural players, Phase 10 audio and the shared scorecards and replay recorder. The new presentation is mostly controls, ownership labels, timing indicators and a CSS handoff screen. No additional art or recordings were acquired. Existing A4 status applies.

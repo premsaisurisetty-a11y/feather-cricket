@@ -1,5 +1,13 @@
 # Feather Cricket
 
+## Online Multiplayer
+
+Use Node 24. In one terminal run `npm ci` and `npm run dev:server`. In a second terminal run `npm run dev`. Open the app in two browser profiles or separate private browser contexts, then choose **Online Multiplayer**. Create a private room and share the invitation code, or queue with identical settings in both clients. Pick two different franchises and ready both seats. Space triggers the current bowling, batting or advance action. Touch controls and a keyboard guide are in the match HUD.
+
+For a production build, run `npm run build` and `npm run start:server`. The static game is in `dist/` and the Node server in `dist-server/`. Serve the static site over HTTPS and forward WebSocket upgrades at the same origin’s `/online` endpoint to the Node process. Configure the exact HTTPS origin with `FEATHER_ORIGINS`. The server listens on loopback port 3014 by default and exposes `GET /health`. Vite development and preview already proxy this path locally. The static game and local saves load independently of the server.
+
+See the [deployment and protocol notes](docs/ARCHITECTURE.md) for environment variables, proxy setup and the temporary guest policy.
+
 **Different Birds. One Trophy.**  
 Small Potato Studios · 3D arcade cricket for desktop and mobile browsers
 

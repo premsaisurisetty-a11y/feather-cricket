@@ -44,7 +44,7 @@ export class LocalMatch {
   private serial = 0
   private disposed = false
 
-  constructor(options: LocalOptions, readonly agreedOpening?: Seat) {
+  constructor(options: LocalOptions, readonly agreedOpening?: Seat, matchId = 'local-' + options.seed) {
     check(options.names.length === 2 && options.names.every((name) =>
       typeof name === 'string' && name.trim().length > 0 && name.trim().length <= 24), 'Enter both player names')
     check(options.names[0].trim().toLowerCase() !== options.names[1].trim().toLowerCase(), 'Use distinct player names')
@@ -56,7 +56,7 @@ export class LocalMatch {
     this.game = new QuickMatch({
       ...defaults, team: options.teams[0], opponent: options.teams[1],
       autoField: options.assisted, autoRun: false, localVersus: true, format: options.format,
-      featherPower: options.featherPower, seed: options.seed, matchId: 'local-' + options.seed,
+      featherPower: options.featherPower, seed: options.seed, matchId,
       environment: { ...options.conditions, seed: options.seed }
     }, this.venue.boundary)
     this.tossOwner = agreedOpening ?? this.seat(this.game.winner)
@@ -64,7 +64,7 @@ export class LocalMatch {
     this.sync()
   }
   seat(id: string): Seat { return this.options.teams[0] === id ? 0 : 1 }
-  get batting(): Seat { return this.game.phase === 'Toss' ? this.tossOwner : this.seat(this.game.card.batting) }
+  get batting(): Seat { return this.game.card ? this.seat(this.game.card.batting) : this.tossOwner }
   get fielding(): Seat { return other(this.batting) }
   get controller() { return this.active }
   get advanceOwner(): Seat { return this.game.phase === 'Break' ? this.batting : this.fielding }

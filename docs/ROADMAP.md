@@ -1,6 +1,10 @@
 # Sequential development gates
 
-**Current gate** · Phase 13 Local Multiplayer passed [technical verification](PROGRESS.md). A3, A4, A5 and A7 remain open. Phase 14 requires separate authorization.
+## Phase 14 · Server-authoritative online play
+
+The Phase 14 integration branch adds private and public online rooms, a fixed-tick server, versioned input and state synchronization, guest reconnection, online results and rematches. Its verification record is in [Progress](PROGRESS.md). A3, A4, A5 and A7 remain open. A6 still covers where and how to operate the service and what rulings apply to competitive disconnects. Phase 15 requires separate approval.
+
+**Current gate** · The owner authorized Phase 14 on the verified Phase 13 baseline. Track technical acceptance in [Progress](PROGRESS.md). A3 through A7 remain open as applicable.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

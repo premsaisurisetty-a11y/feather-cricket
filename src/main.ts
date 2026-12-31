@@ -3,6 +3,7 @@ import './presentation/interface.css'
 import { studioPanel } from './characters/panel'
 import { quickPanel } from './quickPanel'
 import type { localPanel } from './localPanel'
+import type { onlinePanel } from './online/panel'
 import { tournamentPanel } from './tournamentPanel'
 import type { careerPanel } from './careerPanel'
 import { SaveManager } from './persistence/saves'
@@ -62,6 +63,14 @@ localButton.onclick = async () => {
   local = localPanel(() => game)
   localButton.click()
 }
+const onlineButton = document.querySelector<HTMLButtonElement>('#onlineMultiplayer')!
+let online: ReturnType<typeof onlinePanel> | undefined
+onlineButton.onclick = async () => {
+  const { onlinePanel } = await import('./online/panel')
+  if (online || mode !== 'active') return
+  online = onlinePanel(() => game)
+  onlineButton.click()
+}
 const studio = studioPanel(() => game)
 const presentation = shell(() => game)
 function overlay(title: string, detail: string, label = '') {
@@ -85,6 +94,7 @@ function select(view: View) {
 }
 
 async function load() {
+  online?.reset()
   local?.reset()
   career?.reset()
   tournament.reset()
@@ -172,7 +182,7 @@ dialog.oncancel = (event) => {
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key) - 1]
-  if (local?.open() || career?.open() || tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
+  if (online?.open() || local?.open() || career?.open() || tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
   if (game?.playback) {
     if (event.key === 'Escape') game.stopReplay()
     return

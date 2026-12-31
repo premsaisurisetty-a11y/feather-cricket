@@ -1,5 +1,9 @@
 # Phase 7 franchise balance study
 
+## Phase 14 · Network play
+
+Online matches use the same franchise ratings, physics, Power charge and competition presets as shared-device play. The development matchmaker groups requested settings and does not calculate skill ratings or compensate scores for ping. The 120 Hz match owner uses a bounded timing window for both seats. Differences between seats under asymmetric latency need human playtesting before a competitive rollout. The loopback timing samples in [Performance Report](PERFORMANCE_REPORT.md) measure feedback and jitter and establish no competitive balance result.
+
 ## Phase 13 · Human control
 
 Both sides use the same input eligibility rules, and neither receives batting, bowling or running decisions from the AI. Club ratings and earned Feather Power still affect existing gameplay. Headless matched inputs verify identical match snapshots at two frame schedules with changed same-tick input arrival order. This checks ordering and parity of control, while human matchup and physical-device balance remain separate playtests.

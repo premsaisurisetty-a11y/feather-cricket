@@ -1,5 +1,11 @@
 # Decisions, risks and dependencies
 
+## Phase 14 · Online limits and pending A6
+
+Online play uses temporary guest sessions and in-memory rooms. It currently has no accounts, ranked queue, durable sessions, regional deployment or cross-process recovery. A full server restart ends hosted matches. The configurable development policy pauses during the grace period and marks an expired match abandoned with no winner. Competition owners must separately approve A6 rules for lobby, pre-toss, live delivery and innings-break disconnects, grace duration, retry, forfeiture and rematch behavior.
+
+Clients interpolate the latest authoritative poses and estimate the release/swing meter from RTT. High latency and stalls can cause a timing command to reach the server after its intended phase. Data-plane limits and snapshots are tuned for local guest matches. Production load, real WAN behavior and physical-device certification need separate verification. A3, A4, A5 and A7 remain pending. No paid hosting or services were provisioned.
+
 ## Phase 13 · Local play limits
 
 - Shared-keyboard play requires one keyboard or two keyboards presented by the operating system as a single input device. Physical key rollover can suppress some simultaneous combinations. Remap conflicting or unreliable keys. Key identity follows physical codes. Controller and remote play remain outside this phase.
@@ -111,7 +117,7 @@ The owner approved A1 and A2 for Phase 1. A3–A8 remain open at the listed gate
 | A3 | Reference review complete. Owner decision pending on feather-arcade-v1 limits, exceptions and tie policy above | Before Phase 4 rules sign-off |
 | A4 | Select in-house or commissioned models, animations, logos, music, voice talent, fonts and sound. Approve any external terms, fees, attribution and distribution rights per [manifest](ASSET_MANIFEST.md). Approve GLB loader dependency | Before relevant acquisition or Phase 6 import |
 | A5 | Confirm proposed league playoffs, Cup seeding, points, tie-breaks, achievement definitions and unlock pacing. Decide how earned access interacts with local competition | Phases 11–12 |
-| A6 | Select ws with custom rooms or Colyseus, server host, regions, traffic budget, retention, account policy, reconnection timeout and disconnect ruling. Approve PostgreSQL, database hosting and operational costs if needed | Before Phase 14 provisioning |
+| A6 | Approve production server host, regions, traffic budget, retention, accounts, grace period, disconnect, forfeiture and reconnection rulings. Approve database hosting and operational costs if needed | Before Phase 14 provisioning |
 | A7 | Select target desktop and physical phones, minimum browser coverage and download caps. Review optional WebGPU, compression codecs or Havok only with measured gains and licensing checks | Identify test devices in Phase 1, finalize budgets by Phase 15 |
 | A8 | Authorize each Poki and CrazyGames agreement, SDK, ad format, consent flow, release destination and commercial terms separately. Verify current official integration instructions before use | Before Phase 16 integration and publication |
 

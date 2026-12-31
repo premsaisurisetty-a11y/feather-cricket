@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 14 · Online dependency
+
+No new game art, recordings or licensed services were added. The standalone server uses the MIT-licensed `ws` library, pinned in the npm lockfile. Existing art and audio entries keep their previous approval status.
+
 ## Phase 13
 
 Local Multiplayer reuses the existing asset ledger and runtime dependencies. New controls and handoff styles are project source. No new license, subscription or external service was introduced.

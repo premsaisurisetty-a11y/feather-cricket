@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 14 · Online Multiplayer
+
+- Added an independent Node server and a versioned WebSocket protocol for fixed-step human-versus-human matches.
+- Added compatible public matchmaking, private invitations, lobby configuration, server-validated readiness, guest reconnect, scorecards, highlights and reversed rematches.
+- Added a snapshot-rendered online HUD with keyboard and touch controls, authoritative timing acknowledgments and clear offline fallback.
+- Added loopback WebSocket tests, two-context browser coverage and standalone timing and lifecycle benchmarks.
+
 ## Unreleased · Phase 13 Local Multiplayer
 
 - Added two-human Quick Match with player names, franchise, venue, surface, weather and rule selection.
