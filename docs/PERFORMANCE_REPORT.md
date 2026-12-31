@@ -6,6 +6,89 @@ The controlled browser comparison uses headed Chromium with SwiftShader at 844 �
 
 Run `tests/bench/optimization-parity.ts` from both source trees with the project's Rolldown binary and compare stdout with `diff -u`. To compare the network, run `tests/bench/online.ts` from each source tree with the same `FEATHER_SOAK_SECONDS`. The measured server runs in a separate child process from the load generator. Use `--external ws` when bundling the driver to `node_modules/.cache/` and pass `--expose-gc` to Node. The harness measures wire bytes, serialization and simulation time, scheduler delay, the server's CPU and post-collection heap, and complete matches and rematches where the run reaches those states. Round-trip delay and snapshot skips are applied at the harness boundary.
 
+### Paired results
+
+Tests used Node 24.22.3 and Chromium 161.0.8219.4 on Linux 6.18.64 with Xvfb and SwiftShader. The x86-64 workspace reported an AMD EPYC 9V45 with a two-CPU cgroup quota. Standard quality used 1229 × 691 and 760 × 351 framebuffers at the desktop and touch-emulation viewports. The software measurements below are medians unless stated otherwise. There are no hardware samples. The proposed cold-transfer budget is a recommendation for later review.
+
+| Metric | Phase 14 | Phase 15 | Change | Conditions and sample size | Target | Status |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| Desktop viewport active FPS, profiler on | 8.48 | 7.24 | -14.6% | SwiftShader, 3 trials | 60 physical | Hardware unverified |
+| Desktop viewport p50 frame interval, ms | 116.60 | 133.30 | +14.3% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Desktop viewport p95 frame interval, ms | 200.00 | 216.70 | +8.3% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Desktop viewport p99 frame interval, ms | 233.40 | 300.00 | +28.5% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Desktop viewport cold menu, ms | 823.7 | 1,390.3 | +68.8% | SwiftShader, 3 trials | Reduce | Regressed |
+| Desktop viewport warm menu, ms | 933.8 | 693.5 | -25.7% | SwiftShader, 3 trials | Reduce | Improved |
+| Desktop viewport first match interactions, ms | 694.6 | 858.9 | +23.7% | SwiftShader, 3 trials | Reduce | Regressed |
+| Desktop viewport cold JS execution, ms | 197.02 | 49.59 | -74.8% | SwiftShader, 3 trials | Reduce | Improved |
+| Desktop viewport pose CPU, ms per rendered frame | 1.063 | 1.941 | +82.6% | SwiftShader, 3 trials | Reduce | Regressed |
+| Desktop viewport last draw count | 15 | 15 | +0.0% | SwiftShader, 3 trials | Retain visibility | Comparable |
+| Touch emulation active FPS, profiler on | 19.44 | 17.58 | -9.5% | SwiftShader, 3 trials | 30 physical | Hardware unverified |
+| Touch emulation p50 frame interval, ms | 50.00 | 50.00 | +0.0% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Touch emulation p95 frame interval, ms | 100.00 | 116.70 | +16.7% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Touch emulation p99 frame interval, ms | 133.30 | 150.00 | +12.5% | SwiftShader, 3 trials | Physical A7 | Software value |
+| Touch emulation cold menu, ms | 489.1 | 675.4 | +38.1% | SwiftShader, 3 trials | Reduce | Regressed |
+| Touch emulation warm menu, ms | 452.9 | 579.0 | +27.8% | SwiftShader, 3 trials | Reduce | Regressed |
+| Touch emulation first match interactions, ms | 310.5 | 459.0 | +47.8% | SwiftShader, 3 trials | Reduce | Regressed |
+| Touch emulation cold JS execution, ms | 94.59 | 15.67 | -83.4% | SwiftShader, 3 trials | Reduce | Improved |
+| Touch emulation pose CPU, ms per rendered frame | 1.083 | 0.868 | -19.9% | SwiftShader, 3 trials | Reduce | Improved |
+| Touch emulation last draw count | 15 | 16 | +6.7% | SwiftShader, 3 trials | Retain visibility | Comparable |
+| Cold startup transfer, KiB | 333.67 | 293.18 | -12.1% | Local production HTTP, 3 trials per viewport | ≤350 proposed | Pass against proposal |
+| Warm startup transfer, KiB | 1.76 | 4.10 | +133.3% | Same HTTP cache and contexts, 3 trials | Reduce | Regressed |
+| Entry file, bytes | 1,231,049 | 39,580 | -96.8% | Production Vite output, 1 build each | Reduce | Improved |
+| Entry file, gzip | 327,042 | 15,640 | -95.2% | Production Vite output, 1 build each | Reduce | Improved |
+| Entry file, brotli | 262,389 | 13,961 | -94.7% | Production Vite output, 1 build each | Reduce | Improved |
+| Peak submitted triangles | 68,820 | 68,820 | +0.0% | SwiftShader, 3 trials | Preserve geometry | Stable |
+| Heap after third local match and exit, MiB | 14.14 | 14.04 | -0.7% | Post-GC, 1 initial match plus 2 rematches | Stable | Comparable |
+| Replay bytes per sampled local result | 85,408 | 85,408 | +0.0% | 3 match results per build | Preserve bounded replay | Stable |
+| Quick Match simulation, µs/tick | 2.886 | 2.688 | -6.9% | Headless, 4 × 25 matches per build | Reduce | Improved |
+| AI batting choice, µs | 28.27 | 25.83 | -8.6% | Headless, 3,000 calls per build | Reduce | Improved |
+| Wire bandwidth, KiB/s per client | 22.44 | 12.02 | -46.4% | 32 rooms and 64 clients, 60 s per build | Lower | Improved |
+| Server ticks in window | 230,432 | 230,432 | +0.0% | 32 rooms and 64 clients, 60 s per build | Near 230,400 | Stable |
+| Synchronous room tick CPU, ms | 0.00904 | 0.00669 | -26.0% | 32 rooms and 64 clients, 60 s per build | Lower | Improved |
+| Server process CPU, % of one core | 5.19 | 12.78 | +146.2% | 32 rooms and 64 clients, 60 s per build | Lower | Regressed |
+| Server event-loop p95, ms | 10.56 | 10.76 | +1.9% | 32 rooms and 64 clients, 60 s per build | Stable | Comparable |
+| Command acknowledgment p95 at 200 ms RTT, ms | 312.09 | 309.43 | -0.9% | 12 non-timed commands per build | Comparable | Comparable |
+| Physical desktop and mobile FPS | Unverified | Unverified | — | 0 agreed physical devices | 60 FPS desktop, 30 FPS mobile | A7 blocked |
+
+Cold browser runs varied with initialization and software shader compilation. Splitting the entry reduced transfer and script work while moving some loading cost to asynchronous startup and first mode entry. Remaining graphics modules still take part in the first stadium draw. The Vite warning applies to the largest Babylon-heavy chunk. Candidate GL timer samples reported 87.8–116.8 ms at desktop size and 23.1–26.6 ms in touch emulation. The Phase 14 browser supplied no equivalent GPU timer readout, so those GPU timings have no baseline comparison.
+
+The three-match local workload returned to one scene, five meshes, five geometries, zero runtime textures and zero replay bytes on both builds. The final sampled result retained 85,408 replay bytes per build. The configured recorder upper bound remains 413,440 frame bytes for its ring, eight archived clips and a distinct latest delivery. Post-GC heaps for the three Phase 14 results were 14.93, 15.29 and 15.39 MB. Phase 15 recorded 14.92, 15.10 and 15.31 MB. The sequence captures warm caches and evidence under a short repeat workload.
+
+The same career fixture produced a 30,054-byte career record and 1,279,604-byte combined export on both builds. League and Cup evidence remained 983,033 and 266,501 bytes. One sample per build measured serialization at 3.8 → 7.3 ms, restore at 83.5 → 89.1 ms and migration at 108.5 → 79.4 ms. The save architecture and schema are unchanged. The single timing sample does not establish persistence gains or regressions.
+
+### Network condition and soak details
+
+The 60-second tests at 1, 8 and 32 rooms measured the match server in a separate process. The server completed nearly 120 fixed ticks per room per second. The first driver exercised delivery inputs and sustained snapshot emission. It did not finish its scripted matches during those samples. The separate active-fielding sample supplements it with throw attempts and rematches. Negotiated compression roughly halved wire throughput while increasing total server CPU at the largest tested load. The synchronous pose and serialization path became cheaper. Neither build reported a slow scheduler frame, and shutdown released the sockets, rooms and replay bytes. These loopback samples do not establish production capacity.
+
+| Added RTT | Ack p95 Phase 14, ms | Ack p95 Phase 15, ms | Phase 15 release / swing ack, ms | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| 0 ms | 8.9 | 11.7 | 9.1 / 11.0 | Both timing commands accepted and scores agreed |
+| 50 ms | 87.8 | 87.1 | 76.4 / 79.2 | Both timing commands accepted and scores agreed |
+| 100 ms | 161.2 | 159.8 | 159.2 / 154.3 | Both timing commands accepted and scores agreed |
+| 150 ms | 234.4 | 235.3 | 223.7 / 230.7 | Both timing commands accepted and scores agreed |
+| 200 ms | 312.1 | 309.4 | 303.6 / 303.1 | Both timing commands accepted and scores agreed |
+| 100 ms with jitter and skips | 182.6 | 184.7 | 156.2 / 149.7 | Both timing commands accepted and scores agreed |
+
+Each delay case ran 12 general commands and one timed release and swing per build. The jitter case dropped every eighth visual sample and included a 500 ms TCP receive stall before a full resync. Both builds recovered and the two clients in each case converged on the same authoritative score. Reconnection followed each case. The client indicates a sent input before the acknowledgment. This report measures acknowledgment latency and scores separately, and leaves physical input-to-paint measurement open.
+
+### Production-default frame pacing
+
+A second isolated set kept the profiler closed during gameplay. The median of three samples per build is reported below. Diagnostic numbers were read only after collecting the frame intervals.
+
+| Metric | Phase 14 | Phase 15 | Change | Conditions and sample size | Target | Status |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| Desktop viewport FPS | 7.62 | 7.23 | −5.1% | SwiftShader, Standard, 3 per build | 60 on physical desktop | Software regressed, A7 unverified |
+| Desktop p50 / p95 / p99, ms | 133.3 / 216.7 / 283.4 | 149.9 / 250.0 / 266.7 | +12.5% / +15.4% / −5.9% | 146 / 152 active intervals | 16.67 ms on physical desktop | Software p95 regressed |
+| Touch-emulated FPS | 19.33 | 19.64 | +1.6% | SwiftShader, Standard, 3 per build | 30 on supported phones | Comparable, A7 unverified |
+| Touch p50 / p95 / p99, ms | 49.9 / 116.6 / 149.9 | 50.0 / 116.7 / 150.0 | +0.2% / +0.1% / +0.1% | 355 / 369 active intervals | 33.33 ms on physical phones | Comparable |
+| Active-fielding bandwidth, KiB/s per client | 24.52 | 13.49 | −45.0% | 8 rooms, 16 clients, 60 s per build | Reduce | Improved |
+| Active-fielding matches completed | 8 | 8 | 0% | Same 60 s workload | Preserve match completion | Pass |
+| Active-fielding server CPU, % of one core | 4.04 | 6.04 | +49.5% | Same 60 s workload | Lower | Regressed |
+
+The unprofiled desktop repetitions ranged from 7.14 to 8.94 FPS on Phase 14 and 5.38 to 11.66 FPS on Phase 15. The touch ranges were 16.19–19.90 and 16.46–21.56 FPS. Diagnostics overhead alone cannot account for the desktop median regression. At the large Standard framebuffer, submitted triangle counts stayed at the same peak and the candidate software GPU timer reported roughly 88–117 ms of draw time. Shader and raster cost merit further profiling on a representative GPU. Online picture updates retain the 30 Hz cap used in Phase 14. The authoritative server runs at 120 Hz.
+
+Use `FEATHER_BENCH_PROFILE=0` for the default-path comparison, `FEATHER_BENCH_LARGE=1` for the desktop viewport and `FEATHER_BENCH_TOUCH=1` for the touch viewport. Use `FEATHER_ACTIVE_ROOMS=1 FEATHER_SOAK_SECONDS=60` for the active-fielding server variant. The fixed-setup load scenarios used the same settings and actions on both revisions, with seeds assigned by the server.
+
 ### Graphics presets
 
 | Setting | Low | Standard | High |

@@ -2,9 +2,9 @@
 
 ## Phase 15 · Optimization
 
-The work branches directly from Phase 14 commit `87d4a98e4d355600ecbf375cfbe718a3be78997a`. Before implementation, GitHub reported `main` at `7c39336da40523316f8f60a60439a777b3f56a39`. The Phase 14 production builds, 249 headless cases and 10 standalone network checks passed. Browser regression work uses the detached Phase 14 worktree and the Phase 15 branch independently.
+The work branches directly from Phase 14 commit `87d4a98e4d355600ecbf375cfbe718a3be78997a`. Before implementation, GitHub reported `main` at `7c39336da40523316f8f60a60439a777b3f56a39`. The Phase 14 production builds, 249 headless cases and 10 standalone network checks passed. The detached Phase 14 worktree passed all 84 baseline browser cases in 41.3 minutes. The corrected Phase 15 build passed a clean install, lint, strict types, 262 headless cases, client and standalone server builds, and 12 standalone network cases. It passed 88/88 headed tests in one 30.6-minute run, with 22 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit.
 
-Implemented lazy game modes and character renderers, selective procedural grain, streaming pose uploads, distant-pose cadence, bounded adaptive scaling, optional diagnostics, fewer repeated DOM writes and replay allocations, and negotiated snapshot compression. The same match evidence hashes matched across 30 seeded fixtures from all six difficulties. Physical-device certification remains under A7. See the [test plan](TEST_PLAN.md) and [performance report](PERFORMANCE_REPORT.md) for verification.
+Implemented lazy game modes and character renderers, selective procedural grain, streaming pose uploads, distant-pose cadence, bounded adaptive scaling, optional diagnostics, fewer repeated DOM writes and replay allocations, and negotiated snapshot compression. The same match evidence hashes matched across 30 seeded fixtures from all six difficulties. The functional implementation is verified. Phase 15’s full optimization gate remains open because large-viewport software frame pacing regressed and physical-device certification is blocked under A7. The startup transfer fell 12.1% and sustained wire bandwidth at 32 rooms fell 46.4%. See the [test plan](TEST_PLAN.md) and [performance report](PERFORMANCE_REPORT.md) for verification.
 
 ## Phase 14 · Online Multiplayer
 

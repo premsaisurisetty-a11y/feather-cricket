@@ -6,6 +6,7 @@ import { brotliCompressSync, gzipSync } from 'node:zlib'
 
 const origin = process.env.FEATHER_BENCH_URL ?? 'http://127.0.0.1:4175'
 const touch = process.env.FEATHER_BENCH_TOUCH === '1'
+const profile = process.env.FEATHER_BENCH_PROFILE !== '0'
 const viewport = process.env.FEATHER_BENCH_LARGE === '1' ? { width: 1366, height: 768 } : { width: 844, height: 390 }
 const bundlePath = process.env.FEATHER_BENCH_DIST
 if (bundlePath) {
@@ -22,7 +23,7 @@ function percentiles(values) {
   return [0.5, 0.95, 0.99].map((p) => sorted[Math.ceil(sorted.length * p) - 1]?.toFixed(2))
 }
 try {
-  console.log(JSON.stringify({ browser: browser.version(), viewport, touchEmulation: touch, renderer: 'SwiftShader', seed: 51 }))
+  console.log(JSON.stringify({ browser: browser.version(), viewport, touchEmulation: touch, profilerEnabled: profile, renderer: 'SwiftShader', seed: 51 }))
   for (let repetition = 0; repetition < 3; repetition++) {
     const ctx = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch })
     const page = await ctx.newPage()
@@ -56,7 +57,9 @@ try {
       const entries = await page.evaluate(() => ['navigation', 'resource'].flatMap(kind =>
         performance.getEntriesByType(kind).filter(r => r.name.startsWith(window.location.origin)).map(r =>
           ({ path: new URL(r.name).pathname, encoded: r.encodedBodySize, transfer: r.transferSize }))))
-      return { cold, elapsed, scriptMs: (after.ScriptDuration - before.ScriptDuration) * 1000, entries }
+      const compileMs = after.V8CompileDuration === undefined ? null :
+        1000 * (after.V8CompileDuration - (before.V8CompileDuration ?? 0))
+      return { cold, elapsed, scriptMs: (after.ScriptDuration - before.ScriptDuration) * 1000, compileMs, entries }
     }
     const cold = await startup(true)
     const warm = await startup(false)
@@ -68,7 +71,7 @@ try {
     await page.locator('#batFirst:visible,#acceptToss:visible').click()
     await page.locator('#go').waitFor()
     const matchMs = performance.now() - start
-    await page.keyboard.press('i')
+    if (profile) await page.keyboard.press('i')
     const measurements = await page.evaluate(async () => {
       const go = document.querySelector('#go')
       const root = document.querySelector('#match')
@@ -88,6 +91,11 @@ try {
       return { elapsed, metrics: document.querySelector('#metrics pre').textContent,
         triangles: window.featherBenchmark.triangles() }
     })
+    if (!profile) {
+      await page.keyboard.press('i')
+      measurements.metrics = await page.locator('#metrics pre').innerText()
+      await page.keyboard.press('i')
+    }
     await cdp.send('HeapProfiler.collectGarbage')
     const heap = (await cdp.send('Runtime.getHeapUsage')).usedSize
     await page.locator('#leave').click()

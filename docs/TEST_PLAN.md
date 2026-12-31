@@ -6,7 +6,9 @@ Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, 
 
 Coverage checks preference validation and compatibility, adaptive bounds and recovery, animation-distance hysteresis, exact per-delivery scorecards at distinct fixed-clock presentation frequencies, replay wrap order, lazy module loading and preset switching across reload. Retain existing scene-reset, stadium cycling, replay, tournament, career save, disconnect and reconnect checks. Execute the benchmarks from [Performance Report](PERFORMANCE_REPORT.md) separately.
 
-An initial candidate check caught changing profile numbers in the stable resource-count block used by the existing 50-reload test. The readout now keeps timing above that resource block. The existing test assertion is unchanged.
+An initial candidate check caught changing profile numbers in the stable resource-count block used by the existing 50-reload test. The readout now keeps timing above that resource block. The existing test assertion is unchanged. A later audit found that distinct cosmetic configurations could alias in the bind-geometry cache. The corrected key preserves captain markings and equipment colors. The earlier browser run was stopped after 21 passes so the entire matrix could run against the corrected build. An initial Xvfb launch used the wrong keymap path, and an initial Playwright invocation conflated file filters with the project option. Both invocations were corrected. The first network smoke run picked up an empty session lobby before the room-creation response. The benchmark now waits for a lobby with the expected room state and cleans up its child process if the driver disconnects.
+
+The final clean checks passed 262 headless and 12 standalone network cases. The baseline passed 84/84 headed cases. The final uninterrupted candidate matrix passed 88/88 in 30.6 minutes, including the original 84 browser cases and one additional graphics case per project. Physical-device certification remains under A7.
 
 ## Phase 14 · Online verification
 

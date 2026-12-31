@@ -4,7 +4,8 @@
 
 - [x] Confirm authorization and the exact Phase 14 branch and commit.
 - [x] Compare seeded Phase 14 and Phase 15 match evidence.
-- [ ] Record the complete candidate browser matrix and the independent benchmark results.
+- [x] Record the complete 88-case candidate browser matrix and independent benchmark results.
+- [ ] Resolve the large-viewport software frame-pacing regression and establish target-device evidence.
 - [ ] Verify the hardware targets through the A7 certification matrix.
 - [ ] Resolve A3, A4, A5 and A6 separately before production decisions.
 

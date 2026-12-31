@@ -165,6 +165,10 @@ async function client(url: string, delay = 0, jitter = false, drop = false, resu
     send, until, frames, arrival, rtt, corrections,
     get snapshot() { return snapshot },
     get wireBytes() { return transport?.bytesRead ?? 0 },
+    holdTraffic(hold: boolean) {
+      if (hold) transport?.pause()
+      else transport?.resume()
+    },
     get receivedAt() { return receipt },
     get token() { return token },
     probe(id: number) {
@@ -197,7 +201,8 @@ if (process.argv[2] !== 'bench-worker') {
   const secondsPerLoad = Number(process.env.FEATHER_SOAK_SECONDS ?? 3)
   if (!Number.isFinite(secondsPerLoad) || secondsPerLoad < 3 || secondsPerLoad > 600)
     throw Error('FEATHER_SOAK_SECONDS must be between 3 and 600')
-  for (const size of [1, 8, 32]) {
+  const activeRooms = process.env.FEATHER_ACTIVE_ROOMS === '1'
+  for (const size of activeRooms ? [8] : [1, 8, 32]) {
     globalThis.gc?.()
     const initial = process.memoryUsage().heapUsed
     const host = await bootWorker(size * 2)
@@ -214,7 +219,8 @@ if (process.argv[2] !== 'bench-worker') {
       const a = clients[i]!
       const b = clients[i + 1]!
       const bowler = a.snapshot?.batting === 0 ? b : a
-      command(bowler, 2, { kind: 'start' }, 6)
+      if (activeRooms) command(bowler, 2, { kind: 'delivery', value: 1 }, 5)
+      command(bowler, activeRooms ? 3 : 2, { kind: 'start' }, 6)
     }
     const before = await host.sample()
     const bytes = () => clients.reduce((sum, c) => sum + c.wireBytes, 0)
@@ -222,12 +228,20 @@ if (process.argv[2] !== 'bench-worker') {
     const cpu = process.cpuUsage()
     const begin = performance.now()
     const prior = new Map<Client, string>()
-    let sequence = 2
+    let sequence = activeRooms ? 3 : 2
     const driving = setInterval(() => {
       for (const c of clients) {
         const snapshot = c.snapshot
         if (!snapshot) continue
         const stamp = [snapshot.match, snapshot.phase, snapshot.delivery].join('/')
+        if (activeRooms && snapshot.phase === 'Fielding' && snapshot.available.includes('throw')) {
+          const attempt = stamp + '/' + Math.floor(snapshot.tick / 26)
+          if (attempt !== prior.get(c)) {
+            prior.set(c, attempt)
+            command(c, ++sequence, { kind: 'throw' }, 5)
+          }
+          continue
+        }
         if (stamp === prior.get(c)) continue
         if (snapshot.result) c.send({ type: 'rematch' })
         else {
@@ -253,7 +267,7 @@ if (process.argv[2] !== 'bench-worker') {
     const shutdown = performance.now()
     const after = await host.close()
     console.log(JSON.stringify({
-      scenario: 'rooms', rooms: size, clients: clients.length, seconds: +seconds.toFixed(2), ticks: during.ticks - before.ticks,
+      scenario: 'rooms', activeFielding: activeRooms, rooms: size, clients: clients.length, seconds: +seconds.toFixed(2), ticks: during.ticks - before.ticks,
       snapshots: during.snapshots - before.snapshots,
       msPerRoomTick: +((during.tickCpuMs - before.tickCpuMs) / (during.ticks - before.ticks)).toFixed(5),
       eventLoopP95Ms: +during.eventLoopP95Ms.toFixed(2),
@@ -269,7 +283,7 @@ if (process.argv[2] !== 'bench-worker') {
     }))
   }
 
-  for (const [delay, variable, lost] of [[0, false, false], [50, false, false], [100, false, false],
+  if (!activeRooms) for (const [delay, variable, lost] of [[0, false, false], [50, false, false], [100, false, false],
       [150, false, false], [200, false, false], [100, true, true]] as const) {
     const host = await boot(4)
     const a = await client(host.url, delay, variable, lost)
@@ -314,6 +328,18 @@ if (process.argv[2] !== 'bench-worker') {
         accepted: answer.accepted, reason: answer.reason ?? null })
     }
     await wait(650)
+    let stalledTrafficRecovered: boolean | undefined
+    if (lost) {
+      const prior = b.snapshot?.seq ?? 0
+      b.holdTraffic(true)
+      await wait(500)
+      b.holdTraffic(false)
+      const resync = b.until('start')
+      b.send({ type: 'resync' })
+      await resync
+      for (let n = 0; n < 100 && (b.snapshot?.seq ?? 0) <= prior; n++) await wait(5)
+      stalledTrafficRecovered = (b.snapshot?.seq ?? 0) > prior
+    }
     const token = b.token
     await b.close()
     const reconnect = performance.now()
@@ -322,7 +348,7 @@ if (process.argv[2] !== 'bench-worker') {
     for (let i = 0; i < 100 && !resumed.snapshot; i++) await wait(2)
     console.log(JSON.stringify({
       scenario: 'latency', rttInjected: delay, applicationJitter: variable, skippedSnapshots: lost,
-      timed, matchedScore: a.snapshot?.runs === b.snapshot?.runs && a.snapshot?.wickets === b.snapshot?.wickets, commands: feedback.length, rejected: rejects, rttP50: quantile(b.rtt, 0.5), rttP95: quantile(b.rtt, 0.95),
+      timed, stalledTrafficRecovered, matchedScore: a.snapshot?.runs === b.snapshot?.runs && a.snapshot?.wickets === b.snapshot?.wickets, commands: feedback.length, rejected: rejects, rttP50: quantile(b.rtt, 0.5), rttP95: quantile(b.rtt, 0.95),
       arrivalP50: quantile(b.arrival, 0.5), arrivalP95: quantile(b.arrival, 0.95),
       feedbackP50: quantile(feedback, 0.5), feedbackP95: quantile(feedback, 0.95), jitterEstimateMs: +b.frames.jitter.toFixed(2),
       outOfOrder: b.frames.dropped, movingPoseP95Meters: quantile(b.corrections, 0.95),

@@ -4,7 +4,7 @@
 
 A7 is blocked on access to the agreed physical desktops and mobile devices. Chromium SwiftShader under Xvfb and touch emulation provide regression evidence. Thermal behavior, battery drain, hardware GPU timing, orientation handling on real devices and sustained 60 or 30 FPS targets remain open.
 
-Browser network results describe loopback and application-delay workloads. Competitive timing acceptance, hosting, durable rooms and internet conditions remain under A6. Large Babylon graphics code is still required by the initial 3D ground. Measure it separately from opt-in modes and audio. Review the [performance report](PERFORMANCE_REPORT.md) for current figures.
+Cold menu readiness and first match entry regressed in the paired profiled software sample. With diagnostics closed, desktop-size Standard p95 rose from 216.7 to 250.0 ms and touch-emulated p95 stayed near 117 ms. Online drawing retains the 30 Hz presentation cap. Browser network results describe loopback and application-delay workloads. Competitive timing acceptance, hosting, durable rooms and internet conditions remain under A6. Large Babylon graphics code is still required by the initial 3D ground. Measure it separately from opt-in modes and audio. Review the [performance report](PERFORMANCE_REPORT.md) for current figures.
 
 ## Phase 14 · Online limits and pending A6
 
