@@ -1817,7 +1817,11 @@ Eleven training activities share batting and bowling drills or live cricket agai
 
 ## Phase 13: Local Multiplayer
 
-Implement shared-device competition and appropriate input handling.
+Local Multiplayer creates a two-human Quick Match. The toss, two innings, chase, scorecard, highlights and winning margin follow MatchManager. Both players choose from twelve franchises, and can configure the format, venue, pitch, weather, profile and Classic or Feather Power. Neither human role uses the AI batter or bowler. The bowler's release window waits for the player at its late limit. Optional field assistance covers pursuit and positioning. Human players control catches, throws, runs and powers.
+
+Shared keyboard accepts two sets of inputs at the same tick. Simultaneous commands use a deterministic order by action. The controller ignores duplicate edges until the key is released. Pass and play uses an opaque acknowledgment screen that freezes the delivery while the device changes hands. The bowler prepares and releases, then the batter operates the live shot. The fielding side gets the first fielding window. After 84 live ticks it passes to running, unless the players pass early. Either active player can then pass again. This proposed sequence preserves simulation time during physical handoff.
+
+Local result presentation reuses the authoritative scorecards and Phase 10 replay infrastructure. A rematch resets controls and power meters. Reversed order uses an explicit agreement to let the other side bat first. Setup can swap ownership, change stadium or format and start a new toss. Local results are session-only and give no career or tournament rewards.
 
 ## Phase 14: Online Multiplayer
 

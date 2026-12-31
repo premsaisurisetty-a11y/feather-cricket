@@ -28,6 +28,7 @@ export class GameEngine {
   private cue: Cue
   quick: QuickMatch | undefined
   onQuick?: () => void
+  beforeQuickTick?: () => boolean
   onDelivery?: (result: ReturnType<Recorder['finish']>) => void
   onSound?: (cue: Sound) => void
   onReplayProgress?: (percent: number) => void
@@ -217,6 +218,7 @@ export class GameEngine {
       }
       if (this.quick) {
         const game = this.quick
+        if (this.beforeQuickTick?.() === false) return
         if (game.moving) {
           this.dirty = true
           if (game.context.deliveryId !== this.eventDelivery) {
@@ -267,7 +269,7 @@ export class GameEngine {
       if (this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
       const beforeUI = performance.now()
-      if (moving) this.onQuick?.()
+      if (moving || this.quick?.options.localVersus) this.onQuick?.()
       const hudCost = performance.now() - beforeUI
       const beforeScene = performance.now()
       scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
@@ -298,6 +300,8 @@ export class GameEngine {
     this.canvas.dataset.quality = quality
     this.dirty = true
   }
+  requestFrame() { this.dirty = true }
+
   selectMatchCamera(view: BroadcastCamera) {
     this.current?.selectCamera(view)
     this.renderUntil = this.clock.tick + (this.preferences.motion ? 1 : 60)

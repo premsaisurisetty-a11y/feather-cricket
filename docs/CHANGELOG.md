@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 13 Local Multiplayer
+
+- Added two-human Quick Match with player names, franchise, venue, surface, weather and rule selection.
+- Added independent remappable profiles, fixed-tick command dispatch, shared-keyboard play, private pass-and-play handoffs and manual running and fielding.
+- Added separate player power meters, local scorecards and highlights, confirm exit and restart, same-setup rematch and reversed batting order. Local play leaves saved progress untouched.
+
 ## Unreleased · Phase 12 Career and Progression
 
 - Added a custom cricketer creator with twelve species, live 3D preview, a franchise XI slot and seven evidence-driven career stages.

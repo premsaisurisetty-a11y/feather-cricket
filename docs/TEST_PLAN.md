@@ -1,5 +1,12 @@
 # Verification plan
 
+## Phase 13 · Local play gate
+
+- Verify both default profiles, cross-profile collisions, rejected bindings, same-tick action order, duplicate-edge filtering, key release, focus, pointer cancellation and context reset.
+- Exercise the toss, manual release and swing, running versus fielding ownership, both sides' powers, Classic, innings transitions, agreed reverse and before/after scorecard consistency. Compare complete authoritative matches at 30 and 144 Hz with changed input arrival order.
+- Browser coverage completes shared-keyboard and touch-pass matches, uses real setup, remapping and timing controls, verifies private handoff, displays and replays the authoritative card and tests rematch, restart, reversal and exit. Retain the Quick Match, career and tournament regressions in all four headed projects.
+- Measure routing, simulation ticks, frame pacing, meshes, replay and rematch heap in separate benchmarks. The final gate passed 239 headless and 76 headed cases. [Observed results](PROGRESS.md)
+
 ## Phase 12 · Career gate
 
 - Cover all twelve species, names, appearance, roster roles, wicketkeeper compatibility, stats, initial equipment and cosmetic-only impact.

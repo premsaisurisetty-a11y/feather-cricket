@@ -1,6 +1,6 @@
 # Sequential development gates
 
-**Current gate** · Phase 12 Career and Progression passed [technical verification](PROGRESS.md). A3, A4, A5 and A7 remain open. Phase 13 requires separate authorization.
+**Current gate** · Phase 13 Local Multiplayer passed [technical verification](PROGRESS.md). A3, A4, A5 and A7 remain open. Phase 14 requires separate authorization.
 
 The owner approves the architecture before Phase 1 starts. From Phase 1 onward each gate requires the [test plan](TEST_PLAN.md), passing regressions, a progress report and resolution of blocking defects. Keep inactive modes out of the visible menu until usable. Phase 10 supplies the shared shell. Later modes supply their own functional screens.
 

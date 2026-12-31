@@ -1,5 +1,12 @@
 # Decisions, risks and dependencies
 
+## Phase 13 · Local play limits
+
+- Shared-keyboard play requires one keyboard or two keyboards presented by the operating system as a single input device. Physical key rollover can suppress some simultaneous combinations. Remap conflicting or unreliable keys. Key identity follows physical codes. Controller and remote play remain outside this phase.
+- Pass and play masks the screen while the device is handed over. It relies on players cooperating when viewing or passing the physical device. Fielding and running split decision time into control windows. Keyboard mode allows both sides to act in parallel.
+- The release indicator waits at its late limit until the bowler acts. The established fielding safety timeout still settles a ball if players leave it live. A live delivery has a shared neutral camera, a bowling target view and optional fixed angles. Physical display, keyboard and touch certification remain A7 work.
+- Local matches use the shared franchise ratings, powers and competition rules. A3 and A5 remain pending. Existing art and audio are interim under A4. No new assets or hardware dependency were added.
+
 ## Phase 12 · Career and save limits
 
 - This prototype stores one career and one season per competition. Records, Plumes and high scores are local to the browser profile. Browser eviction, private mode, quota and clearing site data can remove local progress. Export a backup when moving browser profiles. Storage denial shows session-only status. Stale tabs must reload before saving.

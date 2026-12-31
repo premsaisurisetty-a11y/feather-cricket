@@ -1,5 +1,12 @@
 # Technical architecture proposal
 
+## Phase 13 · Shared-device input
+
+- `LocalInputRouter` validates two disjoint maps of physical key codes. It owns held keys, action edges, pointer ownership and queued semantic intents. Context changes invalidate queued intents and contacts. A held key cannot fire across the new role until it is released. Blur and visibility changes clear active input. Browsers keep native keyboard behavior for focused form controls.
+- `LocalMatch` derives the batting, bowling, toss and review owners from Quick Match and MatchManager. Commands are collected for the next fixed tick and dispatched by action order. Shot, delivery and field settings apply before activation and release or swing. Field and running actions use their respective owners. A pass-and-play handoff freezes authoritative ticks until acknowledged.
+- Quick Match uses a human-versus-human flag for explicit batting, bowling and running. Each franchise retains its existing PowerMeter and match rules. The local release window waits for a real command. Fielding keeps the existing actors and collisions. The local adapter routes selected movement and manual catches and throws to those actors.
+- GameEngine applies the input callback before the existing single Quick Match step. The lazy local interface reads the match snapshot and shares the scorecard formatter and replay recorder. Pause, handoff, restart, scorecard and replay do not change scores. The local interface has no SaveManager, career progression or tournament dependency.
+
 ## Phase 12 · Career and saves
 
 - The career profile owns a stable player identity, a selected franchise and an explicit replacement slot. Quick Match receives a scoped player profile. Lineup, running, fielding and bowling use the scoped lookup and shared ratings. The franchise catalog stays immutable. Rendering reads a separate cosmetic configuration. The career interface is lazy-loaded.

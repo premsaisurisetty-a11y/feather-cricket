@@ -33,6 +33,7 @@ export type Options = {
   environment?: Conditions
   matchId?: string
   computerOnly?: boolean
+  localVersus?: boolean
   preferredBowler?: string
   career?: CareerEntry
   careerLook?: Partial<Config>
@@ -74,10 +75,10 @@ export class QuickMatch {
     return this.card.batting === this.options.team
   }
   private get cpuBowls() {
-    return this.batting || this.options.computerOnly === true
+    return !this.options.localVersus && (this.batting || this.options.computerOnly === true)
   }
   private get cpuBats() {
-    return !this.batting || this.options.computerOnly === true
+    return !this.options.localVersus && (!this.batting || this.options.computerOnly === true)
   }
   get moving() {
     return this.phase === 'Run-up' || this.phase === 'Batting' || this.phase === 'Fielding'
@@ -113,6 +114,8 @@ export class QuickMatch {
     readonly rope: Boundary = 57,
     rules: CompetitionRules = preset(options.format)
   ) {
+    if (options.localVersus && (options.computerOnly || options.challenge || options.career || options.trainingSide || options.autoRun))
+      throw Error('Local players require manual batting, bowling and running')
     this.conditions = options.environment ? structuredClone(options.environment) : undefined
     if (this.conditions) validateConditions(this.conditions)
     this.air = this.conditions ? air(this.conditions) : undefined
@@ -136,12 +139,12 @@ export class QuickMatch {
     this.opponentChoice = this.random.next() < 0.55 ? 'bowl' : 'bat'
     this.snapshot = this.match.snapshot()
   }
-  toss(choice: 'bat' | 'bowl') {
+  toss(choice: 'bat' | 'bowl', agreedWinner?: string) {
     if (this.phase !== 'Toss') return
     const training = this.options.trainingSide ?? (this.options.challenge ? 'bat' : undefined)
     this.match.toss(
-      training ? this.options.team : this.winner,
-      training ?? (this.winner === this.options.team ? choice : this.opponentChoice)
+      training ? this.options.team : this.options.localVersus ? agreedWinner ?? this.winner : this.winner,
+      training ?? (this.options.localVersus || this.winner === this.options.team ? choice : this.opponentChoice)
     )
     this.match.confirm()
     this.start()
@@ -150,6 +153,11 @@ export class QuickMatch {
     this.match.startInnings()
     this.snapshot = this.match.snapshot()
     this.last = undefined
+    if (this.options.localVersus) {
+      this.positions.clear()
+      this.formation = 'Balanced'
+      this.plan = { stroke: 'Straight drive', aim: 0, power: 1, hand: 1 }
+    }
     this.prepare()
   }
   next() {
@@ -244,14 +252,15 @@ export class QuickMatch {
       this.rope,
       this.conditions,
       this.air,
-      (id) => this.profile(id).ratings
+      (id) => this.profile(id).ratings,
+      this.options.localVersus === true
     )
     this.outside = this.field.outside
   }
   place(index: number, x: number, z: number) {
     if (
       this.phase !== 'Prepare' ||
-      this.batting ||
+      (!this.options.localVersus && this.batting) ||
       !Number.isInteger(index) ||
       index < 2 ||
       index >= 11 ||
@@ -300,7 +309,7 @@ export class QuickMatch {
     if (modifier.kind === 'bat' && batting) {
       action.player = this.context.striker
       if (this.phase !== 'Batting' || this.shot?.swing) action.blocked = 'Activate before swinging'
-      else if (modifier.defence && team === this.options.team && !this.options.computerOnly && this.plan.stroke !== 'Defensive block')
+      else if (modifier.defence && (this.options.localVersus || team === this.options.team) && !this.options.computerOnly && this.plan.stroke !== 'Defensive block')
         action.blocked = 'Select Defensive block'
       else action.blocked = ''
     } else if (modifier.kind === 'bowl' && fielding) {
@@ -341,8 +350,8 @@ export class QuickMatch {
     } else action.blocked = batting ? 'Available when bowling or fielding' : 'Available when batting'
     return action
   }
-  activatePower() {
-    return this.triggerPower(this.options.team)
+  activatePower(team = this.options.team) {
+    return this.triggerPower(this.options.localVersus ? team : this.options.team)
   }
   private triggerPower(team: string) {
     const meter = this.powers.get(team)
@@ -356,6 +365,7 @@ export class QuickMatch {
     return reason
   }
   private useCpuPower() {
+    if (this.options.localVersus) return
     this.tryCpuPower(this.opponent)
     if (this.options.computerOnly) this.tryCpuPower(this.options.team)
   }
@@ -407,10 +417,10 @@ export class QuickMatch {
     this.frontFoot = this.field.players[0]!.z < 8.84
   }
   swing() {
-    if (this.batting && this.phase === 'Batting' && !this.paused) this.shot!.play(this.plan)
+    if ((this.options.localVersus || this.batting) && this.phase === 'Batting' && !this.paused) this.shot!.play(this.plan)
   }
   call(cancel = false) {
-    if (!this.batting || this.paused || this.phase !== 'Fielding') return
+    if ((!this.options.localVersus && !this.batting) || this.paused || this.phase !== 'Fielding') return
     this.override = true
     if (cancel) this.runners.cancel()
     else this.runners.call()
@@ -509,7 +519,10 @@ export class QuickMatch {
           this.release()
           return
         }
-        if (p.age === 2 * centreTick - 1) this.releaseDelta = centreTick
+        if (p.age === 2 * centreTick - 1) {
+          if (this.options.localVersus) return
+          this.releaseDelta = centreTick
+        }
       }
       p.step()
       if (p.state === 'BALL_RELEASED') this.launch()

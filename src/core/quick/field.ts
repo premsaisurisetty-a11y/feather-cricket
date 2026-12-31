@@ -195,6 +195,7 @@ export class Field {
   manualReturn = false
   selectedEnd: End | undefined
   steer: Target | undefined
+  controlled: number | undefined
   constructor(
     ids: string[],
     places: Target[],
@@ -204,7 +205,8 @@ export class Field {
     readonly rope: Boundary = 57,
     readonly conditions?: Conditions,
     readonly air?: Air,
-    private readonly ratings = (id: string) => players.get(id)?.ratings
+    private readonly ratings = (id: string) => players.get(id)?.ratings,
+    private readonly local = false
   ) {
     if (
       ids.length !== 11 ||
@@ -232,7 +234,7 @@ export class Field {
     return this.players.filter((p) => Math.hypot(p.x, p.z) > 27.4).length
   }
   get selected() {
-    return this.players[this.holder >= 0 ? this.holder : this.primary]!
+    return this.players[this.holder >= 0 ? this.holder : this.controlled ?? this.primary]!
   }
   get returnTime() {
     if (this.holder >= 0 || this.flying) return 0
@@ -264,7 +266,7 @@ export class Field {
       }
       p.action = 'Ready'
       const slide = this.power?.player === p.id && b.y < 0.35 ? (this.power.slide ?? 0) : 0
-      const manual = i === this.primary && this.steer
+      const manual = i === (this.controlled ?? this.primary) && this.steer
       if (manual) {
         p.action = 'Chase'
         p.move({ x: p.x + manual.x, z: p.z + manual.z }, this.players, this.diveTicks > 0, slide)
@@ -275,10 +277,14 @@ export class Field {
         this.ability.fieldDelay - Math.round(4 * effect(this.ratings(p.id)?.reaction))
       )
         continue
-      if (i === this.primary) {
-        if (!this.assisted && this.age < 180 && !this.diveTicks) continue
+      const selected = i === (this.controlled ?? this.primary)
+      const manualDive = this.diveTicks > 0 && (!this.local || selected)
+      if (this.local && !this.assisted && !manualDive) continue
+      if (i === this.primary || (this.local && manualDive)) {
+        if (this.local && this.controlled !== undefined && selected && !manualDive) continue
+        if (!this.assisted && this.age < 180 && !manualDive) continue
         const dive =
-          this.diveTicks > 0 ||
+          manualDive ||
           (this.assisted && distance(p, b) < 2.4 && distance(p, b) > 0.88 && (f.threat || f.speed > 14))
         p.action = dive ? (b.y < 0.3 ? 'Slide' : 'Dive') : 'Chase'
         p.move(distance(p, b) < 2.5 ? b : f.point, this.players, dive, slide)
@@ -310,7 +316,7 @@ export class Field {
       !air && p.action === 'Slide' && this.power?.player === p.id ? (this.power.slide ?? 0) : 0
     const reach = Math.hypot(d, Math.max(0, b.y - 1.6))
     const extended =
-      p.action === 'Dive' || p.action === 'Slide' || (this.diveTicks > 0 && i === this.primary)
+      p.action === 'Dive' || p.action === 'Slide' || (this.diveTicks > 0 && i === (this.controlled ?? this.primary))
     if (
       p.cooldown ||
       reach > (extended ? 1.69 : 0.88) + aerial + slide / 2 ||
@@ -319,7 +325,7 @@ export class Field {
       return false
     if (air) {
       const ok =
-        (this.assisted || this.catchTicks > 0) &&
+        (this.local ? this.catchTicks > 0 && i === (this.controlled ?? this.primary) : this.assisted || this.catchTicks > 0) &&
         this.random.next() <
           clamp(
             catchChance(Math.hypot(b.vx, b.vy, b.vz), d, extended) +
@@ -426,7 +432,7 @@ export class Field {
         return false
       if (
         this.held >= 17 &&
-        (this.throwQueued || this.assisted || this.held >= 165 || this.throws > 0)
+        (this.throwQueued || (!this.local && (this.assisted || this.held >= 165 || this.throws > 0)))
       ) {
         if (this.throws >= 3) return true
         this.send(b, r, tick, events)

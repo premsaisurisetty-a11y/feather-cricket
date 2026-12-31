@@ -1,5 +1,18 @@
 # Development progress
 
+## Phase 13 · Local Multiplayer
+
+**Status** · Phase 13 passed technical acceptance. Competition policy, art and physical-device certification remain separate.
+
+1. **Baseline** · Verified local and remote Phase 12 at `4d79879310e038c60a1b06cf7b1babf86f1f4299`. Created `phase-13-local-multiplayer` directly from that commit. The clean install and all 230 baseline headless cases passed. Remote `main` was `aa89744a4e7d5e432d0d60bb597844030977cadd`.
+2. **Implemented** · Shared keyboard and pass-and-play, separate names and teams, two remappable profiles, full stadium, pitch and weather setup, human toss and timing, running and manual fielding, Classic and two Feather Power meters, normal result and replay, confirmed exit and restart, same-setup rematch and reversed batting order.
+3. **Input and simulation** · One Quick Match and MatchManager own play. LocalInputRouter validates ownership, stamps commands at the next fixed tick and prevents repeat or stale edges. Pass-and-play uses private acknowledgments and freezes the live delivery during handoff. Career and tournament state have no local-match integration.
+4. **Files** · Created `src/core/local/`, a lazy local panel and stylesheet, shared scorecard formatting, two browser journeys, headless ownership and gameplay tests, and two independent benchmark drivers. Updated the shared simulation and renderer hooks, game menu and the requested documentation.
+5. **Checks** · Early headed launch reported an unavailable inherited X display. Starting a fresh Xvfb display restored browser launch. Targeted testing identified a test selector that matched both Exit buttons, and a frozen test clock that needed to sample the queued release after a physical click. Both targeted Chromium profiles passed shared-keyboard and pass-and-play verification. Final `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` (239/239) and `npm run build` passed. The full `npx playwright test --headed --trace off --reporter=list` run passed 76/76 in 23.1 minutes, with 19 cases each on Chromium desktop, touch emulation, Firefox and WebKit.
+6. **Measurements** · Routing averaged 0.186 μs per tick and simulation 2.131 μs. Three headed matches and two rematches retained 85,408 replay bytes per result. Exit returned to five meshes and zero replay bytes. [Performance report](PERFORMANCE_REPORT.md)
+7. **Approvals and next gate** · A3, A4, A5 and A7 remain pending. Phase 14 Online Multiplayer requires explicit authorization.
+
+
 ## Phase 12 · Career and Progression
 
 **Status** · Phase 12 passed technical acceptance for career, progression and persistence. Production art and physical-device approval remain separate.

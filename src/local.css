@@ -1,0 +1,118 @@
+main:has(#localMultiplayerPanel:not([hidden])) :is(header:not(.localHeader,.localScoreHeader), footer, #quick, #birds, #menuPanel) {
+  display: none;
+}
+#localMultiplayerPanel {
+  position: absolute;
+  color: #edf6ff;
+  z-index: 5;
+}
+#localMultiplayerPanel :is(button, select, input) {
+  font: inherit;
+  min-height: 38px;
+  padding: 5px 9px;
+  border: 1px solid #6486a7;
+  border-radius: 8px;
+  background: #244765;
+  color: #fff;
+  touch-action: manipulation;
+}
+#localMultiplayerPanel input[type=checkbox] { min-height: 0; accent-color: #cbff5c; }
+#localMultiplayerPanel input[type=range] { padding-inline: 0; width: 88px; accent-color: #cbff5c; }
+#localMultiplayerPanel button:disabled { opacity: .48; }
+#localMultiplayerPanel :is(button,select,input,[tabindex]):focus-visible { outline: 2px solid #ffcf70; outline-offset: 2px; }
+#localMultiplayerPanel .localPrimary, #localMultiplayerPanel [data-command=play] { background: #ceff60; color: #122741; font-weight: bold; }
+#localMultiplayerPanel.localSetup {
+  inset: 4% max(3%, calc((100vw - 850px) / 2));
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: #10263e;
+  border: 1px solid #6486a7;
+  border-radius: 14px;
+  padding: 16px;
+}
+.localHeader, .localActions, .localControlLine, .localScoreHeader { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.localHeader.localHeader { position: static; justify-content: space-between; align-items: center; }
+.localHeader h2, .localSheet h2 { margin: 0; font-size: clamp(22px, 4vw, 34px); }
+.localDuo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.localSetupGrid, .localBindings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 8px; }
+.localSetup fieldset { min-width: 0; border: 1px solid #52708b; border-radius: 10px; margin: 10px 0; padding: 10px; }
+.localSetup input:not([type=checkbox]), .localSetup select { width: 100%; margin-bottom: 6px; }
+.localCrest svg, .localTeams svg { width: 34px; height: 34px; }
+.localSetup #localProfiles { position: fixed; z-index: 6; }
+#localMultiplayerPanel.localMatch { inset: 0; pointer-events: none; }
+.localMatch :is(button, select, input, .localSheet, #localCurtain) { pointer-events: auto; }
+.localScoreHeader.localScoreHeader {
+  top: 4px;
+  left: 5px;
+  right: 5px;
+  position: absolute;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-shadow: 0 1px 3px #152940;
+}
+.localTeams, .localScore, .localToolbar { background: #10263eef; padding: 5px 8px; border-radius: 8px; font-size: 13px; }
+.localTeams > div { display: flex; align-items: center; gap: 5px; }
+.localTeams small, .localScore span, .localController meter { display: block; }
+.localToolbar label { white-space: nowrap; }
+.localSheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(630px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 16px;
+  background: #10263f;
+  border: 1px solid #85b8d9;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px #081b2b80;
+}
+.localCard table { width: 100%; font-size: 14px; border-collapse: collapse; margin-bottom: 10px; }
+.localCard :is(td,th) { padding: 3px 4px; border-bottom: 1px solid #446582; text-align: left; }
+.localCard h3, .localCard section { margin-block: 10px; }
+#localDeck { position: absolute; inset: auto 5px 5px; }
+#localFeedback {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 9px;
+  margin-bottom: 3px;
+  background: #10263ef0;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.localController { background: #10263ef0; min-width: 0; padding: 5px; border-radius: 8px; }
+.localController [data-group] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+.localController label { display: flex; gap: 3px; align-items: center; font-size: 12px; }
+.localController select { max-width: min(200px, 44vw); }
+.localController meter { width: 60px; }
+.localController [data-steer] { touch-action: none !important; }
+#localMeters { display: flex; gap: 10px; justify-content: center; }
+.localTiming { width: min(330px, 60vw); padding: 3px 8px; background: #10263fee; border-radius: 5px; font-size: 12px; }
+.localTiming div { height: 9px; position: relative; margin: 4px; background: linear-gradient(to right, #bc5265 0 41%, #a5f55c 41% 59%, #bc5265 59%); }
+.localTiming i { position: absolute; width: 2px; height: 13px; background: white; top: -2px; }
+.localPassing #localControllers { display: block; }
+#localPass { margin-top: 3px; }
+#localCurtain {
+  position: absolute;
+  inset: 0;
+  background: #101f34;
+  z-index: 4;
+}
+#localReplay { width: auto; top: auto; bottom: 10px; transform: translateX(-50%); }
+@media (max-width: 900px), (max-height: 510px) {
+  #localMultiplayerPanel :is(button, select, input) { min-height: 34px; font-size: 13px; padding: 3px 6px; }
+  .localScoreHeader.localScoreHeader { gap: 3px; }
+  .localTeams svg { width: 25px; height: 25px; }
+  .localTeams small { font-size: 11px; }
+  .localController label { flex-wrap: wrap; }
+}
+#localMultiplayerPanel [hidden] { display: none !important; }

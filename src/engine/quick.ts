@@ -51,7 +51,7 @@ export class QuickView {
     fixedCamera = false,
     trophy = false
   ) {
-    const aiming = !g.batting && g.phase === 'Prepare'
+    const aiming = (g.options.localVersus || !g.batting) && g.phase === 'Prepare'
     const s = g.shot
     const field = g.field
     const delta = Math.min(16, clock - this.previous)
@@ -142,7 +142,7 @@ export class QuickView {
     this.frames++
     this.total += this.cost
     this.indicator.position.set(field.selected.x, 0, field.selected.z)
-    this.indicator.setEnabled(!g.batting && field.age > 0)
+    this.indicator.setEnabled((g.options.localVersus || !g.batting) && field.age > 0)
     this.target.setEnabled(aiming)
     this.target.position.set(g.bowl.aim.x, 0, g.bowl.aim.z)
     const b = ball ?? carried ?? { x: field.players[0]!.x, y: 2.14, z: field.players[0]!.z }
@@ -156,8 +156,8 @@ export class QuickView {
       return
     }
     if (fixedCamera) return
-    const follow = Math.min(1, field.age / 40)
-    const batting = g.batting
+    const follow = g.options.localVersus ? Math.min(0.86, field.age / 95) : Math.min(1, field.age / 40)
+    const batting = g.options.localVersus || g.batting
     const eye = new Vector3(batting ? 1.4 : 2, batting ? 2.5 : 4, batting ? -15 : 17)
     const focus = new Vector3(0, 0.25, batting ? -4 : -1)
     const scale = Math.min(1, Math.hypot(b.x, b.z) / 45)

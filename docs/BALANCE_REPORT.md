@@ -1,5 +1,9 @@
 # Phase 7 franchise balance study
 
+## Phase 13 · Human control
+
+Both sides use the same input eligibility rules, and neither receives batting, bowling or running decisions from the AI. Club ratings and earned Feather Power still affect existing gameplay. Headless matched inputs verify identical match snapshots at two frame schedules with changed same-tick input arrival order. This checks ordering and parity of control, while human matchup and physical-device balance remain separate playtests.
+
 ## Phase 12 · Career balancing
 
 Career play uses the existing 1–100 rating model. Training increases one relevant rating by one or two points. Completed match evidence can increase power, pace, stamina, agility, reaction or throwing. Cosmetic purchases and configuration have no rating effect. The progression tests reach Feather Legend with successful training, completed supervised fixtures and a League title. This verifies reachability under the proposed thresholds. Human pacing, role balance and gameplay effects across a long career remain A5 playtests.

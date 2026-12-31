@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 13
+
+Local Multiplayer reuses the existing asset ledger and runtime dependencies. New controls and handoff styles are project source. No new license, subscription or external service was introduced.
+
 ## Phase 12
 
 Career kit colors and sunglasses geometry were created in the project using the existing procedural rig. Character animations, competition art, audio and stadiums reuse their earlier ledger entries. No new commercial content, subscription or dependency. A4 remains open.

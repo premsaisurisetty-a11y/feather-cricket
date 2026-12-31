@@ -7,7 +7,24 @@ Lead a bird franchise through a chase, time a drive, set a trap with spin or ris
 
 ## Project status
 
-**Phase 12 · Career and Progression** adds a playable custom cricketer, seven career stages, measured training, cosmetic equipment, achievements and local saves. Quick Match, both tournament seasons, Super Over, Six Challenge, Showcase and practice remain available. [Acceptance evidence](docs/PROGRESS.md)
+**Phase 13 · Local Multiplayer** adds two-player cricket on one keyboard or touchscreen. Setup supports all twelve franchises, eight stadiums, pitch and weather, and Classic or Feather Power. Quick Match, Career, the Tournament Hub, Showcase and both practices remain available. [Acceptance evidence](docs/PROGRESS.md)
+
+## Play locally with another person
+
+Open **Local Multiplayer**, set each player's name and franchise, and choose **Shared keyboard** or **Pass and play**. Each profile can be remapped in setup. Conflicting keys are rejected. The toss winner chooses the opening innings. The bowler selects a delivery, aims and times the release. The batter sets a shot and times the swing. Once the ball is live, the batting player calls or cancels runs while the fielding player selects, moves and throws with a fielder.
+
+| Action | Player 1 | Player 2 |
+| --- | --- | --- |
+| Start, release, swing or advance | Space | Enter |
+| Aim or steer | W A S D | Arrows |
+| Previous or next shot or delivery | Q / E | Comma / Period |
+| Less or more effort | Z / X | Minus / Plus |
+| Call or cancel a run | R / T | Left / Right bracket |
+| Dive, catch, throw, switch target | V / C / B / G | Backslash / J / K / L |
+| Select next fielder, use Feather Power | H / F | O / Slash |
+| Pause | P or Escape | Semicolon or Escape |
+
+Pass and play freezes the delivery at handoff. Acknowledge the named player, then use their touch controls. The fielding player acts first after contact, with an automatic running handoff after the initial fielding window. **Pass control** can switch the next action while the ball is live. The final scorecard offers highlight replays, rematch, reversed batting order and setup. Local play uses a separate match and leaves career and tournament progress untouched.
 
 ## Start a career
 

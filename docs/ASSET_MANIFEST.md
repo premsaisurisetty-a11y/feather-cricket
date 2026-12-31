@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 13 · Local presentation
+
+Local setup and play reuse the twelve franchise crests, eight playable stadiums, procedural players, Phase 10 audio and the shared scorecards and replay recorder. The new presentation is mostly controls, ownership labels, timing indicators and a CSS handoff screen. No additional art or recordings were acquired. Existing A4 status applies.
+
 ## Phase 12 · Interim career cosmetics
 
 | Asset | Source and use |

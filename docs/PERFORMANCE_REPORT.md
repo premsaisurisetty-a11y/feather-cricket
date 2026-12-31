@@ -1,5 +1,24 @@
 # Phase 1 · Engine observations
 
+## Phase 13 · Local routing, frame pacing and rematch cleanup
+
+Benchmarks ran separately from regression testing. The Node input microbenchmark submitted two actions from different players and drained them on one fixed tick. It processed 180,000 two-player batches in 45.69 ms, or 0.254 μs per batch. The second benchmark used 40 completed seeded Local Quick Cricket fixtures after five warm-up matches. Across 479,713 ticks, the local gate and router averaged 0.186 μs per tick. The existing simulation averaged 2.131 μs per tick. The routing figure is about 8.7% of simulation time in this sample. There is one authoritative game step per tick. These samples exclude rendering and browser event delivery.
+
+The headed browser benchmark used Chromium SwiftShader on Linux Xvfb at 844 × 390 with a 760 × 351 framebuffer. It played three Super Over fixtures on the same setup, entering two rematches. The scripted inputs released and returned the ball through the UI. The benchmark advanced simulation time with the visible timing band and measured intervals between real browser callbacks.
+
+| Local fixture | Active frame samples | p50 / p95 / p99 interval | Result meshes | Replay bytes | Heap after GC |
+| --- | ---: | --- | ---: | ---: | ---: |
+| First match | 101 | 71.4 / 86.8 / 88.4 ms | 21 | 85,408 | 14,901,780 bytes |
+| First rematch | 101 | 73.6 / 84.6 / 86.6 ms | 21 | 85,408 | 15,132,884 bytes |
+| Second rematch | 127 | 72.6 / 84.0 / 87.6 ms | 21 | 85,408 | 15,334,444 bytes |
+
+Replay storage stayed flat across the three samples. The stadium returned to one scene, five meshes, zero textures and zero replay bytes on exit. Heap after GC rose from 9.36 MB on cold entry to 14.81 MB after exit. That retained amount includes the browser renderer's warmed code and assets. Three matches do not establish a long-run memory trend. The reported frame intervals reflect this software-rendered workload. Physical keyboard, touch, frame pacing and device certification remain A7 work.
+
+The entry bundle measured 1,229.73 kB minified and 328.45 kB gzip. This is up 1.84 kB and 0.57 kB from Phase 12. The lazy local code measured 31.65 kB minified and 10.90 kB gzip. Its CSS measured 4.41 kB minified and 1.57 kB gzip. The prior main-chunk warning remains.
+
+Reproduce headless with `npx rolldown tests/bench/local.ts --platform node --format esm --file /tmp/feather-local.mjs` and `node /tmp/feather-local.mjs`. Serve the production build on port 4175 and run `node tests/bench/local-browser.mjs` for the browser sample.
+
+
 ## Phase 12 · Career storage and interface
 
 Measurements ran separately from regression testing. Node 24.22.3 built a career with 150 measured successful training attempts and all twelve items, plus complete Classic League and Cup seasons at seed 51. The career envelope without the seasons was 30,054 bytes. The combined envelope was 1,279,604 bytes JSON and 81,922 bytes gzip as an offline size measurement. The production store uses structured records.
