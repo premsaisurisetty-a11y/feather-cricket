@@ -1,5 +1,9 @@
 # Development progress
 
+## Phase 15.1 · Performance recovery — preparation only (2026-12-31)
+
+Owner explicitly authorized the corrective subphase only. The remote Phase 15 source is verified at `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, Phase 14 at `87d4a98e4d355600ecbf375cfbe718a3be78997a`, and main at `7c39336da40523316f8f60a60439a777b3f56a39`. The new branch was created directly from the Phase 15 SHA and compared identical before documentation changes. The terminal's Git remote lookup failed with DNS resolution of github.com; GitHub API reads and branch creation succeeded. Independent local worktrees, installs, builds and tests could not run here. No runtime or test files changed. No new measurements, root-cause confirmations, rejected hypotheses or device results. Historical Phase 15 functional results are not a candidate rerun. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for the recovery procedure. Gates A (fresh verification) and B remain open; C/A7 is blocked. A3–A7 remain pending. No Phase 16 work or external services.
+
 ## Phase 15 · Optimization
 
 The work branches directly from Phase 14 commit `87d4a98e4d355600ecbf375cfbe718a3be78997a`. Before implementation, GitHub reported `main` at `7c39336da40523316f8f60a60439a777b3f56a39`. The Phase 14 production builds, 249 headless cases and 10 standalone network checks passed. The detached Phase 14 worktree passed all 84 baseline browser cases in 41.3 minutes. The corrected Phase 15 build passed a clean install, lint, strict types, 262 headless cases, client and standalone server builds, and 12 standalone network cases. It passed 88/88 headed tests in one 30.6-minute run, with 22 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.1 · Preparation
+
+- Created isolated corrective branch from the verified Phase 15 source.
+- Recorded execution blocker, source-inspection hypotheses, recovery procedure and outstanding gates.
+- Documentation only; no runtime, protocol, save, asset or test changes and no performance improvement claimed.
+
 ## Phase 15 · Optimization
 
 - Load match, showcase and tournament resources when their modes open.

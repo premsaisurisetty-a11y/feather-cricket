@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.1 · Open recovery blockers
+
+Terminal Git remote DNS lookup failed; no local checkout, installation, fresh test or benchmark run. Prior desktop frame pacing, cold menu, first-entry, desktop pose CPU, warm transfer and server CPU regressions remain open. Compression trade-off is not approved for production. The physical-device export harness and agreed device matrix are outstanding. A3–A7 remain open. No root cause has been experimentally confirmed.
+
 ## Phase 15 · Performance limits
 
 A7 is blocked on access to the agreed physical desktops and mobile devices. Chromium SwiftShader under Xvfb and touch emulation provide regression evidence. Thermal behavior, battery drain, hardware GPU timing, orientation handling on real devices and sustained 60 or 30 FPS targets remain open.

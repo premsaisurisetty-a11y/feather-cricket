@@ -1,5 +1,16 @@
 # Release checklist
 
+## Phase 15.1 · Corrective acceptance
+
+- [x] Owner authorization and exact Phase 14/15 references verified; isolated remote branch created.
+- [ ] Independent local worktrees, clean installs and controlled three-way comparison.
+- [ ] Gate A: fresh full functional verification and new targeted tests.
+- [ ] Gate B: confirmed causes, measured recovery, documented trade-offs and owner approval where required.
+- [ ] Diagnostics benchmark interface and local JSON export.
+- [ ] Gate C: owner-agreed physical-device matrix and actual 60/30 FPS evidence.
+- [ ] Resolve pending approvals A3–A7 separately.
+- [ ] Verified corrective runtime commit and final report. Do not begin Phase 16.
+
 ## Phase 15 · Optimization gate
 
 - [x] Confirm authorization and the exact Phase 14 branch and commit.

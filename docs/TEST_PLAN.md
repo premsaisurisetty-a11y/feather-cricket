@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.1 · Required verification (not yet run)
+
+Use detached Phase 14 and Phase 15 worktrees and isolated candidate branch; clean install and build each. Preserve 262 headless, 12 standalone network and 88 headed tests; add targeted tests for changed systems without weakening assertions. Run npm ci, npm run lint, npm run typecheck, npm test, npm run build, npm run build:server, npm test -- tests/integration/online.test.ts, then npx playwright test --headed --reporter=list in one uninterrupted full four-project execution. Do not run benchmarks concurrently. Compare 30 seeded fixtures across six difficulties and add all venues, both rulesets, rendering frequencies, presets and local/online evidence. Validate Phase 12/14/15 IndexedDB saves, backup, journals, awards and recovery. Exercise long repeated workloads, timed network commands, skipped snapshots, stalls, reconnect and shutdown. No candidate test results exist; no test files changed.
+
 ## Phase 15 · Optimization gate
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build:server`, `npm test -- tests/integration/online.test.ts` and `npx playwright test --headed`. The complete browser command includes desktop Chromium, touch emulation, Firefox and WebKit in one run. Set `FEATHER_E2E_PORT` and `FEATHER_E2E_SERVER_PORT` when isolating browser runs on a single test host.
