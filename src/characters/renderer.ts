@@ -19,12 +19,18 @@ function source(c: Config, low: boolean) {
     c.accent,
     c.helmet,
     c.ink,
-    low ? false : c.captain,
+    c.captain,
     low ? 0 : c.number,
     c.feather,
     c.pattern,
     c.eyes,
     c.beak,
+    c.sunglasses,
+    c.wingAccent,
+    c.batTint,
+    c.gloveTint,
+    c.padTint,
+    c.shoeTint,
     low
   ])
   let asset = cache.get(key)

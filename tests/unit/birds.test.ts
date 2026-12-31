@@ -135,3 +135,21 @@ it('renders each clip across all three profiles with finite transformed vertices
   scene.dispose()
   engine.dispose()
 })
+
+
+it('keeps captain and equipment variants distinct in the bind geometry cache', () => {
+  const engine = new NullEngine()
+  const scene = new Scene(engine)
+  try {
+    const material = createMaterial(scene)
+    const player = config('Rooster', 'Batting')
+    const bare = new CharacterRenderer(scene, material, player, true)
+    const captain = new CharacterRenderer(scene, material, { ...player, captain: true }, true)
+    const custom = new CharacterRenderer(scene, material, { ...player, batTint: '#d92545' }, true)
+    expect(captain.mesh.getTotalVertices()).toBeGreaterThan(bare.mesh.getTotalVertices())
+    expect(custom.mesh.getVerticesData('color')).not.toEqual(bare.mesh.getVerticesData('color'))
+  } finally {
+    scene.dispose()
+    engine.dispose()
+  }
+})

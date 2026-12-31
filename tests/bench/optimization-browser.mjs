@@ -1,25 +1,34 @@
 /* global document, window, performance, requestAnimationFrame, console, process, WebGL2RenderingContext, URL */
 import { chromium } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { brotliCompressSync, gzipSync } from 'node:zlib'
 
 const origin = process.env.FEATHER_BENCH_URL ?? 'http://127.0.0.1:4175'
+const touch = process.env.FEATHER_BENCH_TOUCH === '1'
+const viewport = process.env.FEATHER_BENCH_LARGE === '1' ? { width: 1366, height: 768 } : { width: 844, height: 390 }
+const bundlePath = process.env.FEATHER_BENCH_DIST
+if (bundlePath) {
+  const html = readFileSync(resolve(bundlePath, 'index.html'), 'utf8')
+  const relativeEntry = html.match(/<script[^>]+type="module"[^>]+src="([^"]+)"/)?.[1]
+  if (!relativeEntry) throw Error('Production module entry missing')
+  const entry = readFileSync(resolve(bundlePath, relativeEntry))
+  console.log(JSON.stringify({ kind: 'entry', bytes: entry.length, gzip: gzipSync(entry).length,
+    brotli: brotliCompressSync(entry).length }))
+}
 const browser = await chromium.launch({ headless: false, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
 function percentiles(values) {
   const sorted = values.slice().sort((a, b) => a - b)
   return [0.5, 0.95, 0.99].map((p) => sorted[Math.ceil(sorted.length * p) - 1]?.toFixed(2))
 }
 try {
-  console.log(JSON.stringify({ browser: browser.version(), viewport: [844, 390], renderer: 'SwiftShader', seed: 12345 }))
+  console.log(JSON.stringify({ browser: browser.version(), viewport, touchEmulation: touch, renderer: 'SwiftShader', seed: 51 }))
   for (let repetition = 0; repetition < 3; repetition++) {
-    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 } })
+    const ctx = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch })
     const page = await ctx.newPage()
     const cdp = await ctx.newCDPSession(page)
     await cdp.send('Performance.enable', { timeDomain: 'timeTicks' })
     await page.addInitScript(() => {
-      const random = window.crypto.getRandomValues.bind(window.crypto)
-      window.crypto.getRandomValues = (values) => {
-        if (values instanceof Uint32Array && values.length === 1) { values[0] = 12345; return values }
-        return random(values)
-      }
       let triangles = 0, high = 0
       const gl = WebGL2RenderingContext.prototype
       const drawElements = gl.drawElements
@@ -59,7 +68,7 @@ try {
     await page.locator('#batFirst:visible,#acceptToss:visible').click()
     await page.locator('#go').waitFor()
     const matchMs = performance.now() - start
-    await page.click('#stats').catch(() => page.keyboard.press('i'))
+    await page.keyboard.press('i')
     const measurements = await page.evaluate(async () => {
       const go = document.querySelector('#go')
       const root = document.querySelector('#match')
