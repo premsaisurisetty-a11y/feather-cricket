@@ -2,7 +2,7 @@
 
 ## Phase 14 · Online server and snapshot latency
 
-The Node loopback benchmark ran on Node 24.22.3 in a Cloud workspace reporting an AMD EPYC 9V45 CPU and a two-CPU cgroup quota. It measured three seconds per scale after room creation, toss and run-up, using real WebSockets and the 120 Hz scheduler. The per-room CPU figure includes the match host and snapshot serialization. The retained heap figure includes the benchmark clients in the same process and amortizes startup allocations. It is not a server-only memory estimate.
+The Node loopback benchmark ran on Node 24.22.3 in a Cloud workspace reporting an AMD EPYC 9V45 CPU and a two-CPU cgroup quota. It measured three seconds per scale after room creation, toss and run-up, using real WebSockets and the 120 Hz scheduler. The per-room CPU figure includes the match host and snapshot serialization. The retained heap figure includes the benchmark clients in the same process and amortizes startup allocations.
 
 | Rooms | Active clients | Room ticks | Snapshots | Mean ms per room tick | KiB/s per client | Mixed heap KiB per room | Shutdown ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,6 +23,8 @@ Each delay case made 12 eligible non-timed gameplay commands. The harness added 
 | 100 ms with jitter and skips | 101.52 / 131.60 | 50.49 / 91.31 | 160.53 / 201.36 | 22.39 | 8 |
 
 All 60 measured commands were accepted. The client holds or interpolates confirmed poses and makes zero authoritative corrections because it does not predict physical outcomes. The snapshot harness observed p95 ball displacement of 3.18–5.22 m between successive rendered sample poses during live motion. That figure includes ordinary ball travel and is not prediction error. A 200 ms path plus browser stalls can make the timing window materially harder even when a non-timed command succeeds. Competitive calibration and physical device measurements remain open.
+
+The independent headed Chromium benchmark used two browser contexts at 844 × 390 CSS pixels with 760 × 351 framebuffers on Linux Xvfb with SwiftShader. Across two five-second samples from delivery setup through release, the clients recorded 36 and 37 animation-frame intervals. The median intervals were 133.3 and 133.4 ms. Both p95 intervals were 183.4 ms, and p99 was 183.4 and 200 ms. This software-rendered dual-client sample was visibly slow and leaves physical-device pacing under A7. After exit, diagnostics reported one scene, five meshes, five draw calls and zero replay bytes.
 
 Reproduce the Node sample with `npx rolldown tests/bench/online.ts --platform node --format esm --external ws --file ./node_modules/.cache/feather-online-bench.mjs` followed by `node --expose-gc ./node_modules/.cache/feather-online-bench.mjs`. For the headed browser measurement, serve the built game and local server on port 4174 and run `node tests/bench/online-browser.mjs`.
 

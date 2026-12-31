@@ -2,12 +2,12 @@
 
 ## Phase 14 · Online branch and deployment gate
 
-- Verify the exact Phase 13 source commit and preserve all existing branches.
-- Run the full dependency, static analysis, build, headless and four-project headed browser checks. Run the isolated network checks and benchmarks separately.
-- Verify two distinct clients can finish a real match, reclaim a disconnected seat, inspect consistent scorecards and agree to a rematch.
-- Confirm the static game can still enter practice with the WebSocket server unavailable.
-- For a later deployment, verify HTTPS/WSS, exact allowed origins, upgrade routing, private health monitoring, process supervision and resource limits.
-- Obtain A6 approval for competitive disconnect and forfeiture rules and keep A3, A4, A5 and A7 open until separately approved.
+- [x] Verify the exact Phase 13 source commit and preserve all existing branches.
+- [x] Run the full dependency, static analysis, build, headless and four-project headed browser checks. Run the isolated network checks and benchmarks separately.
+- [x] Verify two distinct clients can finish a real match, reclaim a disconnected seat, inspect consistent scorecards and agree to a rematch.
+- [x] Confirm the static game can still enter practice with the WebSocket server unavailable.
+- [ ] For a later deployment, verify HTTPS/WSS, exact allowed origins, upgrade routing, private health monitoring, process supervision and resource limits.
+- [ ] Obtain A6 approval for competitive disconnect and forfeiture rules and keep A3, A4, A5 and A7 open until separately approved.
 
 ## Phase 13 internal gate
 

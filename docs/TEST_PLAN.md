@@ -10,6 +10,10 @@ Browser cases open independent browser contexts, create and join a room, select 
 
 Run `npm test -- tests/integration/online.test.ts` for the standalone network suite and `npx playwright test --headed tests/e2e/online.spec.ts` for the focused browser suite. The separate benchmark uses real loopback WebSockets with controlled message delay and intentionally skipped snapshots. See [Performance Report](PERFORMANCE_REPORT.md).
 
+The verified Phase 13 baseline passed 239 headless and 76 headed cases. On the Phase 14 candidate, dependency installation, lint, type checking and the production client and server builds passed. All 249 headless cases passed, including the 10 standalone online cases. The focused headed matrix passed 8/8 before the full headed matrix passed 84/84 in 25.6 minutes. Each browser project passed all 21 cases. Testing used loopback servers and Xvfb on Linux.
+
+Initial browser checks exposed a late-command rejection under software rendering. The server now permits a bounded late window of 48 ticks and still applies input forward from the current tick. The online renderer is capped at 30 updates per second. The timing and reconnect fixtures were rerun after their setup and tick synchronization were corrected.
+
 ## Phase 13 · Local play gate
 
 - Verify both default profiles, cross-profile collisions, rejected bindings, same-tick action order, duplicate-edge filtering, key release, focus, pointer cancellation and context reset.

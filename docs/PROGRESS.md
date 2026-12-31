@@ -6,7 +6,7 @@ The source branch and remote `main` both pointed to `7c39336da40523316f8f60a6043
 
 The Node server supports compatible public queuing, code-based private rooms, distinct franchise selection, host-owned private settings, ready checks, deterministic network matches, shared scorecards, replay clips and rematches. The browser subscribes to snapshots, displays network state and only sends player intentions. A temporary guest can reconnect to a paused match within the configured grace period. An expired or explicitly vacated live seat produces an abandoned result. Offline modes and saves use their existing paths.
 
-The clean Phase 13 baseline passed 239 headless and 76 headed tests. The Phase 14 clean install, lint, type checking, production builds, 249 headless tests and the standalone suite of 10 network tests passed. All eight focused headed cases passed across Chromium desktop, Chromium touch emulation, Firefox and WebKit. The full 84-case candidate regression is the remaining technical acceptance gate. Verification and network measurements are recorded in [Test Plan](TEST_PLAN.md) and [Performance Report](PERFORMANCE_REPORT.md).
+The clean Phase 13 baseline passed 239 headless and 76 headed tests. The Phase 14 clean install, lint, type checking, production builds, 249 headless tests and the standalone suite of 10 network tests passed. All eight focused headed cases passed across Chromium desktop, Chromium touch emulation, Firefox and WebKit. The full headed run passed all 84 cases in 25.6 minutes, with 21 per browser project. Phase 14 passed technical acceptance for the branch. Deployment, competitive online policy and physical-device certification remain separate approvals. Verification and network measurements are recorded in [Test Plan](TEST_PLAN.md) and [Performance Report](PERFORMANCE_REPORT.md).
 
 ## Phase 13 · Local Multiplayer
 
@@ -18,7 +18,7 @@ The clean Phase 13 baseline passed 239 headless and 76 headed tests. The Phase 1
 4. **Files** · Created `src/core/local/`, a lazy local panel and stylesheet, shared scorecard formatting, two browser journeys, headless ownership and gameplay tests, and two independent benchmark drivers. Updated the shared simulation and renderer hooks, game menu and the requested documentation.
 5. **Checks** · Early headed launch reported an unavailable inherited X display. Starting a fresh Xvfb display restored browser launch. Targeted testing identified a test selector that matched both Exit buttons, and a frozen test clock that needed to sample the queued release after a physical click. Both targeted Chromium profiles passed shared-keyboard and pass-and-play verification. Final `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` (239/239) and `npm run build` passed. The full `npx playwright test --headed --trace off --reporter=list` run passed 76/76 in 23.1 minutes, with 19 cases each on Chromium desktop, touch emulation, Firefox and WebKit.
 6. **Measurements** · Routing averaged 0.186 μs per tick and simulation 2.131 μs. Three headed matches and two rematches retained 85,408 replay bytes per result. Exit returned to five meshes and zero replay bytes. [Performance report](PERFORMANCE_REPORT.md)
-7. **Approvals and next gate** · A3, A4, A5 and A7 remain pending. Phase 14 Online Multiplayer requires explicit authorization.
+7. **Approvals and next gate** · A3, A4, A5 and A7 remained pending when Phase 13 closed. Phase 14 received separate authorization afterward.
 
 
 ## Phase 12 · Career and Progression
