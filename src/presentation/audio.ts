@@ -36,6 +36,7 @@ export class AudioMixer {
   private music?: HTMLAudioElement
   private unlocked = false
   private menu = true
+  private hidden = false
   private voices = 0
   private readonly channels: Partial<Record<Channel, GainNode>> = {}
   scheduleMs = 0
@@ -51,6 +52,12 @@ export class AudioMixer {
       this.unlocked = false
     }
   }
+  visibility(hidden: boolean) {
+    this.hidden = hidden
+    if (hidden) void this.context?.suspend().catch(() => {})
+    else if (this.unlocked) void this.context?.resume().catch(() => {})
+    this.sync()
+  }
   menuMusic(menu: boolean) {
     this.menu = menu
     this.sync()
@@ -60,7 +67,7 @@ export class AudioMixer {
     for (const [channel, bus] of Object.entries(this.channels))
       bus.gain.value = gain(settings, channel as Channel)
     const volume = gain(this.settings(), 'music')
-    if (!this.unlocked || !this.menu || !volume) {
+    if (!this.unlocked || this.hidden || !this.menu || !volume) {
       this.music?.pause()
       return
     }
@@ -75,7 +82,7 @@ export class AudioMixer {
     const ctx = this.context
     const [channel, seconds, start, end, type] = effects[cue]
     const volume = gain(this.settings(), channel)
-    if (!this.unlocked || !ctx || ctx.state !== 'running' || !volume || this.voices >= 8) return
+    if (!this.unlocked || this.hidden || !ctx || ctx.state !== 'running' || !volume || this.voices >= 8) return
     const began = performance.now()
     const time = ctx.currentTime,
       osc = ctx.createOscillator(),

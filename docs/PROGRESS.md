@@ -1,5 +1,11 @@
 # Development progress
 
+## Phase 15 · Optimization
+
+The work branches directly from Phase 14 commit `87d4a98e4d355600ecbf375cfbe718a3be78997a`. Before implementation, GitHub reported `main` at `7c39336da40523316f8f60a60439a777b3f56a39`. The Phase 14 production builds, 249 headless cases and 10 standalone network checks passed. Browser regression work uses the detached Phase 14 worktree and the Phase 15 branch independently.
+
+Implemented lazy game modes and character renderers, selective procedural grain, streaming pose uploads, distant-pose cadence, bounded adaptive scaling, optional diagnostics, fewer repeated DOM writes and replay allocations, and negotiated snapshot compression. The same match evidence hashes matched across 30 seeded fixtures from all six difficulties. Physical-device certification remains under A7. See the [test plan](TEST_PLAN.md) and [performance report](PERFORMANCE_REPORT.md) for verification.
+
 ## Phase 14 · Online Multiplayer
 
 The source branch and remote `main` both pointed to `7c39336da40523316f8f60a60439a777b3f56a39` before this work. The previously documented `aa89744` was the pre-fast-forward main head. Phase 14 branches from the verified Phase 13 commit.

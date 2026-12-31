@@ -182,30 +182,44 @@ export class OnlineMatch {
     }
     // The release window starts within Run-up, without a phase transition.
     if (!force && this.tick % snapshotInterval) return
-    this.snapshot(0)
-    this.snapshot(1)
+    const publicState = this.publicState()
+    this.snapshot(0, publicState)
+    this.snapshot(1, publicState)
   }
-  private snapshot(seat: Seat) {
+  private publicState() {
     const { g, local } = this
     const card = g.snapshot.innings.at(-1)
     const frame: number[] = card && g.field ? new Array<number>(stride) : []
     if (frame.length) writePose(g, this.tick, frame, 0,
       ['Review', 'Break', 'Result'].includes(g.phase) ? this.tick - this.changedAt : 0,
       g.phase === 'Prepare' && card?.history.length === 0 ? this.tick - this.changedAt : 145)
-    const release = g.phase === 'Run-up' && g.bowl.state === 'RELEASE_WINDOW'
-    const fielding = seat === local.fielding
-    this.send(seat, { type: 'snapshot', state: {
-      match: this.id, tick: this.tick, seq: ++this.revision, epoch: this.epoch, phase: g.phase,
+    for (let i = 0; i < frame.length; i++) frame[i] = Math.round(frame[i]! * 1000) / 1000
+    return {
+      match: this.id, tick: this.tick, epoch: this.epoch, phase: g.phase,
       delivery: this.delivery, batting: local.batting, toss: local.tossOwner, advance: local.advanceOwner,
-      paused: this.paused, reversed: local.agreedOpening !== undefined, runs: card?.score ?? 0, wickets: card?.wickets ?? 0, overs: card?.overs ?? '0.0',
+      paused: this.paused, reversed: local.agreedOpening !== undefined, runs: card?.score ?? 0,
+      wickets: card?.wickets ?? 0, overs: card?.overs ?? '0.0',
       target: card?.target ?? null, innings: g.snapshot.innings.length, limit: card?.rules.overs ?? 0,
-      timing: release && fielding ? { kind: 'release', until: this.tick + centreTick - g.bowl.age } :
-        g.phase === 'Batting' && !fielding && !g.shot?.swing && g.shot ?
-          { kind: 'swing', until: this.tick + g.shot.target - g.shot.tick } : null,
       power: local.options.teams.map((team) => {
         const m = g.powers.get(team)
         return { charge: m?.percent ?? 0, cooldown: m?.cooldown ?? 0, active: !!m?.active, uses: m?.uses ?? 0 }
       }),
+      frame,
+      players: frame.length ? [...g.field.players.map((p) => p.id), ...g.runners.pair.map((p) => p.id)] : [],
+      velocity: g.shot ? [g.shot.ball.vx, g.shot.ball.vy, g.shot.ball.vz] as const : null,
+      result: g.snapshot.result ?? null
+    } satisfies Omit<import('../src/core/online/protocol').Snapshot, 'seq' | 'timing' | 'available' | 'own'>
+  }
+
+  private snapshot(seat: Seat, publicState = this.publicState()) {
+    const { g, local } = this
+    const release = g.phase === 'Run-up' && g.bowl.state === 'RELEASE_WINDOW'
+    const fielding = seat === local.fielding
+    this.send(seat, { type: 'snapshot', state: {
+      ...publicState, seq: ++this.revision,
+      timing: release && fielding ? { kind: 'release', until: this.tick + centreTick - g.bowl.age } :
+        g.phase === 'Batting' && !fielding && !g.shot?.swing && g.shot ?
+          { kind: 'swing', until: this.tick + g.shot.target - g.shot.tick } : null,
       available: controls.filter((a) => this.allowed(seat, a)).map((a) => a.kind),
       own: { shot: Object.keys(strokes).indexOf(local.battingPlans[seat].stroke),
         delivery: fielding ? g.bowl?.index ?? 0 : 0,
@@ -213,10 +227,6 @@ export class OnlineMatch {
         aim: fielding && g.phase === 'Prepare' ? g.bowl.aim : null, angle: local.battingPlans[seat].aim,
         formation: g.formation,
         selected: fielding ? g.field?.selected.id ?? '' : '', end: fielding ? g.field?.selectedEnd ?? '' : '' },
-      frame: frame.map((n) => Math.round(n * 1000) / 1000),
-      players: frame.length ? [...g.field.players.map((p) => p.id), ...g.runners.pair.map((p) => p.id)] : [],
-      velocity: g.shot ? [g.shot.ball.vx, g.shot.ball.vy, g.shot.ball.vz] : null,
-      result: g.snapshot.result ?? null
     } })
   }
 }

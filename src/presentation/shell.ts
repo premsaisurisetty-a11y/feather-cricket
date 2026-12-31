@@ -28,6 +28,7 @@ export function shell(engine: () => GameEngine | undefined) {
   const modal = el('overlay') as HTMLDialogElement
   const course = new Course()
   const opener = document.querySelector<HTMLElement>('main')!
+  document.addEventListener('visibilitychange', () => audio.visibility(document.hidden))
   let launched = false
   let menu = true
   let back: HTMLElement | undefined
@@ -179,7 +180,7 @@ export function shell(engine: () => GameEngine | undefined) {
     },
     report() {
       const g = engine()
-      const idle = ['match', 'practice', 'drill', 'studio'].every((id) => el(id).hidden)
+      const idle = ['match', 'practice', 'drill', 'studio', 'localMultiplayerPanel', 'onlineMultiplayerPanel'].every((id) => el(id).hidden)
       if (menu !== idle) {
         menu = idle
         audio.menuMusic(menu)

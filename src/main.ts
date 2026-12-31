@@ -1,16 +1,16 @@
 import { audio, shell } from './presentation/shell'
 import './presentation/interface.css'
-import { studioPanel } from './characters/panel'
-import { quickPanel } from './quickPanel'
+import type { studioPanel } from './characters/panel'
+import type { quickPanel } from './quickPanel'
 import type { localPanel } from './localPanel'
 import type { onlinePanel } from './online/panel'
-import { tournamentPanel } from './tournamentPanel'
+import type { tournamentPanel } from './tournamentPanel'
 import type { careerPanel } from './careerPanel'
-import { SaveManager } from './persistence/saves'
+import type { SaveManager } from './persistence/saves'
 import { bowlingPanel } from './bowlingPanel'
 import { bindTap } from './input/tap'
 import { practicePanel } from './practicePanel'
-import { GameEngine } from './engine/game'
+import type { GameEngine } from './engine/game'
 import { presets, type View } from './camera/orbit'
 
 const canvas = document.querySelector('canvas')!
@@ -30,22 +30,68 @@ const bowling = bowlingPanel(
   () => game,
   () => mode === 'active'
 )
-const quick = quickPanel(
-  () => game,
-  () => mode === 'active'
-)
-const saves = new SaveManager()
-const tournament = tournamentPanel(quick.startCompetition, saves)
-let trainingHand: 1 | -1 = 1
-const careerButton = document.querySelector<HTMLButtonElement>('#career')!
+let saves: SaveManager | undefined
+async function getSaves() {
+  const { SaveManager } = await import('./persistence/saves')
+  return saves ??= new SaveManager()
+}
+let quick: ReturnType<typeof quickPanel> | undefined
+let quickLoading: Promise<ReturnType<typeof quickPanel>> | undefined
+let tournament: ReturnType<typeof tournamentPanel> | undefined
+let studio: ReturnType<typeof studioPanel> | undefined
 let career: ReturnType<typeof careerPanel> | undefined
-careerButton.onclick = async () => {
-  const { careerPanel } = await import('./careerPanel')
-  if (career) return
-  career = careerPanel(saves, {
+let local: ReturnType<typeof localPanel> | undefined
+let online: ReturnType<typeof onlinePanel> | undefined
+let trainingHand: 1 | -1 = 1
+
+function matchRenderer() {
+  return import('./engine/scene').then(m => m.prepareMatchRenderer())
+}
+function studioRenderer() {
+  return import('./engine/scene').then(m => m.prepareStudioRenderer())
+}
+function getQuick() {
+  if (quick) return Promise.resolve(quick)
+  quickLoading ??= Promise.all([import('./quickPanel'), matchRenderer()])
+    .then(([m]) => quick = m.quickPanel(() => game, () => mode === 'active'))
+    .finally(() => { quickLoading = undefined })
+  return quickLoading
+}
+
+function lazyButton(id: string, initialize: () => Promise<unknown>) {
+  const button = document.querySelector<HTMLButtonElement>('#' + id)!
+  const launch = async () => {
+    if (mode !== 'active' || button.getAttribute('aria-busy') === 'true') return
+    button.setAttribute('aria-busy', 'true')
+    try {
+      await initialize()
+      if (mode === 'active' && button.onclick !== launch) button.click()
+    } catch {
+      fail('This game mode could not load. Retry or refresh the page and try again.')
+    } finally {
+      button.removeAttribute('aria-busy')
+    }
+  }
+  button.onclick = launch
+}
+
+lazyButton('quick', getQuick)
+lazyButton('birds', async () => {
+  const [m] = await Promise.all([import('./characters/panel'), studioRenderer()])
+  studio = m.studioPanel(() => game)
+})
+async function getTournament() {
+  if (tournament) return tournament
+  const [m, match, store] = await Promise.all([import('./tournamentPanel'), getQuick(), getSaves()])
+  return tournament ??= m.tournamentPanel(match.startCompetition, store)
+}
+lazyButton('tournaments', getTournament)
+lazyButton('career', async () => {
+  const [m, match, store] = await Promise.all([import('./careerPanel'), getQuick(), getSaves(), studioRenderer()])
+  career = m.careerPanel(store, {
     engine: () => game,
-    play: quick.startCompetition,
-    tournament: (team) => { void tournament.openHub(team) },
+    play: match.startCompetition,
+    tournament: (team) => { void getTournament().then(hub => hub.openHub(team)).catch(() => fail('The tournament hub could not load.')) },
     batting: {
       train: (award, index) => panel.train(award, index, trainingHand, 'Straight drive'),
       hand: (hand) => { trainingHand = hand },
@@ -53,25 +99,15 @@ careerButton.onclick = async () => {
     },
     bowling: { train: bowling.train, close: bowling.exit }
   })
-  careerButton.click()
-}
-const localButton = document.querySelector<HTMLButtonElement>('#localMultiplayer')!
-let local: ReturnType<typeof localPanel> | undefined
-localButton.onclick = async () => {
-  const { localPanel } = await import('./localPanel')
-  if (local) return
-  local = localPanel(() => game)
-  localButton.click()
-}
-const onlineButton = document.querySelector<HTMLButtonElement>('#onlineMultiplayer')!
-let online: ReturnType<typeof onlinePanel> | undefined
-onlineButton.onclick = async () => {
-  const { onlinePanel } = await import('./online/panel')
-  if (online || mode !== 'active') return
-  online = onlinePanel(() => game)
-  onlineButton.click()
-}
-const studio = studioPanel(() => game)
+})
+lazyButton('localMultiplayer', async () => {
+  const [m] = await Promise.all([import('./localPanel'), matchRenderer()])
+  local = m.localPanel(() => game)
+})
+lazyButton('onlineMultiplayer', async () => {
+  const [m] = await Promise.all([import('./online/panel'), matchRenderer()])
+  online = m.onlinePanel(() => game)
+})
 const presentation = shell(() => game)
 function overlay(title: string, detail: string, label = '') {
   document.querySelector('#heading')!.textContent = title
@@ -97,14 +133,15 @@ async function load() {
   online?.reset()
   local?.reset()
   career?.reset()
-  tournament.reset()
-  studio.exit()
-  quick.exit()
+  tournament?.reset()
+  studio?.exit()
+  quick?.exit()
   bowling.exit()
   panel.reset()
   mode = 'loading'
   overlay('Loading stadium…', 'Feather Cricket')
   try {
+    const { GameEngine } = await import('./engine/game')
     if (!game)
       game = new GameEngine(canvas, () => {
         game?.dispose()
@@ -115,6 +152,7 @@ async function load() {
     document.querySelector('#name')!.textContent = name
     select('Pitch')
     mode = 'active'
+    game.showDiagnostics(!metrics.hidden)
     game.onSound = (cue) => audio.play(cue)
     presentation.ready()
     dialog.close()
@@ -131,9 +169,9 @@ function pause() {
     game?.suspend('manual')
     overlay(
       'Paused',
-      studio.open()
+      studio?.open()
         ? 'Use Orbit and Zoom to inspect the rig.'
-        : quick.open()
+        : quick?.open()
           ? 'Space to play. Arrows aim or move. R calls a run, X cancels, V dives. C catches, T throws, E changes ends.'
           : bowling.open()
             ? 'Choose a delivery, aim and set power. Use Space or the release button when the marker reaches green.'
@@ -153,13 +191,14 @@ function pause() {
 function report() {
   if (metrics.hidden || !game) return
   metrics.querySelector('pre')!.textContent = Object.entries({'audio ms':audio.scheduleMs.toFixed(3),...game.diagnostics()})
-    .map(([key, value]) => key.padEnd(13) + value)
+    .map(([key, value]) => key.padEnd(Math.max(13, key.length + 1)) + value)
     .join('\n')
 }
 
 function diagnostics() {
   metrics.hidden = !metrics.hidden
   stats.setAttribute('aria-expanded', String(!metrics.hidden))
+  game?.showDiagnostics(!metrics.hidden)
   report()
 }
 
@@ -182,13 +221,14 @@ dialog.oncancel = (event) => {
 window.addEventListener('keydown', (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || mode !== 'active') return
   const view = (Object.keys(presets) as View[])[Number(event.key) - 1]
-  if (online?.open() || local?.open() || career?.open() || tournament.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
+  if (online?.open() && event.code === 'KeyI') { diagnostics(); return }
+  if (online?.open() || local?.open() || career?.open() || tournament?.open() || document.querySelector('#overlay[data-panel=shell][open]')) return
   if (game?.playback) {
     if (event.key === 'Escape') game.stopReplay()
     return
   }
-  if (!studio.open() && !quick.open() && !bowling.open() && !panel.open && view) select(view)
-  if (!studio.open() && !quick.open() && !bowling.open() && !panel.open && event.code === 'KeyR')
+  if (!studio?.open() && !quick?.open() && !bowling.open() && !panel.open && view) select(view)
+  if (!studio?.open() && !quick?.open() && !bowling.open() && !panel.open && event.code === 'KeyR')
     game?.select()
   if (event.code === 'KeyI') diagnostics()
   if (event.key === 'Escape') {

@@ -4,6 +4,8 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh'
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData'
 import type { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
 import type { Scene } from '@babylonjs/core/scene'
+import { farPose, graphics } from '../presentation/graphics'
+import type { Quality } from '../core/environment'
 import { model } from './model'
 import { bones, skeleton, validate, Mixer, type Config, type Bone, type Action, type XYZ } from './rig'
 
@@ -17,7 +19,7 @@ function source(c: Config, low: boolean) {
     c.accent,
     c.helmet,
     c.ink,
-    c.captain,
+    low ? false : c.captain,
     low ? 0 : c.number,
     c.feather,
     c.pattern,
@@ -26,11 +28,12 @@ function source(c: Config, low: boolean) {
     low
   ])
   let asset = cache.get(key)
-  if (!asset) {
+  if (asset) cache.delete(key)
+  else {
     asset = model(c, low)
     if (cache.size >= 32) cache.delete(cache.keys().next().value!)
-    cache.set(key, asset)
   }
+  cache.set(key, asset)
   return asset
 }
 export class CharacterRenderer {
@@ -45,6 +48,19 @@ export class CharacterRenderer {
   readonly rig
   readonly loadMs
   elapsedMs = 0
+  private far = false
+  private lastPose = -Infinity
+  private readonly matrixScale = Matrix.Identity()
+
+  poseDue(action: Action, tick: number, distanceSquared: number, quality: Quality, keyPose: boolean) {
+    this.far = farPose(this.far, distanceSquared)
+    const detail = graphics[quality]
+    const interval = this.far ? detail.distantPose : detail.nearPose
+    if (!keyPose && action === this.mixer.current && tick >= this.lastPose &&
+        tick - this.lastPose < interval) return false
+    this.lastPose = tick
+    return true
+  }
   constructor(
     scene: Scene,
     material: ShaderMaterial,
@@ -76,7 +92,10 @@ export class CharacterRenderer {
       const [x, y, z] = pose[k],
         { parent, offset } = this.rig[k]
       Matrix.RotationYawPitchRollToRef(y, x, z, m[k])
-      if (k === 'eyes' && clock % 360 < 10) m[k].multiplyToRef(Matrix.Scaling(1, 0.11, 1), m[k])
+      if (k === 'eyes' && clock % 360 < 10) {
+        Matrix.ScalingToRef(1, 0.11, 1, this.matrixScale)
+        m[k].multiplyToRef(this.matrixScale, m[k])
+      }
       m[k].setTranslationFromFloats(...offset)
       if (parent) m[k].multiplyToRef(m[parent as Bone], m[k])
     }
@@ -115,7 +134,8 @@ export class CharacterRenderer {
             0,
             bone
           )
-          Matrix.Scaling(1, size / len, 1).multiplyToRef(bone, bone)
+          Matrix.ScalingToRef(1, size / len, 1, this.matrixScale)
+          this.matrixScale.multiplyToRef(bone, bone)
           bone.setTranslation(from)
         }
         m[`grip${side}`].setTranslation(hand)
@@ -138,7 +158,8 @@ export class CharacterRenderer {
         dst[i + 2] = x * v[2]! + y * v[6]! + z * v[10]! + v[14]!
       }
     }
-    this.mesh.updateVerticesData('position', dst)
+    // The posed bounding box is fixed and deliberately conservative.
+    this.mesh.geometry?.updateVerticesDataDirectly('position', dst, 0)
     this.elapsedMs = performance.now() - start
   }
   dispose() {

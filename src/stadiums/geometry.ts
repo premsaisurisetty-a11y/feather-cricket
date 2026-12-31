@@ -46,6 +46,7 @@ uniform vec3 skyTop;
 uniform vec3 horizon;
 uniform float stadiumLight;
 uniform float runs;
+uniform float grainQuality;
 float led(vec2 uv, float digit) {
   vec2 cell = floor(uv * vec2(3., 5.));
   if (any(lessThan(cell,vec2(0.))) || any(greaterThan(cell,vec2(2.,4.)))) return 0.;
@@ -74,16 +75,20 @@ void main() {
 
   } else if (tint.a > 1.5) {
     vec2 p = location.xz;
-    float fade = 1. - smoothstep(5., 33., distance(location, eye));
-    float noise = grain(floor(p * 65.)) * .14 + grain(floor(p * 15.)) * .065;
+    vec3 offset = location - eye;
+    float d2 = dot(offset, offset);
     if (tint.a > 2.5) {
       float wear = (1. - smoothstep(.25, 1.55, abs(p.x))) * smoothstep(6., 9., abs(p.y));
       c -= vec3(.10,.14,.13) * wear;
-      noise += grain(floor(p * 3.)) * .035;
     } else {
       c *= 1. - .14 * smoothstep(46., 59., length(p));
     }
-    c += noise * fade;
+    if (d2 < 1089.) {
+      float noise = grain(floor(p * 15.)) * .065;
+      if (grainQuality > 1.) noise += grain(floor(p * 65.)) * .14;
+      if (tint.a > 2.5 && grainQuality > 2.) noise += grain(floor(p * 3.)) * .035;
+      c += noise * (1. - smoothstep(5.,33.,sqrt(d2)));
+    }
   }
   gl_FragColor = vec4(c,1.);
 }`
@@ -200,7 +205,8 @@ export function createMaterial(scene: Scene) {
         'sceneTick',
         'stadiumLight',
         'crowdLift',
-        'runs'
+        'runs',
+        'grainQuality'
       ]
     }
   )

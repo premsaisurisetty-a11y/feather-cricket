@@ -28,6 +28,12 @@ export class Connection {
   connected = false
   rtt: number | undefined
   feedback: number | undefined
+  private timed: { id: string; kind: 'release' | 'swing'; at: number } | undefined
+
+  get pendingTiming() {
+    const action = this.timed
+    return action && performance.now() - action.at < 1200 ? action.kind : undefined
+  }
   constructor(private readonly message: (m: ServerMessage) => void, private readonly status: (s: string) => void) {}
   open() {
     if (this.socket || !this.stopped) return
@@ -78,6 +84,7 @@ export class Connection {
           this.latency.delete(m.id)
         }
       } else if (m.type === 'ack') {
+        if (this.timed?.id === m.id) this.timed = undefined
         const at = this.commands.get(m.id)
         if (at !== undefined) {
           this.feedback = performance.now() - at
@@ -93,6 +100,8 @@ export class Connection {
       this.rtt = undefined
       this.latency.clear()
       this.commands.clear()
+      this.timed = undefined
+      this.feedback = undefined
       window.clearTimeout(this.pingTimer)
       if (this.stopped) return
       this.tries++
@@ -124,6 +133,7 @@ export class Connection {
     if (!this.send({ type: 'command', id, seq, tick, match: state.match, phase: state.phase, delivery: state.delivery, action }))
       return false
     this.commands.set(id, now)
+    if (action.kind === 'release' || action.kind === 'swing') this.timed = { id, kind: action.kind, at: now }
     if (this.commands.size > 64) this.commands.delete(this.commands.keys().next().value!)
     return true
   }
@@ -139,6 +149,7 @@ export class Connection {
     this.socket?.close(1000)
     this.socket = undefined
     this.connected = false
+    this.timed = undefined
     this.match = ''
     this.frames.reset()
     window.clearTimeout(this.retry)

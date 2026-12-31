@@ -1,5 +1,11 @@
 # Feather Cricket · Design baseline
 
+## Phase 15 · Graphics strategy
+
+Low, Standard and High are the implemented presets for this milestone. They adjust scenery and crowd detail, render scale, DPR caps, distant poses and procedural texture detail. Low and Standard target a legible cricket ball and full-detail contact actors. High retains the richest surface detail. The broadcast interface, playing dimensions, equipment contact, pitch effects and authoritative simulation follow the same rules across quality settings.
+
+Adaptive scaling is optional and adjusts only the 3D framebuffer after sustained slow or fast frame intervals. Disable it to use the selected fixed scale. The 60 FPS desktop and 30 FPS mobile goals in Section 32 still require checks on agreed physical devices.
+
 ## Phase 14 · Online Multiplayer
 
 Two people control the batting and fielding sides of a server-owned Quick Match. Players can join compatible public queues or meet in a private room by code. The private host configures the format, stadium, pitch, weather, fielding assistance and Classic or Feather Power. Each person selects their own franchise. Both ready confirmations are required before the server creates the match.

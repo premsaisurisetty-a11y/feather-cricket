@@ -1,5 +1,13 @@
 # Verification plan
 
+## Phase 15 · Optimization gate
+
+Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build:server`, `npm test -- tests/integration/online.test.ts` and `npx playwright test --headed`. The complete browser command includes desktop Chromium, touch emulation, Firefox and WebKit in one run. Set `FEATHER_E2E_PORT` and `FEATHER_E2E_SERVER_PORT` when isolating browser runs on a single test host.
+
+Coverage checks preference validation and compatibility, adaptive bounds and recovery, animation-distance hysteresis, exact per-delivery scorecards at distinct fixed-clock presentation frequencies, replay wrap order, lazy module loading and preset switching across reload. Retain existing scene-reset, stadium cycling, replay, tournament, career save, disconnect and reconnect checks. Execute the benchmarks from [Performance Report](PERFORMANCE_REPORT.md) separately.
+
+An initial candidate check caught changing profile numbers in the stable resource-count block used by the existing 50-reload test. The readout now keeps timing above that resource block. The existing test assertion is unchanged.
+
 ## Phase 14 · Online verification
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npx playwright test --headed`. The Playwright configuration starts the static production preview plus a loopback server. Set `FEATHER_E2E_PORT` to change the static port. The complete suite runs Chromium desktop, Chromium touch emulation, Firefox and WebKit.

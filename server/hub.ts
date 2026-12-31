@@ -1,3 +1,4 @@
+import { snapshotBackpressure } from './backpressure'
 import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 import { WebSocket, WebSocketServer } from 'ws'
@@ -50,6 +51,7 @@ export interface ServerOptions {
   maxPerIp: number
   clock?: () => number
   manual?: boolean
+  compressSnapshots?: boolean
 }
 const options: ServerOptions = {
   origins: ['http://127.0.0.1:4174', 'http://127.0.0.1:5173', 'http://127.0.0.1:3000',
@@ -83,7 +85,17 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
     }
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ status: 'ok', protocol: wireVersion }))
   })
-  const wss = new WebSocketServer({ noServer: true, maxPayload: maxPacketBytes, perMessageDeflate: false })
+  const wss = new WebSocketServer({
+    noServer: true,
+    maxPayload: maxPacketBytes,
+    perMessageDeflate: cfg.compressSnapshots === false ? false : {
+      threshold: 512,
+      serverNoContextTakeover: true,
+      clientNoContextTakeover: true,
+      concurrencyLimit: 4,
+      zlibDeflateOptions: { level: 1, memLevel: 4 }
+    }
+  })
   server.on('upgrade', (req, socket, head) => {
     const ip = req.socket.remoteAddress ?? ''
     if (req.url !== socketPath || !req.headers.origin || !cfg.origins.includes(req.headers.origin) ||
@@ -97,15 +109,17 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
   function send(peer: Peer | undefined, msg: Out) {
     const ws = peer?.socket
     if (!ws || ws.readyState !== WebSocket.OPEN) return
-    if (ws.bufferedAmount > 512 * 1024) {
+    const pressure = snapshotBackpressure(ws.bufferedAmount, msg.type === 'snapshot')
+    if (pressure === 'close') {
       ws.terminate()
       return
     }
-    if (msg.type === 'snapshot' && ws.bufferedAmount > 32 * 1024) return
+    if (pressure === 'skip') return
     const data = JSON.stringify({ v: wireVersion, ...msg })
     stats.bytes += Buffer.byteLength(data)
     if (msg.type === 'snapshot') stats.snapshots++
-    ws.send(data)
+    // Only public gameplay visuals use compression. Session messages never enter the dictionary.
+    ws.send(data, { compress: msg.type === 'snapshot' || msg.type === 'clip' })
   }
   function error(peer: Peer, code: string, message: string) {
     stats.rejected++
@@ -358,7 +372,9 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
     room.updated = now()
     lobby(room)
   }
+  let nextSweep = 0
   function step(at = now(), count = 1) {
+    const sweep = cfg.manual || at >= nextSweep
     for (const room of rooms) {
       if (room.match && !room.match.complete && !room.match.paused) {
         const started = performance.now()
@@ -368,11 +384,13 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
         }
         stats.tickCpuMs += performance.now() - started
       }
-      if (at - room.updated >= cfg.idleMs) {
+      if (sweep && at - room.updated >= cfg.idleMs) {
         room.match?.abandon()
         remove(room)
       }
     }
+    if (!sweep) return
+    nextSweep = at + 250
     for (const [token, session] of tokens) if (session.expires <= at) {
       tokens.delete(token)
       if (session.room) leave(session, session.room)

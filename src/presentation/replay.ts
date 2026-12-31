@@ -6,7 +6,8 @@ import { highlights, type Evidence, type Highlight } from './broadcast'
 
 export const stride = 3 + 5 * 13
 export const maxFrames = 152
-const maxClips = 8
+export const maxClips = 8
+const actionIndex = new Map(actions.map((action, index) => [action, index]))
 export const frameStep = 5
 
 export interface Clip {
@@ -48,7 +49,7 @@ export function writePose(g: QuickMatch, tick: number, frame: number[] | Float32
     frame[i++] = x
     frame[i++] = z
     frame[i++] = n === 11 ? 0 : n === 12 ? Math.PI : Math.atan2(-x, -8.6 - z)
-    frame[i++] = actions.indexOf(action)
+    frame[i++] = actionIndex.get(action) ?? -1
     frame[i++] = at
   }
 }
@@ -91,9 +92,9 @@ export class Recorder {
     for (const f of g.field.players) {
       if (f.action === 'Dropped') this.nearCatch = true
       if (f.action === 'Catch' && this.priorDive.has(f.id)) this.caughtDive = true
+      if (f.action === 'Dive') this.priorDive.add(f.id)
+      else this.priorDive.delete(f.id)
     }
-    this.priorDive.clear()
-    for (const f of g.field.players) if (f.action === 'Dive') this.priorDive.add(f.id)
     if (this.simulated && tick % frameStep === 0) this.sample(g, tick)
   }
   finish(g: QuickMatch, tick: number) {
@@ -114,11 +115,10 @@ export class Recorder {
       this.sample(g, tick)
       const n = Math.min(maxFrames, this.count)
       const frames = new Float32Array(n * stride)
-      const start = this.count - n
-      for (let frame = 0; frame < n; frame++) {
-        const from = ((start + frame) % maxFrames) * stride
-        frames.set(this.buffer.subarray(from, from + stride), frame * stride)
-      }
+      const start = (this.count - n) % maxFrames
+      const tail = Math.min(n, maxFrames - start)
+      frames.set(this.buffer.subarray(start * stride, (start + tail) * stride))
+      if (n > tail) frames.set(this.buffer.subarray(0, (n - tail) * stride), tail * stride)
       const kinds = highlights(entry.decision, evidence)
       const clip = { id: entry.facts.deliveryId, players: this.players.slice(), frames, kinds }
       this.latest = clip
@@ -130,10 +130,9 @@ export class Recorder {
     return { entry, evidence }
   }
   get bytes() {
-    const retained = new Set([this.latest, ...this.archive])
-    return (
-      this.buffer.byteLength +
-      [...retained].reduce((sum, clip) => sum + (clip?.frames.byteLength ?? 0), 0)
-    )
+    let bytes = this.buffer.byteLength
+    if (this.latest && !this.archive.includes(this.latest)) bytes += this.latest.frames.byteLength
+    for (const clip of this.archive) bytes += clip.frames.byteLength
+    return bytes
   }
 }

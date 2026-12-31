@@ -1,5 +1,25 @@
 # Phase 1 · Engine observations
 
+## Phase 15 · Optimization workload and device certification
+
+The controlled browser comparison uses headed Chromium with SwiftShader at 844 × 390 CSS pixels, one browser context at a time. Start a production preview on port 4175 and run `node tests/bench/optimization-browser.mjs`. Each build gets three fresh browser contexts with a warm repeat in the same context. The driver sets the match seed to 12345, chooses Easy and Super Over, opens the diagnostics and drives the live timing controls. It records local navigation and resource transfer sizes, Chrome script time, an active frame sample, submitted triangles and JavaScript heap after forced collection and exit. Keep adaptive scaling off for fixed-preset comparisons. Record actual user interaction separately on physical devices. Headed Chromium reports RAF cadence, which includes the software rendering and normal browser work.
+
+Run `tests/bench/optimization-parity.ts` from both source trees with the project's Rolldown binary and compare stdout with `diff -u`. To compare the network, run `tests/bench/online.ts` from each source tree with the same `FEATHER_SOAK_SECONDS`. The measured server runs in a separate child process from the load generator. Use `--external ws` when bundling the driver to `node_modules/.cache/` and pass `--expose-gc` to Node. The harness measures wire bytes, serialization and simulation time, scheduler delay, the server's CPU and post-collection heap, and complete matches and rematches where the run reaches those states. Round-trip delay and snapshot skips are applied at the harness boundary.
+
+### A7 physical certification
+
+| Device class | Workload and preset | Status |
+| --- | --- | --- |
+| Capable desktop or laptop | Native display, High and Standard, mouse and keyboard | Awaiting agreed device |
+| Integrated-graphics laptop | Native display, Standard and Low | Awaiting agreed device |
+| Budget Android | Landscape, Low and adaptive, touch | Awaiting agreed device |
+| Mid-range Android | Landscape, Standard and adaptive, touch | Awaiting agreed device |
+| Higher-performance Android | Landscape, High and Standard, touch | Awaiting agreed device |
+| Supported iOS device | Landscape Safari, Standard and Low, touch | Awaiting agreed device |
+
+For each agreed device record model, CPU, GPU, RAM, OS, browser build, display refresh rate, resolution, framebuffer, power mode and starting temperature. Measure three cold and three warm starts. Play seeded two-innings fixtures for 15 minutes at each chosen setting, including multiple venues, background and foreground transitions, orientation changes and a rematch. Capture frame p50/p95/p99, FPS, input-to-visible response, heap and renderer resources where supported. Record battery change and the thermal state at start and finish. Compare against the official 16.67 ms desktop and 33.33 ms mobile frame budgets. The three-start and 15-minute sampling plan is a proposed procedure. Software rendering and touch emulation cannot resolve A7.
+
+
 ## Phase 14 · Online server and snapshot latency
 
 The Node loopback benchmark ran on Node 24.22.3 in a Cloud workspace reporting an AMD EPYC 9V45 CPU and a two-CPU cgroup quota. It measured three seconds per scale after room creation, toss and run-up, using real WebSockets and the 120 Hz scheduler. The per-room CPU figure includes the match host and snapshot serialization. The retained heap figure includes the benchmark clients in the same process and amortizes startup allocations.

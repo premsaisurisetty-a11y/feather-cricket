@@ -1,5 +1,13 @@
 # Feather Cricket
 
+## Graphics and performance
+
+Settings includes Low, Standard and High quality and an optional **Adaptive 3D resolution** switch. Turning adaptation off fixes the resolution to the selected preset. The 3D scale follows the preset and the available framebuffer budget. Menu text and controls use normal browser resolution.
+
+Open Engine diagnostics with **I** or the diagnostics button. The opt-in readout shows recent drawn frame intervals, scene and tick CPU time, GPU timing where available, resource counts and online timing. The diagnostics display starts closed.
+
+See the [performance report](docs/PERFORMANCE_REPORT.md) for before-and-after measurements and the device certification procedure.
+
 ## Online Multiplayer
 
 Use Node 24. In one terminal run `npm ci` and `npm run dev:server`. In a second terminal run `npm run dev`. Open the app in two browser profiles or separate private browser contexts, then choose **Online Multiplayer**. Create a private room and share the invitation code, or queue with identical settings in both clients. Pick two different franchises and ready both seats. Space triggers the current bowling, batting or advance action. Touch controls and a keyboard guide are in the match HUD.

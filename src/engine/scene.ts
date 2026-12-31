@@ -1,3 +1,4 @@
+import { graphics } from '../presentation/graphics'
 import type { Clip } from '../presentation/replay'
 import { Color3 } from '@babylonjs/core/Maths/math.color'
 import type { Mesh } from '@babylonjs/core/Meshes/mesh'
@@ -5,7 +6,7 @@ import { flagship, type Venue, type BroadcastCamera } from '../core/venues'
 import { axes, type Conditions, type Quality } from '../core/environment'
 import { venueStands, venueLandscape, fixtures } from '../stadiums/venues'
 import type { Cue } from '../characters/match'
-import { Studio, type Preview } from '../characters/show'
+import type { Studio, Preview } from '../characters/show'
 import { Scene } from '@babylonjs/core/scene'
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector'
@@ -23,7 +24,18 @@ import { BowlingView } from './bowling'
 import type { Bowling } from '../core/bowling'
 
 import type { QuickMatch } from '../core/quick/game'
-import { QuickView } from './quick'
+import type { QuickView } from './quick'
+
+let matchRenderer: typeof QuickView | undefined
+let studioRenderer: typeof Studio | undefined
+
+export async function prepareMatchRenderer() {
+  matchRenderer ??= (await import('./quick')).QuickView
+}
+export async function prepareStudioRenderer() {
+  studioRenderer ??= (await import('../characters/show')).Studio
+}
+
 export interface NetworkView {
   clip: Clip
   position: number
@@ -36,9 +48,20 @@ export interface NetworkView {
   aim?: { x: number; z: number } | null
   selected?: string
 }
+function cameraAnchors(venue: Venue) {
+  return {
+    'Behind wicket': { angle: 0.17, elevation: 0.21, radius: 5.8, target: -7.4, height: 1 },
+    'Ball follow': venue.cameras.Pitch,
+    Player: { angle: 0.58, elevation: 0.17, radius: 5.7, target: -8.6, height: 1 },
+    Celebration: { angle: 2.8, elevation: 0.22, radius: 16, target: -5, height: 1.2 },
+    Trophy: { angle: 2.97, elevation: 0.19, radius: 9, target: 0, height: 1.3 },
+    ...venue.cameras
+  }
+}
 export class SceneManager {
   private studio?: Studio
   draws = 0
+  get animations() { return this.quick?.animationCount ?? Number(!!this.studio?.actor) }
   get poseCost() {
     return (
       (this.quick ? this.quick.total / this.quick.frames : undefined) ??
@@ -52,8 +75,11 @@ export class SceneManager {
   private batting?: BattingView
   radius = 57
   private ground?: Ground
+  private lastConditions?: Conditions
   private scenery: Mesh[] = []
   private venue = flagship
+  private battleCamera = cameraAnchors(this.venue)
+  private readonly focus = new Vector3()
   private quality: Quality = 'Standard'
   private cameraView: BroadcastCamera = 'Pitch'
   preferences = { motion: false, shake: false, presentation: true }
@@ -63,6 +89,7 @@ export class SceneManager {
   private lastCheer: unknown
   private homeTint = ''
   private awayTint = ''
+  private runs = -1
   selectCamera(view: BroadcastCamera) {
     if (view !== this.cameraView && !this.preferences.motion) {
       this.priorEye = this.camera.position.clone()
@@ -72,6 +99,7 @@ export class SceneManager {
   }
   setVenue(venue: Venue, quality: Quality, conditions: Conditions = venue.conditions) {
     if (!this.ground) return
+    this.lastConditions = conditions
     if (!this.scenery.length || venue !== this.venue || quality !== this.quality) {
       const ground = this.ground
       const classicGeometry = venue === flagship && quality === 'Standard'
@@ -93,9 +121,11 @@ export class SceneManager {
       this.scenery.forEach((mesh) => mesh.dispose())
       this.scenery = replacement
       this.venue = venue
+      this.battleCamera = cameraAnchors(venue)
       this.quality = quality
     }
     this.cameraView = 'Pitch'
+    this.material.setFloat('grainQuality', graphics[quality].grain)
     const obscured = ['Cloudy', 'Overcast', 'Light rain', 'Hazy'].includes(conditions.weather)
     const sky = Color3.FromHexString(venue.colors.sky)
     const horizon = Color3.FromHexString(venue.colors.horizon)
@@ -105,6 +135,13 @@ export class SceneManager {
       'stadiumLight',
       venue.time === 'Night' ? 0.84 : venue.time === 'Evening' ? 0.94 : 1
     )
+  }
+  setQuality(quality: Quality) {
+    if (this.quality !== quality) {
+      const view = this.cameraView
+      this.setVenue(this.venue, quality, this.lastConditions)
+      this.cameraView = view
+    }
   }
   readonly orbit = new Orbit()
   readonly scene: Scene
@@ -153,18 +190,10 @@ export class SceneManager {
     playback?: { clip: Clip; position: number; angle: string; reduced: boolean },
     network?: NetworkView
   ) {
-    const cameraMap = {
-      'Behind wicket': { angle: 0.17, elevation: 0.21, radius: 5.8, target: -7.4, height: 1 },
-      'Ball follow': this.venue.cameras.Pitch,
-      Player: { angle: 0.58, elevation: 0.17, radius: 5.7, target: -8.6, height: 1 },
-      Celebration: { angle: 2.8, elevation: 0.22, radius: 16, target: -5, height: 1.2 },
-      Trophy: { angle: 2.97, elevation: 0.19, radius: 9, target: 0, height: 1.3 },
-      ...this.venue.cameras
-    }
     const anchor =
       (game && this.cameraView !== 'Pitch') ||
       (!game && !practice && !drill && !preview && this.cameraView !== 'Pitch')
-        ? cameraMap[this.cameraView]
+        ? this.battleCamera[this.cameraView]
         : this.orbit.pose
     const view =
       !game && this.cameraView === 'Aerial'
@@ -177,7 +206,7 @@ export class SceneManager {
       height + Math.sin(elevation) * radius,
       target - Math.cos(angle) * distance
     )
-    this.camera.setTarget(new Vector3(0, height, target))
+    this.camera.setTarget(this.focus.set(0, height, target))
     const engine = this.scene.getEngine()
     this.camera.fov = Math.min(
       1.35,
@@ -202,14 +231,14 @@ export class SceneManager {
       this.quick.dispose()
       delete this.quick
     }
-    if (network && side) {
+    if (network && side && matchRenderer) {
       this.side = side
-      this.quick ??= new QuickView(this.scene, this.material)
+      this.quick ??= new matchRenderer(this.scene, this.material)
       this.quick.drawReplay(network.kit, this.camera, network.clip, network.position, network.angle,
-        this.preferences.motion, network.aim, network.selected, network.tick)
-    } else if (game && side) {
+        this.preferences.motion, network.aim, network.selected, network.tick, this.quality)
+    } else if (game && side && matchRenderer) {
       this.side = side
-      this.quick ??= new QuickView(this.scene, this.material)
+      this.quick ??= new matchRenderer(this.scene, this.material)
       if (playback)
         this.quick.drawReplay(
           game,
@@ -217,7 +246,7 @@ export class SceneManager {
           playback.clip,
           playback.position,
           playback.angle,
-          playback.reduced
+          playback.reduced, undefined, undefined, playback.position * 5, this.quality
         )
       else
         this.quick.draw(
@@ -226,7 +255,8 @@ export class SceneManager {
           clock,
           cue,
           this.cameraView !== 'Pitch' && this.cameraView !== 'Ball follow',
-          this.cameraView === 'Trophy'
+          this.cameraView === 'Trophy',
+          this.quality
         )
     }
     if (this.priorEye) {
@@ -242,8 +272,8 @@ export class SceneManager {
     }
     if (cue?.kind === 'impact' && this.preferences.shake && !this.preferences.motion && !playback)
       this.camera.position.x += 0.035
-    if (preview) {
-      this.studio ??= new Studio()
+    if (preview && studioRenderer) {
+      this.studio ??= new studioRenderer()
       try {
         this.studio.draw(this.scene, this.material, this.camera, preview, clock)
       } catch (e) {
@@ -265,7 +295,11 @@ export class SceneManager {
           ? 0.25
           : 0.04
     )
-    this.material.setFloat('runs', network?.runs ?? game?.card.score ?? 0)
+    const runs = network?.runs ?? game?.card.score ?? 0
+    if (runs !== this.runs) {
+      this.runs = runs
+      this.material.setFloat('runs', runs)
+    }
     const home=network?.colors[0]??game?.kits[game.options.team]?.shirt??this.venue.colors.trim
     const away=network?.colors[1]??game?.kits[game.opponent]?.shirt??this.venue.colors.structure
     if(home!==this.homeTint){

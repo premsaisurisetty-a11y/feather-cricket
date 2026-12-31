@@ -105,7 +105,7 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
           <div id="onlineMove" hidden>${control('move-left', 'Move ←')}${control('move-right', 'Move →')}${control('move-up', 'Move ↑')}${control('move-down', 'Move ↓')}</div>
           <div class="onlineRow" id="onlineActions">${Object.entries(labels).map(([key, label]) => control(key, label)).join('')}</div>
           <div id="onlineTiming" hidden aria-label="Timing meter"><span></span><div><i></i></div></div>
-          <small id="onlineCharge"></small>
+          <small id="onlineCharge"></small><small id="onlineInput" role="status"></small>
           <p id="onlineResult"></p>${button('rematch', 'Request rematch')}${button('leaveResult', 'Return to lobby')}
           <details id="onlineKeys"><summary>Keyboard controls</summary>Space plays the current action. Arrows aim or move. R calls a run, X cancels, V dives, C catches, T throws, E changes ends, F activates Feather Power.</details>
         </div>
@@ -178,8 +178,12 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
       actionButton('ready').textContent = lobby.members[lobby.seat]?.ready ? 'Cancel ready' : 'Ready'
     }
   }
+  let actionStamp = ''
+  function write(el: HTMLElement, text: string) {
+    if (el.textContent !== text) el.textContent = text
+  }
   function live(state: Snapshot) {
-    root.dataset.phase = state.phase
+    if (root.dataset.phase !== state.phase) root.dataset.phase = state.phase
     root.dataset.tick = String(state.tick)
     const seat = lobby?.seat ?? 0
     const me = lobby?.members[seat]
@@ -188,41 +192,44 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
       ? (batting ? club(batting.team).name + ' · ' : '') + state.runs + '/' + state.wickets +
         ' · ' + state.overs + ' / ' + state.limit + ' ov' + (state.target === null ? '' : ' · Target ' + state.target)
       : 'Waiting for the toss'
-    if (node('onlineScore').textContent !== score) node('onlineScore').textContent = score
-    node('onlineRole').textContent = (me ? club(me.team).name + ' · ' : '') +
+    write(node('onlineScore'), score)
+    write(node('onlineRole'), (me ? club(me.team).name + ' · ' : '') +
       (state.phase === 'Toss' ? (seat === state.toss ? 'You have the toss' : 'Opponent has the toss') :
-        state.innings ? ('Innings ' + state.innings + ' · ' + (seat === state.batting ? 'Batting' : 'Bowling and fielding') + ' · ' + state.phase) : state.phase)
+        state.innings ? ('Innings ' + state.innings + ' · ' + (seat === state.batting ? 'Batting' : 'Bowling and fielding') + ' · ' + state.phase) : state.phase))
     const canPlay = connected && !state.paused && !exitOpen
     const available = canPlay ? state.available : []
     const rematch = actionButton('rematch')
     const availableChoices = new Set(available)
-    for (const b of root.querySelectorAll<HTMLButtonElement>('#onlineActions button'))
-      b.hidden = !availableChoices.has(b.dataset.command as MatchAction['kind'])
-    for (const group of root.querySelectorAll<HTMLElement>('[data-choice]')) {
-      group.hidden = !availableChoices.has(group.dataset.choice as MatchAction['kind'])
+    const stamp = available.join('/') + '/' + state.reversed
+    if (stamp !== actionStamp) {
+      actionStamp = stamp
+      for (const b of root.querySelectorAll<HTMLButtonElement>('#onlineActions button'))
+        b.hidden = !availableChoices.has(b.dataset.command as MatchAction['kind'])
+      for (const group of root.querySelectorAll<HTMLElement>('[data-choice]'))
+        group.hidden = !availableChoices.has(group.dataset.choice as MatchAction['kind'])
+      node('onlineToss').hidden = !availableChoices.has('toss')
+      actionButton('bowl').hidden = state.reversed
+      node('onlineMove').hidden = !availableChoices.has('steer')
+      if (state.phase !== 'Toss' && root.contains(document.activeElement) &&
+        (document.activeElement as HTMLElement).closest('[hidden]')) canvas.focus()
     }
-    node('onlineToss').hidden = !availableChoices.has('toss')
-    actionButton('bowl').hidden = state.reversed
-    if (state.phase !== 'Toss' && root.contains(document.activeElement) &&
-      (document.activeElement as HTMLElement).closest('[hidden]')) canvas.focus()
-    node('onlineMove').hidden = !availableChoices.has('steer')
     const timing = node('onlineTiming')
     timing.hidden = !state.timing || !canPlay
     if (state.timing) timing.dataset.delta = String(Math.round(connection.timing(performance.now()) ?? 0))
-    node('onlineWait').textContent = !connected ? 'Reconnecting to the match…' :
+    write(node('onlineWait'), !connected ? 'Reconnecting to the match…' :
       state.paused ? 'Opponent disconnected · match paused' :
-        (!available.length && !state.result ? 'Waiting for opponent' : '')
-    node('onlineResult').textContent = state.result ? matchResultText({ snapshot: { result: state.result } }) : ''
+        (!available.length && !state.result ? 'Waiting for opponent' : ''))
+    write(node('onlineResult'), state.result ? matchResultText({ snapshot: { result: state.result } }) : '')
     rematch.hidden = !state.result || !lobby?.members.every((m) => m?.connected)
     rematch.disabled = !canPlay || !!lobby?.members[seat]?.rematch
-    rematch.textContent = lobby?.members[seat]?.rematch ? 'Rematch requested' : 'Request rematch'
+    write(rematch, lobby?.members[seat]?.rematch ? 'Rematch requested' : 'Request rematch')
     actionButton('leaveResult').hidden = !state.result
     const m = state.power[seat]
-    node('onlineCharge').textContent = lobby?.settings.power && m
+    write(node('onlineCharge'), lobby?.settings.power && m
       ? 'Power ' + Math.round(m.charge) + '% · ' + (m.active ? 'Active' : m.cooldown ? 'Cooldown ' + m.cooldown : m.uses + ' used')
       : state.own.aim ? 'Target ' + state.own.aim.x.toFixed(2) + ', ' + state.own.aim.z.toFixed(2) :
         availableChoices.has('stroke') ? 'Shot angle ' + state.own.angle + '°' :
-        state.own.end ? 'Throw end ' + state.own.end : ''
+        state.own.end ? 'Throw end ' + state.own.end : '')
     if (state.epoch !== epoch) {
       steering = undefined
       epoch = state.epoch
@@ -234,8 +241,9 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
         .map((id, i) => new Option(player(id).name, String(i))))
     }
   }
+  const poseBuffer = new Float32Array(stride)
   function pose(now: number): NetworkView | undefined {
-    const view = connection.frames.pose(now, preferences.motion)
+    const view = connection.frames.pose(now, preferences.motion, poseBuffer)
     if (!uniforms || !view || !lobby) return
     const { state } = view
     const replay = playback
@@ -271,7 +279,15 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
         colors = [fixture.kits[ids[0]]!.shirt, fixture.kits[ids[1]]!.shirt]
       }
       engine()?.selectVenue(getVenue(lobby.settings.venue), preferences.quality, onlineConditions(lobby.settings))
-      engine()?.showNetwork(pose)
+      const view = engine()
+      if (view) {
+        view.networkDiagnostics = () => ({
+          'RTT ms': connection.rtt?.toFixed(1) ?? '—',
+          'snapshot Hz': (1000 / connection.frames.spacing).toFixed(1),
+          'ack ms': connection.feedback?.toFixed(1) ?? '—'
+        })
+        view.showNetwork(pose)
+      }
     } else if (m.type === 'snapshot') {
       if (match === m.state.match) live(m.state)
       return
@@ -317,7 +333,11 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
   })
   function resetMatch() {
     if (match) {
-      engine()?.showNetwork()
+      const view = engine()
+      if (view) {
+        view.networkDiagnostics = undefined
+        view.showNetwork()
+      }
       engine()?.selectVenue(getVenue(defaultSettings.venue), preferences.quality)
     }
     match = ''
@@ -327,6 +347,7 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
     clips = []
     uniforms = undefined
     epoch = -1
+    actionStamp = ''
     steering = undefined
     node('onlineCard').hidden = true
     node('onlineCommentary').textContent = ''
@@ -341,6 +362,8 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
       steerAt = now
       connection.command({ kind: 'steer', x: steering[0], z: steering[1] })
     }
+    const pending = connection.pendingTiming
+    write(node('onlineInput'), pending === 'release' ? 'Release input sent' : pending === 'swing' ? 'Swing input sent' : '')
     const timing = connection.timing(now)
     if (timing !== null && !node('onlineTiming').hidden) {
       const t = node('onlineTiming')

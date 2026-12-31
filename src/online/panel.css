@@ -107,3 +107,5 @@ main:has(#onlineMultiplayerPanel:not([hidden])) > :is(header, footer, #quick, #b
   #onlineMultiplayerPanel.onlineLive :is(button, select) { min-height: 34px; }
 }
 #onlineMultiplayerPanel [hidden] { display: none; }
+
+#onlineInput:not(:empty) { display: block; color: #eeff7c; }

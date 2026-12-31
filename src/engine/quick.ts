@@ -7,6 +7,7 @@ import type { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
 import { Geometry, tau } from '../stadiums/geometry'
 import { sphere } from './batting'
 import { overhead } from '../core/delivery'
+import type { Quality } from '../core/environment'
 import type { QuickMatch } from '../core/quick/game'
 
 import { CharacterRenderer } from '../characters/renderer'
@@ -19,6 +20,7 @@ function ring(color: string, size: number) {
 }
 export class QuickView {
   private actors: CharacterRenderer[] = []
+  animationCount = 0
   private previous = 0
   private review = 0
   private entrance = 0
@@ -49,7 +51,8 @@ export class QuickView {
     clock: number,
     cue?: Cue,
     fixedCamera = false,
-    trophy = false
+    trophy = false,
+    quality: Quality = 'Standard'
   ) {
     const aiming = (g.options.localVersus || !g.batting) && g.phase === 'Prepare'
     const s = g.shot
@@ -58,13 +61,14 @@ export class QuickView {
     this.previous = clock
     this.review = g.moving || g.phase === 'Prepare' ? 0 : this.review + delta
     this.cost = 0
+    this.animationCount = 0
     this.entrance += delta
     const ball = cue?.ball ?? s?.ball
     let carried: Vector3 | undefined
-    const players = [...field.players, ...g.runners.pair]
-    for (const [i, player] of players.entries()) {
+    for (let i = 0; i < 13; i++) {
       const p = field.players[i],
         r = g.runners.pair[i - 11]
+      const player = p ?? r!
       const x = p?.x ?? (i === 11 ? -0.67 : 1.32),
         z = player.z
 
@@ -92,14 +96,13 @@ export class QuickView {
             ? Math.PI
             : Math.atan2(-x, -8.6 - z)
       m.rotation.y = yaw
-      if (i >= 2 && i < 11 && actor.mixer.current === action && cue?.i !== i && field.holder !== i) {
+      const critical = i < 2 || i >= 11 || cue?.i === i || field.holder === i || lift ||
+        p?.action === 'Catch' || p?.action === 'Throw' || p?.action === 'Relay' || p?.action === 'Dive'
+      if (!actor.poseDue(action, clock, Vector3.DistanceSquared(m.position, camera.position), quality, critical))
+        continue
+      if (!critical && actor.mixer.current === action && this.scene.frustumPlanes) {
         m.computeWorldMatrix()
-        const interval = Vector3.DistanceSquared(m.position, camera.position) > 900 ? 12 : 5
-        if (
-          !m.isInFrustum(this.scene.frustumPlanes) ||
-          Math.floor(clock / interval) === Math.floor((clock - delta) / interval)
-        )
-          continue
+        if (!m.isInFrustum(this.scene.frustumPlanes)) continue
       }
       const relative = (b: { x: number; y: number; z: number }) => {
         const point = local(x, z, yaw, b)
@@ -124,6 +127,7 @@ export class QuickView {
               (!field.age || field.age < 12)
             ? relative(s.blade())
             : undefined
+      this.animationCount++
       actor.draw(
         cue?.i === i && cue.kind === 'release' ? 'Ball release' : action,
         cue?.i === i ? 60 : t,
@@ -176,8 +180,10 @@ export class QuickView {
     reduced: boolean,
     aim?: { x: number; z: number } | null,
     selected?: string,
-    tick = frame * 5
+    tick = frame * 5,
+    quality: Quality = 'Standard'
   ) {
+    this.animationCount = 0
     const index = Math.floor(frame)
     const offset = index * stride,
       next = Math.min(offset + stride, clip.frames.length - stride)
@@ -207,7 +213,13 @@ export class QuickView {
       const at = 3 + i * 5
       actor.mesh.position.set(position(at), 0, position(at + 1))
       actor.mesh.rotation.y = position(at + 2)
-      actor.draw(actions[data[offset + at + 3]!] ?? 'Idle', position(at + 4), 3, tick)
+      const action = actions[data[offset + at + 3]!] ?? 'Idle'
+      const critical = i < 2 || i >= 11 || id === selected ||
+        ['Catching', 'Throwing', 'Diving left', 'Diving right', 'Sliding stop'].includes(action)
+      if (actor.poseDue(action, tick, Vector3.DistanceSquared(actor.mesh.position, camera.position), quality, critical)) {
+        this.animationCount++
+        actor.draw(action, position(at + 4), 3, tick)
+      }
       if (id === selected) {
         this.indicator.setEnabled(true)
         this.indicator.position.set(position(at), 0.04, position(at + 1))

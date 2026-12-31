@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { WebSocket } from 'ws'
 import type { AddressInfo } from 'node:net'
+import { snapshotBackpressure } from '../../server/backpressure'
 import { onlineServer } from '../../server/hub'
 import { OnlineMatch, type Out } from '../../server/match'
 import { decodeClient, defaultSettings, type ClientMessage, type MatchAction, type ServerMessage } from '../../src/core/online/protocol'
@@ -27,8 +28,8 @@ async function host() {
     at += ms
     server.step(at, count)
   }
-  const connect = async () => {
-    const ws = new WebSocket('ws://127.0.0.1:' + port + '/online', { origin })
+  const connect = async (perMessageDeflate = true) => {
+    const ws = new WebSocket('ws://127.0.0.1:' + port + '/online', { origin, perMessageDeflate })
     const messages: ServerMessage[] = []
     let wake: (() => void) | undefined
     ws.on('message', (data) => {
@@ -156,6 +157,39 @@ describe('online transport and lobby', () => {
     expect((await a.until('lobby', (m) => !!m.lobby)).lobby?.mode).toBe('public')
     expect((await b.until('lobby', (m) => !!m.lobby)).lobby?.code).toBeNull()
     await ready(a, b)
+  })
+  it('keeps negotiated and plain clients synchronized through resync', async () => {
+    const server = await host()
+    const a = await server.connect()
+    const b = await server.connect(false)
+    expect(a.ws.extensions).toContain('permessage-deflate')
+    expect(b.ws.extensions).toBe('')
+    await privateRoom(a, b)
+    const match = await ready(a, b)
+    const first = (await a.until('snapshot')).state
+    await b.until('snapshot')
+    const toss = first.toss === 0 ? a : b
+    toss.send({
+      type: 'command', match, seq: 1, id: 'toss', tick: first.tick + 1,
+      phase: first.phase, delivery: first.delivery, action: { kind: 'toss', choice: 'bat' }
+    })
+    await toss.sync()
+    server.step()
+    const compressed = (await a.until('snapshot', (m) => m.state.innings === 1)).state
+    const plain = (await b.until('snapshot', (m) => m.state.innings === 1)).state
+    expect(plain.frame).toEqual(compressed.frame)
+    expect(plain.runs).toBe(compressed.runs)
+    expect(plain.own).not.toEqual(compressed.own)
+    b.send({ type: 'resync' })
+    const restored = (await b.until('snapshot', (m) => m.state.seq > plain.seq)).state
+    expect(restored.frame).toEqual(plain.frame)
+  })
+  it('bounds slow-client queues while allowing control and recovery messages through', () => {
+    expect(snapshotBackpressure(32 * 1024, true)).toBe('send')
+    expect(snapshotBackpressure(32 * 1024 + 1, true)).toBe('skip')
+    expect(snapshotBackpressure(32 * 1024 + 1, false)).toBe('send')
+    expect(snapshotBackpressure(512 * 1024 + 1, true)).toBe('close')
+    expect(snapshotBackpressure(512 * 1024 + 1, false)).toBe('close')
   })
   it('rotates reconnect credentials, reserves active players, expires seats and abandons without a winner', async () => {
     const server = await host()

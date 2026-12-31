@@ -1,5 +1,11 @@
 # Asset manifest and acquisition plan
 
+## Phase 15 · Asset loading
+
+The initial ground uses its existing small JSON metadata and generated geometry. Mode chunks load lineup, repertoire and actor assets on demand. Player rigs, kits and equipment remain editable procedural source. The renderer pools up to 32 bind geometry variants and streams pose data to the selected meshes. Crowd geometry is batched by stadium group. Existing crests, signage, icons and menu audio remain in the manifest.
+
+Current production visuals use procedural vertex colors and shaders. The project did not add a GLB or compressed texture payload to the production path. Evaluate mesh compression and KTX2/Basis when a licensed production payload offsets their decoder transfers and initialization costs. GLB references outside the runtime remain workflow inputs.
+
 ## Phase 14 · Reused presentation assets
 
 Online matches use existing venues, crests, kits, bird rigs, replays, scorecard styles and interface sound effects. The network HUD adds CSS and text. Server snapshots and replay frames are generated from match data. No additional game art or sound files were introduced. Production approval for interim art and audio stays under A4.

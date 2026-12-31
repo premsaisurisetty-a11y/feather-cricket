@@ -30,7 +30,8 @@ export class Frames {
         this.jitter += (Math.abs(elapsed - 50) - this.jitter) * 0.15
       }
       if (state.epoch !== this.latest.epoch || state.delivery !== this.latest.delivery ||
-        state.players.join('/') !== this.latest.players.join('/')) this.frames = []
+        state.players.length !== this.latest.players.length ||
+        state.players.some((player, i) => player !== this.latest?.players[i])) this.frames = []
     }
     this.latest = state
     this.received = time
@@ -38,7 +39,7 @@ export class Frames {
     if (this.frames.length > 6) this.frames.shift()
     return true
   }
-  pose(time: number, reduced = false) {
+  pose(time: number, reduced = false, buffer?: Float32Array) {
     const state = this.latest
     if (!state?.frame.length) return
     const at = time - Math.min(160, Math.max(80, 2 * this.spacing + this.jitter))
@@ -46,7 +47,8 @@ export class Frames {
     const high = this.frames[after] ?? this.frames.at(-1)!
     const low = this.frames[after - 1] ?? high
     const mix = reduced || low === high ? 0 : Math.max(0, Math.min(1, (at - low.time) / Math.max(1, high.time - low.time)))
-    const pose = Float32Array.from(low.state.frame)
+    const pose = buffer?.length === low.state.frame.length ? buffer : new Float32Array(low.state.frame.length)
+    pose.set(low.state.frame)
     const target = high.state.frame
     for (let i = 0; mix && i < stride; i++) {
       const a = pose[i]!

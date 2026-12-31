@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 const port = Number(process.env.FEATHER_E2E_PORT ?? 4174)
 const baseURL = 'http://127.0.0.1:' + port
+const backendPort = Number(process.env.FEATHER_E2E_SERVER_PORT ?? 3014)
+const upstream = 'http://127.0.0.1:' + backendPort
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -29,10 +31,11 @@ export default defineConfig({
   ],
   webServer: [{
     command: 'npm run start:server',
-    url: 'http://127.0.0.1:3014/health',
-    env: { FEATHER_ORIGINS: baseURL }
+    url: upstream + '/health',
+    env: { FEATHER_ORIGINS: baseURL, FEATHER_PORT: String(backendPort) }
   }, {
     command: 'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --strictPort --bypass-lock --port ' + port,
-    url: baseURL
+    url: baseURL,
+    env: { FEATHER_PROXY_TARGET: upstream }
   }]
 })

@@ -106,15 +106,15 @@ export function batAI(observed: Ball, field: Target[], s: Situation, ability: Sk
     (1 - ability.precision) * (Math.abs(b.spin) + Math.abs(b.swing ?? 0) + Math.abs(b.vz) * 0.04)
   const height = b.y + random.signed() * error * 0.1
   const line = b.x + random.signed() * (1 - ability.precision) * 0.4
+  const fieldDirections = field.map((f) => Math.atan2(f.x, f.z + 8.6))
   let best = -Infinity
   let stroke: Stroke = 'Straight drive'
   for (const name of Object.keys(strokes) as Stroke[]) {
     const [angle, lift, pace, y] = strokes[name]
     const direction = (angle * Math.PI) / 180
-    const gap = Math.min(
-      1,
-      ...field.map((f) => Math.abs(Math.sin((Math.atan2(f.x, f.z + 8.6) - direction) / 2)) * 7)
-    )
+    let gap = 1
+    for (const angle of fieldDirections)
+      gap = Math.min(gap, Math.abs(Math.sin((angle - direction) / 2)) * 7)
     const loft = lift >= 20
     const block = name === 'Defensive block'
     const value =

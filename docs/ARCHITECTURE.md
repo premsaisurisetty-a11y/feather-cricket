@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 15 · Rendering and transport
+
+The common shell starts the practice ground. Quick Match, Character Showcase, Tournament Hub, Career, Local Multiplayer and Online Multiplayer load through their menu entry points. Career shares the showcase renderer and Quick Match engine on entry. Dynamic imports coalesce concurrent module requests. Stadium metadata retains reference-counted acquisition and abort handling. Renderers own and dispose their Babylon meshes, while a bounded character source cache reuses bind geometry.
+
+Static stadium groups use frozen world transforms and one shared shader material. The ground shader skips grain work past its visible falloff. Graphics presets manage geometry detail, pose cadence and framebuffer limits with no simulation dependency. Near and distant pose scheduling uses hysteresis. The batter, bowler and gameplay contact actors update without that distant cadence. Optional adaptive resolution caps adjustments and waits for sustained recovery. Profiling uses a bounded frame ring and asynchronous GPU queries when available.
+
+The v1 WebSocket message shapes and timing windows remain the same. The server builds common pose data once per publication and still sends role-specific controls separately. Clients can negotiate standard WebSocket compression for snapshots and replay clips. Both sides disable compression context takeover, and credentials and control messages travel outside compression. Clients without extension support still receive v1 JSON. Slow snapshot backpressure and the server's authoritative state recovery remain in effect.
+
 ## Phase 14 · Protocol and deployment
 
 `server/start.ts` starts the independent Node TypeScript build from `dist-server/start.js`. `server/hub.ts` owns the HTTP health endpoint, origin gate, `ws` transport, guest sessions, room seats, queues, reconnect reservations, lifecycle and metrics. `server/match.ts` hosts the existing DOM-free `LocalMatch`, `QuickMatch` and `MatchManager` on a 120 Hz fixed step. The server TypeScript config excludes DOM libraries. No Babylon modules are part of the server graph.

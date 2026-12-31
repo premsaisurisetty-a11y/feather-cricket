@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15 · License audit
+
+Optimization uses Babylon and WebSocket capabilities already covered by the existing dependency ledger. The geometry and shader changes are project source. Existing audio, artwork, fonts and editable assets retain their documented provenance, and A4 production approval remains open.
+
 ## Phase 14 · Online dependency
 
 No new game art, recordings or licensed services were added. The standalone server uses the MIT-licensed `ws` library, pinned in the npm lockfile. Existing art and audio entries keep their previous approval status.

@@ -11,6 +11,7 @@ export interface Preferences {
   assisted: boolean
   quality: 'Low' | 'Standard' | 'High'
   presentation: boolean
+  adaptive: boolean
 }
 export const preferred: Preferences = {
   master: 70,
@@ -24,11 +25,12 @@ export const preferred: Preferences = {
   captions: true,
   assisted: true,
   quality: 'Standard',
-  presentation: true
+  presentation: true,
+  adaptive: false
 }
 export type Channel = 'music' | 'commentary' | 'crowd' | 'effects'
 export const channels: readonly Channel[] = ['music', 'commentary', 'crowd', 'effects']
-export const switches = ['mute', 'motion', 'shake', 'captions', 'assisted', 'presentation'] as const
+export const switches = ['mute', 'motion', 'shake', 'captions', 'assisted', 'presentation', 'adaptive'] as const
 const levels = ['master', ...channels] as const
 export function validatePreferences(value: unknown): Preferences {
   const base = { ...preferred }

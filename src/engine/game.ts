@@ -1,6 +1,8 @@
 import { Recorder, ReplayClock, stride, type Clip } from '../presentation/replay'
 import type { Sound } from '../presentation/audio'
-import { pixelScale, preferred, type Preferences } from '../presentation/preferences'
+import { AdaptiveResolution, graphics } from '../presentation/graphics'
+import { FrameProfiler, GpuTimer } from '../presentation/profiler'
+import { preferred, type Preferences } from '../presentation/preferences'
 import { type Venue, type BroadcastCamera } from '../core/venues'
 import { type Conditions, type Quality } from '../core/environment'
 import { cue, type Cue } from '../characters/match'
@@ -53,11 +55,39 @@ export class GameEngine {
   private visualMs = 0
   private measuredFrames = 0
   private quality: Quality = 'Standard'
+  private scaler = new AdaptiveResolution('Standard')
+  private lastActive: number | undefined
+  private profiler: FrameProfiler | undefined
+  private gpu: GpuTimer | undefined
+  private readonly gl: WebGL2RenderingContext
+  networkDiagnostics: (() => Record<string, string | number>) | undefined
+
+  showDiagnostics(visible: boolean) {
+    this.profiler = visible ? this.profiler ?? new FrameProfiler() : undefined
+    if (visible) this.gpu ??= new GpuTimer(this.gl)
+    else {
+      this.gpu?.dispose()
+      this.gpu = undefined
+    }
+  }
+
+  private tuneResolution(now: number, active: boolean, budget: number) {
+    if (!this.preferences.adaptive) return
+    const previous = this.lastActive
+    this.lastActive = active ? now : undefined
+    if (!active) this.scaler.reset()
+    else if (previous !== undefined && this.scaler.sample(now - previous, now, budget)) this.resizeCanvas()
+  }
   setPreferences(value: Preferences) {
-    this.preferences = value
-    this.quality = value.quality
-    if (this.current) this.current.preferences = value
-    this.resizeCanvas()
+    this.preferences = { ...value }
+    const qualityChanged = this.quality !== value.quality
+    this.setQuality(value.quality)
+    if (this.current) {
+      this.current.preferences = value
+      this.current.setQuality(value.quality)
+    }
+    if (!qualityChanged) this.resizeCanvas()
+    this.dirty = true
   }
   playReplay(clip: Clip) {
     if (!this.quick || this.quick.moving || !this.preferences.presentation) return false
@@ -128,6 +158,7 @@ export class GameEngine {
     const { signal } = this.session
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
     if (!gl) throw Error('WebGL2 is unavailable. Enable hardware acceleration or try another browser.')
+    this.gl = gl
     this.engine = new Engine(gl, true, { doNotHandleContextLost: true, audioEngine: false })
     this.controls = new Controls(canvas, signal)
     this.resize = new ResizeObserver(() => this.resizeCanvas())
@@ -154,16 +185,17 @@ export class GameEngine {
   }
 
   private resizeCanvas() {
-    const scale = Math.min(
-      window.devicePixelRatio,
-      1.75,
-      Math.sqrt(2600000 / (this.canvas.clientWidth * this.canvas.clientHeight))
-    )
-    const factor = pixelScale(this.quality)
-    this.engine.setSize(
-      Math.round(this.canvas.clientWidth * scale * factor),
-      Math.round(this.canvas.clientHeight * scale * factor)
-    )
+    const { clientWidth, clientHeight } = this.canvas
+    if (!clientWidth || !clientHeight) return
+    const preset = graphics[this.quality]
+    const scale = Math.min(window.devicePixelRatio, preset.dpr, Math.sqrt(preset.pixels / (clientWidth * clientHeight)))
+    const factor = this.preferences.adaptive ? this.scaler.scale : preset.scale
+    const width = Math.round(clientWidth * scale * factor)
+    const height = Math.round(clientHeight * scale * factor)
+    this.canvas.dataset.renderScale = factor.toFixed(2)
+    this.canvas.dataset.quality = this.quality
+    if (width === this.engine.getRenderWidth() && height === this.engine.getRenderHeight()) return
+    this.engine.setSize(width, height)
     this.dirty = true
     if (this.clock.paused)
       this.current?.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview)
@@ -220,16 +252,26 @@ export class GameEngine {
       if (now - this.networkAt < 1000 / 30 && !this.dirty) return
       this.networkAt = now
       const view = this.network(now)
+      this.tuneResolution(now, !!view, 1000 / 30)
       if (view || this.dirty || this.networkTick !== -1) {
         this.networkTick = view?.tick ?? -1
+        const began = this.profiler ? performance.now() : 0
+        this.gpu?.begin()
         this.current.render(undefined, undefined, undefined, this.networkTick,
           undefined, undefined, undefined, view)
+        this.gpu?.end()
+        this.profiler?.record(now, 0, performance.now() - began)
         this.dirty = false
       }
       return
     }
     const scene = this.current
     const moving = this.quick?.moving
+    const animationActive = !!(moving || this.preview?.playing || this.bowling?.moving ||
+      (this.practice && !this.practice.result && !this.waiting))
+    this.tuneResolution(now, animationActive, this.quality === 'Low' ? 1000 / 30 : 1000 / 60)
+    const tickStart = this.profiler ? performance.now() : 0
+    const priorTick = this.clock.tick
     this.clock.frame(now, () => {
       if (this.preview) {
         if (this.preview.playing) {
@@ -287,15 +329,21 @@ export class GameEngine {
         this.dirty = true
       }
     })
+    const simWall = this.profiler ? performance.now() - tickStart : 0
     if (this.dirty) {
       if (this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
-      const beforeUI = performance.now()
+      const measuring = moving && !!this.profiler
+      const beforeUI = measuring ? performance.now() : 0
       if (moving || this.quick?.options.localVersus) this.onQuick?.()
-      const hudCost = performance.now() - beforeUI
-      const beforeScene = performance.now()
+      const hudCost = measuring ? performance.now() - beforeUI : 0
+      const beforeScene = this.profiler ? performance.now() : 0
+      this.gpu?.begin()
       scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
-      if(moving){
+      this.gpu?.end()
+      if (this.profiler) this.profiler.record(now, simWall / Math.max(1, this.clock.tick - priorTick),
+        performance.now() - beforeScene, animationActive)
+      if (measuring) {
         const n=++this.measuredFrames
         this.uiMs+=(hudCost-this.uiMs)/n
         this.visualMs+=(performance.now()-beforeScene-this.visualMs)/n
@@ -312,12 +360,17 @@ export class GameEngine {
     }
   }
 
+  private setQuality(quality: Quality) {
+    if (quality === this.quality) return
+    this.quality = quality
+    this.scaler = new AdaptiveResolution(quality)
+    this.lastActive = undefined
+    this.resizeCanvas()
+  }
+
   selectVenue(venue: Venue, quality: Quality, conditions?: Conditions) {
     this.current?.setVenue(venue, quality, conditions)
-    if (quality !== this.quality) {
-      this.quality = quality
-      this.resizeCanvas()
-    }
+    this.setQuality(quality)
     this.canvas.dataset.weather = conditions?.weather ?? venue.conditions.weather
     this.canvas.dataset.quality = quality
     this.dirty = true
@@ -343,6 +396,8 @@ export class GameEngine {
   }
 
   suspend(reason: string) {
+    this.lastActive = undefined
+    this.scaler.reset()
     this.clock.suspend(reason)
     this.quick?.pause(true)
     if (this.bowling) this.bowling.paused = true
@@ -361,6 +416,7 @@ export class GameEngine {
 
   diagnostics() {
     const stage = this.current
+    const stats = this.profiler?.summary()
     return {
       renderer: 'WebGL ' + this.engine.webGLVersion,
       resolution: this.engine.getRenderWidth() + ' × ' + this.engine.getRenderHeight(),
@@ -373,6 +429,11 @@ export class GameEngine {
       draws: stage?.draws,
       'HUD ms': this.uiMs.toFixed(3),
       'scene ms': this.visualMs.toFixed(3),
+      triangles: Math.floor((stage?.scene.getActiveIndices() ?? 0) / 3),
+      'active animations': stage?.animations ?? 0,
+      ...(stats ? { 'draw FPS': stats.fps, 'frame p50/95/99 ms': stats.times, 'frame graph': stats.graph,
+        'CPU tick ms': this.profiler!.simulation.toFixed(3), 'CPU render ms': this.profiler!.render.toFixed(3), 'GPU render ms': this.gpu?.ms?.toFixed(3) ?? 'Unavailable' } : {}),
+      ...this.networkDiagnostics?.(),
       scenes: this.engine.scenes.length,
       assets: this.assets.size,
       meshes: stage?.scene.meshes.length ?? 0,
@@ -391,6 +452,7 @@ export class GameEngine {
     this.engine.stopRenderLoop()
     this.resize.disconnect()
     this.current?.exit()
+    this.gpu?.dispose()
     this.engine.dispose()
   }
 }

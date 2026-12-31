@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 15 · Optimization gate
+
+- [x] Confirm authorization and the exact Phase 14 branch and commit.
+- [x] Compare seeded Phase 14 and Phase 15 match evidence.
+- [ ] Record the complete candidate browser matrix and the independent benchmark results.
+- [ ] Verify the hardware targets through the A7 certification matrix.
+- [ ] Resolve A3, A4, A5 and A6 separately before production decisions.
+
 ## Phase 14 · Online branch and deployment gate
 
 - [x] Verify the exact Phase 13 source commit and preserve all existing branches.

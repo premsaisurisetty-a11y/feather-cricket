@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 15 · Optimization
+
+- Load match, showcase and tournament resources when their modes open.
+- Refine quality presets with bounded adaptive resolution and opt-in frame, GPU, resource and network diagnostics.
+- Reduce distant pose work, ground shader work, replay copies and repeated HUD updates.
+- Share public snapshot construction and compress negotiated visual messages while retaining the v1 resync and fallback path.
+- Add deterministic parity, graphics and standalone performance workloads.
+
 ## Phase 14 · Online Multiplayer
 
 - Added an independent Node server and a versioned WebSocket protocol for fixed-step human-versus-human matches.
