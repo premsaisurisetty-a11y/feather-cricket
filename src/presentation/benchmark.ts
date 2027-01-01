@@ -48,10 +48,14 @@ export class BenchmarkRun {
     const count = Math.min(this.count, this.intervals.length)
     const sorted = this.intervals.slice(0, count).sort()
     const percentile = (q: number) => count ? sorted[Math.ceil(count * q) - 1]! : null
+    const recentCount = Math.min(count, 28)
+    const recentFrameMs = Array.from({ length: recentCount }, (_, i) =>
+      this.intervals[(this.count - recentCount + i) % this.intervals.length]!)
     return {
       durationMs: Math.max(0, (this.end ?? now) - this.start),
       intervalSamples: this.count,
       percentileSamples: count,
+      recentFrameMs,
       activeFps: this.elapsed ? 1000 * this.count / this.elapsed : null,
       frameMs: { p50: percentile(0.50), p95: percentile(0.95), p99: percentile(0.99) },
       longFrames: { over16_67Ms: this.over16, over33_33Ms: this.over33, over50Ms: this.over50 },

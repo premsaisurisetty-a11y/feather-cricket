@@ -83,7 +83,8 @@ export class GameEngine {
       network: this.networkDiagnostics?.() ?? null,
       resources: {
         scenes: diagnostics.scenes, meshes: diagnostics.meshes, geometries: diagnostics.geometries,
-        materials: diagnostics.materials, textures: diagnostics.textures, replayBytes: diagnostics['replay bytes']
+        materials: diagnostics.materials, textures: diagnostics.textures, replayBytes: diagnostics['replay bytes'],
+        draws: diagnostics.draws ?? 0, triangles: diagnostics.triangles, activeAnimations: diagnostics['active animations']
       }
     }
   }

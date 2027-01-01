@@ -203,6 +203,9 @@ const benchStart = document.querySelector<HTMLButtonElement>('#benchStart')!
 const benchStop = document.querySelector<HTMLButtonElement>('#benchStop')!
 const benchExport = document.querySelector<HTMLButtonElement>('#benchExport')!
 const benchStatus = document.querySelector<HTMLOutputElement>('#benchStatus')!
+const benchResult = document.querySelector<HTMLDetailsElement>('#benchResult')!
+let result: ReturnType<GameEngine['exportBenchmark']> | undefined
+let recordedRun: BenchmarkRun | undefined
 
 benchStart.onclick = () => {
   if (game) game.benchmark = new BenchmarkRun(performance.now())
@@ -213,8 +216,8 @@ benchStop.onclick = () => {
   report()
 }
 benchExport.onclick = () => {
-  if (!game?.benchmark) return
-  const file = new Blob([JSON.stringify(game.exportBenchmark(), null, 2)], { type: 'application/json' })
+  if (!result) return
+  const file = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url
@@ -237,6 +240,29 @@ function report() {
   benchExport.disabled = !run || run.running
   const label = run?.running ? 'Recording active play' : run ? 'Recording ready' : ''
   if (benchStatus.value !== label) benchStatus.value = label
+  benchResult.hidden = benchExport.disabled
+  if (!run || run.running || run === recordedRun) return
+  recordedRun = run
+  result = game.exportBenchmark()
+  const sample = result.sampling!
+  const format = (value: number | null) => value === null ? '—' : value.toFixed(2)
+  const { p50, p95, p99 } = sample.frameMs
+  const graph = sample.recentFrameMs.map(ms => '▁▂▃▄▅▆▇█'[Math.min(7, Math.floor(ms / 8))]).join('')
+  benchResult.querySelector('pre')!.textContent = [
+    `Time          ${(sample.durationMs / 1000).toFixed(1)} s`,
+    `Active FPS    ${format(sample.activeFps)}`,
+    `p50/95/99 ms  ${[p50, p95, p99].map(format).join(' / ')}`,
+    `Frame graph   ${graph || '—'}`,
+    `Graphics      ${result.preset}`,
+    `Framebuffer   ${result.framebuffer.width} × ${result.framebuffer.height}`,
+    `Startup ms    ${format(result.startupMs)}`,
+    `Match load ms ${format(result.matchEntryMs)}`,
+    `CPU tick ms   ${format(sample.simulationMsPerTick)}`,
+    `CPU render ms ${format(sample.renderMsPerFrame)}`,
+    `Frames >50 ms ${sample.longFrames.over50Ms}`,
+    ...Object.entries(result.resources).map(([key, value]) => key.padEnd(14) + value),
+    ...Object.entries(result.network ?? {}).map(([key, value]) => key.padEnd(14) + value)
+  ].join('\n')
 }
 
 function diagnostics() {

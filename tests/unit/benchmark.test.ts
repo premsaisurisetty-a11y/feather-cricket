@@ -10,7 +10,7 @@ it('records active intervals, resource timings and long-frame counts without idl
   run.sample(500, true, 0, 0, 2)
   run.stop(550)
   expect(run.summary(800)).toMatchObject({
-    durationMs: 540, intervalSamples: 2, activeFps: 25,
+    durationMs: 540, intervalSamples: 2, activeFps: 25, recentFrameMs: [20, 60],
     longFrames: { over16_67Ms: 2, over33_33Ms: 1, over50Ms: 1 },
     frameMs: { p50: 20, p95: 60, p99: 60 }, simulationMsPerTick: 2, renderMsPerFrame: 5
   })
