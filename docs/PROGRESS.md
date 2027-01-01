@@ -6,6 +6,20 @@ Baseline `8115dd9` was played in headed Chromium using Feather Arena, an Easy Su
 
 The Phase 15.2 changes cover original character drill actors, eased shot and delivery poses, exact blade-centre alignment, direction gestures, live-camera tracking, compact score and partnership displays, and replay camera selection. See the [verification plan](TEST_PLAN.md) and [performance report](PERFORMANCE_REPORT.md) for evidence and acceptance.
 
+| Area | Phase 15.2 implementation |
+| --- | --- |
+| Batting | Cardinal pointer gestures choose shot aim, loft or block. The fourteen stroke poses use handed weight shifts, planted knees and stroke-specific backswing and finish. The visible blade is aligned to the authority's blade centre at contact while preserving its rotation. |
+| Bowling | The Rooster drill bowler follows the configured run-up, release window and release. The twelve delivery profiles retain their original inputs and physics. Pace, swing and spin use different arm and body poses. |
+| Moving players and fielding | Eased joint blending, short-angle turns and recorded running headings reduce snapping. Pickups, throws, drops and catches follow fielding state and confirmed events. |
+| Cameras | The toss establishes the venue from a wide angle. Batting uses an offset sight line, then tracks flight after a short contact hold. Boundary, close finish and wicket review framing use the existing result and presentation settings. Reduced motion uses static field coverage. |
+| Controls and HUD | Preserve the keyboard, dropdown, aim buttons and release controls. Short taps, diagonals, secondary touches and canceled pointers do not become batting swipes. The broadcast strip exposes batter and bowler figures, partnership and chase information. Completed deliveries expose descriptive result cues. |
+| Effects and replay | Procedural contact, release and crowd sounds use existing buses. The ball pulse is small and omitted in Low and reduced motion. Replay uses the recorded pose ring, short yaw interpolation and an optional local contact marker. |
+| Multiplayer and pacing | Local uses the shared character, camera and audio path. Online gestures send existing validated commands, and old packed clients still use the same snapshot shape. Existing replay buffers, adaptive resolution, diagnostics, saves and scoring are retained. |
+
+Functional verification passed with 269 headless cases, 13 standalone network checks and 96 headed cases. All 30 seeded fixtures matched the Phase 15.1 output. No gameplay rule, network message, core physics or save schema changed. Gameplay feel remains subject to owner review.
+
+For a local preview, use Node 24, run `npm ci` and `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4175`. Open Quick Match, choose Easy and Super Over, confirm the toss, and play both innings. The local online preview also needs `npm run start:server` and a matching `FEATHER_ORIGINS` setting. See the README for separate client and server setup.
+
 ## Phase 15.1 · Performance recovery
 
 Phase 15.1 continues from `64757dd90241bd26d70bca78c3c3c0303069c2d8`. The earlier run stopped at repository preparation after a remote DNS failure. This run verified the references and executed the client, server and benchmark workloads in a local checkout. Phase 14 is `87d4a98e4d355600ecbf375cfbe718a3be78997a`, Phase 15 is `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, and main remains `7c39336da40523316f8f60a60439a777b3f56a39`.

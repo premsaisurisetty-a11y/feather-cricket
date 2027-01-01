@@ -4,6 +4,12 @@
 
 Run a clean install, lint, strict client/tool/server type checks, headless tests, client and standalone server builds, the standalone online suite and the complete headed Playwright matrix. Compare 30 seeded matches across six difficulties with `tests/bench/optimization-parity.ts`. New coverage checks swipe direction, dead zones and cancellation boundaries, handed poses, transformed blade-centre alignment, camera easing, replay impact evidence, and presentation-independent scoring. Headed practice checks test a drag, a touch swipe in Chromium, both handed bearings and scene resources after exit. Existing online and local suites verify mode compatibility.
 
+The existing attachment test now checks all three coordinates after transforming the authored blade centre and separately verifies the bat remains rotated. The earlier test expressed the same centre through a Y-only offset for the identity rotation. The release and glove constraints still run across all twelve species. No core, server, persistence or save code changed.
+
+The final `b0c813b` runtime passed `npm ci`, lint, strict type checks, all 269 headless cases, both production builds and all 13 standalone network checks. The complete `npx playwright test --headed` run passed 96/96 in 30.6 minutes, 24 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit. The earlier headed run was interrupted for a reduced-motion camera improvement and discarded as final evidence. The touch-focused run had already passed all five drill and match checks.
+
+All 30 Phase 15.1 and Phase 15.2 fixtures produced byte-identical evidence. The paired output SHA-256 was `8627e0b38043d7c6b292d6e34c68fc827f0b9125666750bc564b5cbd0c6e3cbc`.
+
 ## Phase 15.1 · Recovery verification
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build:server`, `npm test -- tests/integration/online.test.ts` and `npx playwright test --headed`. The single full headed run covers Chromium desktop, Chromium touch emulation, Firefox and WebKit. Run [performance workloads](PERFORMANCE_REPORT.md) separately.
