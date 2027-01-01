@@ -15,6 +15,7 @@ try {
   await page.click('#localMultiplayer')
   await page.selectOption('#localMode', 'keyboard')
   await page.click('#localSetup button[type=submit]')
+  const idleDOM = await cdp.send('Memory.getDOMCounters')
   const results = []
   for (let sample = 0; sample < 3; sample++) {
     await page.click('[data-local=bat]')
@@ -54,7 +55,8 @@ try {
     await page.evaluate(() => document.getElementById('stats').click())
     await page.waitForFunction(() => /replay bytes\s+\d+/.test(document.querySelector('#metrics pre').textContent))
     const snapshot = await page.locator('#metrics pre').innerText()
-    results.push({ ...frames, heap: await heap(), highlights: await page.locator('#localCard [data-replay]').count(),
+    results.push({
+      dom: await cdp.send('Memory.getDOMCounters'), ...frames, heap: await heap(), highlights: await page.locator('#localCard [data-replay]').count(),
       meshes: Number(snapshot.match(/meshes\s+(\d+)/)?.[1]), replayBytes: Number(snapshot.match(/replay bytes\s+(\d+)/)?.[1]) })
     await page.evaluate(() => document.getElementById('stats').click())
     if (sample < 2) await page.click('[data-local=rematch]')
@@ -64,7 +66,7 @@ try {
   await page.click('#stats')
   await page.waitForFunction(() => /meshes\s+5/.test(document.querySelector('#metrics pre').textContent))
   const resources = await page.locator('#metrics pre').innerText()
-  console.log(JSON.stringify({ idleBytes, results, exitBytes: await heap(), resources }))
+  console.log(JSON.stringify({ idleBytes, results, exitBytes: await heap(), idleDOM, exitDOM: await cdp.send('Memory.getDOMCounters'), resources }))
 } finally {
   await browser.close()
 }

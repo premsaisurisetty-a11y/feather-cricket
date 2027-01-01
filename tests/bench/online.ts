@@ -1,3 +1,4 @@
+import { decodeServer, packedProtocol } from '../../src/core/online/packed'
 import { WebSocket } from 'ws'
 import { fork } from 'node:child_process'
 import { once } from 'node:events'
@@ -8,6 +9,7 @@ import { onlineServer } from '../../server/hub'
 import { decodeClient, defaultSettings, type ServerMessage, type Snapshot } from '../../src/core/online/protocol'
 import { Frames } from '../../src/core/online/frames'
 
+const mode = process.env.FEATHER_BENCH_SOCKET ?? 'legacy'
 const origin = 'http://127.0.0.1:4174'
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 const quantile = (samples: number[], p: number) => {
@@ -15,7 +17,10 @@ const quantile = (samples: number[], p: number) => {
   return Number((sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))] ?? 0).toFixed(2))
 }
 async function boot(maxClients: number) {
-  const host = onlineServer({ maxClients, maxPerIp: maxClients, origins: [origin] })
+  const host = onlineServer({ maxClients, maxPerIp: maxClients, origins: [origin],
+    compressSnapshots: mode !== 'plain',
+    compressionThreshold: mode === 'threshold' ? 1400 : 512,
+    compressionConcurrency: mode === 'concurrency' ? 1 : 4 })
   await new Promise<void>((resolve) => host.server.listen(0, '127.0.0.1', resolve))
   const url = 'ws://127.0.0.1:' + (host.server.address() as AddressInfo).port + '/online'
   return { ...host, url }
@@ -87,7 +92,7 @@ async function bootWorker(maxClients: number) {
 }
 async function client(url: string, delay = 0, jitter = false, drop = false, resume?: string, collect = true) {
   let transport: Socket | undefined
-  const ws = new WebSocket(url, { origin })
+  const ws = new WebSocket(url, mode === 'packed' ? [packedProtocol] : [], { origin })
   ws.once('upgrade', (response) => { transport = response.socket })
   await new Promise<void>((resolve, reject) => {
     ws.once('open', resolve)
@@ -126,7 +131,8 @@ async function client(url: string, delay = 0, jitter = false, drop = false, resu
     for (const fn of listeners.get(message.type) ?? []) fn(message)
   }
   ws.on('message', (data) => {
-    const message = JSON.parse(String(data)) as ServerMessage
+    const message = decodeServer(JSON.parse(String(data)))
+    if (!message) return
     const at = performance.now()
     const number = ++i
     if (message.type === 'snapshot') {
@@ -202,7 +208,10 @@ if (process.argv[2] !== 'bench-worker') {
   if (!Number.isFinite(secondsPerLoad) || secondsPerLoad < 3 || secondsPerLoad > 600)
     throw Error('FEATHER_SOAK_SECONDS must be between 3 and 600')
   const activeRooms = process.env.FEATHER_ACTIVE_ROOMS === '1'
-  for (const size of activeRooms ? [8] : [1, 8, 32]) {
+  const requestedRooms = Number(process.env.FEATHER_SOAK_ROOMS ?? 0)
+  if (![0, 1, 8, 32].includes(requestedRooms)) throw Error('Expected 1, 8 or 32 rooms')
+  const workloads = requestedRooms ? [requestedRooms] : activeRooms ? [8] : [1, 8, 32]
+  for (const size of workloads) {
     globalThis.gc?.()
     const initial = process.memoryUsage().heapUsed
     const host = await bootWorker(size * 2)
@@ -267,7 +276,7 @@ if (process.argv[2] !== 'bench-worker') {
     const shutdown = performance.now()
     const after = await host.close()
     console.log(JSON.stringify({
-      scenario: 'rooms', activeFielding: activeRooms, rooms: size, clients: clients.length, seconds: +seconds.toFixed(2), ticks: during.ticks - before.ticks,
+      scenario: 'rooms', mode, activeFielding: activeRooms, rooms: size, clients: clients.length, seconds: +seconds.toFixed(2), ticks: during.ticks - before.ticks,
       snapshots: during.snapshots - before.snapshots,
       msPerRoomTick: +((during.tickCpuMs - before.tickCpuMs) / (during.ticks - before.ticks)).toFixed(5),
       eventLoopP95Ms: +during.eventLoopP95Ms.toFixed(2),
@@ -283,7 +292,7 @@ if (process.argv[2] !== 'bench-worker') {
     }))
   }
 
-  if (!activeRooms) for (const [delay, variable, lost] of [[0, false, false], [50, false, false], [100, false, false],
+  if (!activeRooms && process.env.FEATHER_SOAK_ONLY !== '1') for (const [delay, variable, lost] of [[0, false, false], [50, false, false], [100, false, false],
       [150, false, false], [200, false, false], [100, true, true]] as const) {
     const host = await boot(4)
     const a = await client(host.url, delay, variable, lost)
@@ -347,7 +356,7 @@ if (process.argv[2] !== 'bench-worker') {
     // The resync follows the session negotiation in the same WebSocket sequence.
     for (let i = 0; i < 100 && !resumed.snapshot; i++) await wait(2)
     console.log(JSON.stringify({
-      scenario: 'latency', rttInjected: delay, applicationJitter: variable, skippedSnapshots: lost,
+      scenario: 'latency', mode, rttInjected: delay, applicationJitter: variable, skippedSnapshots: lost,
       timed, stalledTrafficRecovered, matchedScore: a.snapshot?.runs === b.snapshot?.runs && a.snapshot?.wickets === b.snapshot?.wickets, commands: feedback.length, rejected: rejects, rttP50: quantile(b.rtt, 0.5), rttP95: quantile(b.rtt, 0.95),
       arrivalP50: quantile(b.arrival, 0.5), arrivalP95: quantile(b.arrival, 0.95),
       feedbackP50: quantile(feedback, 0.5), feedbackP95: quantile(feedback, 0.95), jitterEstimateMs: +b.frames.jitter.toFixed(2),

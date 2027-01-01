@@ -112,8 +112,12 @@ export class SceneManager {
       }
       const replacement: Mesh[] = []
       try {
-        for (const [name, geometry] of Object.entries(groups))
-          replacement.push(geometry.build(this.scene, name, this.material))
+        for (const [name, geometry] of Object.entries(groups)) {
+          const mesh = geometry.build(this.scene, name, this.material)
+          // Background uses the depth from opaque foreground draws.
+          if (name === 'sky') mesh.renderingGroupId = 1
+          replacement.push(mesh)
+        }
       } catch (error) {
         replacement.forEach((mesh) => mesh.dispose())
         throw error
@@ -154,6 +158,7 @@ export class SceneManager {
     private assets: AssetManager
   ) {
     this.scene = new Scene(engine)
+    this.scene.setRenderingAutoClearDepthStencil(1, false)
     this.camera = new FreeCamera('broadcast', new Vector3(0, 2, -15), this.scene)
     this.camera.inputs.clear()
     this.camera.minZ = 0.03

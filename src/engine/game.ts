@@ -1,3 +1,4 @@
+import { BenchmarkRun } from '../presentation/benchmark'
 import { Recorder, ReplayClock, stride, type Clip } from '../presentation/replay'
 import type { Sound } from '../presentation/audio'
 import { AdaptiveResolution, graphics } from '../presentation/graphics'
@@ -31,6 +32,7 @@ export class GameEngine {
   private networkTick = -1
   private networkAt = -Infinity
   showNetwork(read?: (now: number) => NetworkView | undefined) {
+    if (read) this.markMatchIntent()
     this.network = read
     this.networkTick = -1
     this.networkAt = -Infinity
@@ -58,6 +60,33 @@ export class GameEngine {
   private scaler = new AdaptiveResolution('Standard')
   private lastActive: number | undefined
   private profiler: FrameProfiler | undefined
+  benchmark: BenchmarkRun | undefined
+  startupMs: number | undefined
+  private matchIntent: number | undefined
+  private firstMatchFrame: number | undefined
+
+  markMatchIntent() { this.matchIntent ??= performance.now() }
+
+  exportBenchmark() {
+    const diagnostics = this.diagnostics()
+    return {
+      version: 1,
+      preset: this.quality,
+      framebuffer: { width: this.engine.getRenderWidth(), height: this.engine.getRenderHeight() },
+      viewport: { width: this.canvas.clientWidth, height: this.canvas.clientHeight },
+      adaptiveResolution: !!this.preferences.adaptive,
+      startupMs: this.startupMs ?? null,
+      navigationToMatchMs: this.firstMatchFrame ?? null,
+      matchEntryMs: this.firstMatchFrame !== undefined && this.matchIntent !== undefined
+        ? this.firstMatchFrame - this.matchIntent : null,
+      sampling: this.benchmark?.summary(performance.now()),
+      network: this.networkDiagnostics?.() ?? null,
+      resources: {
+        scenes: diagnostics.scenes, meshes: diagnostics.meshes, geometries: diagnostics.geometries,
+        materials: diagnostics.materials, textures: diagnostics.textures, replayBytes: diagnostics['replay bytes']
+      }
+    }
+  }
   private gpu: GpuTimer | undefined
   private readonly gl: WebGL2RenderingContext
   networkDiagnostics: (() => Record<string, string | number>) | undefined
@@ -115,6 +144,7 @@ export class GameEngine {
       this.renderUntil = -1
       this.measuredFrames=this.uiMs=this.visualMs=0
     }
+    if (value) this.markMatchIntent()
     this.quick = value
     this.cue = value?.shot ? cue(value) : undefined
     this.dirty = true
@@ -143,7 +173,6 @@ export class GameEngine {
   private readonly engine: Engine
   private readonly controls: Controls
   private readonly resize: ResizeObserver
-  private readonly assets = new AssetManager()
   private current?: SceneManager
   private frames = 0
   private fps = 0
@@ -153,7 +182,8 @@ export class GameEngine {
 
   constructor(
     private canvas: HTMLCanvasElement,
-    onContextLost: () => void
+    onContextLost: () => void,
+    private readonly assets = new AssetManager()
   ) {
     const { signal } = this.session
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
@@ -230,6 +260,7 @@ export class GameEngine {
     if (!this.current) return
     const now = performance.now()
     const playback = this.playback
+    const capturing = !!this.benchmark?.running
     if (playback && this.quick) {
       if (document.hidden) return
       const complete = playback.clock.step(now)
@@ -237,12 +268,14 @@ export class GameEngine {
       if (playback.previous === pose && !this.dirty) return
       playback.previous = pose
       this.dirty = false
+      const began = capturing ? performance.now() : 0
       this.current.render(undefined, undefined, this.quick, this.clock.tick, undefined, undefined, {
         clip: playback.clip,
         position: playback.clock.position,
         angle: playback.angle,
         reduced: this.preferences.motion
       })
+      if (capturing) this.benchmark?.sample(now, true, 0, 0, performance.now() - began)
       this.onReplayProgress?.((100 * playback.clock.position) / Math.max(1, playback.clock.length - 1))
       if (complete) this.stopReplay()
       return
@@ -255,12 +288,14 @@ export class GameEngine {
       this.tuneResolution(now, !!view, 1000 / 30)
       if (view || this.dirty || this.networkTick !== -1) {
         this.networkTick = view?.tick ?? -1
-        const began = this.profiler ? performance.now() : 0
-        this.gpu?.begin()
+        const began = this.profiler || capturing ? performance.now() : 0
+        if (!capturing) this.gpu?.begin()
         this.current.render(undefined, undefined, undefined, this.networkTick,
           undefined, undefined, undefined, view)
-        this.gpu?.end()
+        if (!capturing) this.gpu?.end()
         this.profiler?.record(now, 0, performance.now() - began)
+        if (view) this.firstMatchFrame ??= performance.now()
+        if (capturing) this.benchmark?.sample(now, !!view, 0, 0, performance.now() - began)
         this.dirty = false
       }
       return
@@ -270,7 +305,7 @@ export class GameEngine {
     const animationActive = !!(moving || this.preview?.playing || this.bowling?.moving ||
       (this.practice && !this.practice.result && !this.waiting))
     this.tuneResolution(now, animationActive, this.quality === 'Low' ? 1000 / 30 : 1000 / 60)
-    const tickStart = this.profiler ? performance.now() : 0
+    const tickStart = this.profiler || capturing ? performance.now() : 0
     const priorTick = this.clock.tick
     this.clock.frame(now, () => {
       if (this.preview) {
@@ -329,7 +364,7 @@ export class GameEngine {
         this.dirty = true
       }
     })
-    const simWall = this.profiler ? performance.now() - tickStart : 0
+    const simWall = this.profiler || capturing ? performance.now() - tickStart : 0
     if (this.dirty) {
       if (this.practice && !this.waiting) this.onPractice?.(this.practice)
       if (this.bowling) this.onBowling?.(this.bowling)
@@ -337,10 +372,13 @@ export class GameEngine {
       const beforeUI = measuring ? performance.now() : 0
       if (moving || this.quick?.options.localVersus) this.onQuick?.()
       const hudCost = measuring ? performance.now() - beforeUI : 0
-      const beforeScene = this.profiler ? performance.now() : 0
-      this.gpu?.begin()
+      const beforeScene = this.profiler || capturing ? performance.now() : 0
+      if (!capturing) this.gpu?.begin()
       scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
-      this.gpu?.end()
+      if (!capturing) this.gpu?.end()
+      if (this.quick) this.firstMatchFrame ??= performance.now()
+      if (capturing) this.benchmark?.sample(now, animationActive, simWall, this.clock.tick - priorTick,
+        performance.now() - beforeScene)
       if (this.profiler) this.profiler.record(now, simWall / Math.max(1, this.clock.tick - priorTick),
         performance.now() - beforeScene, animationActive)
       if (measuring) {
@@ -353,6 +391,7 @@ export class GameEngine {
       this.dirty = false
       this.frames++
     }
+    if (capturing && !animationActive) this.benchmark?.sample(now, false, 0, 0, 0)
     if (now - this.lastReport >= 500) {
       this.fps = Math.round((this.frames * 1000) / (now - this.lastReport))
       this.frames = 0
@@ -398,6 +437,7 @@ export class GameEngine {
   suspend(reason: string) {
     this.lastActive = undefined
     this.scaler.reset()
+    this.benchmark?.sample(performance.now(), false, 0, 0, 0)
     this.clock.suspend(reason)
     this.quick?.pause(true)
     if (this.bowling) this.bowling.paused = true

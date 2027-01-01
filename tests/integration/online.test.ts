@@ -1,3 +1,4 @@
+import { decodeServer, encodeSnapshot, packedProtocol } from '../../src/core/online/packed'
 import { afterEach, describe, expect, it } from 'vitest'
 import { WebSocket } from 'ws'
 import type { AddressInfo } from 'node:net'
@@ -28,12 +29,13 @@ async function host() {
     at += ms
     server.step(at, count)
   }
-  const connect = async (perMessageDeflate = true) => {
-    const ws = new WebSocket('ws://127.0.0.1:' + port + '/online', { origin, perMessageDeflate })
+  const connect = async (perMessageDeflate = true, protocol?: string) => {
+    const ws = new WebSocket('ws://127.0.0.1:' + port + '/online', protocol ? [protocol] : [], { origin, perMessageDeflate })
     const messages: ServerMessage[] = []
     let wake: (() => void) | undefined
     ws.on('message', (data) => {
-      messages.push(JSON.parse(String(data)) as ServerMessage)
+      const decoded = decodeServer(JSON.parse(String(data)))
+      if (decoded) messages.push(decoded)
       wake?.()
     })
     await new Promise<void>((resolve) => ws.once('open', resolve))
@@ -183,6 +185,32 @@ describe('online transport and lobby', () => {
     b.send({ type: 'resync' })
     const restored = (await b.until('snapshot', (m) => m.state.seq > plain.seq)).state
     expect(restored.frame).toEqual(plain.frame)
+  })
+  it('negotiates compact snapshots and preserves the exact decimal pose across a full resync', async () => {
+    const server = await host()
+    const compact = await server.connect(true, packedProtocol)
+    const legacy = await server.connect()
+    expect(compact.ws.protocol).toBe(packedProtocol)
+    await privateRoom(compact, legacy)
+    const match = await ready(compact, legacy)
+    const initial = (await compact.until('snapshot')).state
+    const toss = initial.toss === 0 ? compact : legacy
+    toss.send({ type: 'command', match, seq: 1, id: 'toss', tick: initial.tick + 1,
+      phase: initial.phase, delivery: initial.delivery, action: { kind: 'toss', choice: 'bat' } })
+    await toss.sync()
+    server.step()
+    const packed = (await compact.until('snapshot', m => m.state.innings === 1)).state
+    const plain = (await legacy.until('snapshot', m => m.state.innings === 1)).state
+    expect(packed.frame).toEqual(plain.frame)
+    expect(packed.players).toEqual(plain.players)
+    expect(packed.own).not.toEqual(plain.own)
+    expect(decodeServer(encodeSnapshot(packed))).toEqual({ v: 1, type: 'snapshot', state: packed })
+    expect(JSON.stringify(encodeSnapshot(packed)).length).toBeLessThan(JSON.stringify(packed).length)
+    const precise = { ...packed, frame: packed.frame.map((n, i) => i === 0 ? -24576.0001 : n) }
+    expect(decodeServer(encodeSnapshot(precise))).toEqual({ v: 1, type: 'snapshot', state: precise })
+    compact.send({ type: 'resync' })
+    const next = await compact.until('snapshot', m => m.state.seq > packed.seq)
+    expect(next.state.frame).toEqual(plain.frame)
   })
   it('bounds slow-client queues while allowing control and recovery messages through', () => {
     expect(snapshotBackpressure(32 * 1024, true)).toBe('send')

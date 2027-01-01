@@ -27,6 +27,12 @@
     </header>
     <aside id="metrics" hidden>
       <h2>Engine diagnostics</h2>
+      <div class="benchmark-actions" role="group" aria-label="Local performance benchmark">
+        <button id="benchStart" type="button">Start benchmark</button>
+        <button id="benchStop" type="button" disabled>Stop benchmark</button>
+        <button id="benchExport" type="button" disabled>Export JSON</button>
+        <output id="benchStatus"></output>
+      </div>
       <pre></pre>
       <button id="reload">Reload stadium</button>
     </aside>

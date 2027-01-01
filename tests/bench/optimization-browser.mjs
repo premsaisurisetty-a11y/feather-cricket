@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 
 const origin = process.env.FEATHER_BENCH_URL ?? 'http://127.0.0.1:4175'
+const repetitions = Number(process.env.FEATHER_BENCH_REPETITIONS ?? 5)
 const touch = process.env.FEATHER_BENCH_TOUCH === '1'
 const profile = process.env.FEATHER_BENCH_PROFILE !== '0'
 const viewport = process.env.FEATHER_BENCH_LARGE === '1' ? { width: 1366, height: 768 } : { width: 844, height: 390 }
@@ -24,7 +25,7 @@ function percentiles(values) {
 }
 try {
   console.log(JSON.stringify({ browser: browser.version(), viewport, touchEmulation: touch, profilerEnabled: profile, renderer: 'SwiftShader', seed: 51 }))
-  for (let repetition = 0; repetition < 3; repetition++) {
+  for (let repetition = 0; repetition < repetitions; repetition++) {
     const ctx = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch })
     const page = await ctx.newPage()
     const cdp = await ctx.newCDPSession(page)
@@ -56,13 +57,14 @@ try {
       const after = await metrics()
       const entries = await page.evaluate(() => ['navigation', 'resource'].flatMap(kind =>
         performance.getEntriesByType(kind).filter(r => r.name.startsWith(window.location.origin)).map(r =>
-          ({ path: new URL(r.name).pathname, encoded: r.encodedBodySize, transfer: r.transferSize }))))
+          ({ path: new URL(r.name).pathname, encoded: r.encodedBodySize, transfer: r.transferSize,
+             startMs: r.startTime, endMs: r.responseEnd }))))
       const compileMs = after.V8CompileDuration === undefined ? null :
         1000 * (after.V8CompileDuration - (before.V8CompileDuration ?? 0))
       return { cold, elapsed, scriptMs: (after.ScriptDuration - before.ScriptDuration) * 1000, compileMs, entries }
     }
+    const navigationStart = performance.now()
     const cold = await startup(true)
-    const warm = await startup(false)
     const start = performance.now()
     await page.click('#quick')
     await page.selectOption('#format', 'Super Over')
@@ -71,6 +73,7 @@ try {
     await page.locator('#batFirst:visible,#acceptToss:visible').click()
     await page.locator('#go').waitFor()
     const matchMs = performance.now() - start
+    const navigationToPlayableMs = performance.now() - navigationStart
     if (profile) await page.keyboard.press('i')
     const measurements = await page.evaluate(async () => {
       const go = document.querySelector('#go')
@@ -101,7 +104,8 @@ try {
     await page.locator('#leave').click()
     await cdp.send('HeapProfiler.collectGarbage')
     const afterExit = (await cdp.send('Runtime.getHeapUsage')).usedSize
-    console.log(JSON.stringify({ repetition, cold, warm, matchMs, heap, afterExit, ...measurements,
+    const warm = await startup(false)
+    console.log(JSON.stringify({ repetition, cold, warm, matchMs, navigationToPlayableMs, heap, afterExit, ...measurements,
       fps: 1000 * measurements.elapsed.length / measurements.elapsed.reduce((s, v) => s + v, 0),
       p50p95p99: percentiles(measurements.elapsed) }))
     await ctx.close()

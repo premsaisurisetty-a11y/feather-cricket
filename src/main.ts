@@ -1,3 +1,4 @@
+import { BenchmarkRun } from './presentation/benchmark'
 import { audio, shell } from './presentation/shell'
 import './presentation/interface.css'
 import type { studioPanel } from './characters/panel'
@@ -10,6 +11,7 @@ import type { SaveManager } from './persistence/saves'
 import { bowlingPanel } from './bowlingPanel'
 import { bindTap } from './input/tap'
 import { practicePanel } from './practicePanel'
+import { AssetManager } from './engine/assets'
 import type { GameEngine } from './engine/game'
 import { presets, type View } from './camera/orbit'
 
@@ -19,6 +21,7 @@ const action = document.querySelector<HTMLButtonElement>('#action')!
 const stats = document.querySelector<HTMLButtonElement>('#stats')!
 const metrics = document.querySelector<HTMLElement>('#metrics')!
 const views = document.querySelectorAll<HTMLButtonElement>('[data-view]')
+const assets = new AssetManager()
 let game: GameEngine | undefined
 let mode: 'loading' | 'active' | 'paused' | 'failed' = 'loading'
 
@@ -140,14 +143,19 @@ async function load() {
   panel.reset()
   mode = 'loading'
   overlay('Loading stadium…', 'Feather Cricket')
+  const preload = new AbortController()
   try {
-    const { GameEngine } = await import('./engine/game')
+    // The first critical data request can run while the renderer module downloads.
+    const [{ GameEngine }] = await Promise.all([
+      import('./engine/game'),
+      game ? undefined : assets.acquire('feather-arena', preload.signal)
+    ])
     if (!game)
       game = new GameEngine(canvas, () => {
         game?.dispose()
         game = undefined
         fail('The graphics connection was lost. Reload the ground to continue.')
-      })
+      }, assets)
     const name = await game.boot()
     document.querySelector('#name')!.textContent = name
     select('Pitch')
@@ -156,10 +164,13 @@ async function load() {
     game.onSound = (cue) => audio.play(cue)
     presentation.ready()
     dialog.close()
+    game.startupMs ??= performance.now()
     canvas.focus()
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') return
     fail(error instanceof Error ? error.message : 'Unable to load the ground.')
+  } finally {
+    preload.abort()
   }
 }
 
@@ -188,11 +199,44 @@ function pause() {
   }
 }
 
+const benchStart = document.querySelector<HTMLButtonElement>('#benchStart')!
+const benchStop = document.querySelector<HTMLButtonElement>('#benchStop')!
+const benchExport = document.querySelector<HTMLButtonElement>('#benchExport')!
+const benchStatus = document.querySelector<HTMLOutputElement>('#benchStatus')!
+
+benchStart.onclick = () => {
+  if (game) game.benchmark = new BenchmarkRun(performance.now())
+  report()
+}
+benchStop.onclick = () => {
+  game?.benchmark?.stop(performance.now())
+  report()
+}
+benchExport.onclick = () => {
+  if (!game?.benchmark) return
+  const file = new Blob([JSON.stringify(game.exportBenchmark(), null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'feather-performance.json'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+document.querySelector('#quick')!.addEventListener('click', () => game?.markMatchIntent(), true)
+
 function report() {
   if (metrics.hidden || !game) return
   metrics.querySelector('pre')!.textContent = Object.entries({'audio ms':audio.scheduleMs.toFixed(3),...game.diagnostics()})
     .map(([key, value]) => key.padEnd(Math.max(13, key.length + 1)) + value)
     .join('\n')
+  const run = game.benchmark
+  benchStart.disabled = !!run?.running
+  benchStop.disabled = !run?.running
+  benchExport.disabled = !run || run.running
+  const label = run?.running ? 'Recording active play' : run ? 'Recording ready' : ''
+  if (benchStatus.value !== label) benchStatus.value = label
 }
 
 function diagnostics() {

@@ -1,3 +1,4 @@
+import { encodeSnapshot, packedProtocol } from '../src/core/online/packed'
 import { snapshotBackpressure } from './backpressure'
 import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
@@ -52,6 +53,8 @@ export interface ServerOptions {
   clock?: () => number
   manual?: boolean
   compressSnapshots?: boolean
+  compressionThreshold?: number
+  compressionConcurrency?: number
 }
 const options: ServerOptions = {
   origins: ['http://127.0.0.1:4174', 'http://127.0.0.1:5173', 'http://127.0.0.1:3000',
@@ -87,12 +90,13 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
   })
   const wss = new WebSocketServer({
     noServer: true,
+    handleProtocols: protocols => protocols.has(packedProtocol) ? packedProtocol : false,
     maxPayload: maxPacketBytes,
     perMessageDeflate: cfg.compressSnapshots === false ? false : {
-      threshold: 512,
+      threshold: cfg.compressionThreshold ?? 512,
       serverNoContextTakeover: true,
       clientNoContextTakeover: true,
-      concurrencyLimit: 4,
+      concurrencyLimit: cfg.compressionConcurrency ?? 4,
       zlibDeflateOptions: { level: 1, memLevel: 4 }
     }
   })
@@ -115,11 +119,12 @@ export function onlineServer(userOptions: Partial<ServerOptions> = {}) {
       return
     }
     if (pressure === 'skip') return
-    const data = JSON.stringify({ v: wireVersion, ...msg })
+    const packed = msg.type === 'snapshot' && ws.protocol === packedProtocol
+    const data = JSON.stringify(packed ? encodeSnapshot(msg.state) : { v: wireVersion, ...msg })
     stats.bytes += Buffer.byteLength(data)
     if (msg.type === 'snapshot') stats.snapshots++
     // Only public gameplay visuals use compression. Session messages never enter the dictionary.
-    ws.send(data, { compress: msg.type === 'snapshot' || msg.type === 'clip' })
+    ws.send(data, { compress: (msg.type === 'snapshot' && !packed) || msg.type === 'clip' })
   }
   function error(peer: Peer, code: string, message: string) {
     stats.rejected++

@@ -161,3 +161,5 @@ main:has(#drill:not([hidden])) canvas {cursor:crosshair}
  #marks {font-size:11px}
 }
 @media(max-width:385px){main:has(#drill[hidden]):has(#practice[hidden]) h1 {display:none}}
+
+.benchmark-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem; }

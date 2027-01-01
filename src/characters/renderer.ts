@@ -57,6 +57,11 @@ export class CharacterRenderer {
   private far = false
   private lastPose = -Infinity
   private readonly matrixScale = Matrix.Identity()
+  private readonly grip = new Vector3()
+  private readonly hand = new Vector3()
+  private readonly origin = new Vector3()
+  private readonly mid = new Vector3()
+  private readonly direction = new Vector3()
 
   poseDue(action: Action, tick: number, distanceSquared: number, quality: Quality, keyPose: boolean) {
     this.far = farPose(this.far, distanceSquared)
@@ -77,7 +82,7 @@ export class CharacterRenderer {
     this.rig = skeleton(c)
     validate(this.rig)
     this.data = source(c, low)
-    this.buffer = this.data.positions.slice()
+    this.buffer = Float32Array.from(this.data.positions)
     const mesh = (this.mesh = new Mesh(c.species, scene))
     const v = new VertexData()
     v.positions = this.buffer
@@ -113,37 +118,19 @@ export class CharacterRenderer {
     const bat =
       this.c.kit === 'Batting' && !['Running', 'Sprinting', 'Sliding stop', 'Turning'].includes(a)
     if (bat || target || a === 'Trophy lifting') {
-      const grip = target
-        ? new Vector3(...target)
-        : a === 'Trophy lifting'
-          ? m.trophy.getTranslation()
-          : m.bat.getTranslation()
+      const { grip, hand, origin, mid } = this
+      if (target) grip.set(...target)
+      else (a === 'Trophy lifting' ? m.trophy : m.bat).getTranslationToRef(grip)
       for (const side of ['R', 'L'] as const) {
-        if (side === 'L' && target && ['Throwing', 'Ball release'].includes(a)) continue
-        const hand = grip.clone()
+        if (side === 'L' && target && (a === 'Throwing' || a === 'Ball release')) continue
+        hand.copyFrom(grip)
         if (side === 'L') hand.y -= 0.1
-        const elbow = m[`elbow${side}`],
-          shoulder = m[`wing${side}`]
-        const origin = shoulder.getTranslation()
-        const mid = Vector3.Lerp(origin, hand, 0.49)
+        const elbow = m[`elbow${side}`], shoulder = m[`wing${side}`]
+        shoulder.getTranslationToRef(origin)
+        Vector3.LerpToRef(origin, hand, 0.49, mid)
         mid.z -= 0.09
-        // Rigid links along local -Y between constrained joint centres.
-        for (const [bone, from, to, len] of [
-          [shoulder, origin, mid, -this.rig.elbowR.offset[1]],
-          [elbow, mid, hand, 0.29]
-        ] as const) {
-          const d = to.subtract(from),
-            size = d.length()
-          Matrix.RotationYawPitchRollToRef(
-            Math.atan2(-d.x, -d.z),
-            Math.acos(Math.max(-1, Math.min(1, -d.y / (size || 1)))),
-            0,
-            bone
-          )
-          Matrix.ScalingToRef(1, size / len, 1, this.matrixScale)
-          this.matrixScale.multiplyToRef(bone, bone)
-          bone.setTranslation(from)
-        }
+        this.link(shoulder, origin, mid, -this.rig.elbowR.offset[1])
+        this.link(elbow, mid, hand, 0.29)
         m[`grip${side}`].setTranslation(hand)
       }
     }
@@ -168,6 +155,21 @@ export class CharacterRenderer {
     this.mesh.geometry?.updateVerticesDataDirectly('position', dst, 0)
     this.elapsedMs = performance.now() - start
   }
+  private link(bone: Matrix, from: Vector3, to: Vector3, length: number) {
+    const d = this.direction
+    to.subtractToRef(from, d)
+    const size = d.length()
+    Matrix.RotationYawPitchRollToRef(
+      Math.atan2(-d.x, -d.z),
+      Math.acos(Math.max(-1, Math.min(1, -d.y / (size || 1)))),
+      0,
+      bone
+    )
+    Matrix.ScalingToRef(1, size / length, 1, this.matrixScale)
+    this.matrixScale.multiplyToRef(bone, bone)
+    bone.setTranslation(from)
+  }
+
   dispose() {
     this.mesh.dispose()
   }

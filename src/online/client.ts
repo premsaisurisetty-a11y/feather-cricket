@@ -1,3 +1,4 @@
+import { decodeServer, packedProtocol } from '../core/online/packed'
 import { socketPath, ticksPerSecond, wireVersion, type ClientMessage, type MatchAction, type ServerMessage } from '../core/online/protocol'
 import { Frames } from '../core/online/frames'
 
@@ -44,14 +45,14 @@ export class Connection {
   private connect() {
     if (this.stopped) return
     this.status(this.tries ? 'Reconnecting…' : 'Connecting…')
-    const ws = new WebSocket((location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + socketPath)
+    const ws = new WebSocket((location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + socketPath, packedProtocol)
     this.socket = ws
     ws.onopen = () => this.send(this.token ? { type: 'hello', resume: this.token } : { type: 'hello' })
     ws.onmessage = ({ data }: MessageEvent<string>) => {
       if (this.socket !== ws) return
-      let m: ServerMessage
-      try { m = JSON.parse(data) as ServerMessage } catch { return }
-      if (m?.v !== wireVersion) return
+      let m: ServerMessage | undefined
+      try { m = decodeServer(JSON.parse(data)) } catch { return }
+      if (!m) return
       if (m.type === 'session') {
         this.token = m.token
         store(m.token)
