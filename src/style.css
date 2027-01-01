@@ -12,7 +12,8 @@
   --right:max(var(--gap),env(safe-area-inset-right));
 }
 body {margin:0;background:linear-gradient(#4da3dd,#bbe7ff);overflow:hidden}
-main,canvas,main::after {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+main,canvas,main::after {position:absolute;inset:0;width:100%;height:100%}
+canvas {touch-action:none}
 main {isolation:isolate;user-select:none}
 main::after {content:"";pointer-events:none;background:linear-gradient(to top,#021b3890,transparent 22%);z-index:-1}
 canvas {cursor:grab;outline:none;z-index:-2}

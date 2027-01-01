@@ -1,3 +1,4 @@
+import { bindSwipe } from './input/swipe'
 import { inningsTables, matchResultText as result } from './presentation/scorecard'
 import { Commentary, abbreviation, award, scoreboard } from './presentation/broadcast'
 import { preferences, audio } from './presentation/shell'
@@ -94,7 +95,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       clip.kinds.length ? 'Replay · ' + clip.kinds.join(' / ') : 'Replay · Last delivery'
     )
     select('replaySpeed').value = '1'
-    select('replayAngle').value = preferences.motion ? 'Wide' : 'Follow'
+    select('replayAngle').value = game.playback?.angle ?? 'Follow'
     label('replayPause', 'Pause replay')
     button('replaySkip').focus()
   }
@@ -141,9 +142,20 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     }
     el('batCrest').hidden = el('bowlCrest').hidden = !enabled
     el('broadcastFigures').hidden = !enabled
+    el('players').hidden = enabled
+    const partner = s.partnerships.at(-1)
+    el('matchPartnership').hidden = !enabled || !partner
+    if (partner) label('matchPartnership', `Partnership ${partner.runs} from ${partner.balls} ball${partner.balls === 1 ? '' : 's'}`)
+    const moment =
+      phase === 'Result' ? result(g) :
+        phase === 'Break' ? 'Innings break' :
+          phase === 'Review' && d?.wicket ? 'Wicket · ' + d.wicket.kind :
+            phase === 'Review' && d?.boundary ? d.boundary === 6 ? 'Six' : 'Four' : ''
+    el('matchMoment').hidden = !enabled || !moment
+    label('matchMoment', moment)
     label(
       'broadcastFigures',
-      `${abbreviation(data.batting)} · ${data.batter} ${data.battingLine} · ${data.bowler} ${data.bowlingLine}`
+      `${abbreviation(data.batting)} · ${data.batter} ${data.battingLine}  /  ${data.bowler} ${data.bowlingLine}`
     )
     el('commentaryLine').hidden = !enabled || !preferences.captions || !commentaryText
     label('commentaryLine', commentaryText)
@@ -221,7 +233,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
                 ? 'View scorecard'
                 : 'Next ball'
     )
-    label('angle', g.plan.aim + '°')
+    label('angle', (strokes[g.plan.stroke][0] * g.plan.hand + g.plan.aim) + '°')
     select('shot').value = g.plan.stroke
     if (prep && !bat) {
       select('formation').value = g.formation
@@ -235,10 +247,12 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     label('end', f.selectedEnd === 'striker' ? 'Striker' : f.selectedEnd ? 'Bowler' : 'Auto end')
     label('catch', f.catchTicks ? 'Ready' : 'Catch · C')
     label('throw', f.throwQueued ? 'Queued' : 'Throw · T')
-    const feedback = bat ? (p?.swing ? timing(p.swing.delta) : 'Left alone') : b.grade
+    const feedback = bat ?
+      (p?.swing ? [timing(p.swing.delta), p.impact || (phase === 'Batting' ? '' : 'Miss')].filter(Boolean).join(' · ') : 'Left alone') :
+      b.grade
     const info = competition?.observe && completion ? completion : prep
       ? bat
-        ? 'Choose stroke · A/D aim · Space to start'
+        ? 'Swipe or A/D to aim · Space to start'
         : 'Tap pitch or use arrows to aim · ' + b.aim.x.toFixed(1) + ' / ' + b.aim.z.toFixed(1) + ' m'
       : run || play
         ? bat
@@ -341,7 +355,6 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       })
       if (preferences.presentation && (decision.boundary || decision.wicket || matchResult))
         audio.play('commentary')
-      if (decision.wicket?.kind === 'caught') audio.play('catch')
       if (decision.boundary) audio.play(decision.boundary === 6 ? 'six' : 'four')
       else if (decision.wicket) audio.play(g.batting ? 'disappointment' : 'applause')
       if (matchResult?.winner) audio.play(matchResult.winner === g.options.team ? 'victory' : 'defeat')
@@ -394,6 +407,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     else button(g.winner === g.options.team ? 'batFirst' : 'acceptToss').focus()
   }
   function introduce(venue: Venue, atmosphere: Venue['conditions']) {
+    if (preferences.presentation && !preferences.motion) engine()?.selectMatchCamera('Aerial')
     label('fixtureType', competition?.title ?? 'THE TOSS')
     el('intro').innerHTML = g.selections
       .map((l) => {
@@ -420,6 +434,7 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
   for (const id of ['batFirst', 'bowlFirst', 'acceptToss'])
     button(id).onclick = () => {
       g.toss(id === 'batFirst' ? 'bat' : 'bowl')
+      engine()?.selectMatchCamera('Pitch')
       el('coin').hidden = true
       el('matchHUD').hidden = false
       refresh()
@@ -570,6 +585,12 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
     g.bowl.move(point.x, point.z)
     refresh()
   })
+  bindSwipe(canvas, () => live() && g.batting && ['Prepare', 'Run-up', 'Batting'].includes(g.phase) &&
+    !g.shot?.swing, (gesture) => {
+    if ('aim' in gesture) aim(gesture.aim)
+    else g.plan.stroke = gesture.stroke
+    refresh()
+  })
   const pad = button('movePad')
   function drag(e: PointerEvent) {
     if (!pad.hasPointerCapture(e.pointerId) || !live()) return
@@ -608,6 +629,11 @@ export function quickPanel(engine: () => GameEngine | undefined, active: () => b
       else g.field.steer = { x, z }
       refresh()
       e.preventDefault()
+      return
+    }
+    if (g.batting && (e.code === 'KeyW' || e.code === 'KeyS') && !g.shot?.swing) {
+      g.plan.stroke = e.code === 'KeyW' ? 'Lofted drive' : 'Defensive block'
+      refresh()
       return
     }
     const keys: Record<string, string> = {

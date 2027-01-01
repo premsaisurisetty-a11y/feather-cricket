@@ -40,7 +40,7 @@ export class BowlingView {
     )
     this.meshes = [this.arm, this.intended, this.actual, ...this.dots]
   }
-  draw(p: Bowling, camera: FreeCamera) {
+  draw(p: Bowling, camera: FreeCamera, actor = false) {
     const { centre, height, offset, fov } = overhead
     const { state, age, ball, landing } = p
     const top = new Vector3(0, height, centre + offset),
@@ -75,7 +75,7 @@ export class BowlingView {
       )
     }
     const release = p.bowler.release
-    this.arm.setEnabled(!preview && !ball)
+    this.arm.setEnabled(!actor && !preview && !ball)
     this.arm.position.set(handX(p.delivery, p.bowler), release.y, release.z + 3 * (1 - run))
     for (const mesh of this.dots) mesh.setEnabled(false)
     if (!ball) this.trail.length = 0

@@ -1,4 +1,6 @@
-import { actions } from '../characters/rig'
+import { flightBlend, TrackingCamera } from './tracking'
+import { ease, turn } from '../presentation/motion'
+import { actions, contact } from '../characters/rig'
 import { stride, type Clip } from '../presentation/replay'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector'
 import type { FreeCamera } from '@babylonjs/core/Cameras/freeCamera'
@@ -22,6 +24,15 @@ export class QuickView {
   private actors: CharacterRenderer[] = []
   animationCount = 0
   private previous = 0
+  private phase: QuickMatch['phase'] | undefined
+  private contactAge = Infinity
+  private readonly tracker = new TrackingCamera()
+  private readonly holder = new Vector3()
+  private readonly origin = new Vector3(0, 1.4, 9)
+  private readonly targetPoint = new Vector3()
+  private readonly replayEye = new Vector3()
+  private readonly replayFocus = new Vector3()
+  private readonly rotations = new Float64Array(13)
   private review = 0
   private entrance = 0
   cost = 0
@@ -52,19 +63,24 @@ export class QuickView {
     cue?: Cue,
     fixedCamera = false,
     trophy = false,
-    quality: Quality = 'Standard'
+    quality: Quality = 'Standard',
+    reduced = false,
+    presentation = true
   ) {
     const aiming = (g.options.localVersus || !g.batting) && g.phase === 'Prepare'
     const s = g.shot
     const field = g.field
-    const delta = Math.min(16, clock - this.previous)
+    const delta = Math.max(0, Math.min(16, clock - this.previous))
     this.previous = clock
+    if (g.phase !== this.phase && g.phase === 'Prepare') this.tracker.reset()
+    this.phase = g.phase
+    this.contactAge = cue?.kind === 'impact' ? 0 : this.contactAge + delta
     this.review = g.moving || g.phase === 'Prepare' ? 0 : this.review + delta
     this.cost = 0
     this.animationCount = 0
     this.entrance += delta
     const ball = cue?.ball ?? s?.ball
-    let carried: Vector3 | undefined
+    let carrying = false
     for (let i = 0; i < 13; i++) {
       const p = field.players[i],
         r = g.runners.pair[i - 11]
@@ -73,7 +89,8 @@ export class QuickView {
         z = player.z
 
       let actor = this.actors[i]
-      if (!actor || actor.c.playerId !== player.id) {
+      const newActor = !actor || actor.c.playerId !== player.id
+      if (newActor) {
         const c = uniform(player.id, i, g)
         actor?.dispose()
         actor = this.actors[i] = new CharacterRenderer(this.scene, this.material, c, i >= 2 && i < 11)
@@ -85,16 +102,21 @@ export class QuickView {
       const [action, t] = lift
         ? ['Trophy lifting' as const, clock % 180]
         : motion(g, i, clock, this.review, this.entrance)
+      if (!actor) continue
       const m = actor.mesh
       m.position.set(x, 0, z)
-      const moving = p ? ['Chase', 'Cover', 'Dive', 'Slide'].includes(p.action) : r?.direction
-      const yaw = moving
+      const moving = p ? p.action === 'Chase' || p.action === 'Cover' || p.action === 'Dive' || p.action === 'Slide' : r?.direction
+      const facing = moving
         ? Math.atan2(p?.dx ?? 0, p?.dz ?? r!.direction)
         : i === 11
           ? 0
           : i === 12
             ? Math.PI
             : Math.atan2(-x, -8.6 - z)
+      const previous = this.rotations[i]!
+      const exact = newActor || i === 11 && !r?.direction || cue?.i === i
+      const yaw = exact ? facing : turn(previous, facing, Math.min(1, delta / 12))
+      this.rotations[i] = yaw
       m.rotation.y = yaw
       const critical = i < 2 || i >= 11 || cue?.i === i || field.holder === i || lift ||
         p?.action === 'Catch' || p?.action === 'Throw' || p?.action === 'Relay' || p?.action === 'Dive'
@@ -116,31 +138,25 @@ export class QuickView {
           ((p?.action === 'Throw' || p?.action === 'Relay') && p.cooldown === 46))
       const target =
         held && ball ? relative(ball) : !i && g.tick === 0 && ball ? relative(ball) : undefined
-      const blade =
-        i === 11 && cue?.kind === 'impact'
-          ? relative(cue.ball)
-          : i === 11 &&
-              s &&
-              !g.runners.active &&
-              !g.runners.completed &&
-              this.review < 22 &&
-              (!field.age || field.age < 12)
-            ? relative(s.blade())
-            : undefined
+      const blade = i === 11 && cue?.blade ? relative(cue.blade) :
+        i === 11 && s && s.marker >= 0 && s.tick - s.marker < 5 && !g.runners.active ?
+          relative(s.blade(s.marker)) : undefined
       this.animationCount++
       actor.draw(
-        cue?.i === i && cue.kind === 'release' ? 'Ball release' : action,
+        action,
         cue?.i === i ? 60 : t,
         delta,
         clock,
         target,
-        blade
+        blade,
+        i === 11 ? (s?.swing?.hand ?? g.plan.hand) : 1,
+        cue?.i === i
       )
-      if (!i && !ball)
-        carried = Vector3.TransformCoordinates(
-          actor.matrices.gripR.getTranslation(),
-          m.computeWorldMatrix(true)
-        )
+      if (!i && !ball) {
+        actor.matrices.gripR.getTranslationToRef(this.holder)
+        Vector3.TransformCoordinatesToRef(this.holder, m.computeWorldMatrix(true), this.holder)
+        carrying = true
+      }
       this.cost += actor.elapsedMs
     }
     this.frames++
@@ -149,27 +165,38 @@ export class QuickView {
     this.indicator.setEnabled((g.options.localVersus || !g.batting) && field.age > 0)
     this.target.setEnabled(aiming)
     this.target.position.set(g.bowl.aim.x, 0, g.bowl.aim.z)
-    const b = ball ?? carried ?? { x: field.players[0]!.x, y: 2.14, z: field.players[0]!.z }
+    const b = ball ?? (carrying ? this.holder : this.origin.set(field.players[0]!.x, 2.14, field.players[0]!.z))
     this.ball.position.set(b.x, b.y, b.z)
-    this.ball.scaling.setAll(field.age ? 2.3 : 1.28)
-    camera.fov = 0.87
+    const flash = reduced || !presentation || quality === 'Low' ? 0 : (1 - ease(this.contactAge / 18)) * 0.3
+    this.ball.scaling.setAll((field.age ? 1.8 : 1.28) + flash)
     if (aiming) {
+      this.tracker.reset()
       camera.fov = overhead.fov
       camera.position.set(0, overhead.height, overhead.centre + overhead.offset)
-      camera.setTarget(new Vector3(0, 0, overhead.centre))
+      camera.setTarget(this.targetPoint.set(0, 0, overhead.centre))
       return
     }
-    if (fixedCamera) return
-    const follow = g.options.localVersus ? Math.min(0.86, field.age / 95) : Math.min(1, field.age / 40)
+    if (fixedCamera) {
+      this.tracker.reset()
+      return
+    }
+
     const batting = g.options.localVersus || g.batting
-    const eye = new Vector3(batting ? 1.4 : 2, batting ? 2.5 : 4, batting ? -15 : 17)
-    const focus = new Vector3(0, 0.25, batting ? -4 : -1)
-    const scale = Math.min(1, Math.hypot(b.x, b.z) / 45)
-    const center = new Vector3(b.x * 0.72, b.y * 0.3, b.z * 0.72)
-    camera.position.copyFrom(
-      Vector3.Lerp(eye, new Vector3(center.x, 17 + scale * 14, center.z + (batting ? -18 : 18)), follow)
-    )
-    camera.setTarget(Vector3.Lerp(focus, center, follow))
+    const loft = s?.impact === 'Lofted' || s?.impact === 'Edge'
+    const follow = reduced ? 0 : flightBlend(field.age, loft)
+    const review = presentation && !reduced && !!g.last && (g.last.boundary || g.last.wicket) ?
+      ease(this.review / 110) * 0.25 : 0
+    const baseX = batting ? 4.15 : 2.4
+    const baseZ = batting ? -14.5 : 16.5
+    const behind = batting ? -13 : 14
+    const centreX = b.x * 0.8
+    const centreZ = b.z * 0.8
+    this.tracker.set(camera,
+      baseX + (centreX + 5 - baseX) * follow,
+      3 + (9 + (loft ? Math.min(8, b.y) : 0.6)) * follow + review,
+      baseZ + (centreZ + behind - baseZ) * follow,
+      centreX * follow, 0.8 + Math.min(3.8, b.y * 0.8) * follow,
+      -4 + (centreZ + 4) * follow, 0.84 + follow * 0.14, delta, reduced)
   }
   drawReplay(
     g: Uniforms,
@@ -212,13 +239,19 @@ export class QuickView {
       }
       const at = 3 + i * 5
       actor.mesh.position.set(position(at), 0, position(at + 1))
-      actor.mesh.rotation.y = position(at + 2)
+      actor.mesh.rotation.y = turn(data[offset + at + 2]!, data[next + at + 2]!, fraction)
       const action = actions[data[offset + at + 3]!] ?? 'Idle'
+      const actionFrame = data[offset + at + 3] === data[next + at + 3] ?
+        position(at + 4) : data[offset + at + 4]!
       const critical = i < 2 || i >= 11 || id === selected ||
         ['Catching', 'Throwing', 'Diving left', 'Diving right', 'Sliding stop'].includes(action)
       if (actor.poseDue(action, tick, Vector3.DistanceSquared(actor.mesh.position, camera.position), quality, critical)) {
         this.animationCount++
-        actor.draw(action, position(at + 4), 3, tick)
+        const impact = i === 11 && clip.contact && Math.abs(frame - clip.contact.frame) < 0.7 ?
+          clip.contact : undefined
+        const blade = impact && local(actor.mesh.position.x, actor.mesh.position.z, actor.mesh.rotation.y, impact.blade)
+        if (blade) for (let axis = 0; axis < 3; axis++) blade[axis] = blade[axis]! / actor.c.scale
+        actor.draw(action, impact ? contact : actionFrame, 3, tick, undefined, blade, impact?.hand, !!impact)
       }
       if (id === selected) {
         this.indicator.setEnabled(true)
@@ -231,13 +264,20 @@ export class QuickView {
       camera.fov = overhead.fov
       return
     }
-    if (angle === 'Stance') return
-    if (angle === 'Wide') camera.position.set(12, 46, -33)
-    else if (angle === 'Reverse') camera.position.set(-9 + x * 0.32, 8, z + 16)
-    else camera.position.set(5 + x * 0.44, Math.min(23, 9 + y * 0.8), z - 16)
-    camera.setTarget(
-      new Vector3(angle === 'Wide' ? x * 0.35 : x, Math.min(4, y * 0.6), angle === 'Wide' ? z * 0.55 : z)
-    )
+    if (angle === 'Stance') {
+      camera.position.set(4.15, 3, -14.5)
+      camera.setTarget(this.replayFocus.set(0, 0.8, -4))
+      camera.fov = 0.84
+      return
+    }
+    if (angle === 'Wide') this.replayEye.set(12, 38, -31)
+    else if (angle === 'Reverse') this.replayEye.set(-9 + x * 0.32, 8, z + 16)
+    else this.replayEye.set(5 + x * 0.54, Math.min(17, 5.8 + y * 0.9), z - 13)
+    camera.position.copyFrom(this.replayEye)
+    if (angle === 'Wide' && reduced) this.replayFocus.set(0, 0.8, 0)
+    else this.replayFocus.set(angle === 'Wide' ? x * 0.35 : x, Math.min(4, y * 0.6),
+      angle === 'Wide' ? z * 0.55 : z)
+    camera.setTarget(this.replayFocus)
     camera.fov = 0.92
   }
   dispose() {

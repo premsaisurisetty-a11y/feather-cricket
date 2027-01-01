@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+The owner authorized gameplay and cinematic polish on `phase-15-2-gameplay-polish` from `8115dd9`. The technical gate covers headed regressions, seeded parity, gameplay captures and comparison against Phase 15.1. Gameplay feel awaits owner review. The Phase 15 performance and A7 hardware gates are separate. A3–A7 remain open. Phase 16 requires its own authorization.
+
 ## Phase 15.1 · Corrective subphase
 
 Implement Phase 15 recovery on the isolated branch. Gate A requires fresh functional verification. Gate B requires measured recovery or explicit owner approval of residual trade-offs. Gate C requires real-device certification. Gate A passed. Gate B remains open and Gate C is blocked under A7. Track the independent results in [Progress](PROGRESS.md) and [Performance Report](PERFORMANCE_REPORT.md). Phase 16 requires separate authorization.

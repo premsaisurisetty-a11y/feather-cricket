@@ -1,6 +1,7 @@
+import { replayAngle } from '../presentation/motion'
 import { BenchmarkRun } from '../presentation/benchmark'
 import { Recorder, ReplayClock, stride, type Clip } from '../presentation/replay'
-import type { Sound } from '../presentation/audio'
+import { contactSound, type Sound } from '../presentation/audio'
 import { AdaptiveResolution, graphics } from '../presentation/graphics'
 import { FrameProfiler, GpuTimer } from '../presentation/profiler'
 import { preferred, type Preferences } from '../presentation/preferences'
@@ -11,7 +12,7 @@ import type { Preview } from '../characters/show'
 import { Engine } from '@babylonjs/core/Engines/engine'
 import { Clock } from '../core/clock'
 import { Controls } from '../input/controls'
-import { SceneManager, type NetworkView } from './scene'
+import { prepareDrillRenderer, SceneManager, type NetworkView } from './scene'
 import { AssetManager } from './assets'
 import type { View } from '../camera/orbit'
 
@@ -50,6 +51,13 @@ export class GameEngine {
   recorder: Recorder | undefined
   playback: { clip: Clip; clock: ReplayClock; angle: string; previous?: string } | undefined
   preferences: Preferences = { ...preferred }
+  private lastShot: Practice | undefined
+  private drillBall: Bowling['ball']
+  private readonly practiceBounce = () => this.onSound?.('bounce')
+  private readonly practiceContact = () => {
+    const shot = this.practice
+    if (shot?.swing) this.onSound?.(contactSound(shot.impact, shot.swing.delta))
+  }
   private eventsSeen = 0
   private eventDelivery = ''
   private renderUntil = -1
@@ -124,7 +132,7 @@ export class GameEngine {
     this.playback = {
       clip,
       clock: new ReplayClock(clip.frames.length / stride),
-      angle: this.preferences.motion ? 'Wide' : 'Follow'
+      angle: replayAngle(clip.kinds, this.preferences.motion)
     }
     this.suspend('replay')
     return true
@@ -150,11 +158,17 @@ export class GameEngine {
     this.cue = value?.shot ? cue(value) : undefined
     this.dirty = true
   }
+  private drills?: Promise<void>
+  private warmDrill() {
+    this.drills ??= prepareDrillRenderer().then(() => { this.dirty = true }, () => { delete this.drills })
+  }
+  battingHand: 1 | -1 = 1
   bowling: Bowling | undefined
   onBowling?: (p: Bowling) => void
   showBowling(p?: Bowling) {
     this.controls.reset()
     this.bowling = p
+    if (p) this.warmDrill()
     this.dirty = true
   }
   practice: Practice | undefined
@@ -167,6 +181,7 @@ export class GameEngine {
     this.waiting = waiting
     this.controls.reset()
     this.practice = p
+    if (p) this.warmDrill()
     this.dirty = true
   }
   private readonly clock = new Clock()
@@ -328,10 +343,14 @@ export class GameEngine {
           }
           game.step()
           this.cue ??= cue(game)
+          if (game.shot && game.shot !== this.lastShot) this.onSound?.('release')
+          this.lastShot = game.shot
           this.recorder?.observe(game, this.clock.tick)
           while (this.eventsSeen < game.events.length) {
             const event = game.events[this.eventsSeen++]!
-            if (event.kind === 'bat') this.onSound?.('bat')
+            if (event.kind === 'bat' && game.shot?.swing)
+              this.onSound?.(contactSound(game.shot.impact, game.shot.swing.delta))
+            else if (event.kind === 'catch' && event.controlled && event.fair) this.onSound?.('catch')
             else if (event.kind === 'ground' && Math.abs(game.shot?.ball.vy ?? 0) > 1)
               this.onSound?.('bounce')
             else if (event.kind === 'break') this.onSound?.(event.by === 'ball' ? 'stumps' : 'runout')
@@ -347,14 +366,24 @@ export class GameEngine {
       }
       if (this.bowling) {
         if (this.bowling.moving) {
+          const before = this.bowling.landing
+          const marks = this.bowling.wicket
           this.bowling.step()
+          const delivery = this.bowling.ball
+          if (delivery && delivery !== this.drillBall) this.onSound?.('release')
+          if (!before && this.bowling.landing) this.onSound?.('bounce')
+          if (!marks && this.bowling.wicket) this.onSound?.('stumps')
+          this.drillBall = delivery
           this.dirty = true
         }
         return
       }
       if (this.practice) {
         if (!this.waiting && !this.practice.result) {
-          this.practice.step()
+          this.practice.step(this.practiceBounce, this.practiceContact)
+          if (this.practice.result.endsWith('Stumps')) this.onSound?.('stumps')
+          else if (this.practice.result === 'Four') this.onSound?.('four')
+          else if (this.practice.result === 'Six') this.onSound?.('six')
           this.dirty = true
         }
         return
@@ -375,7 +404,7 @@ export class GameEngine {
       const hudCost = measuring ? performance.now() - beforeUI : 0
       const beforeScene = this.profiler || capturing ? performance.now() : 0
       if (!capturing) this.gpu?.begin()
-      scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue)
+      scene.render(this.practice, this.bowling, this.quick, this.clock.tick, this.preview, this.cue, undefined, undefined, this.battingHand)
       if (!capturing) this.gpu?.end()
       if (this.quick) this.firstMatchFrame ??= performance.now()
       if (capturing) this.benchmark?.sample(now, animationActive, simWall, this.clock.tick - priorTick,
@@ -389,7 +418,7 @@ export class GameEngine {
       }
       this.cue = undefined
       if (this.preview) document.getElementById('rigReport')!.textContent = this.preview.diagnostic
-      this.dirty = false
+      this.dirty = scene.cameraMoving
       this.frames++
     }
     if (capturing && !animationActive) this.benchmark?.sample(now, false, 0, 0, 0)

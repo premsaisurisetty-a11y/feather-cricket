@@ -1,5 +1,11 @@
 # Development progress
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+Baseline `8115dd9` was played in headed Chromium using Feather Arena, an Easy Super Over, and the normal batting and match controls. The keeper filled the near-left frame at setup. The default camera climbed rapidly after contact and the ball became hard to read against the field. The broadcast card repeated player and over information, and the Character Showcase shortcut overlapped match chrome. Live batting exposes directional buttons and the dropdown but no match swipe. Source inspection found a floating sleeve in bowling practice, a floating bat in batting practice, linear pose blending, and an impact override that reset the bat rotation. All work uses Feather Cricket’s original content and treats the reference game as an experience target.
+
+The Phase 15.2 changes cover original character drill actors, eased shot and delivery poses, exact blade-centre alignment, direction gestures, live-camera tracking, compact score and partnership displays, and replay camera selection. See the [verification plan](TEST_PLAN.md) and [performance report](PERFORMANCE_REPORT.md) for evidence and acceptance.
+
 ## Phase 15.1 · Performance recovery
 
 Phase 15.1 continues from `64757dd90241bd26d70bca78c3c3c0303069c2d8`. The earlier run stopped at repository preparation after a remote DNS failure. This run verified the references and executed the client, server and benchmark workloads in a local checkout. Phase 14 is `87d4a98e4d355600ecbf375cfbe718a3be78997a`, Phase 15 is `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, and main remains `7c39336da40523316f8f60a60439a777b3f56a39`.

@@ -15,6 +15,11 @@ export interface Clip {
   readonly frames: Float32Array
   readonly players: readonly string[]
   readonly kinds: readonly Highlight[]
+  readonly contact?: {
+    frame: number
+    blade: { x: number; y: number; z: number }
+    hand: 1 | -1
+  }
 }
 
 export class ReplayClock {
@@ -48,7 +53,9 @@ export function writePose(g: QuickMatch, tick: number, frame: number[] | Float32
     const [action, at] = motion(g, n, tick, review, entrance)
     frame[i++] = x
     frame[i++] = z
-    frame[i++] = n === 11 ? 0 : n === 12 ? Math.PI : Math.atan2(-x, -8.6 - z)
+    const moving = f ? f.action === 'Chase' || f.action === 'Cover' || f.action === 'Dive' || f.action === 'Slide' : r?.direction
+    frame[i++] = moving ? Math.atan2(f?.dx ?? 0, f?.dz ?? r!.direction) :
+      n === 11 ? 0 : n === 12 ? Math.PI : Math.atan2(-x, -8.6 - z)
     frame[i++] = actionIndex.get(action) ?? -1
     frame[i++] = at
   }
@@ -60,6 +67,7 @@ export class Recorder {
   private readonly buffer: Float32Array
   private id = ''
   private count = 0
+  private impact: Clip['contact']
   private players: string[] = []
   private power = 0
   private caughtDive = false
@@ -77,6 +85,7 @@ export class Recorder {
     if (this.id === g.context.deliveryId) return
     this.id = g.context.deliveryId
     this.count = 0
+    this.impact = undefined
     this.power = this.uses(g)
     this.caughtDive = false
     this.nearCatch = false
@@ -95,7 +104,11 @@ export class Recorder {
       if (f.action === 'Dive') this.priorDive.add(f.id)
       else this.priorDive.delete(f.id)
     }
-    if (this.simulated && tick % frameStep === 0) this.sample(g, tick)
+    if (!this.simulated) return
+    const shot = g.shot
+    if (shot?.swing && shot.marker >= 0 && shot.marker === shot.tick && !this.impact)
+      this.impact = { frame: this.count, blade: shot.blade(), hand: shot.swing.hand }
+    if (tick % frameStep === 0) this.sample(g, tick)
   }
   finish(g: QuickMatch, tick: number) {
     const entry = g.card.history.at(-1)!
@@ -120,7 +133,10 @@ export class Recorder {
       frames.set(this.buffer.subarray(start * stride, (start + tail) * stride))
       if (n > tail) frames.set(this.buffer.subarray(0, (n - tail) * stride), tail * stride)
       const kinds = highlights(entry.decision, evidence)
-      const clip = { id: entry.facts.deliveryId, players: this.players.slice(), frames, kinds }
+      const marker = this.impact
+      const contact = marker && marker.frame >= this.count - n && marker.frame < this.count ?
+        { ...marker, frame: marker.frame - (this.count - n) } : undefined
+      const clip: Clip = { id: entry.facts.deliveryId, players: this.players.slice(), frames, kinds, ...(contact ? { contact } : {}) }
       this.latest = clip
       if (kinds.length) {
         this.archive.unshift(clip)

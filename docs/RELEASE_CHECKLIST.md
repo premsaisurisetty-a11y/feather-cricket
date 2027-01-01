@@ -1,5 +1,13 @@
 # Release checklist
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+- [x] Verify `8115dd9` and isolate the new phase branch.
+- [ ] Complete technical verification and publish actual visual and benchmark evidence.
+- [ ] Owner review of gameplay feel, mobile controls, animations and cinematic presentation.
+- [ ] Preserve separate Phase 15 performance and real-device gates under A7.
+- [ ] Resolve A3–A7 through their existing approval paths.
+
 ## Phase 15.1 · Corrective acceptance
 
 - [x] Owner authorization and exact Phase 14/15 references verified. The corrective branch is isolated.

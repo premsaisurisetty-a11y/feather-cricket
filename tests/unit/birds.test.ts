@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { NullEngine } from '@babylonjs/core/Engines/nullEngine'
+import { Vector3 } from '@babylonjs/core/Maths/math.vector'
 import { Scene } from '@babylonjs/core/scene'
 import {
   actions,
@@ -72,7 +73,11 @@ it('attaches blade and glove to exact constraints on all profiles and frees inde
     const a = new CharacterRenderer(scene, material, config(name, 'Batting'))
     const b = new CharacterRenderer(scene, material, config(name, 'Batting'))
     a.draw('Straight drive', 60, 16, 60, undefined, [0.2, 0.52, 0.4])
-    expect(a.matrices.bat.getTranslation().y - 0.61).toBeCloseTo(0.52)
+    const centre = Vector3.TransformCoordinates(new Vector3(0, -0.61, 0), a.matrices.bat)
+    expect(centre.x).toBeCloseTo(0.2)
+    expect(centre.y).toBeCloseTo(0.52)
+    expect(centre.z).toBeCloseTo(0.4)
+    expect(a.matrices.bat.m[5]).not.toBeCloseTo(1)
     for (const action of ['Catching', 'Ball release', 'Throwing'] as const) {
       b.draw(action, contact, 16, 60, [0.27, 1.2, 0])
       expect(b.matrices.gripR.getTranslation().x).toBeCloseTo(0.27)

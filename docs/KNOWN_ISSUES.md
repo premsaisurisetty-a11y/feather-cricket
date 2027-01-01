@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+Gameplay feel and visual quality need owner playtest. Original assets and synthesized cues remain provisional under A4. Online remains snapshot-driven, so displayed contact depends on received samples. The local replay marker is stored only when the contact remains in the bounded ring. A7 and the Phase 15 software performance recovery gate stay open. Timed input, cricket policy, production hosting and rules retain their separate earlier approvals.
+
 ## Phase 15.1 · Recovery gates
 
 The remote DNS blocker from the earlier preparation attempt did not recur. The local benchmark export and runtime corrections are implemented. Compare startup, rendering, memory and snapshot trade-offs in the [Performance Report](PERFORMANCE_REPORT.md). Software results depend on SwiftShader throughput, virtualized CPU scheduling and browser shader/cache behavior. The paired samples cannot establish rendering or timing on physical devices.

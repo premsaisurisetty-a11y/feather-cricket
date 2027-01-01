@@ -1,3 +1,4 @@
+import { ease } from '../presentation/motion'
 import { strokes, type Stroke } from '../core/practice'
 type Profile = 'Short' | 'Standard' | 'Tall'
 function bird(
@@ -397,7 +398,12 @@ export type Pose = Record<Bone, XYZ>
 export function rest() {
   return Object.fromEntries(bones.map((k) => [k, [0, 0, 0]])) as Pose
 }
-export function sample(c: Config, a: Action, t: number, p: Pose) {
+const movementRates: Partial<Record<Action, number>> = {
+  Walking: 8, Jogging: 12, Running: 15, Sprinting: 18,
+  'Bowling run-up': 16, 'Player entrance': 9, 'Running collection': 14
+}
+
+export function sample(c: Config, a: Action, t: number, p: Pose, hand: 1 | -1 = 1) {
   if (!actions.includes(a) || !Number.isFinite(t)) throw Error('Invalid animation')
   for (const k of bones) p[k].fill(0)
   const b = flock[c.species],
@@ -417,17 +423,7 @@ export function sample(c: Config, a: Action, t: number, p: Pose) {
   p.wingL[2] = -0.18
   p.wingR[2] = 0.18
   p.elbowL[0] = p.elbowR[0] = -0.31
-  const rate = (
-    {
-      Walking: 8,
-      Jogging: 12,
-      Running: 15,
-      Sprinting: 18,
-      'Bowling run-up': 16,
-      'Player entrance': 9,
-      'Running collection': 14
-    } as Partial<Record<Action, number>>
-  )[a]
+  const rate = movementRates[a]
   if (rate) {
     const stride = (Math.sin(u * rate) * rate) / 24
     p.legL[0] = stride
@@ -445,16 +441,28 @@ export function sample(c: Config, a: Action, t: number, p: Pose) {
     p.torso[0] = ((a === 'Stopping' ? -0.42 : 0.76) * (1 - after)) / 2
   if (a === 'Batting stance' || Object.hasOwn(strokes, a)) {
     const [angle, lift, speed, y] = strokes[a === 'Batting stance' ? 'Straight drive' : (a as Stroke)]
-    const swing = a === 'Batting stance' ? 0 : (1 + after) / 2
-    p.torso[1] = -0.5 + swing * (1 + angle / 110)
-    p.torso[0] = 0.28 + (0.55 - y) * hit
-    p.wingL[0] = p.wingR[0] = -0.42 - swing * speed * 0.055
-    p.wingR[2] = -0.46
-    p.wingL[2] = 0.44
-    p.bat[0] = 0.78 - swing * (1.6 + lift * 0.026)
-    p.bat[2] = -0.25 + (swing * angle) / 65
+    const stance = a === 'Batting stance'
+    const block = a === 'Defensive block'
+    const liftStart = stance ? 0 : ease((t - 5) / 38)
+    const strike = stance ? 0 : ease((t - 43) / 17)
+    const follow = stance ? 0 : ease((t - 60) / 45)
+    const load = liftStart * (1 - strike)
+    const finish = block ? 0.12 : 0.72 + speed * 0.025
+    const yaw = angle / 85
+    const lean = 0.27 + (0.55 - y) * (strike - follow * 0.7)
+    p.torso[1] = hand * (-0.37 - load * 0.38 + strike * (0.38 + yaw * 0.29) + follow * yaw * 0.42)
+    p.torso[0] = lean
+    p.pelvis[2] = hand * (load * 0.18 - strike * 0.24 + follow * 0.09)
+    p.legL[0] = 0.22 + (hand === 1 ? strike : load) * (block ? 0.15 : 0.34)
+    p.legR[0] = 0.22 + (hand === -1 ? strike : load) * 0.31
+    p.kneeL[0] = 0.27 + strike * Math.max(0, 0.65 - y)
+    p.kneeR[0] = 0.27 + load * 0.29
+    p.wingL[0] = p.wingR[0] = -0.65 - load * 0.52 - strike * 0.31 - follow * finish
+    p.wingR[2] = -0.42
+    p.wingL[2] = 0.41
+    p.bat[0] = -0.88 + load * 1.5 - strike * 0.34 - follow * (finish + lift * 0.024)
+    p.bat[2] = hand * (0.24 - load * 0.54 + strike * yaw * 0.59 + follow * yaw * 0.48)
   }
-  if (a === 'Batting stance') p.bat[0] = -1.25
   if (a === 'Bowling stance') p.elbowR[0] = -1.7
   if (a.includes('delivery') || a === 'Ball release' || a === 'Follow-through' || a === 'Throwing') {
     const spin = a === 'Spin delivery',
@@ -464,7 +472,13 @@ export function sample(c: Config, a: Action, t: number, p: Pose) {
     p.wingR[2] = spin ? 1.1 : a === 'Swing delivery' ? 0.58 : a === 'Throwing' ? 0.78 : 0.12
     p.elbowR[0] = spin ? -0.81 : 0
     p.torso[0] = (a === 'Follow-through' ? 0.69 : 0.16 + after * 0.35) * power
-    p.torso[1] = after * 0.42
+    p.torso[1] = after * (spin ? 0.62 : 0.42)
+    const plant = ease((t - 22) / 38)
+    const recover = ease((t - 65) / 45)
+    p.legL[0] = 0.5 * plant - recover * 0.67
+    p.kneeL[0] = 0.24 * plant
+    p.legR[0] = -0.5 * plant + recover * 1.09
+    p.kneeR[0] = 0.53 * recover
   }
   if (
     a === 'Wicketkeeping' ||
@@ -505,15 +519,16 @@ export class Mixer {
   private start = rest()
   private age = 0
   current: Action | undefined
-  update(c: Config, a: Action, t: number, elapsed: number) {
-    sample(c, a, t, this.target)
+  update(c: Config, a: Action, t: number, elapsed: number, hand: 1 | -1 = 1, locked = false) {
+    sample(c, a, t, this.target, hand)
     if (a !== this.current) {
       for (const k of bones) for (let i = 0; i < 3; i++) this.start[k][i] = this.pose[k][i]!
       this.age = this.current ? 0 : 14
       this.current = a
     }
     this.age += Math.max(0, elapsed)
-    const mix = Math.min(1, this.age / 14)
+    const mix = locked ? 1 : ease(this.age / 14)
+    if (locked) this.age = 14
     for (const k of bones)
       for (let i = 0; i < 3; i++)
         this.pose[k][i] = this.start[k][i]! * (1 - mix) + this.target[k][i]! * mix

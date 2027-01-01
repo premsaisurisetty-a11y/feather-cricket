@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+Small Potato Studios project source supplies the revised poses, camera code, interface styling and original procedural effect formulas. The game loads no media from the reference game or third-party assets for this phase. Existing licenses and the menu track's ledger entry apply. Production asset approval remains A4.
+
 ## Phase 15 · License audit
 
 Optimization uses Babylon and WebSocket capabilities already covered by the existing dependency ledger. The geometry and shader changes are project source. Existing audio, artwork, fonts and editable assets retain their documented provenance, and A4 production approval remains open.

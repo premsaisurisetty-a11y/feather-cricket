@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+The drills use the existing original Pigeon batting rig and Rooster bowling rig, shared procedural equipment and the existing Babylon renderer. Track, contact and squad animations remain editable TypeScript. New effects use an original per-context procedural noise buffer and per-event filters in `src/presentation/audio.ts`. The Phase 10 menu music remains the existing original soundtrack. No additional model, music, video or third-party texture is required by the game. A4 art and audio approval remains pending.
+
 ## Phase 15 · Asset loading
 
 The initial ground uses its existing small JSON metadata and generated geometry. Mode chunks load lineup, repertoire and actor assets on demand. Player rigs, kits and equipment remain editable procedural source. The renderer pools up to 32 bind geometry variants and streams pose data to the selected meshes. Crowd geometry is batched by stadium group. Existing crests, signage, icons and menu audio remain in the manifest.

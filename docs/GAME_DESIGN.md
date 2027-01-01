@@ -1,5 +1,9 @@
 # Feather Cricket · Design baseline
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+The gameplay reference is MSD: World Cricket Bash at the level of responsive controls, readable shots and broadcast rhythm. Feather Cricket uses its original birds, teams, stadiums, art, and sound. Swiping horizontally changes aim. Swiping up selects Lofted drive and down selects Defensive block. The separate swing input still commits the shot. Existing controls and selectable strokes remain available. The camera uses a stable offset while timing is live and eases to a lower tracking view after contact. Classic uses restrained cues. Feather Power keeps its separate activation, timing, feedback and cooldowns.
+
 ## Phase 15 · Graphics strategy
 
 Low, Standard and High are the implemented presets for this milestone. They adjust scenery and crowd detail, render scale, DPR caps, distant poses and procedural texture detail. Low and Standard target a legible cricket ball and full-detail contact actors. High retains the richest surface detail. The broadcast interface, playing dimensions, equipment contact, pitch effects and authoritative simulation follow the same rules across quality settings.

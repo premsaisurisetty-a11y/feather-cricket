@@ -1,3 +1,5 @@
+import { bindSwipe } from '../input/swipe'
+import { replayAngle } from '../presentation/motion'
 import type { GameEngine } from '../engine/game'
 import type { NetworkView } from '../engine/scene'
 import { onlineConditions } from '../core/online/conditions'
@@ -251,7 +253,7 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
     const clip: Clip = replay?.clip ?? { id: state.delivery, frames: view.pose, players: state.players, kinds: [] }
     const field = state.phase === 'Fielding' || ['Review', 'Break', 'Result'].includes(state.phase)
     return { clip, position: replayPosition,
-      angle: replay ? 'Follow' : state.own.aim ? 'Stance' : field ? 'Follow' : 'Stance',
+      angle: replay ? replayAngle(replay.clip.kinds, preferences.motion) : field && !preferences.motion ? 'Follow' : 'Stance',
       kit: uniforms, side: lobby.members[state.batting]?.team ?? '', runs: state.runs,
       aim: replay ? null : state.own.aim, selected: replay || !field ? '' : state.own.selected, tick: state.tick, colors }
   }
@@ -506,6 +508,16 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
     const box = canvas.getBoundingClientRect()
     const aim = pitchPoint((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, box.width / box.height)
     if (aim) connection.command({ kind: 'target', ...aim })
+  })
+  const canSwipe = () => open() && !exitOpen && !playback && node('onlineCard').hidden &&
+    !!connection.frames.latest?.available.includes('stroke')
+  bindSwipe(canvas, canSwipe, (gesture) => {
+    const state = connection.frames.latest
+    if ('aim' in gesture) {
+      const kind = gesture.aim < 0 ? 'left' : 'right'
+      if (state?.available.includes(kind)) connection.command({ kind })
+    }
+    else if ('stroke' in gesture) connection.command({ kind: 'stroke', value: Object.keys(strokes).indexOf(gesture.stroke) })
   })
   window.addEventListener('keydown', (e) => {
     if (!open() || e.metaKey || e.altKey || e.ctrlKey) return

@@ -142,18 +142,19 @@
       </div>
       <div id="matchHUD" hidden>
         <select id="matchCamera" aria-label="Match camera"></select>
-        <div id="strip"><span id="matchVenue"></span><div class="broadcastScore"><span id="batCrest"></span><strong id="total"></strong><span id="bowlCrest"></span></div><span id="broadcastFigures"></span><span id="innings"></span><span id="players"></span><span id="chase"></span></div>
+        <div id="strip"><span id="matchVenue"></span><div class="broadcastScore"><span id="batCrest"></span><strong id="total"></strong><span id="bowlCrest"></span></div><span id="broadcastFigures"></span><span id="innings"></span><span id="players"></span><span id="chase"></span><span id="matchPartnership"></span></div>
         <aside id="featherHUD" hidden aria-label="Feather Power">
           <button id="feather" aria-describedby="featherReason"><span id="featherIcon" aria-hidden="true"></span> <span id="featherName"></span> <span class="keyHint">· F</span></button>
           <div class="charge"><meter id="featherMeter" value="0" min="0" max="100" aria-label="Feather Power charge"></meter><span id="featherPercent">0%</span></div>
           <div id="featherReason"></div><div id="featherNotice" role="status"></div><div id="rivalPower" role="status"></div>
         </aside>
+        <output id="matchMoment" role="status" hidden></output>
         <div id="liveDeck">
           <div id="playInfo" aria-live="polite"></div>
           <div id="window" hidden><i></i></div>
           <div class="matchRow" id="attack">
             <select id="shot" aria-label="Match stroke"></select>
-            <button id="minusAim" aria-label="Aim left">◀</button><span id="angle"></span><button id="plusAim" aria-label="Aim right">▶</button>
+            <button id="minusAim" aria-label="Aim left">←</button><output id="angle" aria-label="Shot bearing"></output><button id="plusAim" aria-label="Aim right">→</button>
           </div>
           <div id="defend" class="matchRow">
             <select id="ballType" aria-label="Match delivery"></select>

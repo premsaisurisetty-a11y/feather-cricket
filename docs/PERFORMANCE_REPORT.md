@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+The paired benchmark uses the Phase 15.1 production build at `8115dd9`, a Phase 15.2 production build, and the same seed 51 Easy Super Over workload. Run `tests/bench/optimization-browser.mjs` with `FEATHER_BENCH_PROFILE=0`. Use `FEATHER_BENCH_LARGE=1` for the 1366 × 768 CSS desktop viewport and `FEATHER_BENCH_TOUCH=1` for 844 × 390 touch emulation. Both use fixed Standard and SwiftShader. See below for the separate Phase 15.1 recovery history.
+
 ## Phase 15.1 · Performance recovery
 
 Comparison revisions are Phase 14 `87d4a98e`, Phase 15 `0a41abee` and the recovery runtime `783d359`. The Phase 15 build used its runtime-equivalent `f38ccb7` checkout. The source diff for the client, server, HTML, public assets and lockfile between those two Phase 15 commits was empty. Measurements use Node 24.22.3 on Linux 6.18.64, an AMD EPYC 9V45 virtualized workspace with two CPUs of quota, and a local production HTTP server. The network load generator and server use separate Node processes. Browser numbers are headed Chromium on Xvfb and SwiftShader. The Standard framebuffer was 1229 × 691 for the 1366 × 768 desktop viewport and 760 × 351 for 844 × 390 touch emulation. Adaptive scaling was off. No hardware GPU or physical device was sampled.

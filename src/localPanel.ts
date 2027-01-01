@@ -350,7 +350,7 @@ export function localPanel(engine: () => GameEngine | undefined) {
       })
       const { boundary, wicket } = entry.decision
       if (boundary) audio.play(boundary === 6 ? 'six' : 'four')
-      else if (wicket) audio.play(wicket.kind === 'caught' ? 'catch' : 'applause')
+      else if (wicket) audio.play('applause')
       if (s.game.snapshot.result?.winner) audio.play('victory')
       s.notices[0] = s.notices[1] = ''
     }

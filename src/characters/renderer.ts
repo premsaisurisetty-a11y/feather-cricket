@@ -95,9 +95,9 @@ export class CharacterRenderer {
     mesh.setBoundingInfo(new BoundingInfo(new Vector3(-2, -1, -2), new Vector3(2, 3, 2)))
     this.loadMs = performance.now() - start
   }
-  draw(a: Action, t: number, elapsed: number, clock: number, target?: XYZ, blade?: XYZ) {
+  draw(a: Action, t: number, elapsed: number, clock: number, target?: XYZ, blade?: XYZ, handSide: 1 | -1 = 1, locked = false) {
     const start = performance.now()
-    const pose = this.mixer.update(this.c, a, t, elapsed)
+    const pose = this.mixer.update(this.c, a, t, elapsed, handSide, locked)
     const m = this.matrices
     for (const k of bones) {
       const [x, y, z] = pose[k],
@@ -112,8 +112,10 @@ export class CharacterRenderer {
     }
     if (a === 'Trophy lifting') m.trophy.setTranslationFromFloats(0, this.rig.pelvis.offset[1] + 1.55, 0)
     if (blade) {
-      Matrix.IdentityToRef(m.bat)
-      m.bat.setTranslationFromFloats(blade[0], blade[1] + 0.61, blade[2])
+      // Pin the authored blade centre without losing the stroke's grip and tilt.
+      const axes = m.bat.m
+      m.bat.setTranslationFromFloats(blade[0] + 0.61 * axes[4]!, blade[1] + 0.61 * axes[5]!,
+        blade[2] + 0.61 * axes[6]!)
     }
     const bat =
       this.c.kit === 'Batting' && !['Running', 'Sprinting', 'Sliding stop', 'Turning'].includes(a)

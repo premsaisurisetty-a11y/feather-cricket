@@ -17,7 +17,7 @@
 }
 main:has(#practice:not([hidden])) #quick,
 main:has(#drill:not([hidden])) #quick,
-main:has(#match:not([hidden])) :is(#quick, footer, #batting, #bowling, #stats) {
+main:has(#match:not([hidden])) :is(#quick, footer, #batting, #bowling, #stats, #birds) {
   display: none;
 }
 main:has(#match:not([hidden])) h1 {
@@ -653,4 +653,36 @@ main:has(canvas[data-weather='Light rain']:not([data-quality='Low']))::after {
   #venueList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+#matchMoment {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-left: 4px solid var(--lime);
+  border-radius: 8px;
+  padding: 0.42em 0.72em;
+  background: var(--glass);
+  color: white;
+  font: 800 clamp(16px, 3vw, 28px) Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+#strip {
+  border-top: 2px solid #a2dbff;
+  padding-block: 8px;
+}
+#strip #matchPartnership { color: #bce0ff; font-size: 12px; }
+#strip [hidden] { display: none; }
+#match #angle {
+  min-inline-size: 4ch;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-height: 520px) {
+  #strip { padding: 5px 9px; }
+  #strip #innings, #strip #matchVenue { display: none; }
+  #strip strong { font-size: 16px; }
+  #matchMoment { top: 42%; }
+  #liveDeck .matchRow button { min-height: 44px; }
 }

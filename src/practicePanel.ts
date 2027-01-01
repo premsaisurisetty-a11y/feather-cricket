@@ -1,3 +1,4 @@
+import { bindSwipe } from './input/swipe'
 import { bindTap } from './input/tap'
 import { Practice, strokes, timing, type Stroke } from './core/practice'
 import { scripts } from './core/ball'
@@ -25,6 +26,8 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
 
   function direction(change = 0) {
     aim = Math.max(-60, Math.min(60, aim + change))
+    const game = engine()
+    if (game) { game.battingHand = hand; game.requestFrame() }
     const angle = strokes[stroke.value as Stroke][0] * hand + aim
     document.querySelector<HTMLOutputElement>('#aim')!.value = String(angle) + '°'
     document.querySelector<HTMLElement>('#bearing')!.style.transform = 'rotate(' + angle + 'deg)'
@@ -67,7 +70,7 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
     game?.show(new Practice(scripts[script.selectedIndex]!, game.radius), true)
     document.querySelector('footer')!.hidden = true
     toggle.textContent = 'Exit practice'
-    outcome.textContent = 'Swing as the bar reaches green'
+    outcome.textContent = 'Swing in green · Swipe to aim, loft or block'
     needle.style.left = '0%'
     swing.textContent = 'Bowl · Space'
     swing.disabled = false
@@ -107,10 +110,9 @@ export function practicePanel(engine: () => GameEngine | undefined, active: () =
     meter.hidden = !meter.hidden
     button('aid').textContent = meter.hidden ? 'Meter off' : 'Meter on'
   }
-  let start = 0
-  canvas.addEventListener('pointerdown', (e) => (start = e.clientX))
-  canvas.addEventListener('pointerup', (e) => {
-    if (!panel.hidden && active()) direction(Math.round((e.clientX - start) / 30) * 10)
+  bindSwipe(canvas, () => !panel.hidden && active() && !engine()?.practice?.swing, (gesture) => {
+    if ('stroke' in gesture) stroke.value = gesture.stroke
+    direction('aim' in gesture ? gesture.aim : 0)
   })
   window.addEventListener('keydown', (e) => {
     if (panel.hidden || !active() || e.altKey || e.ctrlKey || e.metaKey) return

@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+- Add directional aiming, loft and block gestures, with separate timing inputs.
+- Ease the original bird poses and add rendered batters and bowlers to practice.
+- Improve sight lines and ball tracking, show partnership and result cues, and select replay framing from evidence.
+- Add original procedural contact, release and crowd effects through the existing mixer.
+
 ## Phase 15.1 · Performance recovery
 
 - Reuse typed vertex upload buffers and constrained-joint vectors across character poses.

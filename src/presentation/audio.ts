@@ -1,6 +1,10 @@
 import { gain, type Channel, type Preferences } from './preferences'
 export type Sound =
   | 'bat'
+  | 'clean'
+  | 'edge'
+  | 'block'
+  | 'release'
   | 'bounce'
   | 'stumps'
   | 'four'
@@ -15,7 +19,11 @@ export type Sound =
   | 'trophy'
   | 'commentary'
 const effects: Record<Sound, [Channel, number, number, number, OscillatorType]> = {
-  bat: ['effects', 0.085, 560, 102, 'triangle'],
+  bat: ['effects', 0.075, 520, 132, 'triangle'],
+  clean: ['effects', 0.115, 760, 165, 'triangle'],
+  edge: ['effects', 0.064, 960, 226, 'sine'],
+  block: ['effects', 0.054, 235, 90, 'sine'],
+  release: ['effects', 0.079, 200, 87, 'sine'],
   bounce: ['effects', 0.047, 150, 61, 'sine'],
   stumps: ['effects', 0.115, 1180, 135, 'triangle'],
   four: ['crowd', 0.55, 188, 230, 'triangle'],
@@ -38,6 +46,7 @@ export class AudioMixer {
   private menu = true
   private hidden = false
   private voices = 0
+  private air?: AudioBuffer
   private readonly channels: Partial<Record<Channel, GainNode>> = {}
   scheduleMs = 0
   constructor(private settings: () => Preferences) {}
@@ -78,20 +87,50 @@ export class AudioMixer {
     this.music.volume = volume * 0.6
     if (this.music.paused) void this.music.play().catch(() => {})
   }
+  private noise(ctx: AudioContext) {
+    if (this.air) return this.air
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.88), ctx.sampleRate)
+    const data = buffer.getChannelData(0)
+    // A bounded original noise bed. Its envelope and filter are applied per event.
+    let state = 619
+    for (let i = 0; i < data.length; i++) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+      data[i] = state / 2147483648 - 1
+    }
+    return this.air = buffer
+  }
   play(cue: Sound) {
     const ctx = this.context
     const [channel, seconds, start, end, type] = effects[cue]
     const volume = gain(this.settings(), channel)
     if (!this.unlocked || this.hidden || !ctx || ctx.state !== 'running' || !volume || this.voices >= 8) return
     const began = performance.now()
-    const time = ctx.currentTime,
-      osc = ctx.createOscillator(),
-      level = ctx.createGain()
-    osc.type = type
-    osc.frequency.setValueAtTime(start, time)
-    osc.frequency.exponentialRampToValueAtTime(end, time + seconds)
+    const time = ctx.currentTime
+    const level = ctx.createGain()
+    const texture = channel === 'crowd' || cue === 'bat' || cue === 'clean' || cue === 'release' || cue === 'stumps'
+    let voice: AudioScheduledSourceNode
+    let filter: BiquadFilterNode | undefined
+    if (texture) {
+      const buffer = ctx.createBufferSource()
+      buffer.buffer = this.noise(ctx)
+      filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.Q.value = cue === 'clean' ? 0.64 : 0.93
+      const lift = channel === 'crowd' ? 3.2 : cue === 'release' ? 5 : 2.7
+      filter.frequency.setValueAtTime(start * lift, time)
+      filter.frequency.exponentialRampToValueAtTime(end * lift, time + seconds)
+      buffer.connect(filter).connect(level)
+      voice = buffer
+    } else {
+      const osc = ctx.createOscillator()
+      osc.type = type
+      osc.frequency.setValueAtTime(start, time)
+      osc.frequency.exponentialRampToValueAtTime(end, time + seconds)
+      osc.connect(level)
+      voice = osc
+    }
     level.gain.setValueAtTime(0, time)
-    level.gain.linearRampToValueAtTime(channel === 'crowd' ? 0.065 : 0.2, time + 0.008)
+    level.gain.linearRampToValueAtTime(channel === 'crowd' ? 0.16 : 0.21, time + (channel === 'crowd' ? 0.045 : 0.004))
     level.gain.exponentialRampToValueAtTime(0.0001, time + seconds)
     let bus = this.channels[channel]
     if (!bus) {
@@ -99,15 +138,21 @@ export class AudioMixer {
       bus.gain.value = volume
       bus.connect(ctx.destination)
     }
-    osc.connect(level).connect(bus)
+    level.connect(bus)
     this.voices++
-    osc.onended = () => {
+    voice.onended = () => {
       this.voices--
-      osc.disconnect()
+      voice.disconnect()
+      filter?.disconnect()
       level.disconnect()
     }
-    osc.start(time)
-    osc.stop(time + seconds)
+    voice.start(time)
+    voice.stop(time + seconds)
     this.scheduleMs = performance.now() - began
   }
+}
+
+export function contactSound(impact: string, delta: number): Sound {
+  return impact === 'Edge' ? 'edge' : impact === 'Block' ? 'block' :
+    Math.abs(delta) <= 2 ? 'clean' : 'bat'
 }

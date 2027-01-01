@@ -1,5 +1,9 @@
 # Technical architecture proposal
 
+## Phase 15.2 · Gameplay and broadcast polish
+
+Presentation reads `QuickMatch`, drill ticks and recorded evidence. `src/input/swipe.ts` filters primary-pointer gestures using distance, duration and direction thresholds. Practice and Quick Match route the resulting intent through their existing plan, and online uses the existing validated stroke and left/right commands. `src/characters/rig.ts` and `renderer.ts` ease joint poses and align the rotated bat at the simulation marker. Drill birds load with the player renderer on first use. `src/engine/tracking.ts` keeps reusable shot camera vectors. Replays retain the bounded frame format and one optional local blade marker per clip. The network wire format and server command validation remain the same.
+
 ## Phase 15.1 · Performance recovery
 
 The entry point shares one AssetManager with the GameEngine. A startup lease overlaps the initial venue request with the engine module import. SceneManager retains its own lease while it owns a live ground. The sky batch uses the foreground depth surface. Bird uploads keep a per-actor typed position buffer and reusable joint vectors. These visual paths consume the same authoritative inputs and contact markers.

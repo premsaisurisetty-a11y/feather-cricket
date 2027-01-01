@@ -1,3 +1,5 @@
+import { ease, turn } from '../presentation/motion'
+import type { DrillActors } from './drillActors'
 import { graphics } from '../presentation/graphics'
 import type { Clip } from '../presentation/replay'
 import { Color3 } from '@babylonjs/core/Maths/math.color'
@@ -25,6 +27,11 @@ import type { Bowling } from '../core/bowling'
 
 import type { QuickMatch } from '../core/quick/game'
 import type { QuickView } from './quick'
+
+let drillRenderer: typeof DrillActors | undefined
+export async function prepareDrillRenderer() {
+  drillRenderer ??= (await import('./drillActors')).DrillActors
+}
 
 let matchRenderer: typeof QuickView | undefined
 let studioRenderer: typeof Studio | undefined
@@ -60,6 +67,7 @@ function cameraAnchors(venue: Venue) {
 }
 export class SceneManager {
   private studio?: Studio
+  private drillActors?: DrillActors
   draws = 0
   get animations() { return this.quick?.animationCount ?? Number(!!this.studio?.actor) }
   get poseCost() {
@@ -83,16 +91,23 @@ export class SceneManager {
   private quality: Quality = 'Standard'
   private cameraView: BroadcastCamera = 'Pitch'
   preferences = { motion: false, shake: false, presentation: true }
-  private priorEye: Vector3 | undefined
+  private readonly priorEye = new Vector3()
+  private readonly priorRotation = new Vector3()
+  private priorFov = 0
+  private transition = false
   private cameraBlend = 0
   private crowdUntil = -1
   private lastCheer: unknown
   private homeTint = ''
   private awayTint = ''
   private runs = -1
+  get cameraMoving() { return this.transition }
   selectCamera(view: BroadcastCamera) {
     if (view !== this.cameraView && !this.preferences.motion) {
-      this.priorEye = this.camera.position.clone()
+      this.priorEye.copyFrom(this.camera.position)
+      this.priorRotation.copyFrom(this.camera.rotation)
+      this.priorFov = this.camera.fov
+      this.transition = true
       this.cameraBlend = 0
     }
     this.cameraView = view
@@ -193,7 +208,8 @@ export class SceneManager {
     preview?: Preview,
     cue?: Cue,
     playback?: { clip: Clip; position: number; angle: string; reduced: boolean },
-    network?: NetworkView
+    network?: NetworkView,
+    hand: 1 | -1 = 1
   ) {
     const anchor =
       (game && this.cameraView !== 'Pitch') ||
@@ -217,16 +233,24 @@ export class SceneManager {
       1.35,
       Math.max(0.8, 2 * Math.atan((0.63 * engine.getRenderHeight()) / engine.getRenderWidth()))
     )
+    if (drillRenderer && (practice || drill)) {
+      this.drillActors ??= new drillRenderer(this.scene, this.material)
+      if (practice) this.drillActors.batting(practice, clock, hand)
+      else if (drill) this.drillActors.bowling(drill, clock)
+    } else if (this.drillActors) {
+      this.drillActors.dispose()
+      delete this.drillActors
+    }
     if (practice) {
       this.batting ??= new BattingView(this.scene, this.material)
-      this.batting.draw(practice, this.camera)
+      this.batting.draw(practice, this.camera, !!this.drillActors, this.preferences.motion, this.quality)
     } else if (this.batting) {
       this.batting.dispose()
       delete this.batting
     }
     if (drill) {
       this.bowling ??= new BowlingView(this.scene, this.material)
-      this.bowling.draw(drill, this.camera)
+      this.bowling.draw(drill, this.camera, !!this.drillActors)
     } else if (this.bowling) {
       this.bowling.dispose()
       delete this.bowling
@@ -261,18 +285,22 @@ export class SceneManager {
           cue,
           this.cameraView !== 'Pitch' && this.cameraView !== 'Ball follow',
           this.cameraView === 'Trophy',
-          this.quality
+          this.quality,
+          this.preferences.motion,
+          this.preferences.presentation
         )
     }
-    if (this.priorEye) {
+    if (this.transition) {
       if ((game?.phase === 'Prepare' && !game.batting) || this.preferences.motion || playback)
-        this.priorEye = undefined
+        this.transition = false
       else {
         this.cameraBlend = Math.min(1, this.cameraBlend + 0.17)
-        this.camera.position.copyFrom(
-          Vector3.Lerp(this.priorEye, this.camera.position, this.cameraBlend)
-        )
-        if (this.cameraBlend === 1) this.priorEye = undefined
+        const blend = ease(this.cameraBlend)
+        Vector3.LerpToRef(this.priorEye, this.camera.position, blend, this.camera.position)
+        this.camera.rotation.x = turn(this.priorRotation.x, this.camera.rotation.x, blend)
+        this.camera.rotation.y = turn(this.priorRotation.y, this.camera.rotation.y, blend)
+        this.camera.fov = this.priorFov + (this.camera.fov - this.priorFov) * blend
+        if (this.cameraBlend === 1) this.transition = false
       }
     }
     if (cue?.kind === 'impact' && this.preferences.shake && !this.preferences.motion && !playback)

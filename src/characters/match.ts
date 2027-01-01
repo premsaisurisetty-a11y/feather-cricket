@@ -1,3 +1,5 @@
+import { deliveryAction, swingFrame } from '../presentation/motion'
+import { centreTick } from '../core/bowling'
 import { club, player } from '../core/teams/clubs'
 import type { QuickMatch } from '../core/quick/game'
 import { type Config, config, contact, type Action, type XYZ } from './rig'
@@ -57,31 +59,22 @@ export function motion(
     if (r.direction) return ['Running', (clock * r.pace) / 7.7]
     if (g.runners.turning) return ['Turning', 120 - g.runners.turning * 6]
     if (i === 11 && s?.swing)
-      return [s.swing.stroke, Math.max(0, contact + s.tick - (s.marker >= 0 ? s.marker : s.target + 18))]
+      return [s.swing.stroke, swingFrame(s, contact)]
     return [i === 11 ? 'Batting stance' : 'Idle', loop]
   }
   if (!i) {
     if (g.phase === 'Prepare') return ['Bowling stance', loop]
     if (g.phase === 'Run-up') {
       if (g.bowl.state === 'RUN_UP') return ['Bowling run-up', g.bowl.age]
-      const d = g.bowl.delivery
-      return [
-        d.spin
-          ? 'Spin delivery'
-          : d.swing
-            ? 'Swing delivery'
-            : d.pace > 35
-              ? 'Fast delivery'
-              : 'Medium delivery',
-        g.bowl.age
-      ]
+      return [deliveryAction(g.bowl.delivery), Math.min(contact - 1, g.bowl.age * contact / centreTick)]
     }
-    if (g.tick < 26) return [g.tick < 4 ? 'Ball release' : 'Follow-through', contact + g.tick]
+    if (g.tick < 32) return [deliveryAction(g.bowl.delivery), contact + g.tick * 1.7]
   }
   const state = p!.action
   if (state === 'Catch') return [(s?.ball.y ?? 0) > 1.5 ? 'Aerial catching' : 'Catching', contact]
   if (state === 'Throw' || state === 'Relay') return ['Throwing', contact + 46 - p!.cooldown]
   if (state === 'Dive') return [p!.dx < 0 ? 'Diving left' : 'Diving right', contact]
+  if (state === 'Dropped') return ['Disappointment', 65 - p!.cooldown]
   if (state === 'Slide') return ['Sliding stop', contact]
   if (g.field.holder === i)
     return [
@@ -104,11 +97,8 @@ export function cue(g: QuickMatch) {
   const s = g.shot
   if (!s) return
   const f = g.field
-  const record = (kind: string, i: number, ball = s.ball as { x: number; y: number; z: number }) => ({
-    kind,
-    i,
-    ball: { ...ball },
-    tick: g.tick
+  const record = (kind: string, i: number, blade?: { x: number; y: number; z: number }) => ({
+    kind, i, blade, ball: { x: s.ball.x, y: s.ball.y, z: s.ball.z }, tick: g.tick
   })
   if (!g.tick) return record('release', 0)
   if (s.marker === s.tick && g.tick === s.tick) return record('impact', 11, s.blade())
