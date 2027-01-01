@@ -3,7 +3,8 @@
 ## Phase 15.2 · Gameplay and broadcast polish
 
 - [x] Verify `8115dd9` and isolate the new phase branch.
-- [ ] Complete technical verification and publish actual visual and benchmark evidence.
+- [x] Complete functional verification and record before-and-after visual and benchmark evidence.
+- [ ] Review the desktop software frame pacing regression and confirm performance acceptance.
 - [ ] Owner review of gameplay feel, mobile controls, animations and cinematic presentation.
 - [ ] Preserve separate Phase 15 performance and real-device gates under A7.
 - [ ] Resolve A3–A7 through their existing approval paths.

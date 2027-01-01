@@ -4,6 +4,51 @@
 
 The paired benchmark uses the Phase 15.1 production build at `8115dd9`, a Phase 15.2 production build, and the same seed 51 Easy Super Over workload. Run `tests/bench/optimization-browser.mjs` with `FEATHER_BENCH_PROFILE=0`. Use `FEATHER_BENCH_LARGE=1` for the 1366 × 768 CSS desktop viewport and `FEATHER_BENCH_TOUCH=1` for 844 × 390 touch emulation. Both use fixed Standard and SwiftShader. See below for the separate Phase 15.1 recovery history.
 
+### Paired software-rendering results
+
+Five fresh Chromium contexts per build and viewport supplied the production-default figures. Three trials ran baseline first and two ran candidate first. The host was the same Linux 6.18.64 workspace with an AMD EPYC 9V45 CPU, two CPUs of quota and Chromium 161 under Xvfb. Actual Standard framebuffers were 1229 × 691 and 760 × 351. The benchmark uses the same seeded Easy Super Over inputs and 6.5-second active-flow sampling interval. Idle screens and the optional profiling passes are separate.
+
+| Measurement | Phase 15.1 | Phase 15.2 | Change |
+| --- | ---: | ---: | ---: |
+| Desktop software FPS | 7.76 | 6.32 | −18.6% |
+| Desktop frame p50 / p95 / p99, ms | 133.3 / 233.3 / 350.0 | 150.0 / 283.3 / 333.4 | +12.5% / +21.4% / −4.7% |
+| Touch-emulated software FPS | 16.61 | 13.75 | −17.2% |
+| Touch frame p50 / p95 / p99, ms | 50.0 / 133.3 / 166.7 | 83.3 / 116.7 / 183.3 | +66.6% / −12.5% / +10.0% |
+| Desktop cold menu, ms | 1210 | 1105 | −8.7% |
+| Desktop warm menu, ms | 1647 | 1473 | −10.6% |
+| Desktop navigation to playable, ms | 1602 | 1674 | +4.5% |
+| Touch cold menu, ms | 744 | 705 | −5.3% |
+| Touch warm menu, ms | 858 | 873 | +1.8% |
+| Touch navigation to playable, ms | 1252 | 1326 | +5.9% |
+| Cold transfer, KiB | 295.01 | 298.31 | +1.1% |
+| Entry minified / gzip / Brotli, bytes | 43,838 / 17,334 / 15,481 | 45,589 / 18,050 / 16,034 | +4.0% / +4.1% / +3.6% |
+| Last draw count, desktop / touch | 15 / 16 | 15 / 15 | 0% / −6.3% |
+| Peak submitted triangles median, desktop / touch | 68,820 / 68,820 | 67,308 / 68,820 | −2.2% / 0% |
+| Post-GC heap after Quick Match exit, desktop / touch, MiB | 11.89 / 12.02 | 11.92 / 12.12 | +0.03 / +0.10 MiB |
+
+The browser collected 240 and 218 active intervals on desktop and 502 and 438 on touch for Phase 15.1 and 15.2 respectively. Desktop p95 sample ranges were 200.0–316.6 ms and 233.3–366.7 ms. Touch p95 ranges were 100.1–199.9 ms and 116.6–133.4 ms. Median observed actor pose CPU per desktop frame was 1.96 and 2.04 ms. One explicitly profiled run per build and viewport reported CPU render time of 4.10 → 3.10 ms on desktop and 3.20 → 2.70 ms in touch emulation. Its software GPU timer reported 65.9 → 149.5 ms and 73.1 → 46.1 ms respectively. These four instrumented readings are isolated observations. They do not identify the cause of the desktop frame-time regression. The default workload includes the revised camera framing.
+
+Software performance acceptance remains open. The cold menu was quicker, but the first full match interaction was slower in both viewport medians and desktop p95 worsened. The 60 FPS desktop and stable 30 FPS mobile targets still require real hardware under A7.
+
+### Match resource retention and network
+
+The five-match shared-keyboard workload used `FEATHER_BENCH_MATCHES=5 node tests/bench/local-browser.mjs` against each fixed-Standard production preview. Phase 15.1 played 41.0 seconds of active match time and Phase 15.2 played 47.0 seconds. Post-GC heap at the first and fifth result was 14.96 to 15.61 MB on Phase 15.1, and 15.15 to 15.77 MB on Phase 15.2. Exit heap was 15.01 and 15.08 MB respectively. Both returned to one scene, five meshes, five geometries, one material, zero textures and zero replay bytes. Post-exit DOM nodes were 1,480 and 1,485. The five matches per build provide repeat-play evidence. A longer retention profile is still needed.
+
+Each network build used one 60-second loopback sample at eight rooms and 16 clients. Build the same `tests/bench/online.ts` driver with Rolldown `--platform node --format esm --external ws` into `node_modules/.cache`. Run under Node with `--expose-gc`, and set `FEATHER_BENCH_SOCKET=packed FEATHER_ACTIVE_ROOMS=1 FEATHER_SOAK_ROOMS=8 FEATHER_SOAK_SECONDS=60 FEATHER_SOAK_ONLY=1`. The server and load generator run in separate processes.
+
+| Metric | Phase 15.1 | Phase 15.2 |
+| --- | ---: | ---: |
+| Matches completed | 8 | 8 |
+| Server ticks | 57,601 | 57,594 |
+| Bandwidth per client, KiB/s | 18.49 | 18.49 |
+| Server CPU, % of one core | 4.68 | 4.15 |
+| Synchronous room tick CPU, ms | 0.02647 | 0.02322 |
+| Server event-loop p95, ms | 10.68 | 10.67 |
+| After-GC heap start → end, MiB | 9.80 → 11.30 | 9.75 → 11.33 |
+| Slow frames | 0 | 0 |
+
+Both runs released all rooms, connections and replay bytes at shutdown. The short samples do not establish production capacity. Wire shapes, input validation and the 120 Hz authority are unchanged.
+
 ## Phase 15.1 · Performance recovery
 
 Comparison revisions are Phase 14 `87d4a98e`, Phase 15 `0a41abee` and the recovery runtime `783d359`. The Phase 15 build used its runtime-equivalent `f38ccb7` checkout. The source diff for the client, server, HTML, public assets and lockfile between those two Phase 15 commits was empty. Measurements use Node 24.22.3 on Linux 6.18.64, an AMD EPYC 9V45 virtualized workspace with two CPUs of quota, and a local production HTTP server. The network load generator and server use separate Node processes. Browser numbers are headed Chromium on Xvfb and SwiftShader. The Standard framebuffer was 1229 × 691 for the 1366 × 768 desktop viewport and 760 × 351 for 844 × 390 touch emulation. Adaptive scaling was off. No hardware GPU or physical device was sampled.

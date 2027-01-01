@@ -4,6 +4,10 @@
 
 Gameplay feel and visual quality need owner playtest. Original assets and synthesized cues remain provisional under A4. Online remains snapshot-driven, so displayed contact depends on received samples. The local replay marker is stored only when the contact remains in the bounded ring. A7 and the Phase 15 software performance recovery gate stay open. Timed input, cricket policy, production hosting and rules retain their separate earlier approvals.
 
+The five-trial SwiftShader comparison regressed in desktop p95 (233.3 to 283.3 ms) and median FPS in both viewports. Touch p95 improved from 133.3 to 116.7 ms. Full cold navigation to a playable match was slower while cold menu readiness improved. The graphics timings overlap across trials and the source of the desktop regression remains open.
+
+On initial load, the inherited main-menu shortcuts can overlap the top of the wordmark before the first mode stylesheet loads. The live Quick Match HUD has its own compact layout. Practice drill clips still use the original interim bird geometry and require visual approval.
+
 ## Phase 15.1 · Recovery gates
 
 The remote DNS blocker from the earlier preparation attempt did not recur. The local benchmark export and runtime corrections are implemented. Compare startup, rendering, memory and snapshot trade-offs in the [Performance Report](PERFORMANCE_REPORT.md). Software results depend on SwiftShader throughput, virtualized CPU scheduling and browser shader/cache behavior. The paired samples cannot establish rendering or timing on physical devices.

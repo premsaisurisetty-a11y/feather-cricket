@@ -8,6 +8,8 @@ The existing attachment test now checks all three coordinates after transforming
 
 The final `b0c813b` runtime passed `npm ci`, lint, strict type checks, all 269 headless cases, both production builds and all 13 standalone network checks. The complete `npx playwright test --headed` run passed 96/96 in 30.6 minutes, 24 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit. The earlier headed run was interrupted for a reduced-motion camera improvement and discarded as final evidence. The touch-focused run had already passed all five drill and match checks.
 
+During development, the rotated bat initially failed the old identity-transform assertion. The replacement checks the full three-dimensional centre and the bat tilt. A broad camera-update edit failed type checking because two branches referenced the local scene before declaration. Those replay and online branches use their existing invalidation path. A focused rerun used new launch ports after an interrupted process kept the previous port occupied.
+
 All 30 Phase 15.1 and Phase 15.2 fixtures produced byte-identical evidence. The paired output SHA-256 was `8627e0b38043d7c6b292d6e34c68fc827f0b9125666750bc564b5cbd0c6e3cbc`.
 
 ## Phase 15.1 · Recovery verification

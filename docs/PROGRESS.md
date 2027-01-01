@@ -18,6 +18,8 @@ The Phase 15.2 changes cover original character drill actors, eased shot and del
 
 Functional verification passed with 269 headless cases, 13 standalone network checks and 96 headed cases. All 30 seeded fixtures matched the Phase 15.1 output. No gameplay rule, network message, core physics or save schema changed. Gameplay feel remains subject to owner review.
 
+Visual evidence uses actual rendered gameplay in Chromium. Both builds played the same Easy Super Over on Feather Arena and Pigeon United won by three runs in both runs. The evidence captures the menu, team and stadium selection, toss, batting, contact, bowling, ball flight, fielding, wicket and boundary reactions, replay, scorecard, final result and touch-emulated play. The package adds both practice modes. The highlight recording uses excerpted browser footage and is silent.
+
 For a local preview, use Node 24, run `npm ci` and `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4175`. Open Quick Match, choose Easy and Super Over, confirm the toss, and play both innings. The local online preview also needs `npm run start:server` and a matching `FEATHER_ORIGINS` setting. See the README for separate client and server setup.
 
 ## Phase 15.1 · Performance recovery
