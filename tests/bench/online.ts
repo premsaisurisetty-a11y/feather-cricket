@@ -36,12 +36,12 @@ if (process.argv[2] === 'bench-worker') {
     void host.close()
   })
   process.on('message', async (request) => {
-    if (request === 'sample') {
+    if (request === 'sample' || request === 'observe') {
       globalThis.gc?.()
       const cpu = process.cpuUsage()
       process.send?.({ ...host.metrics(), heap: process.memoryUsage().heapUsed, cpu: cpu.user + cpu.system,
         eventLoopP95Ms: loop.percentile(95) / 1e6 })
-      loop.reset()
+      if (request === 'sample') loop.reset()
     } else if (request === 'close' && !closing) {
       closing = true
       await host.close()
@@ -82,6 +82,7 @@ async function bootWorker(maxClients: number) {
   return {
     url,
     sample: () => response<Sample>('sample'),
+    observe: () => response<Sample>('observe'),
     async close() {
       const done = once(child, 'exit')
       const stats = await response<Counters>('close')
@@ -264,12 +265,18 @@ if (process.argv[2] !== 'bench-worker') {
     }, 35)
     const heapSamples: number[] = []
     const sample = setInterval(() => heapSamples.push(process.memoryUsage().heapUsed), 5000)
-    await wait(secondsPerLoad * 1000)
+    const serverHeaps = [before.heap]
+    for (let checkpoint = 60; checkpoint < secondsPerLoad; checkpoint += 60) {
+      await wait(Math.max(0, begin + checkpoint * 1000 - performance.now()))
+      serverHeaps.push((await host.observe()).heap)
+    }
+    await wait(Math.max(0, begin + secondsPerLoad * 1000 - performance.now()))
     clearInterval(driving)
     clearInterval(sample)
     const seconds = (performance.now() - begin) / 1000
     const endCPU = process.cpuUsage(cpu)
     const during = await host.sample()
+    serverHeaps.push(during.heap)
     const wireBytes = bytes() - firstBytes
     globalThis.gc?.()
     const retained = process.memoryUsage().heapUsed - initial
@@ -282,6 +289,7 @@ if (process.argv[2] !== 'bench-worker') {
       eventLoopP95Ms: +during.eventLoopP95Ms.toFixed(2),
       serverCpuPct: +((during.cpu - before.cpu) / (seconds * 10000)).toFixed(2),
       serverHeapDeltaKiB: +((during.heap - before.heap) / 1024).toFixed(2),
+      serverHeapSamplesMiB: serverHeaps.map(h => +(h / 1048576).toFixed(2)),
       loadGeneratorCpuPct: +((endCPU.user + endCPU.system) / (seconds * 10000)).toFixed(2),
       loadGeneratorHeapSamplesMiB: heapSamples.map(h => +(h / 1048576).toFixed(2)),
       wireKiBPerClientSecond: +(wireBytes / clients.length / seconds / 1024).toFixed(2),

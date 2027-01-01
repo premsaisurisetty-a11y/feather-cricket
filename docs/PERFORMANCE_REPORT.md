@@ -51,6 +51,50 @@ Desktop FPS ranges were 6.77–10.00, 5.88–7.64 and 6.67–7.99. Touch ranges 
 
 The initial Phase 15 venue fetch started 251–1064 ms into desktop navigation. Recovery started it at 65–113 ms, while the engine chunk was still in flight on every trial. Desktop navigation-to-playable improved with the overall build. The timing data alone cannot isolate other contributors such as software shader and driver work. Smaller startup downloads alone did not predict cold readiness in the original trials, and moving backdrop work did not demonstrate recovery of touch frame pacing. This software data does not resolve the hardware FPS gate.
 
+### Isolated character pose workload
+
+Five warmed trials per build each drew 180 poses for all 12 bird species. Babylon NullEngine median microseconds per actor pose were 18.42 on Phase 14, 18.21 on Phase 15 and 17.13 on recovery. The ranges were 16.88–20.00, 17.64–21.60 and 15.66–22.17 respectively. Recovery's median was 5.9% lower than Phase 15 with overlapping variation. The workload isolates pose generation in JavaScript. It excludes browser GPU uploads and cannot account for the higher full-scene desktop pose cost.
+
+### Online transport comparison
+
+Each primary run played active deliveries for 60 seconds on loopback at 32 rooms and 64 clients. Phase 14 used uncompressed JSON, Phase 15 used its legacy compressed JSON and recovery used negotiated packed snapshots. These are one-run samples per revision. The same driver recorded server CPU separately from load-generator CPU.
+
+| Metric | Phase 14 | Phase 15 | Phase 15.1 | Change from Phase 15 |
+| --- | ---: | ---: | ---: | ---: |
+| Wire KiB/s per client | 24.52 | 13.53 | 18.52 | +36.9% |
+| Server CPU, % of one core | 8.29 | 18.00 | 8.14 | −54.8% |
+| Synchronous room tick CPU, ms | 0.01436 | 0.01333 | 0.01385 | +3.9% |
+| Server event-loop p95, ms | 10.77 | 10.81 | 10.78 | −0.3% |
+| Server ticks in 60 s | 230,377 | 230,361 | 230,412 | +0.02% |
+| Complete matches | 32 | 32 | 32 | 0% |
+| Server heap change after collection, KiB | +592.91 | +569.48 | +2,027.47 | +1,457.99 KiB |
+| 200 ms delay, general command ack p95, ms | 309.35 | 311.64 | 311.63 | <0.1% |
+
+Packed snapshots retained a 24.5% bandwidth saving versus Phase 14 with process CPU close to Phase 14 in this workload. The Phase 15 bandwidth saving was larger. The short-run heap increase is an observed retention difference. Memory stability requires checking the extended run and the cleanup counters separately. All three runs closed with zero rooms, connections and replay bytes.
+
+The transport screen changed one option at a time on the recovery server. Each row is one 15-second active-fielding sample at 32 rooms and 64 clients, before a full match could finish. All five stayed near 120 ticks per room per second and closed with no remaining rooms or connections.
+
+| Snapshot transport | Wire KiB/s per client | Server CPU, % of one core | Heap growth after collection, KiB | Event-loop p95, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Plain uncompressed | 24.25 | 10.71 | 1789 | 10.77 |
+| Existing deflate at 512 bytes, four slots | 13.25 | 20.18 | 1789 | 10.78 |
+| Deflate threshold raised to 1400 bytes | 24.25 | 10.43 | 1841 | 10.75 |
+| Deflate concurrency lowered to one slot | 13.26 | 23.97 | 1777 | 10.85 |
+| Packed with deflate bypassed | 18.30 | 9.77 | 1829 | 10.69 |
+
+The existing deflate path increased process CPU versus plain JSON under the same server and workload. Raising the threshold removed the wire savings. A single slot retained the wire savings and increased CPU in this sample. Packed snapshots were selected because they retained savings over plain JSON without the large CPU cost of deflate. The extra bytes versus Phase 15 and the software graphics regressions keep Gate B open pending further work or owner approval of the measured trade-offs.
+
+| Added RTT | Ack p95 Phase 14, ms | Ack p95 Phase 15, ms | Ack p95 recovery, ms | Recovery release / swing ack, ms |
+| --- | ---: | ---: | ---: | ---: |
+| 0 ms | 9.92 | 8.88 | 11.65 | 15.46 / 8.10 |
+| 50 ms | 85.79 | 86.30 | 83.59 | 84.91 / 78.27 |
+| 100 ms | 160.75 | 160.34 | 162.02 | 159.20 / 156.33 |
+| 150 ms | 235.12 | 236.59 | 235.71 | 227.14 / 230.28 |
+| 200 ms | 309.35 | 311.64 | 311.63 | 300.27 / 305.79 |
+| 100 ms with jitter, skips and stall | 185.47 | 185.31 | 184.96 | 154.49 / 140.18 |
+
+Each condition issued 12 general commands, one timed release and one timed swing per revision. Timed commands were accepted and both clients agreed on the scorecard. All three builds recovered from the 500 ms receive stall in the jitter-and-skips case and accepted a resumed seat. These are application-delay and loopback results, without transport-level WAN emulation or physical input-to-paint timings.
+
 ### Seeded gameplay parity
 
 The complete driver outputs match byte-for-byte for 30 seeded fixtures over the six difficulties. The common SHA-256 was `8627e0b38043d7c6b292d6e34c68fc827f0b9125666750bc564b5cbd0c6e3cbc`. Rendering and packed transport do not enter the rules or save code.
