@@ -4,7 +4,7 @@
 
 Settings includes Low, Standard and High quality and an optional **Adaptive 3D resolution** switch. Turning adaptation off fixes the resolution to the selected preset. The 3D scale follows the preset and the available framebuffer budget. Menu text and controls use normal browser resolution.
 
-Open Engine diagnostics with **I** or the diagnostics button. The opt-in readout shows recent drawn frame intervals, scene and tick CPU time, GPU timing where available, resource counts and online timing. The diagnostics display starts closed.
+Open Engine diagnostics with **I** or the diagnostics button. The opt-in readout shows recent drawn frame intervals, scene and tick CPU time, GPU timing where available, resource counts and online timing. The diagnostics display starts closed. Choose **Start benchmark**, play, then reopen diagnostics and choose **Stop benchmark**. Expand **Benchmark results** to inspect the run or choose **Export JSON** to save it locally.
 
 See the [performance report](docs/PERFORMANCE_REPORT.md) for before-and-after measurements and the device certification procedure.
 

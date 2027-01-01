@@ -95,6 +95,12 @@ The existing deflate path increased process CPU versus plain JSON under the same
 
 Each condition issued 12 general commands, one timed release and one timed swing per revision. Timed commands were accepted and both clients agreed on the scorecard. All three builds recovered from the 500 ms receive stall in the jitter-and-skips case and accepted a resumed seat. These are application-delay and loopback results, without transport-level WAN emulation or physical input-to-paint timings.
 
+### Local rematch resources
+
+Each revision played five complete shared-keyboard matches in one Chromium context. This workload used scripted simulation time for inputs and wall time for rendering. Play across the five matches took 34.9 / 40.4 / 38.6 seconds for Phase 14 / 15 / the first recovery runtime. After forced garbage collection, heap across the five result cards grew from 14.90 to 15.53 MB on Phase 14, 14.92 to 15.63 MB on Phase 15 and 14.88 to 15.59 MB on the initial recovery build. Replay storage was 85.1–85.7 kB per sampled result. The idle diagnostics recovered to a single scene and no recorded replay after exit. These sampled heap trends do not establish sustained stability.
+
+The first recovery build still held the last hidden Local Multiplayer panel after leaving. Its post-exit document had 2,570 DOM nodes and 171 listeners, versus 1,448 nodes and 154 listeners before opening the lazy mode. The exit path now clears the closed panel's children while retaining the deliberate mode cache and delegated controls. The final five-match rerun took 41.6 seconds of play. It started at 1,463 nodes and ended at 1,481 after exit, versus 2,570 after exit on the first recovery build. Listener counts were 154 before mode entry and 171 after exit on both recovery builds, consistent with the mode's retained delegated listeners and browser resources. The final ground reported one scene, five meshes, five geometries, one material, zero textures and zero replay bytes. Post-GC heap was 15.04 MB after exit, compared with 15.01 MB before the panel correction. The DOM fix removes the hidden match tree. The repeat workload does not demonstrate a reduction in total retained heap.
+
 ### Seeded gameplay parity
 
 The complete driver outputs match byte-for-byte for 30 seeded fixtures over the six difficulties. The common SHA-256 was `8627e0b38043d7c6b292d6e34c68fc827f0b9125666750bc564b5cbd0c6e3cbc`. Rendering and packed transport do not enter the rules or save code.

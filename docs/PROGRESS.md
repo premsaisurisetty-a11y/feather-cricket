@@ -4,7 +4,7 @@
 
 Phase 15.1 continues from `64757dd90241bd26d70bca78c3c3c0303069c2d8`. The earlier run stopped at repository preparation after a remote DNS failure. This run verified the references and executed the client, server and benchmark workloads in a local checkout. Phase 14 is `87d4a98e4d355600ecbf375cfbe718a3be78997a`, Phase 15 is `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, and main remains `7c39336da40523316f8f60a60439a777b3f56a39`.
 
-Runtime recovery reuses typed pose buffers and joint vectors, submits the sky after the opaque foreground, overlaps the first venue fetch with the renderer import, and negotiates complete packed online snapshots with the original JSON fallback. The diagnostics panel records and exports benchmarks locally. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for measurements and functional verification. Phase 16 remains closed. A3–A7 remain pending.
+Runtime recovery reuses typed pose buffers and joint vectors, submits the sky after the opaque foreground, overlaps the first venue fetch with the renderer import, and negotiates complete packed online snapshots with the original JSON fallback. The diagnostics panel records and exports benchmarks locally, and Local Multiplayer releases its closed match tree. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for measurements and functional verification. Phase 16 remains closed. A3–A7 remain pending.
 
 ## Phase 15 · Optimization
 

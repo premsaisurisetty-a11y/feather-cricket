@@ -6,6 +6,7 @@
 - Submit the sky after the foreground with its depth buffer and overlap initial stadium metadata loading with renderer download.
 - Negotiate complete compact online poses with a legacy JSON fallback and full resynchronization.
 - Record gameplay frame intervals and simulation and drawing costs from diagnostics. Export a bounded report to local JSON.
+- Release the hidden Local Multiplayer match tree on exit.
 - Add compact-wire, timing and browser-export coverage plus comparative browser, pose, resource and network workloads.
 
 ## Phase 15 · Optimization
