@@ -2,7 +2,7 @@
 
 ## Phase 15.1 · Corrective subphase
 
-Implement Phase 15 recovery on the isolated branch. Gate A requires fresh functional verification. Gate B requires measured recovery or explicit owner approval of residual trade-offs. Gate C requires real-device certification. Track the independent results in [Progress](PROGRESS.md) and [Performance Report](PERFORMANCE_REPORT.md). Phase 16 requires separate authorization.
+Implement Phase 15 recovery on the isolated branch. Gate A requires fresh functional verification. Gate B requires measured recovery or explicit owner approval of residual trade-offs. Gate C requires real-device certification. Gate A passed. Gate B remains open and Gate C is blocked under A7. Track the independent results in [Progress](PROGRESS.md) and [Performance Report](PERFORMANCE_REPORT.md). Phase 16 requires separate authorization.
 
 ## Phase 15 · Optimization
 

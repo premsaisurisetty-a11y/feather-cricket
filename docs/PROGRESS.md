@@ -6,6 +6,8 @@ Phase 15.1 continues from `64757dd90241bd26d70bca78c3c3c0303069c2d8`. The earlie
 
 Runtime recovery reuses typed pose buffers and joint vectors, submits the sky after the opaque foreground, overlaps the first venue fetch with the renderer import, and negotiates complete packed online snapshots with the original JSON fallback. The diagnostics panel records and exports benchmarks locally, and Local Multiplayer releases its closed match tree. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for measurements and functional verification. Phase 16 remains closed. A3–A7 remain pending.
 
+**Gate A passed.** Clean install, lint, strict types, 264 headless tests, 13 standalone network tests, both production builds and 92 headed browser tests passed. Thirty seeded gameplay fixtures matched Phase 14 and 15 byte-for-byte. **Gate B remains open** for residual desktop and touch software frame pacing, warm readiness, full-scene pose cost and the network bandwidth/CPU trade-off. **Gate C remains blocked under A7** until agreed hardware is tested.
+
 ## Phase 15 · Optimization
 
 The work branches directly from Phase 14 commit `87d4a98e4d355600ecbf375cfbe718a3be78997a`. Before implementation, GitHub reported `main` at `7c39336da40523316f8f60a60439a777b3f56a39`. The Phase 14 production builds, 249 headless cases and 10 standalone network checks passed. The detached Phase 14 worktree passed all 84 baseline browser cases in 41.3 minutes. The corrected Phase 15 build passed a clean install, lint, strict types, 262 headless cases, client and standalone server builds, and 12 standalone network cases. It passed 88/88 headed tests in one 30.6-minute run, with 22 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit.

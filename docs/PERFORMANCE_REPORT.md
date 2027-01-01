@@ -105,6 +105,10 @@ The first recovery build still held the last hidden Local Multiplayer panel afte
 
 The complete driver outputs match byte-for-byte for 30 seeded fixtures over the six difficulties. The common SHA-256 was `8627e0b38043d7c6b292d6e34c68fc827f0b9125666750bc564b5cbd0c6e3cbc`. Rendering and packed transport do not enter the rules or save code.
 
+### Functional verification
+
+The correction passed clean dependency installation, lint, strict type checks, 264 headless cases, 13 standalone network cases, both production builds and 92 headed browser cases. The headed run took 27.6 minutes and completed Chromium desktop, touch emulation, Firefox and WebKit in a single invocation. The initial diagnostics overlay regression was fixed and rerun before the complete matrix. The largest Vite graphics chunk still triggers the 500 kB build warning and is 614.04 kB minified. The final entry is 43,838 bytes minified, 17,334 gzip and 15,481 Brotli.
+
 ### Owner-assisted A7 procedure
 
 1. On a real Windows 11 desktop or laptop, install Node.js 24, Git, and current Chromium or Edge. Checkout the recovery commit and run `npm ci` and `npm run build`. Run `npm run preview -- --host 127.0.0.1 --port 4175` for testing on that computer. Visit `http://127.0.0.1:4175` in a normal browser window with hardware acceleration enabled.

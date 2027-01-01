@@ -4,7 +4,7 @@
 
 - [x] Owner authorization and exact Phase 14/15 references verified. The corrective branch is isolated.
 - [x] Runtime corrections and diagnostics benchmark interface with local JSON export.
-- [ ] Gate A. Fresh full functional verification.
+- [x] Gate A. Clean install, lint, types, production builds, 264 headless tests, 13 network tests, 92 headed cases and 30 matching seeded fixtures.
 - [ ] Gate B. Quantified recovery or owner-approved residual trade-offs.
 - [ ] Gate C. Owner-agreed physical-device matrix and actual 60/30 FPS evidence.
 - [ ] Resolve pending approvals A3–A7 separately.

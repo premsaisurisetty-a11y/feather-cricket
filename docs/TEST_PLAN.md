@@ -4,6 +4,8 @@
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build:server`, `npm test -- tests/integration/online.test.ts` and `npx playwright test --headed`. The single full headed run covers Chromium desktop, Chromium touch emulation, Firefox and WebKit. Run [performance workloads](PERFORMANCE_REPORT.md) separately.
 
+The final clean install, lint, strict client/tool/server type checks, 264 headless cases, client and standalone server builds and 13 standalone network cases passed. A single headed run completed 92/92 in 27.6 minutes, with 23 each on Chromium desktop, Chromium touch emulation, Firefox and WebKit. The extra case in each project verifies local recording, its result summary and JSON export. The local match cases also verify that closing the panel releases its markup. The 30 seeded fixtures matched all three revisions.
+
 Coverage adds a packed and legacy peer pair with exact pose and full resync, benchmark timing and idle exclusions, and actual JSON download during batting practice. Preserve the scene-reset, graphics, career and tournament save, team, replay, network and match assertions. Compare all 30 seeded gameplay fixtures across the three revisions.
 
 The first targeted headed run passed seven of eight cases. The diagnostics panel had covered the zoom control. Restoring its previous scrolling height and placing the benchmark actions above the metrics fixed the issue. The two-test targeted rerun passed, with the camera assertion unchanged.
