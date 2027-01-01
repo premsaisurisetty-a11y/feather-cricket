@@ -184,19 +184,38 @@ export class QuickView {
     const batting = g.options.localVersus || g.batting
     const loft = s?.impact === 'Lofted' || s?.impact === 'Edge'
     const follow = reduced ? 0 : flightBlend(field.age, loft)
-    const review = presentation && !reduced && !!g.last && (g.last.boundary || g.last.wicket) ?
-      ease(this.review / 110) * 0.25 : 0
     const baseX = batting ? 4.15 : 2.4
     const baseZ = batting ? -14.5 : 16.5
     const behind = batting ? -13 : 14
     const centreX = b.x * 0.8
     const centreZ = b.z * 0.8
-    this.tracker.set(camera,
-      baseX + (centreX + 5 - baseX) * follow,
-      3 + (9 + (loft ? Math.min(8, b.y) : 0.6)) * follow + review,
-      baseZ + (centreZ + behind - baseZ) * follow,
-      centreX * follow, 0.8 + Math.min(3.8, b.y * 0.8) * follow,
-      -4 + (centreZ + 4) * follow, 0.84 + follow * 0.14, delta, reduced)
+    let eyeX = baseX + (centreX + 5 - baseX) * follow
+    let eyeY = 3 + (9 + (loft ? Math.min(8, b.y) : 0.6)) * follow
+    let eyeZ = baseZ + (centreZ + behind - baseZ) * follow
+    let lookX = centreX * follow
+    let lookY = 0.8 + Math.min(3.8, b.y * 0.8) * follow
+    let lookZ = -4 + (centreZ + 4) * follow
+    let fov = 0.84 + follow * 0.14
+    if (reduced && field.age > 0) {
+      eyeX = 9; eyeY = 37; eyeZ = -37
+      lookX = 0; lookY = 0.9; lookZ = 3
+      fov = 1.13
+    } else if (!reduced && presentation && g.last && this.review > 20) {
+      const event = g.last.wicket
+      const running = event?.kind === 'runOut' || event?.kind === 'stumped'
+      if (g.last.boundary || running || g.snapshot.result) {
+        const blend = ease((this.review - 20) / 75)
+        const end = running ? (b.z < 0 ? -9 : 9) : -8.6
+        eyeX += (5.2 - eyeX) * blend
+        eyeY += (3.25 - eyeY) * blend
+        eyeZ += (end - 5.8 - eyeZ) * blend
+        lookX *= 1 - blend
+        lookY += (0.9 - lookY) * blend
+        lookZ += (end - lookZ) * blend
+        fov += (0.84 - fov) * blend
+      }
+    }
+    this.tracker.set(camera, eyeX, eyeY, eyeZ, lookX, lookY, lookZ, fov, delta, reduced)
   }
   drawReplay(
     g: Uniforms,

@@ -253,7 +253,7 @@ export function onlinePanel(engine: () => GameEngine | undefined) {
     const clip: Clip = replay?.clip ?? { id: state.delivery, frames: view.pose, players: state.players, kinds: [] }
     const field = state.phase === 'Fielding' || ['Review', 'Break', 'Result'].includes(state.phase)
     return { clip, position: replayPosition,
-      angle: replay ? replayAngle(replay.clip.kinds, preferences.motion) : field && !preferences.motion ? 'Follow' : 'Stance',
+      angle: replay ? replayAngle(replay.clip.kinds, preferences.motion) : field ? (preferences.motion ? 'Wide' : 'Follow') : 'Stance',
       kit: uniforms, side: lobby.members[state.batting]?.team ?? '', runs: state.runs,
       aim: replay ? null : state.own.aim, selected: replay || !field ? '' : state.own.selected, tick: state.tick, colors }
   }
