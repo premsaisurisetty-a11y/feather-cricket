@@ -248,7 +248,7 @@ function report() {
   const format = (value: number | null) => value === null ? '—' : value.toFixed(2)
   const { p50, p95, p99 } = sample.frameMs
   const graph = sample.recentFrameMs.map(ms => '▁▂▃▄▅▆▇█'[Math.min(7, Math.floor(ms / 8))]).join('')
-  benchResult.querySelector('pre')!.textContent = [
+  benchResult.querySelector('.benchmark-summary')!.textContent = [
     `Time          ${(sample.durationMs / 1000).toFixed(1)} s`,
     `Active FPS    ${format(sample.activeFps)}`,
     `p50/95/99 ms  ${[p50, p95, p99].map(format).join(' / ')}`,

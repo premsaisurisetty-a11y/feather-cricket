@@ -169,6 +169,7 @@ test('independent shared keys, live powers, two innings, authoritative card and 
   await expect(page.getByRole('dialog', { name: 'Leave this match?' })).toBeVisible()
   await page.locator('[data-local=confirmExit]').click()
   await expect(page.locator('#localMultiplayer')).toBeVisible()
+  await expect(page.locator('#localMultiplayerPanel')).toBeEmpty()
   await page.locator('#stats').click()
   await expect(page.locator('pre')).toContainText(/meshes\s+5/)
   expect(errors, info.project.name).toEqual([])
@@ -223,4 +224,5 @@ test('pass and play freezes for each private handoff and cleans up on restart', 
   await tap('#localToss [data-local=exit]')
   await tap('[data-local=confirmExit]')
   await expect(page.locator('#localMultiplayer')).toBeVisible()
+  await expect(page.locator('#localMultiplayerPanel')).toBeEmpty()
 })

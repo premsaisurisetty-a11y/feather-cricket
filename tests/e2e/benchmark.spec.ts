@@ -16,7 +16,7 @@ test('records an active local benchmark and exports the JSON from diagnostics', 
   await page.keyboard.press('i')
   await page.locator('#benchStop').click()
   await page.getByText('Benchmark results', { exact: true }).click()
-  await expect(page.locator('#benchResult pre')).toContainText('p50/95/99 ms')
+  await expect(page.locator('.benchmark-summary')).toContainText('p50/95/99 ms')
   const downloaded = page.waitForEvent('download')
   await page.locator('#benchExport').click()
   const download = await downloaded

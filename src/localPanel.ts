@@ -84,6 +84,7 @@ export function localPanel(engine: () => GameEngine | undefined) {
   function close() {
     stop()
     root.hidden = true
+    root.replaceChildren()
     opener.focus()
   }
   function setup(focus = true) {
