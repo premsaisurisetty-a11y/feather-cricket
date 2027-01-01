@@ -4,6 +4,8 @@
 
 The remote DNS blocker from the earlier preparation attempt did not recur. The local benchmark export and runtime corrections are implemented. Compare startup, rendering, memory and snapshot trade-offs in the [Performance Report](PERFORMANCE_REPORT.md). Software results depend on SwiftShader throughput, virtualized CPU scheduling and browser shader/cache behavior. The paired samples cannot establish rendering or timing on physical devices.
 
+Final desktop software p95 was 233.3 ms versus Phase 14's 200.0 ms. Touch-emulated frame pacing and warm readiness remain slower than Phase 14 in these samples. Packed snapshots use less CPU than Phase 15 compressed snapshots at 32 rooms while using 36.9% more wire bandwidth. Five-minute loopback results cover cleanup and sampled heap behavior without resolving network performance on representative infrastructure. Post-GC local result heap grew by 1.12 MB from the first to the fifteenth match. A longer allocation profile is needed to attribute the trend.
+
 A3–A7 remain pending. A7 is blocked on real Windows, Android and iOS measurements. Internet transport behavior, production capacity and competitive disconnect policy under A6 remain open.
 
 ## Phase 15 · Performance limits

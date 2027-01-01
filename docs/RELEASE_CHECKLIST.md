@@ -8,7 +8,7 @@
 - [ ] Gate B. Quantified recovery or owner-approved residual trade-offs.
 - [ ] Gate C. Owner-agreed physical-device matrix and actual 60/30 FPS evidence.
 - [ ] Resolve pending approvals A3–A7 separately.
-- [ ] Publish the final evidence report. Phase 16 requires separate authorization.
+- [x] Publish the three-way performance, memory, network and regression evidence. Phase 16 requires separate authorization.
 
 ## Phase 15 · Optimization gate
 

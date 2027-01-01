@@ -51,6 +51,28 @@ Desktop FPS ranges were 6.77–10.00, 5.88–7.64 and 6.67–7.99. Touch ranges 
 
 The initial Phase 15 venue fetch started 251–1064 ms into desktop navigation. Recovery started it at 65–113 ms, while the engine chunk was still in flight on every trial. Desktop navigation-to-playable improved with the overall build. The timing data alone cannot isolate other contributors such as software shader and driver work. Smaller startup downloads alone did not predict cold readiness in the original trials, and moving backdrop work did not demonstrate recovery of touch frame pacing. This software data does not resolve the hardware FPS gate.
 
+### Final-build timing confirmation
+
+The final source build `0cd9cd9` received five additional runs per viewport after the full browser suite. Conditions and driver were the same as the interleaved comparison. This last block ran on its own, so timing drift between blocks remains possible. The desktop block collected 239 active intervals and the touch block collected 500.
+
+| Metric | Phase 14 | Phase 15 | Final Phase 15.1 | Change from Phase 15 |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop software FPS | 9.80 | 6.98 | 7.79 | +11.6% |
+| Desktop frame p50 / p95 / p99, ms | 100.0 / 200.0 / 300.0 | 133.4 / 316.5 / 349.9 | 133.4 / 233.3 / 316.6 | 0% / −26.3% / −9.5% |
+| Desktop cold menu, ms | 1515 | 1402 | 978 | −30.2% |
+| Desktop warm menu, ms | 1082 | 1348 | 1445 | +7.2% |
+| Desktop menu to playable, ms | 513 | 686 | 457 | −33.4% |
+| Desktop navigation to playable, ms | 2043 | 2067 | 1474 | −28.7% |
+| Touch-emulated software FPS | 18.86 | 19.54 | 15.24 | −22.0% |
+| Touch frame p50 / p95 / p99, ms | 50.0 / 100.0 / 149.9 | 50.0 / 100.0 / 133.4 | 66.6 / 116.7 / 133.4 | +33.2% / +16.7% / 0% |
+| Touch cold menu, ms | 1165 | 983 | 684 | −30.4% |
+| Touch warm menu, ms | 610 | 743 | 762 | +2.5% |
+| Touch menu to playable, ms | 405 | 603 | 526 | −12.7% |
+| Touch navigation to playable, ms | 1580 | 1591 | 1185 | −25.5% |
+| Cold transfer per navigation, KiB | 333.67 | 293.18 | 295.01 | +0.6% |
+
+The final FPS ranges were 6.46–9.63 desktop and 13.54–18.06 with touch emulation. Cold menu ranged from 870–1555 ms and 598–753 ms respectively. The sampled desktop scene pose cost ranged from 0.91–1.49 ms with a 1.07 ms median despite the earlier block's 1.67 ms median. Touch pose cost ranged from 0.63–1.24 ms with a 0.99 ms median. These blocks show workload and scheduling variation and do not establish consistent full-scene pose recovery.
+
 ### Isolated character pose workload
 
 Five warmed trials per build each drew 180 poses for all 12 bird species. Babylon NullEngine median microseconds per actor pose were 18.42 on Phase 14, 18.21 on Phase 15 and 17.13 on recovery. The ranges were 16.88–20.00, 17.64–21.60 and 15.66–22.17 respectively. Recovery's median was 5.9% lower than Phase 15 with overlapping variation. The workload isolates pose generation in JavaScript. It excludes browser GPU uploads and cannot account for the higher full-scene desktop pose cost.
@@ -95,11 +117,25 @@ The existing deflate path increased process CPU versus plain JSON under the same
 
 Each condition issued 12 general commands, one timed release and one timed swing per revision. Timed commands were accepted and both clients agreed on the scorecard. All three builds recovered from the 500 ms receive stall in the jitter-and-skips case and accepted a resumed seat. These are application-delay and loopback results, without transport-level WAN emulation or physical input-to-paint timings.
 
+### Sustained packed server runs
+
+Three serial five-minute loopback runs exercised real deliveries, fielding commands and automatic online rematches. Server heap was sampled after collection at the start, each minute and the end. The load generator ran in a separate process.
+
+| Rooms / clients | Matches completed | Server ticks | Wire KiB/s per client | CPU, % of one core | Event-loop p95, ms | Post-GC heap by minute, MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 / 2 | 6 | 35,994 | 18.55 | 1.63 | 10.49 | 9.12, 10.25, 10.42, 10.50, 10.49, 10.53 |
+| 8 / 16 | 48 | 287,913 | 18.55 | 2.83 | 10.63 | 9.74, 11.31, 11.54, 11.68, 11.53, 11.76 |
+| 32 / 64 | 192 | 1,151,699 | 18.55 | 7.02 | 10.79 | 10.89, 12.83, 12.33, 12.77, 11.53, 11.97 |
+
+The three sampled schedules recorded zero slow frames and 6 / 49 / 215 rejected commands respectively under scripted play. These counters include commands attempted as play changes phase. Each shutdown reported zero connections, rooms and replay bytes. Heap increased during warm-up and fluctuated after the first minute. The runs do not establish production capacity or long-duration leak freedom. The first transport-screen invocation looked for the Phase 15 pose bundle in the wrong checkout. Using each comparison tree's cache resolved it and all five transport variants ran.
+
 ### Local rematch resources
 
 Each revision played five complete shared-keyboard matches in one Chromium context. This workload used scripted simulation time for inputs and wall time for rendering. Play across the five matches took 34.9 / 40.4 / 38.6 seconds for Phase 14 / 15 / the first recovery runtime. After forced garbage collection, heap across the five result cards grew from 14.90 to 15.53 MB on Phase 14, 14.92 to 15.63 MB on Phase 15 and 14.88 to 15.59 MB on the initial recovery build. Replay storage was 85.1–85.7 kB per sampled result. The idle diagnostics recovered to a single scene and no recorded replay after exit. These sampled heap trends do not establish sustained stability.
 
 The first recovery build still held the last hidden Local Multiplayer panel after leaving. Its post-exit document had 2,570 DOM nodes and 171 listeners, versus 1,448 nodes and 154 listeners before opening the lazy mode. The exit path now clears the closed panel's children while retaining the deliberate mode cache and delegated controls. The final five-match rerun took 41.6 seconds of play. It started at 1,463 nodes and ended at 1,481 after exit, versus 2,570 after exit on the first recovery build. Listener counts were 154 before mode entry and 171 after exit on both recovery builds, consistent with the mode's retained delegated listeners and browser resources. The final ground reported one scene, five meshes, five geometries, one material, zero textures and zero replay bytes. Post-GC heap was 15.04 MB after exit, compared with 15.01 MB before the panel correction. The DOM fix removes the hidden match tree. The repeat workload does not demonstrate a reduction in total retained heap.
+
+An additional final-build run completed 15 local matches in 121.1 seconds of active play. Post-GC result heap was 15.11 MB after the first match, 15.68 MB after the fifth, 16.02 MB after the tenth and 16.23 MB after the fifteenth. Replay stayed between 85,136 and 85,680 bytes per result. Exit returned to 15.53 MB, 1,480 DOM nodes versus 1,463 before entry, one scene, five meshes, one material, zero textures and zero replay bytes. This accounts for retained DOM and scene resources. The remaining upward result-heap trend has no confirmed allocation root cause and merits a longer allocation profile before claiming stability.
 
 ### Seeded gameplay parity
 
