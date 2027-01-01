@@ -1,8 +1,10 @@
 # Decisions, risks and dependencies
 
-## Phase 15.1 · Open recovery blockers
+## Phase 15.1 · Recovery gates
 
-Terminal Git remote DNS lookup failed; no local checkout, installation, fresh test or benchmark run. Prior desktop frame pacing, cold menu, first-entry, desktop pose CPU, warm transfer and server CPU regressions remain open. Compression trade-off is not approved for production. The physical-device export harness and agreed device matrix are outstanding. A3–A7 remain open. No root cause has been experimentally confirmed.
+The remote DNS blocker from the earlier preparation attempt did not recur. The local benchmark export and runtime corrections are implemented. Compare startup, rendering, memory and snapshot trade-offs in the [Performance Report](PERFORMANCE_REPORT.md). Software results depend on SwiftShader throughput, virtualized CPU scheduling and browser shader/cache behavior. The paired samples cannot establish rendering or timing on physical devices.
+
+A3–A7 remain pending. A7 is blocked on real Windows, Android and iOS measurements. Internet transport behavior, production capacity and competitive disconnect policy under A6 remain open.
 
 ## Phase 15 · Performance limits
 

@@ -1,5 +1,13 @@
 # Technical architecture proposal
 
+## Phase 15.1 · Performance recovery
+
+The entry point shares one AssetManager with the GameEngine. A startup lease overlaps the initial venue request with the engine module import. SceneManager retains its own lease while it owns a live ground. The sky batch uses the foreground depth surface. Bird uploads keep a per-actor typed position buffer and reusable joint vectors. These visual paths consume the same authoritative inputs and contact markers.
+
+The optional `feather-packed-v1` WebSocket subprotocol transmits the public and per-seat snapshot fields as a versioned tuple. It uses an exact fixed-point representation for eligible pose coordinates and retains a full numeric frame fallback. A missed message needs no shared delta state. The legacy JSON shape, reconnect path and command protocol remain available. Authentication and gameplay validation are still server-owned.
+
+The existing diagnostics panel can opt into a bounded performance recording. The export is assembled in the local browser. The frame samples cover active rendering and separate simulation time from scene rendering.
+
 ## Phase 15 · Rendering and transport
 
 The common shell starts the practice ground. Quick Match, Character Showcase, Tournament Hub, Career, Local Multiplayer and Online Multiplayer load through their menu entry points. Career shares the showcase renderer and Quick Match engine on entry. Dynamic imports coalesce concurrent module requests. Stadium metadata retains reference-counted acquisition and abort handling. Renderers own and dispose their Babylon meshes, while a bounded character source cache reuses bind geometry.

@@ -1845,6 +1845,8 @@ Implement authoritative servers, matchmaking, private rooms, synchronization and
 
 Optimize rendering, assets, memory, loading, input responsiveness and mobile performance.
 
+Phase 15.1 adds an optional diagnostics recording and local JSON download for software regression and owner-assisted device testing. The 60 FPS capable-desktop and stable 30 FPS supported-mobile goals are assessed on agreed physical hardware. Graphics and network transport choices preserve the authoritative tick and match rules.
+
 ## Phase 16: Platform Integration
 
 Implement applicable publishing SDKs, monetization adapters and release configurations.

@@ -1,8 +1,10 @@
 # Development progress
 
-## Phase 15.1 · Performance recovery — preparation only (2026-12-31)
+## Phase 15.1 · Performance recovery
 
-Owner explicitly authorized the corrective subphase only. The remote Phase 15 source is verified at `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, Phase 14 at `87d4a98e4d355600ecbf375cfbe718a3be78997a`, and main at `7c39336da40523316f8f60a60439a777b3f56a39`. The new branch was created directly from the Phase 15 SHA and compared identical before documentation changes. The terminal's Git remote lookup failed with DNS resolution of github.com; GitHub API reads and branch creation succeeded. Independent local worktrees, installs, builds and tests could not run here. No runtime or test files changed. No new measurements, root-cause confirmations, rejected hypotheses or device results. Historical Phase 15 functional results are not a candidate rerun. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for the recovery procedure. Gates A (fresh verification) and B remain open; C/A7 is blocked. A3–A7 remain pending. No Phase 16 work or external services.
+Phase 15.1 continues from `64757dd90241bd26d70bca78c3c3c0303069c2d8`. The earlier run stopped at repository preparation after a remote DNS failure. This run verified the references and executed the client, server and benchmark workloads in a local checkout. Phase 14 is `87d4a98e4d355600ecbf375cfbe718a3be78997a`, Phase 15 is `0a41abee6b7d1c0977d4eeb452c12fed305d83b8`, and main remains `7c39336da40523316f8f60a60439a777b3f56a39`.
+
+Runtime recovery reuses typed pose buffers and joint vectors, submits the sky after the opaque foreground, overlaps the first venue fetch with the renderer import, and negotiates complete packed online snapshots with the original JSON fallback. The diagnostics panel records and exports benchmarks locally. See [Performance Report](PERFORMANCE_REPORT.md) and [Test Plan](TEST_PLAN.md) for measurements and functional verification. Phase 16 remains closed. A3–A7 remain pending.
 
 ## Phase 15 · Optimization
 

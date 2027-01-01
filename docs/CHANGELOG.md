@@ -1,10 +1,12 @@
 # Changelog
 
-## Phase 15.1 · Preparation
+## Phase 15.1 · Performance recovery
 
-- Created isolated corrective branch from the verified Phase 15 source.
-- Recorded execution blocker, source-inspection hypotheses, recovery procedure and outstanding gates.
-- Documentation only; no runtime, protocol, save, asset or test changes and no performance improvement claimed.
+- Reuse typed vertex upload buffers and constrained-joint vectors across character poses.
+- Submit the sky after the foreground with its depth buffer and overlap initial stadium metadata loading with renderer download.
+- Negotiate complete compact online poses with a legacy JSON fallback and full resynchronization.
+- Record gameplay frame intervals and simulation and drawing costs from diagnostics. Export a bounded report to local JSON.
+- Add compact-wire, timing and browser-export coverage plus comparative browser, pose, resource and network workloads.
 
 ## Phase 15 · Optimization
 

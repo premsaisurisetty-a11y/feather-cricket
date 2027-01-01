@@ -1,8 +1,8 @@
 # Sequential development gates
 
-## Phase 15.1 · Corrective subphase (authorized; open)
+## Phase 15.1 · Corrective subphase
 
-Correct Phase 15 regressions without replacing the roadmap or reverting successful optimizations indiscriminately. Gate A requires fresh functional verification, Gate B measured recovery or explicit owner-approved trade-offs, Gate C real-device certification. Preparation only; all gates remain unsatisfied for the candidate. Phase 16 remains closed until separate authorization.
+Implement Phase 15 recovery on the isolated branch. Gate A requires fresh functional verification. Gate B requires measured recovery or explicit owner approval of residual trade-offs. Gate C requires real-device certification. Track the independent results in [Progress](PROGRESS.md) and [Performance Report](PERFORMANCE_REPORT.md). Phase 16 requires separate authorization.
 
 ## Phase 15 · Optimization
 

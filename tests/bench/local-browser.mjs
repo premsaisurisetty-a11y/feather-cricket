@@ -1,5 +1,10 @@
-/* global console, document, requestAnimationFrame, performance */
+/* global console, document, requestAnimationFrame, performance, process */
 import { chromium } from '@playwright/test'
+
+const origin = process.env.FEATHER_BENCH_URL ?? 'http://127.0.0.1:4175'
+const matches = Number(process.env.FEATHER_BENCH_MATCHES ?? 3)
+if (!Number.isInteger(matches) || matches < 1 || matches > 20)
+  throw Error('FEATHER_BENCH_MATCHES must be an integer from 1 through 20')
 
 const browser = await chromium.launch({ headless: false, args: ['--enable-unsafe-swiftshader'] })
 try {
@@ -9,15 +14,15 @@ try {
     await cdp.send('HeapProfiler.collectGarbage')
     return (await cdp.send('Runtime.getHeapUsage')).usedSize
   }
-  await page.goto('http://127.0.0.1:4175')
+  await page.goto(origin)
   await page.waitForSelector('#name:not(:empty)')
   const idleBytes = await heap()
+  const idleDOM = await cdp.send('Memory.getDOMCounters')
   await page.click('#localMultiplayer')
   await page.selectOption('#localMode', 'keyboard')
   await page.click('#localSetup button[type=submit]')
-  const idleDOM = await cdp.send('Memory.getDOMCounters')
   const results = []
-  for (let sample = 0; sample < 3; sample++) {
+  for (let sample = 0; sample < matches; sample++) {
     await page.click('[data-local=bat]')
     const frames = await page.evaluate(async () => {
       const root = document.getElementById('localMultiplayerPanel')
@@ -56,10 +61,10 @@ try {
     await page.waitForFunction(() => /replay bytes\s+\d+/.test(document.querySelector('#metrics pre').textContent))
     const snapshot = await page.locator('#metrics pre').innerText()
     results.push({
-      dom: await cdp.send('Memory.getDOMCounters'), ...frames, heap: await heap(), highlights: await page.locator('#localCard [data-replay]').count(),
+      ...frames, heap: await heap(), dom: await cdp.send('Memory.getDOMCounters'), highlights: await page.locator('#localCard [data-replay]').count(),
       meshes: Number(snapshot.match(/meshes\s+(\d+)/)?.[1]), replayBytes: Number(snapshot.match(/replay bytes\s+(\d+)/)?.[1]) })
     await page.evaluate(() => document.getElementById('stats').click())
-    if (sample < 2) await page.click('[data-local=rematch]')
+    if (sample + 1 < matches) await page.click('[data-local=rematch]')
   }
   await page.click('#localCard [data-local=exit]')
   await page.click('[data-local=confirmExit]')

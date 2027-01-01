@@ -1,8 +1,12 @@
 # Verification plan
 
-## Phase 15.1 · Required verification (not yet run)
+## Phase 15.1 · Recovery verification
 
-Use detached Phase 14 and Phase 15 worktrees and isolated candidate branch; clean install and build each. Preserve 262 headless, 12 standalone network and 88 headed tests; add targeted tests for changed systems without weakening assertions. Run npm ci, npm run lint, npm run typecheck, npm test, npm run build, npm run build:server, npm test -- tests/integration/online.test.ts, then npx playwright test --headed --reporter=list in one uninterrupted full four-project execution. Do not run benchmarks concurrently. Compare 30 seeded fixtures across six difficulties and add all venues, both rulesets, rendering frequencies, presets and local/online evidence. Validate Phase 12/14/15 IndexedDB saves, backup, journals, awards and recovery. Exercise long repeated workloads, timed network commands, skipped snapshots, stalls, reconnect and shutdown. No candidate test results exist; no test files changed.
+Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build:server`, `npm test -- tests/integration/online.test.ts` and `npx playwright test --headed`. The single full headed run covers Chromium desktop, Chromium touch emulation, Firefox and WebKit. Run [performance workloads](PERFORMANCE_REPORT.md) separately.
+
+Coverage adds a packed and legacy peer pair with exact pose and full resync, benchmark timing and idle exclusions, and actual JSON download during batting practice. Preserve the scene-reset, graphics, career and tournament save, team, replay, network and match assertions. Compare all 30 seeded gameplay fixtures across the three revisions.
+
+The first targeted headed run passed seven of eight cases. The diagnostics panel had covered the zoom control. Restoring its previous scrolling height and placing the benchmark actions above the metrics fixed the issue. The two-test targeted rerun passed, with the camera assertion unchanged.
 
 ## Phase 15 · Optimization gate
 
