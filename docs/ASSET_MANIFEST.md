@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.3B Stage 1.1 · Corrected pilot assets
+
+The showcase includes the two updated editable Blender sources, six corrected GLBs and a shared atlas. The original Stage 1 evidence and Phase 15.3A prototype remain. [Asset comparisons](reconstruction/character-production/STAGE_1_1_EVIDENCE.md)
+
 ## Phase 15.3B Stage 1 · Pilot character assets
 
 The isolated showcase packages three authored GLB LODs and editable Blender scenes per Pigeon and Rooster, original packed texture, scripted demo gear and pose studies, original browser captures and a silent motion study. Historical comparison files reuse the Phase 15.3A prototype bytes. The live asset catalog is unchanged. [Asset handoff](reconstruction/character-production/STAGE_1_REPORT.md)

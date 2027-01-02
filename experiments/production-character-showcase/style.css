@@ -40,3 +40,5 @@ output{font: .78rem ui-monospace,monospace;display:block;overflow-wrap:anywhere;
 @media(max-height:600px) and (min-width:701px){main{padding:8px}.stage{height:calc(100dvh - 70px)}aside{max-height:calc(100dvh - 70px);overflow:auto}header{margin-bottom:8px}}
 @media(max-width:700px){header{grid-template-columns:1fr auto;gap:9px;margin-bottom:8px}.identity{display:none}.review{grid-template-columns:1fr}.stage{height:min(62vh,540px)}aside{max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}aside section{border-bottom:0}.stage-top,.stage-bottom{left:8px;right:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto}}
+
+.transport .speed{flex:0}

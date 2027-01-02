@@ -1,5 +1,4 @@
 import './style.css'
-import '@babylonjs/loaders/glTF'
 import { Engine } from '@babylonjs/core/Engines/engine'
 import { Scene } from '@babylonjs/core/scene'
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera'
@@ -31,6 +30,7 @@ const status = $<HTMLParagraphElement>('status'), study = $<HTMLButtonElement>('
 const wire = $<HTMLInputElement>('wire'), bones = $<HTMLInputElement>('bones')
 const presets = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')]
 const metrics = $<HTMLOutputElement>('metrics')
+const speed = $<HTMLSelectElement>('speed')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const engine = new Engine(canvas,true,{preserveDrawingBuffer:true})
 const scene = new Scene(engine)
@@ -106,12 +106,18 @@ const blobs=[0,1].map(i=>{
 type Kind='pigeon'|'rooster'
 type Pilot={
   model: AssetContainer; anchor: TransformNode; kind: Kind; old:boolean;
-  nodes: Map<string,TransformNode>; group?: AnimationGroup
+  nodes: Map<string,TransformNode>; group?: AnimationGroup;
+  fade?: {started:number; targets:Map<TransformNode,{rotation:Quaternion; position:Vector3}>};
+  faceAngles:[number,number,number]
+
 }
 const cast:Pilot[]=[]
 let frameRatio=0, isPlaying=false, isStudy=false, isDisposed=false, generation=0
 let rigLines:LinesMesh|undefined
 let rigLineCount=0
+let dirty=true
+let loader:Promise<unknown>|undefined
+let previousLayout=''
 const assetBase=import.meta.env.BASE_URL+'models/'
 const names={pigeon:'Pigeon United',rooster:'Chicken Challengers'}
 const faceControls:Record<string,[number,number,number]> = {
@@ -133,13 +139,16 @@ function releasePilot(a:Pilot) {
 }
 async function load(kind:Kind,old:boolean,detail:string) {
   const file=old?'prototype-'+kind:kind+'-lod'+detail
+  // These pilots require only core glTF 2.0. Load and register it once on demand.
+  loader??=import('@babylonjs/loaders/glTF/2.0/glTFLoader')
+  await loader
   const model=await LoadAssetContainerAsync(assetBase+file+'.glb',scene)
   if(isDisposed){model.dispose();throw Error('Viewport disposed')}
   const anchor=new TransformNode(file+'-anchor',scene)
   model.addAllToScene()
   for (const node of [...model.meshes,...model.transformNodes]) if (!node.parent) node.parent=anchor
   const nodes=new Map([...model.transformNodes,...model.meshes].map(n=>[n.name,n]))
-  const actor:Pilot={model,anchor,kind,old,nodes}
+  const actor:Pilot={model,anchor,kind,old,nodes,faceAngles:[0,0,0]}
   for (const group of model.animationGroups) group.stop()
   return actor
 }
@@ -167,22 +176,57 @@ function facial(a:Pilot) {
     // Restore the authored rest orientation before layering the preview-only expression.
     const q=restFace.get(node)
     if(!q)continue
-    node.rotationQuaternion=q.multiply(Quaternion.RotationAxis(new Vector3(0,0,1),angles[i]))
+    const delta=angles[i]-a.faceAngles[i]
+    a.faceAngles[i]=Math.abs(delta)<.003?angles[i]:a.faceAngles[i]+delta*.28
+    if(Math.abs(delta)>=.003)dirty=true
+    node.rotationQuaternion=q.multiply(Quaternion.RotationAxis(Vector3.Forward(),a.faceAngles[i]))
+    // A very small upper-lid drop follows concentration without scaling the eye.
+    if(i<2&&restFacePosition.has(node)) {
+      const position=restFacePosition.get(node)!
+      node.position.copyFrom(position)
+      node.position.y-=Math.abs(a.faceAngles[i])*(face.value==='Concentration'?.030:.009)
+    }
   }
 }
 const restFace=new WeakMap<TransformNode,Quaternion>()
-function selectGroup(a:Pilot,name:string) {
+const restFacePosition=new WeakMap<TransformNode,Vector3>()
+function selectGroup(a:Pilot,name:string,blend=false) {
+  a.fade=undefined
+  if (blend&&!reduced.matches&&a.group) {
+    const targets=new Map<TransformNode,{rotation:Quaternion; position:Vector3}>()
+    for(const anim of a.group.targetedAnimations) {
+      const node=anim.target
+      if(node instanceof TransformNode && node.rotationQuaternion && !targets.has(node))
+        targets.set(node,{rotation:node.rotationQuaternion.clone(),position:node.position.clone()})
+    }
+    a.fade={started:performance.now(),targets}
+  }
+  dirty=true
   a.group?.stop()
   a.group=a.model.animationGroups.find(g=>g.name===name) ?? a.model.animationGroups[0]
   if(a.group){a.group.start(false);a.group.pause();a.group.goToFrame(a.group.from)}
   for(const key of ['brow.L','brow.R','jaw']) {
     const node=a.nodes.get(key)
-    if(node&&!restFace.has(node)) restFace.set(node,node.rotationQuaternion?.clone()??Quaternion.Identity())
+    if(node&&!restFace.has(node)) {
+      restFace.set(node,node.rotationQuaternion?.clone()??Quaternion.Identity())
+      restFacePosition.set(node,node.position.clone())
+    }
   }
 }
 function pose(a:Pilot,u:number) {
   if(!a.group)return
   a.group.goToFrame(a.group.from+(a.group.to-a.group.from)*Math.max(0,Math.min(1,u)))
+  if(a.fade) {
+    const t=Math.min(1,(performance.now()-a.fade.started)/180)
+    const weight=t*t*(3-2*t)
+    for(const [node,from] of a.fade.targets) {
+      Vector3.LerpToRef(from.position,node.position,weight,node.position)
+      if(node.rotationQuaternion)Quaternion.SlerpToRef(from.rotation,node.rotationQuaternion,weight,node.rotationQuaternion)
+    }
+    if(t>=1)a.fade=undefined
+    else dirty=true
+    canvas.dataset.blending=String(!!a.fade)
+  }
   facial(a)
 }
 function orbit(view:string) {
@@ -236,9 +280,11 @@ function studyFrame(u:number) {
   const {batter,bowler}=studyActors
   const release=.36, contact=.58, celebrate=.83
   const landing=8.45
-  bowler.anchor.position.z=landing+3.0*Math.max(0,1-u/release)
+  const approach=Math.min(1,u/.31)
+  const travel=approach*approach*(2.65-1.65*approach)
+  bowler.anchor.position.z=landing+3.0*(1-travel)
   pose(bowler,u<=release?u/release*(76/105):76/105+Math.min(1,(u-release)/.20)*(29/105))
-  if(u>=celebrate&&batter.group?.name!=='Celebration')selectGroup(batter,'Celebration')
+  if(u>=celebrate&&batter.group?.name!=='Celebration')selectGroup(batter,'Celebration',isPlaying)
   else if(u<celebrate&&batter.group?.name!=='Cover drive')selectGroup(batter,'Cover drive')
   if(u>=celebrate)pose(batter,(u-celebrate)/(1-celebrate))
   else pose(batter,u<=contact?(Math.max(0,u-.33)/(contact-.33))*(27/61):27/61+Math.min(1,(u-contact)/.22)*(34/61))
@@ -277,6 +323,9 @@ function alignStudy() {
 }
 async function refresh() {
   const id=++generation
+  const nextLayout=[pilot.value,version.value,isStudy].join(':')
+  const retain=nextLayout===previousLayout&&cast.length>0
+  const priorRatio=frameRatio, wasPlaying=isPlaying
   setPlaying(false)
   lock(true)
   status.textContent='Loading models…'
@@ -299,6 +348,8 @@ async function refresh() {
   }
   cast.splice(0,cast.length,...incoming).forEach(releasePilot)
   const first=cast[0]
+  previousLayout=nextLayout
+  dirty=true
   pitchRoot.setEnabled(isStudy)
   ground.setEnabled(!isStudy)
   scene.clearColor=isStudy?new Color4(.47,.65,.75,1):new Color4(.24,.32,.29,1)
@@ -330,11 +381,14 @@ async function refresh() {
   $<HTMLElement>('asset-title').textContent=isStudy?'Pigeon United / Chicken Challengers':names[kind]
   $<HTMLElement>('stage-label').textContent=isStudy?'Scripted pitch study':'Character inspection'
   study.textContent=isStudy?'Back to inspection':'Run pitch study'
-  orbit(isStudy?'crease':'three')
+  if(retain) {
+    frameRatio=priorRatio
+    seek.value=String(Math.round(frameRatio*1000))
+  } else orbit(isStudy?'crease':'three')
   canvas.dataset.ready='true'
   canvas.dataset.mode=isStudy?'study':'inspection'
   canvas.dataset.lod=lod.value
-  if(isStudy&&!reduced.matches)setPlaying(true)
+  if(retain?wasPlaying:isStudy&&!reduced.matches)setPlaying(true)
 }
 function updatePose() {
   if(isStudy){studyFrame(frameRatio);return}
@@ -380,24 +434,24 @@ function lines() {
 
 for(const el of [pilot,lod,version]) el.onchange=()=>void refresh()
 for(const el of [kit,equipment]) el.onchange=()=>cast.forEach(palette)
-face.onchange=()=>cast.forEach(facial)
+face.onchange=()=>{dirty=true}
 clip.onchange=()=>{
   setPlaying(false)
   frameRatio=0
   seek.value='0'
-  cast.forEach(a=>selectGroup(a,clip.value))
+  cast.forEach(a=>selectGroup(a,clip.value,true))
 }
 quality.onchange=configureQuality
 study.onclick=()=>{isStudy=!isStudy;void refresh()}
 for(const preset of presets)preset.onclick=()=>orbit(preset.dataset.view!)
 $('zoom-in').onclick=()=>{camera.radius=Math.max(.6,camera.radius*.84)}
 $('zoom-out').onclick=()=>{camera.radius=Math.min(38,camera.radius*1.18)}
-seek.oninput=()=>{setPlaying(false);frameRatio=+seek.value/1000;updatePose()}
+seek.oninput=()=>{setPlaying(false);cast.forEach(a=>{a.fade=undefined});frameRatio=+seek.value/1000;dirty=true;updatePose()}
 play.onclick=()=>{
   if(frameRatio>=1){frameRatio=0;seek.value='0'}
   setPlaying(!isPlaying)
 }
-$('restart').onclick=()=>{frameRatio=0;seek.value='0';updatePose()}
+$('restart').onclick=()=>{frameRatio=0;seek.value='0';dirty=true;updatePose()}
 wire.onchange=()=>{for(const a of cast)for(const m of a.model.materials)m.wireframe=wire.checked}
 bones.onchange=lines
 const resize=new ResizeObserver(()=>engine.resize())
@@ -416,15 +470,16 @@ configureQuality()
 void refresh()
 let shownAt=0
 let samples:number[]=[]
+let submitSamples:number[]=[]
 function draw() {
   const began=performance.now()
   if(isPlaying) {
     const seconds=isStudy?7.6:Math.max(.35,(cast[0]?.group?.to??30)/30)
-    frameRatio=Math.min(1,frameRatio+Math.min(.080,engine.getDeltaTime()/1000)/seconds)
+    frameRatio=Math.min(1,frameRatio+Math.min(.25,engine.getDeltaTime()/1000)*Number(speed.value)/seconds)
     seek.value=String(Math.round(frameRatio*1000))
-    if(frameRatio>=1)setPlaying(false)
+    if(frameRatio>=1){setPlaying(false);dirty=true}
   }
-  updatePose()
+  if(isPlaying||dirty){dirty=false;updatePose()}
   for(const [i,blob] of blobs.entries()){
     const a=cast[i]
     blob.setEnabled(!!a)
@@ -432,11 +487,14 @@ function draw() {
   }
   if(bones.checked)lines()
   samples.push(performance.now()-began)
+  const submit=performance.now()
   scene.render()
   const now=performance.now()
+  submitSamples.push(now-submit)
   if(now-shownAt>800) {
     const sorted=samples.sort((a,b)=>a-b)
     const p95=sorted[Math.floor((sorted.length-1)*.95)]??0
+    const renderP95=submitSamples.sort((a,b)=>a-b)[Math.floor((submitSamples.length-1)*.95)]??0
     const tris=cast.reduce((sum,a)=>sum+a.model.meshes.reduce((n,m)=>n+(m.isEnabled()?m.getTotalIndices()/3:0),0),0)
     const actor=cast.find(a=>!a.old)
     if(actor){
@@ -447,10 +505,11 @@ function draw() {
     canvas.dataset.alpha=String(camera.alpha)
     canvas.dataset.radius=String(camera.radius)
     const report={actorSubMeshes:cast.reduce((sum,a)=>sum+a.model.meshes.reduce((n,m)=>n+(m.isEnabled()?(m.subMeshes?.length??0):0),0),0),draws:instrument.drawCallsCounter.current,triangles:tris,joints:cast.reduce((n,a)=>n+a.model.skeletons.reduce((acc,s)=>acc+s.bones.length,0),0),
-      poseP95:Number(p95.toFixed(2)),fps:Math.round(engine.getFps()),meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length}
+      poseP95:Number(p95.toFixed(2)),renderP95:Number(renderP95.toFixed(2)),skeletons:scene.skeletons.length,groups:scene.animationGroups.length,fps:Math.round(engine.getFps()),meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length}
     canvas.dataset.metrics=JSON.stringify(report)
     metrics.value=report.draws+' total draws · '+tris.toLocaleString()+' character triangles · '+report.joints+' joints · '+report.poseP95+' ms pose p95 · '+report.fps+' FPS'
     samples=[]
+    submitSamples=[]
     shownAt=now
   }
 }

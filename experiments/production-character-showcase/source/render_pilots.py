@@ -46,5 +46,5 @@ for species in ['pigeon','rooster']:
         light.data.shape='DISK'
         light.data.size=size
         point(light,(0,0,1))
-    scene.render.filepath=str(workspace/'docs/reconstruction/character-production/assets'/f'{species}-blender.png')
+    scene.render.filepath=str(workspace/'docs/reconstruction/character-production/recovery-evidence'/f'{species}-blender.png')
     bpy.ops.render.render(write_still=True)

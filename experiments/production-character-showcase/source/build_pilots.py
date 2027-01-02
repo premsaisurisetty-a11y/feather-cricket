@@ -1,6 +1,7 @@
 """Editable original pilot meshes, baked pose studies and Babylon-compatible GLBs."""
 import json
 import math
+import struct
 from pathlib import Path
 import bpy
 from mathutils import Matrix, Quaternion, Vector
@@ -86,6 +87,7 @@ class Surface:
         self.points=[]
         self.faces=[]
         self.weights=[]
+        self.lod=0
 
     def add(self,points,faces,weights):
         start=len(self.points)
@@ -116,6 +118,10 @@ class Surface:
 
     def ellipsoid(self,center,scale,color,bone,n=16,r=9,rotation=None):
         rings=[]
+        if self.lod==1:
+            n,r=min(n,10),min(r,5)
+        elif self.lod==2:
+            n,r=min(n,6),min(r,4)
         # Keep nonzero radii at both poles to avoid duplicate and degenerate vertices.
         for j in range(r+1):
             near=.02+(math.pi-.04)*j/r
@@ -200,6 +206,7 @@ def wing_or_leg(s,a,b,near,far,widths,depths,color,n):
     rings=[]
     weights=[]
     for i,value in enumerate(a):
+        if s.lod==2 and i not in (0,len(a)//2,len(a)-1) and i%2==1: continue
         pos=first.lerp(joint,1+value) if value<0 else joint.lerp(tip,value)
         mix=max(0,min(1,.5+value*2.1))
         rings.append((*pos,widths[i],depths[i]))
@@ -210,11 +217,12 @@ def model(species,lod,rig,img):
     pigeon=species=="pigeon"
     high=("pigeon_high" if pigeon else "cream")
     plume=("pigeon" if pigeon else "rooster")
-    detail=(24,16,12)[lod]
-    rounds=(14,12,8)[lod]
-    seg=(16,12,8)[lod]
-    ring=(9,7,6)[lod]
+    detail=(24,16,10)[lod]
+    rounds=(14,10,6)[lod]
+    seg=(16,10,6)[lod]
+    ring=(9,5,4)[lod]
     body,jersey,gear,bat,keeper=[Surface(key) for key in ("Body","Jersey","PadsHelmet","Bat","Keeper")]
+    for part in (body,jersey,gear,bat,keeper): part.lod=lod
     flesh=[(0,.01,.583,.095,.09),(0,.031,.63,.18,.13),(0,.025,.746,.247,.179),
            (0,.012,.925,.28,.209),(0,.002,1.08,.271,.195),(0,-.005,1.16,.225,.157),
            (0,-.019,1.226,.142,.118),(0,-.025,1.275,.124,.11),(0,-.033,1.32,.164,.141),
@@ -222,17 +230,19 @@ def model(species,lod,rig,img):
            (0,-.013,1.554,.248,.206),(0,.005,1.633,.199,.161),
            (0,.006,1.69,.106,.086),(0,.006,1.709,.022,.02)]
     if not pigeon:
-        flesh=[(x,y,z+(max(0,z-1.2)*.035),a*(.97 if z>=1.27 else 1),b) for x,y,z,a,b in flesh]
+        for part in (body,jersey,gear,bat,keeper): part.lod=lod
+    flesh=[(x,y,z+(max(0,z-1.2)*.035),a*(.97 if z>=1.27 else 1),b) for x,y,z,a,b in flesh]
     blend=[{"pelvis":1},{"pelvis":1},{"pelvis":.8,"spine":.2},{"pelvis":.25,"spine":.75},
            {"spine":.55,"chest":.45},{"chest":1},{"chest":.5,"neck":.5},{"neck":1},
-           {"neck":.65,"head":.35},{"neck":.3,"head":.7}]+[{"head":1}]*5
+           {"neck":.65,"head":.35},{"neck":.25,"head":.75}]+[{"head":1}]*5
     def plume_panels(i,j):
         phase=(j+.5)/detail
         facing=.55<phase<.95
         if i in (6,7,8) and pigeon:return ("teal" if facing else "plum")
         if i in (6,7,8,9) and not pigeon:return "gold" if j%3 else "rooster"
         return high if facing and i in (9,10) else plume
-    body.loft(flesh,detail,plume_panels,blend)
+    # Keep rings hidden beneath the fitted jersey, but omit their body faces.
+    body.loft(flesh[6:],detail,lambda i,j:plume_panels(i+6,j),blend[6:])
     fit=[(x,y,z,a+.009,b+.009) for x,y,z,a,b in flesh[1:7]]
     jersey.loft(fit,detail,lambda i,j:"flannel_band" if i in (0,4) else ("flannel_side" if j% (detail//4) in (0,1) else "flannel"),blend[1:7])
 
@@ -249,37 +259,37 @@ def model(species,lod,rig,img):
         outward=eye_rot@Vector((0,-1,0))
         body.ellipsoid(pt,(.094,.058,.103),plume,"head",seg,ring,eye_rot)
         body.ellipsoid(pt+outward*.026,(.081,.049,.084),"white","head",seg,ring,eye_rot)
-        body.ellipsoid(pt+outward*.063,(.041,.02,.051),"iris","head",rounds,8,eye_rot)
-        body.ellipsoid(pt+outward*.076,(.026,.012,.034),"black","head",rounds,7,eye_rot)
+        if lod<2:
+            body.ellipsoid(pt+outward*.063,(.041,.02,.051),"iris","head",rounds,8,eye_rot)
+        body.ellipsoid(pt+outward*.076,(.032,.012,.041) if lod==2 else (.026,.012,.034),"black","head",rounds,7,eye_rot)
         if lod<2:
             body.ellipsoid(pt+outward*.087+Vector((-.011,0,.017)),(.012,.008,.014),"white","head",8,6,eye_rot)
-        body.ellipsoid(pt+Vector((0,.004,.08)),(.077,.036,.019),plume,f"brow.{side}",rounds,7,eye_rot)
-        body.ellipsoid((k*.118,-.162,1.367),(.084,.052,.049),high,"head",rounds,7,eye_rot)
+        body.ellipsoid(pt+Vector((0,.001,.075)),(.082,.039,.022),plume,f"brow.{side}",rounds,7,eye_rot)
+        if lod<2: body.ellipsoid((k*.118,-.162,1.367),(.084,.052,.049),high,"head",rounds,7,eye_rot)
 
         wing_or_leg(body,[-1,-.83,-.56,-.27,0,.27,.56,.84,1],None,f"upper_wing.{side}",f"lower_wing.{side}",
                     [.07,.105,.126,.121,.100,.091,.076,.065,.056],[.069,.091,.1,.09,.082,.076,.065,.057,.051],
                     lambda i,j: high if i>4 and j%4 in (0,1) else plume,rounds)
-        shoulder=Vector(BASE_BONES[f"upper_wing.{side}"][0])
         jacket=BASE_BONES[f"upper_wing.{side}"][0:2]
         a,b=map(Vector,jacket)
         jersey.loft([(*a.lerp(b,t),w,d) for t,w,d in [(0,.078,.078),(.25,.113,.091),(.52,.133,.108),(.61,.123,.103)]],rounds,
-                   lambda i,j:"flannel_band" if i==2 else "flannel",[{f"upper_wing.{side}":1}]*4,(b-a).to_track_quat("Z","Y"))
-        if lod<2:
-            for offset in (-.03,.025):
+                   lambda i,j:"flannel_band" if i==2 else "flannel",[{"chest":.35,f"upper_wing.{side}":.65},{f"upper_wing.{side}":1},{f"upper_wing.{side}":1},{f"upper_wing.{side}":1}],(b-a).to_track_quat("Z","Y"))
+        if lod==0:
+            for offset in (-.024,.023):
                 body.ellipsoid((k*.434,.008+offset,.898+offset),(.046,.035,.103),high,f"lower_wing.{side}",10,7,Quaternion((0,1,0),-k*.39))
-        body.ellipsoid((k*.478,-.126,.733),(.073,.069,.071),high,f"grip.{side}",seg,ring)
-        for j in range(3 if lod<2 else 1):
-            body.ellipsoid((k*(.437+j*.027),-.170,.727),(.022,.033,.028),"ivory",f"grip.{side}",10,6)
+        body.ellipsoid((k*.474,-.116,.740),(.068,.060,.066),high,f"grip.{side}",seg,ring)
+        for j in range(3 if lod==0 else 1):
+            body.ellipsoid((k*(.437+j*.027),-.156,.733),(.022,.025,.027),"ivory",f"grip.{side}",10,6)
         body.ellipsoid((k*.453,-.145,.761),(.034,.037,.036),"slate",f"grip.{side}",rounds,7)
         wing_or_leg(body,[-1,-.65,-.3,0,.3,.65,1],None,f"upper_leg.{side}",f"lower_leg.{side}",
                     [.107,.109,.096,.088,.077,.064,.051],[.104,.096,.087,.078,.073,.064,.055],
                     lambda i,j:"navy" if j%rounds not in (0,1) else "slate",rounds)
         body.ellipsoid((k*.16,-.08,.087),(.104,.169,.073),"ink",f"foot.{side}",seg,ring)
         body.ellipsoid((k*.16,-.089,.045),(.106,.167,.025),"sole",f"foot.{side}",rounds,7)
-        for j in range(2 if lod<2 else 1):
+        for j in range(2 if lod<2 else 0):
             body.tube((k*.16-.05,-.101-j*.026,.151),(k*.16+.05,-.101-j*.026,.151),.007,"ivory",f"foot.{side}",6)
-        gear.ellipsoid((k*.155,-.098,.286),(.091,.068,.156),"ivory",f"lower_leg.{side}",rounds,ring)
-        for j in range(3 if lod==0 else 1):
+        gear.ellipsoid((k*.155,-.098,.286),(.087,.061,.150),"ivory",f"lower_leg.{side}",(10,8,6)[lod],(6,5,4)[lod])
+        for j in range(2 if lod==0 else 1 if lod==1 else 0):
             gear.ellipsoid((k*.155+(j-1)*.035,-.155,.287),(.015,.017,.121),"white",f"lower_leg.{side}",8,6)
         gear.tube((k*.155-.078,-.116,.348),(k*.155+.078,-.116,.348),.013,"navy",f"lower_leg.{side}")
         keeper.ellipsoid((k*.48,-.163,.737),(.102,.078,.093),"ivory",f"grip.{side}",rounds,ring)
@@ -299,20 +309,20 @@ def model(species,lod,rig,img):
     gear.loft([(0,.031,1.595,.264,.216),(0,.035,1.642,.268,.231),(0,.036,1.696,.244,.215),
              (0,.032,1.747,.185,.166),(0,.027,1.777,.104,.108),(0,.026,1.787,.017,.018)],detail,
              lambda i,j:"navy" if i==0 else "ink",[{"head":1}]*6)
-    gear.ellipsoid((0,-.193,1.607),(.239,.119,.024),"navy","head",seg,ring)
+    gear.ellipsoid((0,-.189,1.61),(.239,.122,.024),"navy","head",(12,8,6)[lod],(6,5,4)[lod])
     for k in [-1,1]:
-        gear.ellipsoid((k*.231,-.007,1.547),(.052,.097,.117),"ink","head",rounds,ring)
-        for z in (1.407,1.357):
+        gear.ellipsoid((k*.231,-.007,1.547),(.045,.095,.112),"ink","head",(10,8,6)[lod],(6,5,4)[lod])
+        for z in ((1.407,1.357) if lod<2 else (1.357,)):
             gear.tube((k*.258,-.054,1.511),(k*.227,-.289,z),.009,"metal","head")
-            gear.tube((k*.227,-.289,z),(k*.17,-.373,z),.009,"metal","head")
-    gear.tube((-.17,-.373,1.357),(.17,-.373,1.357),.010,"metal","head")
+            gear.tube((k*.227,-.289,z),(k*.17,-.398,z-.014),.009,"metal","head")
+    gear.tube((-.17,-.398,1.343),(.17,-.398,1.343),.010,"metal","head")
     # Original bat with bevel-like flattened loft, cane grip and modest blade stamp.
     x,y,z=.47,-.105,.77
     bat.loft([(x,y,z-.60,.041,.018),(x,y,z-.589,.059,.020),(x,y,z-.31,.064,.025),
               (x,y,z-.193,.052,.023),(x,y,z-.137,.028,.018),(x,y,z-.104,.020,.014)],12,"wood",[{"grip.R":1}]*6)
     bat.tube((x,y,z-.108),(x,y,z+.169),.023,"ink","grip.R",10)
     bat.tube((x,y,z+.150),(x,y,z+.177),.031,"stitch","grip.R",10)
-    bat.ellipsoid((x,y-.024,z-.337),(.032,.004,.053),"ivory","grip.R",10,7)
+    if lod<2: bat.ellipsoid((x,y-.024,z-.337),(.032,.004,.053),"ivory","grip.R",10,7)
     # Original geometric club mark and roster number. Flush to the jersey surface.
     cx=-.083
     crest=[(cx-.024,-.202,1.119),(cx+.031,-.199,1.141),(cx+.019,-.213,1.091),(cx-.013,-.221,1.079)]
@@ -331,6 +341,8 @@ def model(species,lod,rig,img):
     socket(rig,"MARK_BAT_FACE","grip.R",(.47,-.130,.408))
     socket(rig,"SOCKET_RELEASE","grip.R",(.472,-.178,.733))
     socket(rig,"SOCKET_HELMET","head",(0,.03,1.665))
+    for side,k in SIDE.items():
+        socket(rig,"MARK_SOLE_"+side,f"foot.{side}",(.16*k,-.105,.023))
 
 def reset_pose(rig):
     for bone in rig.pose.bones:
@@ -366,15 +378,35 @@ def chain(rig,names,target,pole):
     aim(rig,lower,middle,dest)
     return rig.pose.bones[end],dest
 
+def inside(point,center,radius):
+    delta=point-center
+    return center+delta.normalized()*radius if delta.length>radius else point
+
 def hands(rig,left,right,blade=None):
+    # Solve the bat origin inside both reachable grip volumes. The secondary center
+    # is expressed relative to the primary so both constraints share one handle axis.
     angle=Vector((0,0,-1)).rotation_difference(Vector(blade).normalized()) if blade else None
-    # Right grip carries attached gear. Right-hand position is resolved before targeting the other hand.
-    grip, right_at=chain(rig,("upper_wing.R","lower_wing.R","grip.R"),right,(.7,.62,-.29))
+    if angle:
+        primary=Vector(right)
+        offset=angle@Vector((0,0,.112))
+        centers=[rig.pose.bones["upper_wing.R"].head.copy(),
+                 rig.pose.bones["upper_wing.L"].head.copy()-offset]
+        radii=[sum(rig.data.bones[name+"."+side].length for name in ("upper_wing","lower_wing"))-.0025
+               for side in ("R","L")]
+        for _ in range(12):
+            for center,radius in zip(centers,radii):
+                primary=inside(primary,center,radius)
+        right=primary
+    grip,right_at=chain(rig,("upper_wing.R","lower_wing.R","grip.R"),right,(.7,.62,-.29))
     if angle:
         grip.matrix=Matrix.Translation(right_at)@(angle@rig.data.bones["grip.R"].matrix_local.to_quaternion()).to_matrix().to_4x4()
         bpy.context.view_layer.update()
-        left=right_at+angle@Vector((0,0,.112))
-    chain(rig,("upper_wing.L","lower_wing.L","grip.L"),left,(-.73,.4,-.25))
+        left=right_at+offset
+    trailing,trailing_at=chain(rig,("upper_wing.L","lower_wing.L","grip.L"),left,(-.73,.4,-.25))
+    if angle:
+        # Share the handle's roll while preserving mirrored rest orientations.
+        trailing.matrix=Matrix.Translation(trailing_at)@(angle@rig.data.bones["grip.L"].matrix_local.to_quaternion()).to_matrix().to_4x4()
+        bpy.context.view_layer.update()
 
 def feet(rig,l,r):
     for side,target in [('L',l),('R',r)]:
@@ -386,6 +418,16 @@ def setup(rig,hip=0,lean=0,twist=0,tilt=0,l=(-.17,-.09,.125),r=(.17,.09,.125),
           left=(-.44,-.12,.78),right=(.44,-.12,.78),blade=None):
     reset_pose(rig)
     p=rig.pose.bones["pelvis"]
+    # For planted targets only, keep the hip within the two leg segments before IK.
+    # Swing feet are free to lift; the root remains at the simulation-owned origin.
+    for side,target in [('L',l),('R',r)]:
+        if target[2]>.133: continue
+        origin=rig.data.bones[f"upper_leg.{side}"].head_local
+        length=sum(rig.data.bones[name+"."+side].length for name in ("upper_leg","lower_leg"))-.003
+        horizontal=(origin.x-target[0])**2+(origin.y-target[1])**2
+        vertical=math.sqrt(max(.01,length*length-horizontal))
+        influence=max(0,min(1,(.133-target[2])/.008))
+        hip-=max(0,origin.z+hip-target[2]-vertical)*influence
     p.matrix=Matrix.Translation(Vector((0,0,hip))) @ p.matrix
     rotate(rig,"spine",lean*.7,tilt,twist*.4)
     rotate(rig,"chest",lean*.3,0,twist*.6)
@@ -401,21 +443,21 @@ POSES={
  "idle_up":{"hip":.014,"lean":.025},
  "stance":{"hip":-.074,"l":(-.24,-.10,.12),"r":(.19,.10,.12),"lean":.13,"twist":-.31,"right":(.075,-.32,.91),"blade":(-.24,-.46,-.8)},
  "backlift":{"hip":-.08,"l":(-.24,-.10,.12),"r":(.19,.10,.12),"lean":.1,"twist":-.44,"right":(.22,-.25,1.03),"blade":(.58,.64,.49)},
- "stride":{"hip":-.109,"l":(-.24,-.34,.132),"r":(.19,.10,.12),"lean":.16,"twist":-.28,"right":(.18,-.25,.95),"blade":(.5,.08,.64)},
+ "stride":{"hip":-.109,"l":(-.24,-.39,.125),"r":(.19,.10,.12),"lean":.16,"twist":-.28,"right":(.18,-.25,.95),"blade":(.5,.08,.64)},
  "contact":{"hip":-.121,"l":(-.24,-.39,.125),"r":(.19,.10,.12),"lean":.22,"twist":.22,"right":(.025,-.38,.972),"blade":(-.26,-.39,-.89)},
- "defence":{"hip":-.133,"l":(-.24,-.36,.125),"r":(.19,.10,.12),"lean":.26,"twist":-.08,"right":(.02,-.37,.925),"blade":(-.10,-.24,-.96)},
- "loft":{"hip":-.086,"l":(-.22,-.37,.125),"r":(.22,.10,.120),"lean":.08,"twist":.27,"right":(.065,-.39,1.0),"blade":(-.26,-.63,-.66)},
- "finish":{"hip":-.05,"lean":.04,"twist":.43,"l":(-.22,-.33,.125),"r":(.16,.12,.125),"right":(-.075,-.305,1.21),"blade":(-.58,-.19,.82)},
- "def_finish":{"hip":-.132,"lean":.24,"twist":.05,"l":(-.24,-.31,.125),"r":(.19,.10,.12),"right":(-.012,-.353,.99),"blade":(-.313,-.245,-.92)},
- "loft_finish":{"hip":-.04,"lean":.03,"twist":.43,"l":(-.22,-.34,.125),"r":(.19,.10,.12),"right":(-.12,-.29,1.31),"blade":(-.39,.01,.92)},
+ "defence":{"hip":-.133,"l":(-.24,-.39,.125),"r":(.19,.10,.12),"lean":.26,"twist":-.08,"right":(.02,-.37,.925),"blade":(-.10,-.24,-.96)},
+ "loft":{"hip":-.086,"l":(-.24,-.39,.125),"r":(.22,.10,.120),"lean":.08,"twist":.27,"right":(.065,-.39,1.0),"blade":(-.26,-.63,-.66)},
+ "finish":{"hip":-.071,"lean":.04,"twist":.43,"l":(-.24,-.39,.125),"r":(.19,.10,.125),"right":(-.075,-.305,1.21),"blade":(-.58,-.19,.82)},
+ "def_finish":{"hip":-.132,"lean":.24,"twist":.05,"l":(-.24,-.39,.125),"r":(.19,.10,.12),"right":(-.012,-.353,.99),"blade":(-.313,-.245,-.92)},
+ "loft_finish":{"hip":-.04,"lean":.03,"twist":.43,"l":(-.24,-.39,.125),"r":(.19,.10,.12),"right":(-.12,-.29,1.31),"blade":(-.39,.01,.92)},
  "celebrate":{"hip":.025,"lean":-.08,"tilt":.16,"left":(-.51,-.18,1.46),"right":(.49,-.16,1.45)},
  "ready_ball":{"hip":-.036,"lean":.095,"right":(.27,-.36,1.01),"left":(-.24,-.34,1.04)},
  "run_l":{"hip":-.01,"lean":.22,"twist":-.21,"l":(-.17,-.31,.15),"r":(.19,.23,.26),"right":(.30,-.4,1.12),"left":(-.43,.12,.98)},
  "run_r":{"hip":-.01,"lean":.22,"twist":.21,"l":(-.19,.24,.26),"r":(.17,-.31,.15),"right":(.47,.13,.98),"left":(-.31,-.4,1.12)},
  "gather":{"hip":.022,"lean":-.105,"twist":-.34,"l":(-.19,-.22,.34),"r":(.19,.2,.125),"right":(.37,-.19,1.48),"left":(-.37,-.29,1.52)},
- "bowl_plant":{"hip":-.07,"lean":-.07,"twist":-.5,"l":(-.2,-.36,.125),"r":(.18,.26,.145),"right":(.52,.1,1.15),"left":(-.25,-.34,1.35)},
- "release":{"hip":-.025,"lean":.22,"twist":.20,"l":(-.2,-.38,.125),"r":(.18,.19,.27),"right":(.30,-.11,1.56),"left":(-.40,-.08,.84)},
- "bowl_finish":{"hip":-.046,"lean":.33,"twist":.36,"l":(-.2,-.38,.128),"r":(.19,-.20,.22),"right":(-.04,-.34,.92),"left":(-.44,.13,1.03)},
+ "bowl_plant":{"hip":-.07,"lean":-.07,"twist":-.5,"l":(-.2,-.38,.125),"r":(.18,.26,.145),"right":(.52,.1,1.15),"left":(-.25,-.34,1.35)},
+ "release":{"hip":-.074,"lean":.15,"twist":.20,"tilt":-.12,"l":(-.2,-.38,.125),"r":(.18,.19,.27),"right":(.40,-.18,1.67),"left":(-.40,-.08,.84)},
+ "bowl_finish":{"hip":-.085,"lean":.29,"twist":.36,"l":(-.2,-.38,.125),"r":(.19,-.20,.22),"right":(-.04,-.34,.92),"left":(-.44,.13,1.03)},
  "appeal":{"lean":-.082,"left":(-.52,-.22,1.49),"right":(.45,-.18,1.54)},
  "walk_l":{"hip":-.016,"twist":-.076,"l":(-.17,-.225,.125),"r":(.17,.163,.20),"left":(-.42,.10,.798),"right":(.40,-.256,.827)},
  "walk_r":{"hip":-.016,"twist":.076,"l":(-.17,.163,.20),"r":(.17,-.225,.125),"left":(-.40,-.256,.827),"right":(.42,.10,.798)},
@@ -458,6 +500,45 @@ ROOSTER={
  "Appeal":[(1,"stand"),(17,"appeal"),(28,"appeal"),(50,"stand")],
 }
 
+DEFAULTS={"hip":0,"lean":0,"twist":0,"tilt":0,"l":(-.17,-.09,.125),"r":(.17,.09,.125),
+          "left":(-.44,-.12,.78),"right":(.44,-.12,.78)}
+BATTING={"Batting stance","Backlift","Front foot","Cover drive","Defensive stroke","Lofted stroke","Follow through"}
+
+def phrase(frames,frame):
+    for (first,a),(last,b) in zip(frames,frames[1:]):
+        if frame<=last:
+            break
+    u=(frame-first)/(last-first)
+    u=u*u*(3-2*u)
+    pa,pb=POSES[a],POSES[b]
+    values={}
+    for key,base in DEFAULTS.items():
+        x,y=pa.get(key,base),pb.get(key,base)
+        values[key]=tuple(Vector(x).lerp(Vector(y),u)) if isinstance(base,tuple) else x+(y-x)*u
+    if "blade" in pa and "blade" in pb:
+        start=Vector(pa["blade"]).normalized()
+        end=Vector(pb["blade"]).normalized()
+        values["blade"]=Quaternion().slerp(start.rotation_difference(end),u)@start
+    return values
+
+def gait(values,frame,last,running):
+    # Root stays in place. Over the grounded interval, the foot traces a constant
+    # rearward velocity equal to the proposed forward root velocity. The swing
+    # interval lifts clear and uses a smooth return.
+    phase=(frame-1)/(last-1)
+    stride=.56 if running else .42
+    for i,side in enumerate(("l","r")):
+        beat=(phase+.5*i)%1
+        if beat<=.5:
+            y=-stride/2+2*stride*beat
+            z=.125
+        else:
+            swing=(beat-.5)*2
+            y=stride/2-stride*(swing*swing*(3-2*swing))
+            z=.125+(.15 if running else .095)*math.sin(math.pi*swing)**2
+        values[side]=(SIDE[side.upper()]*(.175 if running else .16),y,z)
+    return values
+
 def animate(rig,species):
     rig.animation_data_create()
     tracks=COMMON| (PIGEON if species=="pigeon" else ROOSTER)
@@ -468,9 +549,20 @@ def animate(rig,species):
     for name,frames in tracks.items():
         act=bpy.data.actions.new(name)
         rig.animation_data.action=act
-        for frame,pose in frames:
-            setup(rig,**POSES[pose])
+        sampled=name in BATTING or name in {"Fast delivery","Run-up","Delivery stride","Walk","Run","Turn"}
+        last=frames[-1][0]
+        keys=range(1,last+1) if sampled else [frame for frame,_ in frames]
+        previous={}
+        for frame in keys:
+            parameters=phrase(frames,frame) if sampled else POSES[dict(frames)[frame]]
+            if name in {"Walk","Run"}:
+                parameters=gait(parameters,frame,last,name=="Run")
+            setup(rig,**parameters)
             for bone in animated:
+                q=bone.rotation_quaternion.copy()
+                if bone.name in previous and q.dot(previous[bone.name])<0:q.negate()
+                bone.rotation_quaternion=q
+                previous[bone.name]=q
                 bone.keyframe_insert(data_path="location",frame=frame,group=bone.name)
                 bone.keyframe_insert(data_path="rotation_quaternion",frame=frame,group=bone.name)
         act.use_fake_user=True
@@ -482,6 +574,39 @@ def animate(rig,species):
         track.mute=True
     reset_pose(rig)
     bpy.context.scene.frame_set(1)
+
+def share_atlas(path,first):
+    """Move the common PNG into one browser-cacheable sidecar without a decoder."""
+    data=path.read_bytes()
+    length=struct.unpack_from("<I",data,12)[0]
+    doc=json.loads(data[20:20+length])
+    raw=data[28+length:]
+    index=doc["images"][0].pop("bufferView")
+    doc["images"][0].pop("mimeType")
+    doc["images"][0]["uri"]="pilot-atlas.png"
+    atlas=doc["bufferViews"][index]
+    part=raw[atlas.get("byteOffset",0):atlas.get("byteOffset",0)+atlas["byteLength"]]
+    filename=OUT/"pilot-atlas.png"
+    if first:
+        filename.write_bytes(part)
+    elif filename.read_bytes()!=part:
+        raise RuntimeError("Expected the identical atlas for all six exports")
+    packed=bytearray()
+    for i,view in enumerate(doc["bufferViews"]):
+        if i==index: continue
+        while len(packed)%4: packed.append(0)
+        offset=view.get("byteOffset",0)
+        view["byteOffset"]=len(packed)
+        packed.extend(raw[offset:offset+view["byteLength"]])
+    doc["bufferViews"].pop(index)
+    for ac in doc["accessors"]:
+        if ac.get("bufferView",-1)>index: ac["bufferView"]-=1
+    while len(packed)%4: packed.append(0)
+    doc["buffers"][0]["byteLength"]=len(packed)
+    enc=json.dumps(doc,separators=(",",":")).encode()
+    enc+=b" "*(-len(enc)%4)
+    path.write_bytes(struct.pack("<4s4I",b"glTF",2,28+len(enc)+len(packed),len(enc),0x4e4f534a)
+                     +enc+struct.pack("<2I",len(packed),0x004e4942)+packed)
 
 def export_one(species,lod):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -504,6 +629,7 @@ def export_one(species,lod):
                             export_force_sampling=True,export_yup=True,
                             export_materials="EXPORT",export_skins=True,
                             export_texcoords=True,export_normals=True)
+    share_atlas(OUT/f"{species}-lod{lod}.glb",first=species=="pigeon" and lod==0)
     print(f"EXPORT {species} LOD{lod}",flush=True)
 
 if __name__ == "__main__":

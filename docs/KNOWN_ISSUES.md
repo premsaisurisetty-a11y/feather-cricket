@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3B Stage 1.1 · Open technical risks
+
+Physical-device performance, specialist cricket animation review, extreme equipment contact, optional decoder costs and Stage 2 approval remain open. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)
+
 ## Phase 15.3B Stage 1 · Owner review and art handoff
 
 Both pilots require visual review and a manual corrective art pass. Physical-device performance remains unverified. Alternative kit shading, extreme joint deformation and seamless motion interpolation need additional polish. [Stage 1 limitations](reconstruction/character-production/STAGE_1_REPORT.md)

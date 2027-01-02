@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3B Stage 1.1 · Corrective verification
+
+Validate matching LOD markers, two-handed grip across all sampled phases, planted-foot intervals, atlas reuse, animation transitions, software browser rendering and resource recovery across repeated state switches. [Measurement and replay procedures](reconstruction/character-production/STAGE_1_1_REPORT.md)
+
 ## Phase 15.3B Stage 1 · Character checks
 
 Check both Blender sources and six GLBs for required animations and sockets, normalized skin weights, UVs, single atlas, decreasing complexity and shared rig joint count. Headed desktop and landscape touch scenarios cover loading, orbit, playback, frozen marker distance, side-by-side comparison, quality, LOD and scene resource recovery. [Verification](reconstruction/character-production/VALIDATION.md)

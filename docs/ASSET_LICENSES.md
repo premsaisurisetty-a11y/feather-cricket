@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15.3B Stage 1.1 · Corrective asset provenance
+
+Recovery refines the existing original pilot meshes, equipment, animation keys and atlas. All new review images and the silent demo are captured from those exported characters. No external branding, media or mandatory dependency was added. A4 remains open. [Evidence](reconstruction/character-production/STAGE_1_1_EVIDENCE.md)
+
 ## Phase 15.3B Stage 1 · Pilot provenance
 
 Master meshes, rig, UV palette, uniforms, equipment, original animation keys, browser captures and silent video were created for Small Potato Studios. Original prototype models are used in the comparison. The showcase reuses the Babylon.js core and glTF loader versions of the prior isolated experiment. Production rights approval remains A4. [Export details](reconstruction/character-production/ANIMATION_AND_EXPORT.md)

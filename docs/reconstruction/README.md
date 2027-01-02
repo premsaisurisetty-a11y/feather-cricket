@@ -11,3 +11,5 @@ Original cartoon birds play professional cricket in realistic venues. The produc
 | Architecture and delivery | [Multiplayer team allocation](MULTIPLAYER_TEAM_ALLOCATION.md) · [Architecture impact](ARCHITECTURE_IMPACT.md) · [Performance budgets](PERFORMANCE_BUDGET.md) · [Historical prototype](VERTICAL_SLICE_REPORT.md) · [Implementation roadmap](IMPLEMENTATION_ROADMAP.md) |
 
 [Stage 1 character pilots and showcase](character-production/STAGE_1_REPORT.md) records the subsequent two-character work.
+
+[Stage 1.1 corrective report](character-production/STAGE_1_1_REPORT.md) covers the two existing pilots and measured recovery.

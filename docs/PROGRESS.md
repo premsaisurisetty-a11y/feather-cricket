@@ -1,5 +1,13 @@
 # Development progress
 
+## Phase 15.3B · Stage 1.1 character recovery
+
+1. **Scope**. Verified fc683529f23f1a64b16425684dc3d1d876c09258 and refined the two authorized pilots on an isolated branch. Their proportions and franchise identities are preserved.
+2. **Work**. Reworked two-hand reach and planted intervals, retained the skeleton tiers and corrected wing cuffs, helmet/grille, padding and expression transitions. Added playback speed and pose-preserving LOD swaps.
+3. **Measurements**. The role-specific hero figures are 12,762 and 11,850 visible triangles. The two hero files with one texture cost 2,629,372 raw bytes. The Pigeon across-clip trailing-grip p95 fell from 96.83 to 1.94 mm. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)
+4. **Verification**. Root lint, types, builds, 269 headless cases, 13 network checks, 30 seeded parity fixtures, 11 export/corrective tests and desktop plus touch-emulated Chromium passed. The resource loop ran 34 transitions. Earlier prototype, production trees and evidence are unchanged.
+5. **Review**. The corrected showcase and matched visual evidence are available. A3–A7 and production hardware targets are still open. Stage 2, Phase 15.3C and Phase 16 were not started.
+
 ## Phase 15.3B · Stage 1 production character pilots
 
 1. **Source and scope**. Verified 25ecd3f and isolated the two-character production pilot branch. No changes entered the production simulation, assets or previous prototype.

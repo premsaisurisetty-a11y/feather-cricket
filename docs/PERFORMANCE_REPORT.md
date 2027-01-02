@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 15.3B Stage 1.1 · Paired character performance
+
+Reduced lower LOD geometry, unique hero asset bytes and showcase entry transfer. Paired software results and budget handling remain separate from hardware acceptance. [Detailed before-and-after report](reconstruction/character-production/STAGE_1_1_PERFORMANCE.md)
+
 ## Phase 15.3B Stage 1 · Character showcase measurements
 
 The pilot showcase tracks geometry counts, GLB sizes, materials, actual submitted draws, CPU scene-pose time and software-rendered FPS. The stage uses the existing foreground budgets and leaves device and gameplay performance gates open. [Pilot measurements](reconstruction/character-production/PERFORMANCE_REPORT.md)

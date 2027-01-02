@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 15.3B Stage 1.1 · Pilot recovery
+
+Corrected animated grip, planted motion, role-ready LODs and shared texture storage. Added pose blending, speed selection and comparative render evidence to the isolated showcase. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)
+
 ## Phase 15.3B Stage 1
 
 Added two editable character pilots, six GLBs, an isolated inspection showcase and an authentic-cricket pose and marker study. [Pilot report](reconstruction/character-production/STAGE_1_REPORT.md)

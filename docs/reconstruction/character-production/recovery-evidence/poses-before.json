@@ -1,0 +1,170 @@
+{
+  "models": {
+    "pigeon-lod0": {
+      "bytes": 1534872,
+      "gzip": 661907,
+      "total": 15082,
+      "role": 13978,
+      "batting": 13978,
+      "keeper": 12054,
+      "joints": 27,
+      "animations": 18,
+      "materials": 2
+    },
+    "pigeon-lod1": {
+      "bytes": 1386452,
+      "gzip": 621701,
+      "total": 11234,
+      "role": 10482,
+      "batting": 10482,
+      "keeper": 9214,
+      "joints": 27,
+      "animations": 18,
+      "materials": 2
+    },
+    "pigeon-lod2": {
+      "bytes": 1091192,
+      "gzip": 567302,
+      "total": 6618,
+      "role": 6186,
+      "batting": 6186,
+      "keeper": 5046,
+      "joints": 19,
+      "animations": 18,
+      "materials": 2
+    },
+    "rooster-lod0": {
+      "bytes": 1561284,
+      "gzip": 672231,
+      "total": 16270,
+      "role": 12138,
+      "batting": 15166,
+      "keeper": 13242,
+      "joints": 27,
+      "animations": 17,
+      "materials": 2
+    },
+    "rooster-lod1": {
+      "bytes": 1397472,
+      "gzip": 628074,
+      "total": 12010,
+      "role": 9238,
+      "batting": 11258,
+      "keeper": 9990,
+      "joints": 27,
+      "animations": 17,
+      "materials": 2
+    },
+    "rooster-lod2": {
+      "bytes": 1089820,
+      "gzip": 569074,
+      "total": 6942,
+      "role": 4938,
+      "batting": 6510,
+      "keeper": 5370,
+      "joints": 19,
+      "animations": 17,
+      "materials": 2
+    }
+  },
+  "grip": {
+    "primary": {
+      "samples": 1243,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "secondary": {
+      "samples": 1243,
+      "p50": 16.9676,
+      "p95": 96.83,
+      "max": 130.7804
+    },
+    "criticalMm": {
+      "Cover drive": [
+        0,
+        0.0003
+      ],
+      "Defensive stroke": [
+        0,
+        0.0004
+      ],
+      "Lofted stroke": [
+        0,
+        13.5039
+      ]
+    }
+  },
+  "feet": {
+    "coverFront": {
+      "horizontal": {
+        "samples": 85,
+        "p50": 30.8762,
+        "p95": 42.43,
+        "max": 43.3154
+      },
+      "height": {
+        "samples": 85,
+        "p50": 7.5678,
+        "p95": 22.9663,
+        "max": 26.3777
+      }
+    },
+    "coverBack": {
+      "horizontal": {
+        "samples": 165,
+        "p50": 0.0417,
+        "p95": 33.8578,
+        "max": 36.0554
+      },
+      "height": {
+        "samples": 165,
+        "p50": 0.0596,
+        "p95": 3.9277,
+        "max": 5.0002
+      }
+    },
+    "deliveryFront": {
+      "horizontal": {
+        "samples": 96,
+        "p50": 5.4102,
+        "p95": 7.521,
+        "max": 7.5388
+      },
+      "height": {
+        "samples": 96,
+        "p50": 29.4657,
+        "p95": 40.0781,
+        "max": 40.3058
+      }
+    },
+    "walkLeft": {
+      "horizontal": {
+        "samples": 61,
+        "p50": 46.3677,
+        "p95": 90.3418,
+        "max": 93.5228
+      },
+      "height": {
+        "samples": 61,
+        "p50": 14.4148,
+        "p95": 39.4808,
+        "max": 51.088
+      }
+    },
+    "runLeft": {
+      "horizontal": {
+        "samples": 53,
+        "p50": 55.7411,
+        "p95": 78.9432,
+        "max": 79.3295
+      },
+      "height": {
+        "samples": 53,
+        "p50": 41.1706,
+        "p95": 59.4398,
+        "max": 64.8499
+      }
+    }
+  }
+}

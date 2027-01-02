@@ -2,6 +2,8 @@ import { URL } from "node:url"
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { measure, readPilot } from './measure-poses.mjs'
 
 const common = ['Idle','Walk','Run','Turn','Catch','Captain stance','Call heads or tails','Watch coin','Win reaction','Loss reaction']
 const required = {
@@ -9,7 +11,7 @@ const required = {
   rooster: [...common,'Bowling preparation','Run-up','Gather','Delivery stride','Fast delivery','Follow through','Appeal'],
 }
 const requiredSockets=['SOCKET_BAT_PRIMARY','SOCKET_BAT_SECONDARY','MARK_BAT_FACE','SOCKET_RELEASE','SOCKET_HELMET',
-  'SOCKET_GLOVE_L','SOCKET_GLOVE_R','SOCKET_PAD_L','SOCKET_PAD_R','SOCKET_KEEPER_L','SOCKET_KEEPER_R']
+  'SOCKET_GLOVE_L','SOCKET_GLOVE_R','SOCKET_PAD_L','SOCKET_PAD_R','SOCKET_KEEPER_L','SOCKET_KEEPER_R','MARK_SOLE_L','MARK_SOLE_R']
 function parse(name) {
   const binary=readFileSync(new URL('public/models/'+name,import.meta.url))
   assert.equal(binary.toString('ascii',0,4),'glTF')
@@ -37,7 +39,12 @@ for(const species of Object.keys(required)){
     assert.ok(g.animations.every(a=>a.channels.length>5))
     assert.equal(g.materials.length,2)
     assert.equal(g.images.length,1)
-    assert.equal(g.images[0].mimeType,'image/png')
+    assert.equal(g.images[0].uri,'pilot-atlas.png')
+    assert.ok(!('bufferView' in g.images[0]))
+    const atlas=readFileSync(new URL('public/models/'+g.images[0].uri,import.meta.url))
+    assert.equal(atlas.toString('hex',0,8),'89504e470d0a1a0a')
+    assert.equal(atlas.readUInt32BE(16),1024)
+    assert.equal(atlas.readUInt32BE(20),1024)
     assert.ok(!g.extensionsRequired?.includes('KHR_draco_mesh_compression'))
     let triangles=0
     for(const mesh of g.meshes)for(const primitive of mesh.primitives) {
@@ -68,5 +75,40 @@ test('Historical comparison uses unmodified prototype GLBs',()=>{
   for(const [pilot,original] of [['pigeon','batter'],['rooster','bowler']]) {
     assert.deepEqual(readFileSync(new URL('public/models/prototype-'+pilot+'.glb',import.meta.url)),
       readFileSync(new URL('../reconstruction-slice/public/models/'+original+'.glb',import.meta.url)))
+  }
+})
+
+test('Continuous batting grip and authored plant intervals survive the export',()=>{
+  const result=measure(fileURLToPath(new URL('public/models/',import.meta.url)))
+  assert.ok(result.grip.primary.max<=2)
+  assert.ok(result.grip.secondary.p95<=3)
+  assert.ok(result.grip.secondary.max<=12)
+  for(const [primary,secondary] of Object.values(result.grip.criticalMm)) {
+    assert.ok(primary<=2&&secondary<=3)
+  }
+  assert.ok(result.feet.coverFront.horizontal.max<20)
+  assert.ok(result.feet.coverBack.horizontal.max<8)
+  assert.ok(result.feet.deliveryFront.horizontal.max<12)
+  for(const pilot of ['pigeon','rooster']) {
+    const close=result.models[pilot+'-lod0'], field=result.models[pilot+'-lod1']
+    const distant=result.models[pilot+'-lod2']
+    assert.ok(Math.max(close.role,close.batting,close.keeper)<=14000)
+    assert.ok(field.role>=5000&&field.role<=7000)
+    assert.ok(distant.role>=2000&&distant.role<=3000)
+  }
+})
+
+test('Authored contact and release positions stay compatible across render LODs',()=>{
+  for(const [species,clip,marker,frame] of [
+    ['pigeon','Cover drive','MARK_BAT_FACE',28],
+    ['rooster','Fast delivery','SOCKET_RELEASE',77]
+  ]){
+    const positions=[0,1,2].map(lod=>{
+      const pilot=readPilot(fileURLToPath(new URL('public/models/'+species+'-lod'+lod+'.glb',import.meta.url)))
+      const animation=pilot.loadAnimation(clip)
+      const start=Math.min(...animation.map(channel=>channel.times[0]))
+      return pilot.world(animation,start+(frame-1)/30)(pilot.find(marker)).getTranslation()
+    })
+    for(const point of positions.slice(1))assert.ok(point.subtract(positions[0]).length()<.003)
   }
 })

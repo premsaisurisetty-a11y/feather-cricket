@@ -50,8 +50,9 @@ try {
   await pose(desktop,443)
   await view(desktop,'marker')
   await shot(desktop,'pigeon-grip')
+  await desktop.waitForFunction(()=>Number(document.querySelector('canvas').dataset.secondaryGripGap)<=.003)
   console.log('Secondary grip gap at authored contact', (await mark(desktop)).secondaryGripGap)
-  assert.ok(Number((await mark(desktop)).secondaryGripGap)<.035)
+  assert.ok(Number((await mark(desktop)).secondaryGripGap)<=.003)
   await view(desktop,'three')
   await shot(desktop,'pigeon-contact-pose')
   await desktop.locator('#play').click()
@@ -145,6 +146,30 @@ try {
   await desktop.locator('#study').click()
   await ready(desktop)
   assert.equal((await sample(desktop,'post-pitch-reload')).meshes,initial.meshes)
+  // Cycle practical state changes and ensure the two-container study never accumulates.
+  const lifecycleBaseline=await sample(desktop,'lifecycle-start')
+  let transitions=0
+  for(let round=0;round<2;round++) {
+    for(const detail of ['1','2','0']) {await pick(desktop,'lod',detail);await ready(desktop);transitions++}
+    for(const species of ['pigeon','rooster']) {await pick(desktop,'pilot',species);await ready(desktop);transitions++}
+    for(const setting of ['compare','new']) {await pick(desktop,'version',setting);await ready(desktop);transitions++}
+    for(const gear of ['keeping','role']) {await pick(desktop,'equipment',gear);transitions++}
+    for(const expression of ['Concentration','Neutral']) {await pick(desktop,'face',expression);transitions++}
+    for(const graphics of ['Low','Standard']) {await pick(desktop,'quality',graphics);transitions++}
+    await pick(desktop,'clip','Appeal')
+    await desktop.waitForFunction(()=>document.querySelector('canvas').dataset.blending==='false')
+    await pick(desktop,'clip','Idle')
+    await desktop.waitForFunction(()=>document.querySelector('canvas').dataset.blending==='false')
+    transitions+=2
+    await desktop.locator('#study').click(); await ready(desktop); transitions++
+    await pick(desktop,'speed','0.5')
+    assert.equal(await desktop.locator('#speed').inputValue(),'0.5')
+    await desktop.locator('#study').click(); await ready(desktop); transitions++
+  }
+  const end=await sample(desktop,'lifecycle-end')
+  for(const key of ['meshes','materials','textures','skeletons','groups']) assert.equal(end[key],lifecycleBaseline[key],key)
+  assert.ok(transitions>=20)
+  console.log('Lifecycle transitions:',transitions)
   await desktop.close()
 
   const touch=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:1})

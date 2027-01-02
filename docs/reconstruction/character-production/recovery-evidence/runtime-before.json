@@ -1,0 +1,3086 @@
+{
+  "url": "http://127.0.0.1:4194/baseline/",
+  "browser": "161.0.8219.4",
+  "os": "6.18.64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "results": [
+    {
+      "mode": "desktop",
+      "repetition": 1,
+      "cold": {
+        "ms": 1849,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 87.80000000074506
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 13.899999998509884
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 23.5
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 8.600000001490116
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 8.399999998509884
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 6.799999997019768
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 7.899999998509884
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 11.899999998509884
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 14.400000002235174
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 16
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 16.300000000745058
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 17.5
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 17.899999998509884
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 18.5
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 20.900000002235174
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 20.800000000745058
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 21.399999998509884
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 21.900000002235174
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 22.699999999254942
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 22.600000001490116
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 26.800000000745058
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 27.799999997019768
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 30.399999998509884
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 30.400000002235174
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 32.600000001490116
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 32.19999999925494
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 32.80000000074506
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 31.899999998509884
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 3.5
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 3.099999997764826
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 10.800000000745058
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 4.300000000745058
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 755,
+            "encoded": 455,
+            "duration": 14.699999999254942
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 9.900000002235174
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 8.699999999254942
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 9.099999997764826
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 8.699999999254942
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 11.399999998509884
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 9.300000000745058
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 12.100000001490116
+          }
+        ]
+      },
+      "warm": {
+        "ms": 1686,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 1.5
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 0,
+            "encoded": 17664,
+            "duration": 0
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 0,
+            "encoded": 1840,
+            "duration": 0
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 0,
+            "encoded": 11926,
+            "duration": 0
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 0,
+            "encoded": 1121,
+            "duration": 0
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 0,
+            "encoded": 99797,
+            "duration": 0
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 0,
+            "encoded": 38553,
+            "duration": 0
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 0,
+            "encoded": 4927,
+            "duration": 0
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        729,
+        618
+      ],
+      "sampleMs": 3402.900000002235,
+      "updates": 100,
+      "progress": "889",
+      "frames": 29,
+      "fps": 9.02,
+      "frameMs": {
+        "p50": 100,
+        "p95": 166.7,
+        "p99": 200
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.2,
+        "fps": 10,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    },
+    {
+      "mode": "desktop",
+      "repetition": 2,
+      "cold": {
+        "ms": 915,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 50.69999999925494
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 38.100000001490116
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 37.600000001490116
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 22.800000000745058
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 24.199999999254942
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 21.5
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 22.199999999254942
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 23.199999999254942
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 29.699999999254942
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 29.300000000745058
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 29.099999997764826
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 28.5
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 28.800000000745058
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 29.899999998509884
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 36.19999999925494
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 35.899999998509884
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 34.69999999925494
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 36
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 34.5
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 36.69999999925494
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 39
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 42.399999998509884
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 39.5
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 42.5
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 41.69999999925494
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 42.19999999925494
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 42.5
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 42.80000000074506
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 11
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 10.699999999254942
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 3
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 8.199999999254942
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 755,
+            "encoded": 455,
+            "duration": 6.5
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 13.5
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 12.600000001490116
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 12.899999998509884
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 13.100000001490116
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 15.600000001490116
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 14.699999999254942
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 16.099999997764826
+          }
+        ]
+      },
+      "warm": {
+        "ms": 891,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 1.4000000022351742
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 0,
+            "encoded": 17664,
+            "duration": 0
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 0,
+            "encoded": 1840,
+            "duration": 0
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 0,
+            "encoded": 11926,
+            "duration": 0
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 0,
+            "encoded": 1121,
+            "duration": 0
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 0,
+            "encoded": 99797,
+            "duration": 0
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 0,
+            "encoded": 38553,
+            "duration": 0
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 0,
+            "encoded": 4927,
+            "duration": 0
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        729,
+        618
+      ],
+      "sampleMs": 3403,
+      "updates": 94,
+      "progress": "889",
+      "frames": 24,
+      "fps": 7.74,
+      "frameMs": {
+        "p50": 116.7,
+        "p95": 266.6,
+        "p99": 333.2
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.2,
+        "fps": 9,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    },
+    {
+      "mode": "desktop",
+      "repetition": 3,
+      "cold": {
+        "ms": 845,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 32.30000000074506
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 15.600000001490116
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 12
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 20.900000002235174
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 20.699999999254942
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 14.699999999254942
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 17.800000000745058
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 20.300000000745058
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 21.400000002235174
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 20.199999999254942
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 23
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 19.5
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 20
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 22.399999998509884
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 22.799999997019768
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 23.100000001490116
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 23.199999999254942
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 24.199999999254942
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 28.900000002235174
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 25.099999997764826
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 27.399999998509884
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 29
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 28.100000001490116
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 29.100000001490116
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 30.099999997764826
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 31.300000000745058
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 32.600000001490116
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 31.300000000745058
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 12.199999999254942
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 13.100000001490116
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 4.799999997019768
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 1.5
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 755,
+            "encoded": 455,
+            "duration": 5.300000000745058
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 6
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 5.5
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 5.699999999254942
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 5.800000000745058
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 8.100000001490116
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 7.899999998509884
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 5.200000002980232
+          }
+        ]
+      },
+      "warm": {
+        "ms": 904,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 1.699999999254942
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 0,
+            "encoded": 17664,
+            "duration": 0
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 0,
+            "encoded": 1840,
+            "duration": 0
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 0,
+            "encoded": 11926,
+            "duration": 0
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 0,
+            "encoded": 1121,
+            "duration": 0
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 0,
+            "encoded": 99797,
+            "duration": 0
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 0,
+            "encoded": 38553,
+            "duration": 0
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 0,
+            "encoded": 4927,
+            "duration": 0
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        729,
+        618
+      ],
+      "sampleMs": 3404.5,
+      "updates": 90,
+      "progress": "889",
+      "frames": 24,
+      "fps": 7.7,
+      "frameMs": {
+        "p50": 116.7,
+        "p95": 216.7,
+        "p99": 266.7
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.2,
+        "fps": 8,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    },
+    {
+      "mode": "touch",
+      "repetition": 1,
+      "cold": {
+        "ms": 859,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 38
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 28.800000000745058
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 7.800000000745058
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 6
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 7.600000001490116
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 7.199999999254942
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 7.399999998509884
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 8.100000001490116
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 10
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 11.5
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 10
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 11.099999997764826
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 15
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 16.600000001490116
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 15.100000001490116
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 17.900000002235174
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 20.399999998509884
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 21.399999998509884
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 27.399999998509884
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 25.100000001490116
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 28.100000001490116
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 27.399999998509884
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 29.5
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 29.600000001490116
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 30.699999999254942
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 31.099999997764826
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 31.399999998509884
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 31.400000002235174
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 16.400000002235174
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 16.5
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 3.300000000745058
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 1.800000000745058
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 755,
+            "encoded": 455,
+            "duration": 2.5
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 6.199999999254942
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 5.900000002235174
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 7.200000002980232
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 6.899999998509884
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 8.800000000745058
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 8.700000002980232
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 8.600000001490116
+          }
+        ]
+      },
+      "warm": {
+        "ms": 833,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 2
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 0,
+            "encoded": 17664,
+            "duration": 0
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 0,
+            "encoded": 1840,
+            "duration": 0
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 0,
+            "encoded": 11926,
+            "duration": 0
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 0,
+            "encoded": 1121,
+            "duration": 0
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 0,
+            "encoded": 99797,
+            "duration": 0
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 0,
+            "encoded": 38553,
+            "duration": 0
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 0,
+            "encoded": 4927,
+            "duration": 0
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        550,
+        318
+      ],
+      "sampleMs": 3405.10000000149,
+      "updates": 97,
+      "progress": "889",
+      "frames": 52,
+      "fps": 15.92,
+      "frameMs": {
+        "p50": 66.7,
+        "p95": 116.6,
+        "p99": 183.3
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.3,
+        "fps": 15,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    },
+    {
+      "mode": "touch",
+      "repetition": 2,
+      "cold": {
+        "ms": 867,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 36.600000001490116
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 24
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 9.600000001490116
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 9.300000000745058
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 8.599999997764826
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 8.199999999254942
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 10.800000000745058
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 7.600000001490116
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 10.800000000745058
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 10.899999998509884
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 14.799999997019768
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 12.400000002235174
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 11.399999998509884
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 15.599999997764826
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 15.600000001490116
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 16.5
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 19
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 19.199999999254942
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 20.099999997764826
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 20.700000002980232
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 21.5
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 22.300000000745058
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 23
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 23.800000000745058
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 24.899999998509884
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 25
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 26.699999999254942
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 33.30000000074506
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 6.400000002235174
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 6.800000000745058
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 2.099999997764826
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 2.900000002235174
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 755,
+            "encoded": 455,
+            "duration": 4.800000000745058
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 3.399999998509884
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 2.899999998509884
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 4.5
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 6.600000001490116
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 7.5
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 6.700000002980232
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 7.800000000745058
+          }
+        ]
+      },
+      "warm": {
+        "ms": 818,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 5.399999998509884
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 0,
+            "encoded": 17664,
+            "duration": 0
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 0,
+            "encoded": 1840,
+            "duration": 0
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 0,
+            "encoded": 11926,
+            "duration": 0
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 0,
+            "encoded": 1121,
+            "duration": 0
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 0,
+            "encoded": 99797,
+            "duration": 0
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 0,
+            "encoded": 38553,
+            "duration": 0
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 0,
+            "encoded": 4927,
+            "duration": 0
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        550,
+        318
+      ],
+      "sampleMs": 3406.5,
+      "updates": 97,
+      "progress": "889",
+      "frames": 56,
+      "fps": 16.8,
+      "frameMs": {
+        "p50": 66.6,
+        "p95": 100.1,
+        "p99": 116.6
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.2,
+        "fps": 17,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    },
+    {
+      "mode": "touch",
+      "repetition": 3,
+      "cold": {
+        "ms": 914,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 2613949,
+            "encoded": 2613649,
+            "duration": 57.399999998509884
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 3978,
+            "encoded": 3678,
+            "duration": 17
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 1535172,
+            "encoded": 1534872,
+            "duration": 89.5
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 8490,
+            "encoded": 8190,
+            "duration": 66.80000000074506
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 7140,
+            "encoded": 6840,
+            "duration": 66.59999999776483
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 62.30000000074506
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 640,
+            "encoded": 340,
+            "duration": 62.600000001490116
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 1557,
+            "encoded": 1257,
+            "duration": 63.099999997764826
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 7224,
+            "encoded": 6924,
+            "duration": 68.60000000149012
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 8887,
+            "encoded": 8587,
+            "duration": 70.80000000074506
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 659,
+            "encoded": 359,
+            "duration": 70.89999999850988
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 524,
+            "encoded": 224,
+            "duration": 71.19999999925494
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 1466,
+            "encoded": 1166,
+            "duration": 70.89999999850988
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 675,
+            "encoded": 375,
+            "duration": 73.79999999701977
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 4674,
+            "encoded": 4374,
+            "duration": 73.80000000074506
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 570,
+            "encoded": 270,
+            "duration": 73.30000000074506
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 840,
+            "encoded": 540,
+            "duration": 72.89999999850988
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 729,
+            "encoded": 429,
+            "duration": 72.69999999925494
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 604,
+            "encoded": 304,
+            "duration": 82.29999999701977
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 50260,
+            "encoded": 49960,
+            "duration": 86.5
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 25772,
+            "encoded": 25472,
+            "duration": 87.39999999850988
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 784,
+            "encoded": 484,
+            "duration": 86
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 3802,
+            "encoded": 3502,
+            "duration": 85.59999999776483
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 20862,
+            "encoded": 20562,
+            "duration": 86
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 4962,
+            "encoded": 4662,
+            "duration": 100.19999999925494
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 7179,
+            "encoded": 6879,
+            "duration": 100.5
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 1469,
+            "encoded": 1169,
+            "duration": 100.20000000298023
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 1379,
+            "encoded": 1079,
+            "duration": 100.10000000149012
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 16749,
+            "encoded": 16449,
+            "duration": 20
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 20473,
+            "encoded": 20173,
+            "duration": 19.899999998509884
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 41902,
+            "encoded": 41602,
+            "duration": 41
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 815,
+            "encoded": 515,
+            "duration": 39.80000000074506
+          }
+        ]
+      },
+      "warm": {
+        "ms": 2005,
+        "entries": [
+          {
+            "name": "index-BcFqqEUr.js",
+            "transfer": 0,
+            "encoded": 2613649,
+            "duration": 0
+          },
+          {
+            "name": "index-D_Nq8TF8.css",
+            "transfer": 0,
+            "encoded": 3678,
+            "duration": 0
+          },
+          {
+            "name": "pigeon-lod0.glb",
+            "transfer": 0,
+            "encoded": 1534872,
+            "duration": 5.300000000745058
+          },
+          {
+            "name": "default.vertex-Bku969q6.js",
+            "transfer": 0,
+            "encoded": 8190,
+            "duration": 0
+          },
+          {
+            "name": "shadowsVertex-CeBCqy-5.js",
+            "transfer": 0,
+            "encoded": 6840,
+            "duration": 0
+          },
+          {
+            "name": "sceneUboDeclaration-DqFFGk7r.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "meshUboDeclaration-CsYj6axY.js",
+            "transfer": 0,
+            "encoded": 340,
+            "duration": 0
+          },
+          {
+            "name": "defaultUboDeclaration-CFqO8VCM.js",
+            "transfer": 0,
+            "encoded": 1257,
+            "duration": 0
+          },
+          {
+            "name": "helperFunctions-DwnNuEaR.js",
+            "transfer": 0,
+            "encoded": 6924,
+            "duration": 0
+          },
+          {
+            "name": "bakedVertexAnimation-DKvdFTqg.js",
+            "transfer": 0,
+            "encoded": 8587,
+            "duration": 0
+          },
+          {
+            "name": "mainUVVaryingDeclaration-BkPjHHk3.js",
+            "transfer": 0,
+            "encoded": 224,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertexDeclaration-BofbC5Tw.js",
+            "transfer": 0,
+            "encoded": 359,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneVertex-bFpsxIKG.js",
+            "transfer": 0,
+            "encoded": 1166,
+            "duration": 0
+          },
+          {
+            "name": "fogVertex-mKF_rq11.js",
+            "transfer": 0,
+            "encoded": 375,
+            "duration": 0
+          },
+          {
+            "name": "morphTargetsVertex-MW1bOhia.js",
+            "transfer": 0,
+            "encoded": 4374,
+            "duration": 0
+          },
+          {
+            "name": "logDepthDeclaration-b_jcS0jL.js",
+            "transfer": 0,
+            "encoded": 270,
+            "duration": 0
+          },
+          {
+            "name": "bumpVertex-grCwu_9-.js",
+            "transfer": 0,
+            "encoded": 540,
+            "duration": 0
+          },
+          {
+            "name": "vertexColorMixing-DFEKscQL.js",
+            "transfer": 0,
+            "encoded": 429,
+            "duration": 0
+          },
+          {
+            "name": "logDepthVertex-D3faOZXv.js",
+            "transfer": 0,
+            "encoded": 304,
+            "duration": 0
+          },
+          {
+            "name": "default.fragment-CLG-Xfor.js",
+            "transfer": 0,
+            "encoded": 25472,
+            "duration": 0
+          },
+          {
+            "name": "oitFragment-DDQF84F4.js",
+            "transfer": 0,
+            "encoded": 49960,
+            "duration": 0
+          },
+          {
+            "name": "objectIdFunctions-J4oiDAc6.js",
+            "transfer": 0,
+            "encoded": 484,
+            "duration": 0
+          },
+          {
+            "name": "logDepthFragment-C5Hn_Hrw.js",
+            "transfer": 0,
+            "encoded": 3502,
+            "duration": 0
+          },
+          {
+            "name": "lightFragment-DmQdi58x.js",
+            "transfer": 0,
+            "encoded": 20562,
+            "duration": 0
+          },
+          {
+            "name": "reflectionFunction-DVlYxTUL.js",
+            "transfer": 0,
+            "encoded": 4662,
+            "duration": 0
+          },
+          {
+            "name": "bumpFragment-CoUz_dTk.js",
+            "transfer": 0,
+            "encoded": 6879,
+            "duration": 0
+          },
+          {
+            "name": "clipPlaneFragment-1cO5wLCZ.js",
+            "transfer": 0,
+            "encoded": 1169,
+            "duration": 0
+          },
+          {
+            "name": "fogFragment-DI-FRCgC.js",
+            "transfer": 0,
+            "encoded": 1079,
+            "duration": 0
+          },
+          {
+            "name": "pbrMaterialLoadingAdapter-CxQwsJ19.js",
+            "transfer": 0,
+            "encoded": 16449,
+            "duration": 0
+          },
+          {
+            "name": "textureProcessor-D0YnAHMU.js",
+            "transfer": 0,
+            "encoded": 20173,
+            "duration": 0
+          },
+          {
+            "name": "animationGroup.pure-dWf5zQvM.js",
+            "transfer": 0,
+            "encoded": 41602,
+            "duration": 0
+          },
+          {
+            "name": "rgbdDecode.fragment-CWaB1inA.js",
+            "transfer": 0,
+            "encoded": 515,
+            "duration": 0
+          },
+          {
+            "name": "postprocess.vertex-DLBy-VuB.js",
+            "transfer": 0,
+            "encoded": 455,
+            "duration": 0
+          },
+          {
+            "name": "pbr.vertex-C9AnEgr7.js",
+            "transfer": 17964,
+            "encoded": 17664,
+            "duration": 7.400000002235174
+          },
+          {
+            "name": "pbrUboDeclaration-B2ItdLey.js",
+            "transfer": 2140,
+            "encoded": 1840,
+            "duration": 6.5
+          },
+          {
+            "name": "pbrBRDFFunctions-D0YzWwji.js",
+            "transfer": 12226,
+            "encoded": 11926,
+            "duration": 13.5
+          },
+          {
+            "name": "harmonicsFunctions-Cx3RnVOC.js",
+            "transfer": 1421,
+            "encoded": 1121,
+            "duration": 9
+          },
+          {
+            "name": "pbr.fragment-5z9683v0.js",
+            "transfer": 100097,
+            "encoded": 99797,
+            "duration": 8.300000000745058
+          },
+          {
+            "name": "pbrDebug-CTIZ0lb2.js",
+            "transfer": 38853,
+            "encoded": 38553,
+            "duration": 7.699999999254942
+          },
+          {
+            "name": "pbrIBLFunctions-Hucw0dIg.js",
+            "transfer": 5227,
+            "encoded": 4927,
+            "duration": 7.199999999254942
+          }
+        ]
+      },
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+      "resolution": [
+        550,
+        318
+      ],
+      "sampleMs": 3402.699999999255,
+      "updates": 97,
+      "progress": "890",
+      "frames": 18,
+      "fps": 5.51,
+      "frameMs": {
+        "p50": 166.6,
+        "p95": 400.1,
+        "p99": 400.1
+      },
+      "scene": {
+        "actorSubMeshes": 4,
+        "draws": 6,
+        "triangles": 13978,
+        "joints": 27,
+        "poseP95": 0.3,
+        "fps": 7,
+        "meshes": 39,
+        "materials": 11,
+        "textures": 4
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.3B · Stage 1.1 character recovery
+
+The owner authorized technical correction of the existing Pigeon and Rooster only. Recovery covers grip and foot constraints, equipment, transitions, LOD and transfer. Explicit Stage 2 approval remains open. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)
+
 ## Phase 15.3B · Stage 1 character pilots
 
 Stage 1 authorizes only the original Pigeon and Rooster assets, source rig, cricket-motion feasibility and isolated review. Gate B7 requires separate owner approval of both characters. The other ten species, Phase 15.3C, Phase 16, A3–A7 and recovery/physical-device performance gates stay pending. [Pilot engineering report](reconstruction/character-production/STAGE_1_REPORT.md)
