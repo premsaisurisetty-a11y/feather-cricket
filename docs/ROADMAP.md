@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.3A · Reconstruction design
+
+The owner selected Option B, athletic humanoid birds, and authorized original design and feasibility work from `d091859`. The deliverable is an isolated rigged delivery study, twelve original character concept sheets and a reconstruction blueprint. Exact primary-reference footage remains unverified. Production art, the Phase 15.1 and 15.2 recovery gates and A3–A7 remain open. Phases 15.3B through 15.3H each require separate authorization, as does Phase 16. [Reconstruction roadmap](reconstruction/IMPLEMENTATION_ROADMAP.md) · [Evidence](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 The owner authorized gameplay and cinematic polish on `phase-15-2-gameplay-polish` from `8115dd9`. The technical gate covers headed regressions, seeded parity, gameplay captures and comparison against Phase 15.1. The regression suite and seeded parity passed. Gameplay feel awaits owner review and the desktop software performance regression remains open. The Phase 15 performance and A7 hardware gates are separate. A3–A7 remain open. Phase 16 requires its own authorization.

@@ -1,5 +1,18 @@
 # Development progress
 
+## Phase 15.3A · Reconstruction design and feasibility
+
+1. **Work completed**. Option B art direction, twelve species studies, fourteen specifications, original venue and HUD diagrams, and an isolated Babylon.js delivery study.
+2. **Created**. `docs/reconstruction/` and `experiments/reconstruction-slice/`.
+3. **Modified**. Roadmap, progress and affected test, issue, asset and architecture records. Root lint ignores the experiment’s generated bundle.
+4. **Checks executed**. Root lint, type checks, headless suite and production client/server build. The experiment has separate type checks, a build and focused timing tests. Browser and asset evidence is recorded in the prototype report.
+5. **Results**. Root passed 269/269 headless checks and the standalone online subset passed 13/13. Lint, types and the production client and server builds passed. The experiment passed 3/3 focused headless checks and both desktop and landscape touch-emulated Chromium scenarios.
+6. **Known issues**. Public sources reviewed could not be attributed to the exact MSD reference title. The register marks primary observations unverified. The blockout has a large experimental bundle and limited skinning. See [reference evidence](reconstruction/REFERENCE_ANALYSIS.md).
+7. **Temporary assets**. Original Pigeon and Rooster skinned GLBs, original test pitch and interface, and twelve schematic SVG studies. [Prototype report](reconstruction/VERTICAL_SLICE_REPORT.md)
+8. **Performance**. The prototype verifies rig and event sequencing. Its measurements do not close a performance gate. [Proposed budgets](reconstruction/PERFORMANCE_BUDGET.md)
+9. **Dependencies**. Exact reference source, specialist art and animation production, owner approvals and physical-device evidence.
+10. **Next milestone**. Phase 15.3B character production awaits separate owner authorization. Phase 16 remains unstarted.
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 Baseline `8115dd9` was played in headed Chromium using Feather Arena, an Easy Super Over, and the normal batting and match controls. The keeper filled the near-left frame at setup. The default camera climbed rapidly after contact and the ball became hard to read against the field. The broadcast card repeated player and over information, and the Character Showcase shortcut overlapped match chrome. Live batting exposes directional buttons and the dropdown but no match swipe. Source inspection found a floating sleeve in bowling practice, a floating bat in batting practice, linear pose blending, and an impact override that reset the bat rotation. All work uses Feather Cricket’s original content and treats the reference game as an experience target.

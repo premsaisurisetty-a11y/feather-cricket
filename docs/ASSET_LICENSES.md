@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15.3A design material
+
+Original in-repository schematic SVGs, experimental meshes, animations, and render evidence were created for Feather Cricket. The isolated sample uses the declared Babylon.js dependencies and includes no reference assets or audio. Third-party sources appear as links for analysis. Production art and audio approval remains A4. [Asset pipeline](reconstruction/ASSET_PIPELINE.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 Small Potato Studios project source supplies the revised poses, camera code, interface styling and original procedural effect formulas. The game loads no media from the reference game or third-party assets for this phase. Existing licenses and the menu track's ledger entry apply. Production asset approval remains A4.

@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3A isolated verification
+
+Keep the root regression suite green. The experiment tests swipe classification, single contact and a no-input miss using its own deterministic study clock. Capture the release, bat-face contact and post-contact camera in headed Chromium. Check a landscape touch gesture and static-camera mode separately. Experimental results do not replace the production browser or hardware gates. [Prototype report](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 Run a clean install, lint, strict client/tool/server type checks, headless tests, client and standalone server builds, the standalone online suite and the complete headed Playwright matrix. Compare 30 seeded matches across six difficulties with `tests/bench/optimization-parity.ts`. New coverage checks swipe direction, dead zones and cancellation boundaries, handed poses, transformed blade-centre alignment, camera easing, replay impact evidence, and presentation-independent scoring. Headed practice checks test a drag, a touch swipe in Chromium, both handed bearings and scene resources after exit. Existing online and local suites verify mode compatibility.

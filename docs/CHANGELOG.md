@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.3A · Reconstruction design
+
+- Recorded the selected original athletic humanoid bird direction and prepared twelve species studies.
+- Defined the planned input, animation, cameras, HUD, assets, venue art and performance budgets.
+- Added a standalone skinned delivery feasibility study and evidence. [Design package](reconstruction/README.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 - Add directional aiming, loft and block gestures, with separate timing inputs.

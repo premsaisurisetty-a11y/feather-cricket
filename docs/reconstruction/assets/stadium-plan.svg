@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-labelledby="title">
+<title id="title">Feather Arena original venue design plan</title>
+<style>text{font:15px system-ui;fill:#f5ecd5}.small{font:12px system-ui}.hint{fill:#203a3a}.leader{stroke:#f5ecd5;stroke-width:1.5;fill:none}</style>
+<rect width="800" height="526" fill="#183634"/>
+<text x="32" y="42" style="font:700 24px system-ui">FEATHER ARENA · SITE PLAN</text>
+<ellipse cx="397" cy="280" rx="266" ry="191" fill="#4a7269" stroke="#ad9873" stroke-width="7"/>
+<ellipse cx="397" cy="280" rx="228" ry="160" fill="#2f5954" stroke="#748f78" stroke-width="14"/>
+<ellipse cx="397" cy="280" rx="203" ry="144" fill="#628b5c" stroke="#e9dec1" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M 271 169 Q 225 210 213 240 M 341 142 Q 322 199 319 409 M 456 142 Q 474 200 478 409 M 524 169 Q 571 212 581 240" stroke="#78996b" stroke-width="16" fill="none"/>
+<rect x="382" y="214" width="30" height="132" rx="1" fill="#bb9871"/>
+<path d="M385 226H409 M385 335H409" stroke="white" stroke-width="2"/>
+<path d="M336 107h122l-14 33h-94Z" fill="#e2cda0"/>
+<rect x="356" y="94" width="82" height="12" fill="#b0c3ac"/>
+<path d="M214 148l-45 16m418-16 45 16m-418 251-45-16m418 16 45-16" stroke="#dbb66b" stroke-width="7"/>
+<path d="M213 361l-23 13-8-10 24-14m368 11 23 13 8-10-24-14" fill="#e2cda0"/>
+<text x="508" y="99">Pavilion and score deck</text><path class="leader" d="M497 95h-52"/>
+<text x="22" y="255">Seating bowl</text><path class="leader" d="M118 250h44"/>
+<text x="624" y="301">Rope and apron</text><path class="leader" d="M618 296h-24"/>
+<text x="500" y="370">Dugouts</text><path class="leader" d="M557 365h26"/>
+<text x="296" y="482">Pitch access and sight screen</text><path class="leader" d="M397 464v-21"/>
+<rect x="368" y="433" width="58" height="10" fill="#e9dec1"/>
+<text class="small" x="32" y="505">Concept study · gameplay rope, wickets and crease locations derive from venue data.</text>
+</svg>

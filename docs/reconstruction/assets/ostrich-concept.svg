@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" role="img"><style>
+text{font-family:system-ui,Arial,sans-serif;fill:#183c3d} .title{font:700 49px Georgia}
+.overline{font-size:14px;font-weight:700;letter-spacing:2px}.body{font-size:17px}
+.guides{stroke:#aebbb1;stroke-width:1;stroke-dasharray:5 6}.trim{fill:none;stroke-width:7}
+.outline{stroke:#183c3d;stroke-width:2.5;stroke-linejoin:round}
+</style>
+<title>Ostrich · Athletic humanoid concept sheet</title>
+<rect width="1100" height="690" fill="#f1f0e6"/>
+<text x="50" y="52" class="overline">FEATHER CRICKET   /   ATHLETE STUDY 12</text>
+<line x1="109" x2="575" y1="136" y2="136" class="guides"/><line x1="109" x2="575" y1="209" y2="209" class="guides"/><line x1="109" x2="575" y1="350" y2="350" class="guides"/><line x1="109" x2="575" y1="461" y2="461" class="guides"/><line x1="109" x2="575" y1="610" y2="610" class="guides"/><g transform="translate(218 70)"><path d="M-29 256 L-55 303 -25 298 -12 269Z" fill="#765f57" class="outline"/>
+
+<path d="M-40 265 Q-24 252 0 268 Q26 254 40 266 L35 360 46 500 9 514 0 384 -10 514 -46 510 -38 411 -37 369Z" fill="#365452" class="outline"/>
+<path d="M-41 389 q17 -18 28 1 l-9 99 -24 -2Z M13 390 q15 -16 28 0 l6 96 -27 5Z" fill="#e4e3cc" class="outline"/>
+<path d="M-32 399l-8 79 M25 401l8 77" stroke="#96a69a" stroke-width="3"/>
+<path d="M-32 486 l-8 30 -23 8 q-6 13 5 17 h48 l10 -12 -4 -44Z M10 486 l3 44 12 12 h41 q7 -10 -5 -18 l-20 -10 -5 -29Z" fill="#284044" class="outline"/>
+<path d="M-60 536 h49 m39 0h35" stroke="#e1d9ba" stroke-width="4"/><path d="M-45 154 C-59 156 -64 183 -64 217 L-74 269 -63 320 -52 320 -53 271 -44 224 -31 185Z M44 154 C58 158 65 186 63 220 L74 268 62 320 50 319 53 269 44 223 30 185Z" fill="#765f57" class="outline"/>
+<path d="M-71 312 q13 -7 22 2 l-3 22 q-14 9 -23 -2Z M51 312 q12 -7 20 0 l3 22 q-12 11 -24 2Z" fill="#e6e3cd" class="outline"/><path d="M-46 154 Q-37 136 -17 137 L17 137 Q42 139 47 155 L36 244 Q20 277 12 292 H-13 Q-36 277 -35 243Z" fill="#f26318" class="outline"/><path d="M-29 179 Q0 190 30 179" stroke="#252a35" class="trim"/>
+<path d="M-13 105 H14 L19 146 -16 146Z" fill="#765f57" class="outline"/>
+<g transform="translate(0 94)"><ellipse rx="32" ry="36" fill="#765f57" class="outline"/>
+<path d="M-30 -17 Q-17 -38 11 -38 Q31 -29 34 -14Z" fill="#765f57" class="outline"/>
+<path d="M-30 -7 Q-19 -32 -4 -16 L0 -12 5 -15 Q20 -30 30 -7 L24 19 0 28 -24 19Z" fill="#dab798"/>
+<ellipse cx="-15" cy="-7" rx="7" ry="8" fill="#f0e4c9"/><ellipse cx="15" cy="-7" rx="7" ry="8" fill="#f0e4c9"/>
+<path d="M-20 -8h8 M12 -8h8" stroke="#203b38" stroke-width="5" stroke-linecap="round"/>
+<path d="M-13 5 Q0 -4 13 5 L0 19Z" class="outline" fill="#d5a269"/><path d="M-30 -24 Q-25 -42 9 -42 Q27 -39 32 -25 L35 -19 Q13 -25 -31 -18Z" fill="#f26318" class="outline"/>
+<path d="M-23 -30 Q2 -38 26 -28" stroke="#252a35" stroke-width="3" fill="none"/></g></g><text x="218" y="634" text-anchor="middle" class="overline">FRONT</text><g transform="translate(465 70)"><path d="M-29 256 L-55 303 -25 298 -12 269Z" fill="#765f57" class="outline"/>
+
+<path d="M-40 265 Q-24 252 0 268 Q26 254 40 266 L35 360 46 500 9 514 0 384 -10 514 -46 510 -38 411 -37 369Z" fill="#365452" class="outline"/>
+<path d="M-41 389 q17 -18 28 1 l-9 99 -24 -2Z M13 390 q15 -16 28 0 l6 96 -27 5Z" fill="#e4e3cc" class="outline"/>
+<path d="M-32 399l-8 79 M25 401l8 77" stroke="#96a69a" stroke-width="3"/>
+<path d="M-32 486 l-8 30 -23 8 q-6 13 5 17 h48 l10 -12 -4 -44Z M10 486 l3 44 12 12 h41 q7 -10 -5 -18 l-20 -10 -5 -29Z" fill="#284044" class="outline"/>
+<path d="M-60 536 h49 m39 0h35" stroke="#e1d9ba" stroke-width="4"/><path d="M-23 160 Q-38 158 -43 186 L-37 233 -33 268 -18 319 -6 315 -10 265 -8 222 -1 183Z" fill="#765f57" class="outline"/>
+<path d="M-17 308 Q-7 307 0 314 L3 335 -10 342 -20 329Z" fill="#e6e3cd" class="outline"/><path d="M-27 155 Q-13 136 22 144 Q37 152 33 183 L24 217 26 250 18 286 -12 290 -22 273 -17 219 -29 193Z" fill="#f26318" class="outline"/><path d="M-29 179 Q0 190 30 179" stroke="#252a35" class="trim"/>
+<path d="M-13 105 H14 L19 146 -16 146Z" fill="#765f57" class="outline"/>
+<g transform="translate(0 94)"><ellipse rx="32" ry="36" fill="#765f57" class="outline"/>
+<path d="M-30 -17 Q-17 -38 11 -38 Q31 -29 34 -14Z" fill="#765f57" class="outline"/>
+<path d="M26 -7 Q59 -12 65 -1 L64 10 21 11Z" fill="#d5a269" class="outline"/>
+<path d="M-12 -21 Q21 -35 29 -3 Q29 20 8 25 L-15 17Z" fill="#dab798"/>
+<path d="M6 -12 l17 4" stroke="#263837" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="18" cy="-6" rx="7" ry="8" fill="#f0e4c9"/><circle cx="20" cy="-6" r="4" fill="#202826"/><path d="M-30 -24 Q-25 -42 9 -42 Q27 -39 32 -25 L35 -19 Q13 -25 -31 -18Z" fill="#f26318" class="outline"/>
+<path d="M-23 -30 Q2 -38 26 -28" stroke="#252a35" stroke-width="3" fill="none"/></g></g><text x="465" y="634" text-anchor="middle" class="overline">PROFILE</text>
+<path d="M616 53v584" stroke="#aebbb1"/>
+<text x="661" y="121" class="title">Ostrich</text>
+<text x="664" y="153" class="overline">OSTRICH GIANTS</text>
+<text x="662" y="185" class="body">2.02 m · 7.8 heads</text>
+<rect x="663" y="217" width="78" height="27" rx="4" fill="#f26318"/>
+<rect x="747" y="217" width="78" height="27" rx="4" fill="#252a35"/>
+<rect x="831" y="217" width="78" height="27" rx="4" fill="#765f57"/>
+<rect x="915" y="217" width="78" height="27" rx="4" fill="#dab798"/>
+<g transform="translate(753 382) scale(2.0)"><ellipse rx="32" ry="36" fill="#765f57" class="outline"/>
+<path d="M-30 -17 Q-17 -38 11 -38 Q31 -29 34 -14Z" fill="#765f57" class="outline"/>
+<path d="M26 -7 Q59 -12 65 -1 L64 10 21 11Z" fill="#d5a269" class="outline"/>
+<path d="M-12 -21 Q21 -35 29 -3 Q29 20 8 25 L-15 17Z" fill="#dab798"/>
+<path d="M6 -12 l17 4" stroke="#263837" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="18" cy="-6" rx="7" ry="8" fill="#f0e4c9"/><circle cx="20" cy="-6" r="4" fill="#202826"/><path d="M-30 -24 Q-25 -42 9 -42 Q27 -39 32 -25 L35 -19 Q13 -25 -31 -18Z" fill="#f26318" class="outline"/>
+<path d="M-23 -30 Q2 -38 26 -28" stroke="#252a35" stroke-width="3" fill="none"/></g>
+<path d="M864 388 l85 -12 10 12 -2 20 -88 2 -49 -6 1 -13 Z" fill="#c99e65" class="outline"/>
+<path d="M816 398h46" stroke="#2b4241" stroke-width="11" stroke-linecap="round"/>
+<text x="663" y="515" class="overline">HELMET AND EQUIPMENT</text>
+<foreignObject x="663" y="535" width="358" height="76"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#183c3d;line-height:1.45">Long neck and legs. Preserve crease reach and check bat strike before export.</div></foreignObject>
+<text x="663" y="636" class="body">Small Potato Studios · Proportion concept</text>
+</svg>

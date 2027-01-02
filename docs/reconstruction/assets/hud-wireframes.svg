@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="512" viewBox="0 0 970 512" role="img" aria-labelledby="title">
+<title id="title">Original responsive Feather Cricket broadcast wireframes</title>
+<style>text{font:14px system-ui;fill:#eef2e5}.small{font:11px system-ui}.heading{font:700 20px system-ui}.screen{fill:#496850;stroke:#b9c5a7;stroke-width:2}.hud{fill:#172f30;stroke:#748b79;stroke-width:1.5}.cta{fill:#bfdd91}.ink{fill:#172f30}</style>
+<rect width="970" height="512" fill="#183634"/>
+<text x="35" y="55" class="heading">DESKTOP · BATTING</text>
+<text x="564" y="55" class="heading">MOBILE LANDSCAPE · LIVE BALL</text>
+<rect x="35" y="74" width="493" height="320" rx="10" class="screen"/>
+<path d="M263 171h46l73 170H183Z" fill="#a58d67"/>
+<path d="M251 205h71m-125 107h172m-86-135v-22m-8 22v-22m16 22v-22" stroke="#eef2e5" stroke-width="2"/>
+<rect x="52" y="91" width="222" height="46" rx="6" class="hud"/>
+<text x="66" y="110">PIG 38/2 · 4.2 overs</text><text x="66" y="127" class="small">CHC 71 · Need 34 from 22</text>
+<rect x="462" y="91" width="48" height="32" rx="6" class="hud"/><text x="469" y="111" class="small">Pause</text>
+<rect x="53" y="320" width="109" height="55" rx="6" class="hud"/>
+<text x="64" y="341" class="small">Striker · 18 (12)</text><text x="64" y="361" class="small">Bowler · 1–11</text>
+<rect x="211" y="344" width="148" height="31" rx="6" class="hud"/><text x="264" y="364" class="small">Timing</text>
+<rect x="425" y="325" width="85" height="50" rx="7" class="cta"/><text x="447" y="355" class="ink">Swing</text>
+<rect x="564" y="103" width="370" height="254" rx="16" class="screen"/>
+<path d="M730 178h37l49 125H682Z" fill="#a58d67"/>
+<path d="M724 195h51m-79 86h106" stroke="#eef2e5" stroke-width="2"/>
+<rect x="580" y="120" width="153" height="41" rx="6" class="hud"/><text x="594" y="138" class="small">PIG 38/2 · 4.2 overs</text><text x="594" y="152" class="small">Need 34 from 22</text>
+<rect x="868" y="120" width="49" height="38" rx="6" class="hud"/><text x="875" y="143" class="small">Pause</text>
+<rect x="582" y="291" width="71" height="47" rx="6" class="hud"/><text x="600" y="320" class="small">Cancel</text>
+<rect x="845" y="291" width="71" height="47" rx="6" class="cta"/><text x="867" y="320" class="ink">Run</text>
+<rect x="696" y="305" width="104" height="27" rx="5" class="hud"/><text x="728" y="322" class="small">Perfect</text>
+<text x="36" y="428">Bowling · delivery and target first, then primary Release</text>
+<text x="36" y="457">Replay · camera, speed, pause and skip</text>
+<text x="564" y="428">Controls sit beyond the wicket corridor.</text>
+<text x="564" y="457">Use native safe areas and thumb reach.</text>
+</svg>

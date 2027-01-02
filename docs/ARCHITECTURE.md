@@ -1,5 +1,9 @@
 # Technical architecture proposal
 
+## Phase 15.3A reconstruction study
+
+The isolated Blender → glTF → Babylon.js study lives under `experiments/reconstruction-slice/`. The design maps reconstructed presentation to existing commands, events and authoritative snapshots. Review the separation before authorizing production integration. [Architecture impact](reconstruction/ARCHITECTURE_IMPACT.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 Presentation reads `QuickMatch`, drill ticks and recorded evidence. `src/input/swipe.ts` filters primary-pointer gestures using distance, duration and direction thresholds. Practice and Quick Match route the resulting intent through their existing plan, and online uses the existing validated stroke and left/right commands. `src/characters/rig.ts` and `renderer.ts` ease joint poses and align the rotated bat at the simulation marker. Drill birds load with the player renderer on first use. `src/engine/tracking.ts` keeps reusable shot camera vectors. Replays retain the bounded frame format and one optional local blade marker per clip. The network wire format and server command validation remain the same.

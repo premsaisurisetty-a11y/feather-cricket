@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3A evidence and art gaps
+
+Public searches did not yield traceable footage for the exact MSD reference title. Primary camera, controls, pacing and audio observations remain open. The isolated rig uses blockout weights and a scripted trajectory. Tailored weight paint, complete clips, production loading budgets, art approval and agreed-device validation remain pending. [Reference register](reconstruction/REFERENCE_ANALYSIS.md) · [Prototype report](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 Gameplay feel and visual quality need owner playtest. Original assets and synthesized cues remain provisional under A4. Online remains snapshot-driven, so displayed contact depends on received samples. The local replay marker is stored only when the contact remains in the bounded ring. A7 and the Phase 15 software performance recovery gate stay open. Timed input, cricket policy, production hosting and rules retain their separate earlier approvals.
