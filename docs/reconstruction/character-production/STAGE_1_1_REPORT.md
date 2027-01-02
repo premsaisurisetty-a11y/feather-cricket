@@ -53,6 +53,8 @@ Root lint, strict type checks, production client and server builds, 269 headless
 
 [Corrected character showcase](https://f49510fc387081918b6b93318a4f9f1f--3000--preview.chatgpt.site/character-recovery/) · [Before-and-after evidence](STAGE_1_1_EVIDENCE.md) · [Asset and runtime results](STAGE_1_1_PERFORMANCE.md)
 
+On the Vercel Preview for the recovery branch, open **/character-recovery/** to review the corrected pilots. The root path serves the base game. The branch Vercel build packages both outputs into one artifact.
+
 On Windows with Node.js 24.x and PowerShell:
 
 ```powershell
