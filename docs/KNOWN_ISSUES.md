@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3B Stage 1 · Owner review and art handoff
+
+Both pilots require visual review and a manual corrective art pass. Physical-device performance remains unverified. Alternative kit shading, extreme joint deformation and seamless motion interpolation need additional polish. [Stage 1 limitations](reconstruction/character-production/STAGE_1_REPORT.md)
+
 ## Phase 15.3A-R · Evidence and dependencies
 
 Public storefront material was available for WCC2, WCC3 and Real Cricket. Public video playback could not be verified, and the exact MSD title remains unverified. Realistic venue budgets, the ratings migration, competitive allocation policy, toss timing and physical-device certification await separate review. [Reference register](reconstruction/REFERENCE_ANALYSIS.md)

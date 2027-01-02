@@ -1,0 +1,457 @@
+import './style.css'
+import '@babylonjs/loaders/glTF'
+import { Engine } from '@babylonjs/core/Engines/engine'
+import { Scene } from '@babylonjs/core/scene'
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera'
+import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight'
+import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight'
+import { Color3, Color4 } from '@babylonjs/core/Maths/math.color'
+import { Vector3, Quaternion } from '@babylonjs/core/Maths/math.vector'
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial'
+import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial'
+import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder'
+import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder'
+import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder'
+import { CreateLineSystem } from '@babylonjs/core/Meshes/Builders/linesBuilder'
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode'
+import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader'
+import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation'
+import type { AssetContainer } from '@babylonjs/core/assetContainer'
+import type { AnimationGroup } from '@babylonjs/core/Animations/animationGroup'
+import type { LinesMesh } from '@babylonjs/core/Meshes/linesMesh'
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+const canvas = $<HTMLCanvasElement>('world')
+const pilot = $<HTMLSelectElement>('pilot'), lod = $<HTMLSelectElement>('lod')
+const version = $<HTMLSelectElement>('version'), kit = $<HTMLSelectElement>('kit')
+const equipment = $<HTMLSelectElement>('equipment'), quality = $<HTMLSelectElement>('quality')
+const clip = $<HTMLSelectElement>('clip'), face = $<HTMLSelectElement>('face')
+const play = $<HTMLButtonElement>('play'), seek = $<HTMLInputElement>('seek')
+const status = $<HTMLParagraphElement>('status'), study = $<HTMLButtonElement>('study')
+const wire = $<HTMLInputElement>('wire'), bones = $<HTMLInputElement>('bones')
+const presets = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')]
+const metrics = $<HTMLOutputElement>('metrics')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const engine = new Engine(canvas,true,{preserveDrawingBuffer:true})
+const scene = new Scene(engine)
+scene.clearColor = new Color4(.24,.32,.29,1)
+const instrument = new SceneInstrumentation(scene)
+const camera = new ArcRotateCamera('Review camera',-1.15,1.38,4.5,new Vector3(0,.92,0),scene)
+camera.minZ=.045
+camera.maxZ=125
+camera.lowerRadiusLimit=.58
+camera.upperRadiusLimit=38
+camera.wheelDeltaPercentage=.035
+camera.pinchDeltaPercentage=.009
+camera.panningSensibility=0
+camera.attachControl(canvas,true)
+
+const sky = new HemisphericLight('Warm studio fill',new Vector3(.35,1,.72),scene)
+sky.intensity=.80
+sky.groundColor.set(.29,.31,.30)
+const key = new DirectionalLight('Key',new Vector3(-.6,-1.0,-.48),scene)
+key.intensity=1.38
+const rim = new DirectionalLight('Contouring light',new Vector3(.29,-.32,.8),scene)
+rim.diffuse.set(.72,.85,1)
+rim.intensity=.61
+
+function surface(name: string,color: string) {
+  const m=new StandardMaterial(name,scene)
+  m.diffuseColor=Color3.FromHexString(color)
+  m.specularColor.set(.06,.06,.06)
+  return m
+}
+const groundMaterial=surface('Matte stage','#364941')
+const turf=surface('Turf','#397447'), stripe=surface('Mowing stripe','#467d4d')
+const clay=surface('Rolled clay','#ae8a58'), paint=surface('Crease paint','#ebe5ce')
+const wood=surface('Wicket wood','#e7ca99'), leather=surface('Red ball','#a3252b')
+const seamMaterial=surface('Raised stitched seam','#dab795')
+const damp=surface('Contact shade','#283934')
+const ground=CreateBox('Inspection floor',{width:20,depth:20,height:.08},scene)
+ground.position.y=-.064
+ground.material=groundMaterial
+const pitchRoot=new TransformNode('Isolated pitch',scene)
+function box(name:string,x:number,y:number,z:number,width:number,height:number,depth:number,mat:StandardMaterial) {
+  const m=CreateBox(name,{width,height,depth},scene)
+  m.position.set(x,y,z)
+  m.material=mat
+  m.parent=pitchRoot
+  return m
+}
+box('Ground',0,-.08,0,99,.09,100,turf)
+for(let x=-36;x<=36;x+=8) box('Grass stripe',x,-.043,0,4,.023,96,stripe)
+box('Square',0,-.025,0,3.05,.044,20.12,clay)
+for(const end of [-1,1]) {
+  for(const z of [8.84,10.06]) box('Crease',0,.007,z*end,3.62,.012,.035,paint)
+  for(const x of [-1.32,1.32]) box('Return crease',x,.007,9.44*end,.035,.012,1.24,paint)
+  for(const x of [-.1065,0,.1065]) box('Stump',x,.355,10.06*end,.035,.71,.035,wood)
+  box('Bails',0,.718,10.06*end,.229,.02,.025,wood)
+}
+const ball=CreateSphere('Study ball',{diameter:.072,segments:18},scene)
+ball.material=leather
+ball.parent=pitchRoot
+const seam=CreateTorus('Ball seam',{diameter:.0722,thickness:.00165,tessellation:24},scene)
+seam.material=seamMaterial
+seam.rotation.z=.52
+seam.parent=ball
+pitchRoot.setEnabled(false)
+const blobs=[0,1].map(i=>{
+  const mesh=CreateSphere('Foot shade '+i,{diameter:1.02,segments:20},scene)
+  mesh.position.y=-.014
+  mesh.scaling.set(1,.016,.76)
+  mesh.material=damp
+  return mesh
+})
+
+type Kind='pigeon'|'rooster'
+type Pilot={
+  model: AssetContainer; anchor: TransformNode; kind: Kind; old:boolean;
+  nodes: Map<string,TransformNode>; group?: AnimationGroup
+}
+const cast:Pilot[]=[]
+let frameRatio=0, isPlaying=false, isStudy=false, isDisposed=false, generation=0
+let rigLines:LinesMesh|undefined
+let rigLineCount=0
+const assetBase=import.meta.env.BASE_URL+'models/'
+const names={pigeon:'Pigeon United',rooster:'Chicken Challengers'}
+const faceControls:Record<string,[number,number,number]> = {
+  Neutral:[0,0,0], Concentration:[-.36,.36,.025], Confidence:[.27,-.06,.03],
+  Happiness:[.22,-.22,.20], Disappointment:[.31,-.31,.06], Surprise:[.47,-.47,.37],
+  Determination:[-.26,.26,.10], Celebration:[.37,-.37,.44]
+}
+const colorHex={pigeon:{home:'#416cef',away:'#d9e8fc'},rooster:{home:'#db355c',away:'#f8c052'}}
+const pRelease=new Vector3(), pHit=new Vector3(), pNow=new Vector3(), pBounce=new Vector3()
+const leftGrip=new Vector3(), batSocket=new Vector3()
+let studyActors: {batter:Pilot;bowler:Pilot}|undefined
+
+function lock(locked:boolean) {
+  for (const el of [pilot,version,lod,clip,kit,equipment,play,seek,study]) el.disabled=locked
+}
+function releasePilot(a:Pilot) {
+  a.model.dispose()
+  a.anchor.dispose()
+}
+async function load(kind:Kind,old:boolean,detail:string) {
+  const file=old?'prototype-'+kind:kind+'-lod'+detail
+  const model=await LoadAssetContainerAsync(assetBase+file+'.glb',scene)
+  if(isDisposed){model.dispose();throw Error('Viewport disposed')}
+  const anchor=new TransformNode(file+'-anchor',scene)
+  model.addAllToScene()
+  for (const node of [...model.meshes,...model.transformNodes]) if (!node.parent) node.parent=anchor
+  const nodes=new Map([...model.transformNodes,...model.meshes].map(n=>[n.name,n]))
+  const actor:Pilot={model,anchor,kind,old,nodes}
+  for (const group of model.animationGroups) group.stop()
+  return actor
+}
+function pointFor(a:Pilot,name:string,point:Vector3) {
+  const node=a.nodes.get(name)
+  if(!node)throw Error('Missing marker '+name)
+  node.computeWorldMatrix(true)
+  point.copyFrom(node.getAbsolutePosition())
+}
+function palette(a:Pilot) {
+  if(a.old)return
+  const garment=a.model.materials.find(m=>m.name==='Franchise Fabric')
+  if(garment instanceof PBRMaterial) garment.albedoColor=Color3.FromHexString(colorHex[a.kind][kit.value==='away'?'away':'home'])
+  const defaults=isStudy?(a.kind==='pigeon'?'batting':'uniform'):equipment.value==='role'?(a.kind==='pigeon'?'batting':'uniform'):equipment.value
+  a.nodes.get('PadsHelmet')?.setEnabled(defaults==='batting')
+  a.nodes.get('Bat')?.setEnabled(defaults==='batting')
+  a.nodes.get('Keeper')?.setEnabled(defaults==='keeping')
+}
+function facial(a:Pilot) {
+  if(a.old)return
+  const angles=faceControls[face.value] ?? faceControls.Neutral
+  for(const [i,name] of ['brow.L','brow.R','jaw'].entries()) {
+    const node=a.nodes.get(name)
+    if(!node)continue
+    // Restore the authored rest orientation before layering the preview-only expression.
+    const q=restFace.get(node)
+    if(!q)continue
+    node.rotationQuaternion=q.multiply(Quaternion.RotationAxis(new Vector3(0,0,1),angles[i]))
+  }
+}
+const restFace=new WeakMap<TransformNode,Quaternion>()
+function selectGroup(a:Pilot,name:string) {
+  a.group?.stop()
+  a.group=a.model.animationGroups.find(g=>g.name===name) ?? a.model.animationGroups[0]
+  if(a.group){a.group.start(false);a.group.pause();a.group.goToFrame(a.group.from)}
+  for(const key of ['brow.L','brow.R','jaw']) {
+    const node=a.nodes.get(key)
+    if(node&&!restFace.has(node)) restFace.set(node,node.rotationQuaternion?.clone()??Quaternion.Identity())
+  }
+}
+function pose(a:Pilot,u:number) {
+  if(!a.group)return
+  a.group.goToFrame(a.group.from+(a.group.to-a.group.from)*Math.max(0,Math.min(1,u)))
+  facial(a)
+}
+function orbit(view:string) {
+  const isPair=cast.length===2&&!isStudy
+  const x=isPair?0:cast[0]?.anchor.position.x??0
+  let target=new Vector3(x,.91,0), alpha=1.18, beta=1.41, radius=isPair?5.38:3.9
+  if(view==='front')alpha=Math.PI/2
+  if(view==='side')alpha=0
+  if(view==='rear')alpha=-Math.PI/2
+  if(view==='face'){target=new Vector3(x,1.49,0);radius=1.47}
+  if(view==='marker') {
+    const a=cast[0]
+    if(a&&!a.old&&!isStudy){pointFor(a,a.kind==='pigeon'?'SOCKET_BAT_PRIMARY':'SOCKET_RELEASE',target);radius=1.64;alpha=.95}
+  }
+  if(view==='crease') {
+    if(!isStudy)return
+    target=new Vector3(0,1.12,-5.9);alpha=-1.16;beta=1.38;radius=6.4
+  }
+  if(view==='bowl') {
+    if(!isStudy)return
+    target=new Vector3(.42,1.10,8.7);alpha=.00;beta=1.40;radius=5.15
+  }
+  camera.setTarget(target)
+  camera.alpha=alpha
+  camera.beta=beta
+  camera.radius=radius
+  canvas.dataset.view=view
+  for(const button of presets) button.setAttribute('aria-pressed',String(button.dataset.view===view))
+}
+function controls() {
+  const actor=cast.find(a=>!a.old)??cast[0]
+  const selected=clip.value
+  clip.replaceChildren()
+  for (const group of actor?.model.animationGroups??[]) {
+    const option=new Option(group.name,group.name)
+    clip.add(option)
+  }
+  if([...clip.options].some(opt=>opt.value===selected))clip.value=selected
+  else if(actor?.kind==='pigeon'&&!actor.old)clip.value='Batting stance'
+  for(const a of cast) selectGroup(a,clip.value)
+  frameRatio=0
+  seek.value='0'
+}
+function setPlaying(value:boolean) {
+  isPlaying=value
+  play.textContent=value?'Pause':'Play'
+  canvas.dataset.playing=String(value)
+}
+function studyFrame(u:number) {
+  if(!studyActors)return
+  const {batter,bowler}=studyActors
+  const release=.36, contact=.58, celebrate=.83
+  const landing=8.45
+  bowler.anchor.position.z=landing+3.0*Math.max(0,1-u/release)
+  pose(bowler,u<=release?u/release*(76/105):76/105+Math.min(1,(u-release)/.20)*(29/105))
+  if(u>=celebrate&&batter.group?.name!=='Celebration')selectGroup(batter,'Celebration')
+  else if(u<celebrate&&batter.group?.name!=='Cover drive')selectGroup(batter,'Cover drive')
+  if(u>=celebrate)pose(batter,(u-celebrate)/(1-celebrate))
+  else pose(batter,u<=contact?(Math.max(0,u-.33)/(contact-.33))*(27/61):27/61+Math.min(1,(u-contact)/.22)*(34/61))
+  if(u<=release)pointFor(bowler,'SOCKET_RELEASE',pNow)
+  else if(u<=contact) {
+    const t=(u-release)/(contact-release)
+    if(t<=.72) {
+      Vector3.LerpToRef(pRelease,pBounce,t/.72,pNow)
+      pNow.y+=1.2*(t/.72)*(1-t/.72)
+    } else Vector3.LerpToRef(pBounce,pHit,(t-.72)/.28,pNow)
+  } else {
+    const dt=(u-contact)/(1-contact)
+    pNow.set(pHit.x-22*dt,Math.max(.039,pHit.y+8*dt-8*dt*dt),pHit.z+42*dt)
+  }
+  ball.position.copyFrom(pNow)
+  if(Math.abs(u-release)<.0001) {
+    pointFor(bowler,'SOCKET_RELEASE',pNow)
+    canvas.dataset.releaseError=String(Vector3.Distance(ball.position,pNow))
+  }
+  if(Math.abs(u-contact)<.0001) {
+    pointFor(batter,'MARK_BAT_FACE',pNow)
+    canvas.dataset.contactError=String(Vector3.Distance(ball.position,pNow))
+  }
+  const text=u<release?'Rooster run-up':u<contact?'Release and flight':u<celebrate?'Cover drive through contact':'Pigeon celebration'
+  if(status.textContent!==text)status.textContent=text
+}
+function alignStudy() {
+  if(!studyActors)return
+  const {batter,bowler}=studyActors
+  bowler.anchor.position.z=8.45
+  pose(bowler,76/105)
+  pose(batter,27/61)
+  pointFor(bowler,'SOCKET_RELEASE',pRelease)
+  pointFor(batter,'MARK_BAT_FACE',pHit)
+  pBounce.set(pHit.x*.72+pRelease.x*.28,.036,pHit.z*.72+pRelease.z*.28)
+}
+async function refresh() {
+  const id=++generation
+  setPlaying(false)
+  lock(true)
+  status.textContent='Loading models…'
+  canvas.dataset.ready='false'
+  delete canvas.dataset.metrics
+  const kind=pilot.value as Kind
+  const requests:Array<Promise<Pilot>>=isStudy?[load('pigeon',false,lod.value),load('rooster',false,lod.value)]:[
+    ...(version.value!=='old'?[load(kind,false,lod.value)]:[]),
+    ...(version.value!=='new'?[load(kind,true,lod.value)]:[])
+  ]
+  const results=await Promise.allSettled(requests)
+  const incoming=results.flatMap(result=>result.status==='fulfilled'?[result.value]:[])
+  if(id!==generation||isDisposed){incoming.forEach(releasePilot);return}
+  lock(false)
+  if(incoming.length!==requests.length) {
+    incoming.forEach(releasePilot)
+    const error=results.find(r=>r.status==='rejected')
+    status.textContent=error?.status==='rejected'?String(error.reason):'Asset unavailable'
+    return
+  }
+  cast.splice(0,cast.length,...incoming).forEach(releasePilot)
+  const first=cast[0]
+  pitchRoot.setEnabled(isStudy)
+  ground.setEnabled(!isStudy)
+  scene.clearColor=isStudy?new Color4(.47,.65,.75,1):new Color4(.24,.32,.29,1)
+  studyActors=undefined
+  if(isStudy){
+    cast[0].anchor.position.set(.73,0,-9.1)
+    cast[1].anchor.position.x=.35
+    cast[1].anchor.rotation.y=Math.PI
+    studyActors={batter:cast[0],bowler:cast[1]}
+    delete canvas.dataset.releaseError
+    delete canvas.dataset.contactError
+    selectGroup(cast[0],'Cover drive')
+    selectGroup(cast[1],'Fast delivery')
+    alignStudy()
+    frameRatio=0
+    seek.value='0'
+    studyFrame(0)
+  } else {
+    if(cast.length===2)cast.forEach((a,i)=>a.anchor.position.x=i===0?-1.0:1.0)
+    controls()
+    status.textContent=cast.length===2?'Current pilot at left · Phase 15.3A study at right':first.old?'Historical 15.3A character study':'Drag to orbit · scroll or pinch to zoom'
+  }
+  for(const a of cast){palette(a);for(const mat of a.model.materials)mat.wireframe=wire.checked}
+  for(const select of [pilot,version,clip,kit,equipment])select.disabled=isStudy
+  for(const button of presets) {
+    const pitchView=button.dataset.view==='crease'||button.dataset.view==='bowl'
+    button.disabled=pitchView!==isStudy
+  }
+  $<HTMLElement>('asset-title').textContent=isStudy?'Pigeon United / Chicken Challengers':names[kind]
+  $<HTMLElement>('stage-label').textContent=isStudy?'Scripted pitch study':'Character inspection'
+  study.textContent=isStudy?'Back to inspection':'Run pitch study'
+  orbit(isStudy?'crease':'three')
+  canvas.dataset.ready='true'
+  canvas.dataset.mode=isStudy?'study':'inspection'
+  canvas.dataset.lod=lod.value
+  if(isStudy&&!reduced.matches)setPlaying(true)
+}
+function updatePose() {
+  if(isStudy){studyFrame(frameRatio);return}
+  for(const actor of cast)pose(actor,frameRatio)
+}
+function configureQuality() {
+  engine.setHardwareScalingLevel(quality.value==='Low'?1.55:quality.value==='High'?Math.max(.65,1/devicePixelRatio):1)
+  rim.setEnabled(quality.value!=='Low')
+  canvas.dataset.quality=quality.value
+}
+function lines() {
+  if(!bones.checked){
+    rigLines?.dispose()
+    rigLines=undefined
+    rigLineCount=0
+    canvas.dataset.rigLines='0'
+    return
+  }
+  const points=cast.flatMap(a=>{
+    const chain:Vector3[][]=[]
+    for(const skeleton of a.model.skeletons)for(const bone of skeleton.bones) {
+      const child=bone.getTransformNode()
+      const parent=bone.getParent()?.getTransformNode()
+      if(!parent||!child)continue
+      parent.computeWorldMatrix(true); child.computeWorldMatrix(true)
+      chain.push([parent.absolutePosition.clone(),child.absolutePosition.clone()])
+    }
+    return chain
+  })
+  if(!points.length)return
+  if(rigLines&&rigLineCount===points.length) {
+    CreateLineSystem('Rig lines',{lines:points,instance:rigLines},scene)
+    return
+  }
+  rigLines?.dispose()
+  rigLines=CreateLineSystem('Rig lines',{lines:points,updatable:true},scene)
+  rigLines.color.set(1,.8,.2)
+  rigLines.renderingGroupId=1
+  rigLines.alwaysSelectAsActiveMesh=true
+  rigLineCount=points.length
+  canvas.dataset.rigLines=String(rigLineCount)
+}
+
+for(const el of [pilot,lod,version]) el.onchange=()=>void refresh()
+for(const el of [kit,equipment]) el.onchange=()=>cast.forEach(palette)
+face.onchange=()=>cast.forEach(facial)
+clip.onchange=()=>{
+  setPlaying(false)
+  frameRatio=0
+  seek.value='0'
+  cast.forEach(a=>selectGroup(a,clip.value))
+}
+quality.onchange=configureQuality
+study.onclick=()=>{isStudy=!isStudy;void refresh()}
+for(const preset of presets)preset.onclick=()=>orbit(preset.dataset.view!)
+$('zoom-in').onclick=()=>{camera.radius=Math.max(.6,camera.radius*.84)}
+$('zoom-out').onclick=()=>{camera.radius=Math.min(38,camera.radius*1.18)}
+seek.oninput=()=>{setPlaying(false);frameRatio=+seek.value/1000;updatePose()}
+play.onclick=()=>{
+  if(frameRatio>=1){frameRatio=0;seek.value='0'}
+  setPlaying(!isPlaying)
+}
+$('restart').onclick=()=>{frameRatio=0;seek.value='0';updatePose()}
+wire.onchange=()=>{for(const a of cast)for(const m of a.model.materials)m.wireframe=wire.checked}
+bones.onchange=lines
+const resize=new ResizeObserver(()=>engine.resize())
+resize.observe(canvas)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)})
+window.addEventListener('pagehide',()=>{
+  isDisposed=true
+  resize.disconnect()
+  engine.stopRenderLoop()
+  cast.splice(0).forEach(releasePilot)
+  instrument.dispose()
+  scene.dispose()
+  engine.dispose()
+},{once:true})
+configureQuality()
+void refresh()
+let shownAt=0
+let samples:number[]=[]
+function draw() {
+  const began=performance.now()
+  if(isPlaying) {
+    const seconds=isStudy?7.6:Math.max(.35,(cast[0]?.group?.to??30)/30)
+    frameRatio=Math.min(1,frameRatio+Math.min(.080,engine.getDeltaTime()/1000)/seconds)
+    seek.value=String(Math.round(frameRatio*1000))
+    if(frameRatio>=1)setPlaying(false)
+  }
+  updatePose()
+  for(const [i,blob] of blobs.entries()){
+    const a=cast[i]
+    blob.setEnabled(!!a)
+    if(a)blob.position.set(a.anchor.position.x,-.008,a.anchor.position.z)
+  }
+  if(bones.checked)lines()
+  samples.push(performance.now()-began)
+  scene.render()
+  const now=performance.now()
+  if(now-shownAt>800) {
+    const sorted=samples.sort((a,b)=>a-b)
+    const p95=sorted[Math.floor((sorted.length-1)*.95)]??0
+    const tris=cast.reduce((sum,a)=>sum+a.model.meshes.reduce((n,m)=>n+(m.isEnabled()?m.getTotalIndices()/3:0),0),0)
+    const actor=cast.find(a=>!a.old)
+    if(actor){
+      pointFor(actor,'SOCKET_GLOVE_L',leftGrip)
+      pointFor(actor,'SOCKET_BAT_SECONDARY',batSocket)
+      canvas.dataset.secondaryGripGap=String(Vector3.Distance(leftGrip,batSocket))
+    }
+    canvas.dataset.alpha=String(camera.alpha)
+    canvas.dataset.radius=String(camera.radius)
+    const report={actorSubMeshes:cast.reduce((sum,a)=>sum+a.model.meshes.reduce((n,m)=>n+(m.isEnabled()?(m.subMeshes?.length??0):0),0),0),draws:instrument.drawCallsCounter.current,triangles:tris,joints:cast.reduce((n,a)=>n+a.model.skeletons.reduce((acc,s)=>acc+s.bones.length,0),0),
+      poseP95:Number(p95.toFixed(2)),fps:Math.round(engine.getFps()),meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length}
+    canvas.dataset.metrics=JSON.stringify(report)
+    metrics.value=report.draws+' total draws · '+tris.toLocaleString()+' character triangles · '+report.joints+' joints · '+report.poseP95+' ms pose p95 · '+report.fps+' FPS'
+    samples=[]
+    shownAt=now
+  }
+}
+engine.runRenderLoop(draw)

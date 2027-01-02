@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3B Stage 1 · Character checks
+
+Check both Blender sources and six GLBs for required animations and sockets, normalized skin weights, UVs, single atlas, decreasing complexity and shared rig joint count. Headed desktop and landscape touch scenarios cover loading, orbit, playback, frozen marker distance, side-by-side comparison, quality, LOD and scene resource recovery. [Verification](reconstruction/character-production/VALIDATION.md)
+
 ## Phase 15.3A-R · Blueprint checks
 
 Validate links, SVG diagram structure, all twelve reconciled roster entries, branch ancestry and executable tree equality. Future acceptance adds rating/format calibration, authoritative team exposure and lifecycle tests, idempotent toss/reconnect and equipment marker checks, without weakening gameplay or hardware gates. [Architecture compatibility](reconstruction/ARCHITECTURE_IMPACT.md)

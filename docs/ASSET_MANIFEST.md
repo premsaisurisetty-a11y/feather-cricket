@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.3B Stage 1 · Pilot character assets
+
+The isolated showcase packages three authored GLB LODs and editable Blender scenes per Pigeon and Rooster, original packed texture, scripted demo gear and pose studies, original browser captures and a silent motion study. Historical comparison files reuse the Phase 15.3A prototype bytes. The live asset catalog is unchanged. [Asset handoff](reconstruction/character-production/STAGE_1_REPORT.md)
+
 ## Phase 15.3A-R · Original design diagrams
 
 The updated desktop/mobile wireframes and two original toss coin face studies are documentation-only assets. The isolated cartoon prototype and all game assets are preserved. Realistic venue and equipment work remains a proposed production asset set. [Coin design](reconstruction/COIN_TOSS_DESIGN.md)

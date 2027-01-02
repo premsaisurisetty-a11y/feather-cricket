@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feather Cricket | Pilot Character Review</title>
+  <link rel="icon" href="data:,">
+  <script type="module" src="./showcase.ts"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="identity"><strong>Feather Cricket</strong><span>Small Potato Studios</span></div>
+    <h1>Pilot character review</h1>
+    <button id="study" type="button">Run pitch study</button>
+  </header>
+  <div class="review">
+    <section class="stage" aria-label="Interactive 3D viewport">
+      <canvas id="world" aria-label="3D character, drag to orbit and use wheel or pinch to zoom" tabindex="0"></canvas>
+      <div class="stage-top"><span id="asset-title">Pigeon United</span><span id="stage-label">Character inspection</span></div>
+      <div class="stage-bottom"><p id="status" role="status" aria-live="polite">Loading models…</p>
+      <div class="transport" aria-label="Playback">
+        <button id="play" type="button">Play</button>
+        <label><span class="screen-reader">Animation position</span><input id="seek" type="range" min="0" max="1000" value="0"></label>
+        <button id="restart" type="button">Restart</button>
+      </div></div>
+    </section>
+    <aside aria-label="Character and camera controls">
+      <section><h2>Character</h2>
+        <div class="pair"><label>Pilot<select id="pilot"><option value="pigeon">Pigeon United</option><option value="rooster">Chicken Challengers</option></select></label>
+        <label>Asset<select id="version"><option value="new">Current pilot</option><option value="compare">Compare both</option><option value="old">15.3A study</option></select></label></div>
+        <div class="pair"><label>Uniform<select id="kit"><option value="home">Home kit</option><option value="away">Away kit</option></select></label>
+        <label>Equipment<select id="equipment"><option value="role">Role equipment</option><option value="uniform">Uniform only</option><option value="batting">Batting kit</option><option value="keeping">Keeper gloves</option></select></label></div>
+        <div class="pair"><label>Detail<select id="lod"><option value="0">LOD 0 · close</option><option value="1">LOD 1 · field</option><option value="2">LOD 2 · wide</option></select></label>
+        <label>Graphics<select id="quality"><option>Low</option><option selected>Standard</option><option>High</option></select></label></div>
+      </section>
+      <section><h2>Movement</h2>
+        <label>Animation<select id="clip"></select></label>
+        <label>Expression<select id="face"><option>Neutral</option><option>Concentration</option><option>Confidence</option><option>Happiness</option><option>Disappointment</option><option>Surprise</option><option>Determination</option><option>Celebration</option></select></label>
+      </section>
+      <section><h2>Views</h2>
+        <div class="views" aria-label="Camera presets">
+          <button data-view="front" type="button">Front</button><button data-view="side" type="button">Side</button><button data-view="rear" type="button">Rear</button>
+          <button data-view="three" type="button">¾ view</button><button data-view="face" type="button">Face</button><button data-view="marker" type="button">Grip / release</button>
+          <button data-view="crease" type="button">Behind batter</button><button data-view="bowl" type="button">Side-on bowl</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <div class="pair tools"><label><input id="wire" type="checkbox">Wireframe</label><label><input id="bones" type="checkbox">Skeleton</label></div>
+      </section>
+      <details><summary>Render diagnostics</summary><output id="metrics">Waiting for asset</output></details>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

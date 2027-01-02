@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 15.3B Stage 1 · Character showcase measurements
+
+The pilot showcase tracks geometry counts, GLB sizes, materials, actual submitted draws, CPU scene-pose time and software-rendered FPS. The stage uses the existing foreground budgets and leaves device and gameplay performance gates open. [Pilot measurements](reconstruction/character-production/PERFORMANCE_REPORT.md)
+
 ## Phase 15.3A-R · Feasibility budgets
 
 No new performance claims in this documentation phase. The 60 FPS capable-desktop and stable 30 FPS supported-mobile targets remain open. The revised budget includes realistic turf, crowds, lights, coin toss, assignment and attribute overhead. [Reconstruction budget](reconstruction/PERFORMANCE_BUDGET.md)

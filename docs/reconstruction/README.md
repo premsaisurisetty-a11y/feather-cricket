@@ -9,3 +9,5 @@ Original cartoon birds play professional cricket in realistic venues. The produc
 | Cricket mechanics and balance | [Batting](BATTING_DESIGN.md) · [Bowling](BOWLING_DESIGN.md) · [Fielding and keeping](FIELDING_DESIGN.md) · [Species strengths and trade-offs](SPECIES_ATTRIBUTE_DESIGN.md) · [Player balance](PLAYER_BALANCE_DESIGN.md) |
 | Match presentation | [Realistic venues](STADIUM_DESIGN.md) · [Lighting](LIGHTING_AND_GRAPHICS.md) · [Cameras](CAMERA_DESIGN.md) · [Desktop and mobile UI](UI_UX_DESIGN.md) · [Commentary and sound](AUDIO_DESIGN.md) · [Coin toss](COIN_TOSS_DESIGN.md) |
 | Architecture and delivery | [Multiplayer team allocation](MULTIPLAYER_TEAM_ALLOCATION.md) · [Architecture impact](ARCHITECTURE_IMPACT.md) · [Performance budgets](PERFORMANCE_BUDGET.md) · [Historical prototype](VERTICAL_SLICE_REPORT.md) · [Implementation roadmap](IMPLEMENTATION_ROADMAP.md) |
+
+[Stage 1 character pilots and showcase](character-production/STAGE_1_REPORT.md) records the subsequent two-character work.

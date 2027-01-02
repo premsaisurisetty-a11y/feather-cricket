@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.3B · Stage 1 character pilots
+
+Stage 1 authorizes only the original Pigeon and Rooster assets, source rig, cricket-motion feasibility and isolated review. Gate B7 requires separate owner approval of both characters. The other ten species, Phase 15.3C, Phase 16, A3–A7 and recovery/physical-device performance gates stay pending. [Pilot engineering report](reconstruction/character-production/STAGE_1_REPORT.md)
+
 ## Phase 15.3A-R · Realistic blueprint revision
 
 The verified Phase 15.3A source is 552a859. The revised blueprint covers professional environments, gameplay technique, natural species attributes, allocation, coin toss, broadcast wireframes and feasibility. A3–A7, prior performance gates and owner acceptance remain open. [Implementation roadmap](reconstruction/IMPLEMENTATION_ROADMAP.md)

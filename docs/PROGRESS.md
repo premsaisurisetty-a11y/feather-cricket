@@ -1,5 +1,16 @@
 # Development progress
 
+## Phase 15.3B · Stage 1 production character pilots
+
+1. **Source and scope**. Verified 25ecd3f and isolated the two-character production pilot branch. No changes entered the production simulation, assets or previous prototype.
+2. **Authored**. Two original editable Blender masters with shared skeleton, expressions, kit, realistic equipment shapes, named socket markers, 35 combined pose-study clips and three LODs per species.
+3. **Showcase**. Isolated Babylon.js review with old/new comparisons, camera and equipment controls, a mini pitch staging area and visual-only release, striking and celebration.
+4. **Verification**. Root lint and types, production client/server builds, 269 headless cases, 13 network checks and 30 deterministic parity fixtures passed. Nine isolated asset tests and headed desktop and landscape touch showcase verification passed. [Detailed verification](reconstruction/character-production/VALIDATION.md)
+5. **Evidence**. [Desktop and mobile views, renders and actual gameplay-study recording](reconstruction/character-production/STAGE_1_REPORT.md).
+6. **Performance**. Measured geometry, submitted scene draws and CPU pose-processing samples in headed Chromium software rendering. Nearby/wide geometry and active-match transfer need optimization. No physical-device claim.
+7. **Acceptance**. B7 owner approval pending. Manual equipment fit, exceptional joints, clip transitions and character polish remain open. A3–A7 remain pending.
+8. **Next milestone**. Owner review of both pilots. The remaining species and reconstruction phases await separate authorization.
+
 ## Phase 15.3A-R · Realistic blueprint revision
 
 1. **Completed**. Retained the original Option A character designs and revised the blueprint for professional cricket grounds, technique and presentation. Added six design specifications covering direction, attributes, ratings, allocation, toss and decisions.

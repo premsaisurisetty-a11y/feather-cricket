@@ -3,7 +3,8 @@
 | Milestone | Scope and complexity | Exit evidence |
 | --- | --- | --- |
 | 15.3A-R | Realistic reconstruction blueprint · medium | Original Option A retained, revised references and specifications, attribute/allocations/toss feasibility, wireframes and source preservation |
-| 15.3B | Production cartoon characters · very high | Owner-approved pilot Pigeon and Rooster, complete roster topology/rig/kit/expressions and mobile readability |
+| 15.3B Stage 1 | Pigeon and Rooster pilots · very high | Editable masters and three GLB tiers each, original gear, animated marker studies and owner review. [Stage report](character-production/STAGE_1_REPORT.md) |
+| 15.3B after pilot approval | Remaining ten characters · very high | Owner-approved pilots followed by separately authorized roster topology/rig/kit/expressions and mobile readability |
 | 15.3C | Authentic gameplay and species attributes · high | Audited control mappings, command and ratings approval, parity fixtures, frozen manifest and accessibility |
 | 15.3D | Professional cricket animations · very high | Authentic stroke, pace/spin, running, keeping and toss clips with exact actor and equipment markers |
 | 15.3E | Realistic stadiums and graphics · high | Feather Arena pilot, eight venue identities, anchor validation, day/night and lighting/quality matrix |

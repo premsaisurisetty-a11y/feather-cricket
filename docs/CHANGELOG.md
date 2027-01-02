@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 15.3B Stage 1
+
+Added two editable character pilots, six GLBs, an isolated inspection showcase and an authentic-cricket pose and marker study. [Pilot report](reconstruction/character-production/STAGE_1_REPORT.md)
+
 ## Phase 15.3A-R · Realistic reconstruction blueprint
 
 Revised the environment, mechanics, animation and broadcast direction for authentic professional cricket with cartoon birds. Added species and player balance proposals, automatic multiplayer allocation and authoritative cinematic toss. The existing game and playable prototype are preserved. [Blueprint](reconstruction/README.md)
