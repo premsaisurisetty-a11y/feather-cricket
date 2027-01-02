@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 15.3B · Stage 2 character roster
+
+Stage 2 uses isolated review workloads and SwiftShader. [Formation and budget results](reconstruction/character-production/ROSTER_PERFORMANCE_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Paired character performance
 
 Reduced lower LOD geometry, unique hero asset bytes and showcase entry transfer. Paired software results and budget handling remain separate from hardware acceptance. [Detailed before-and-after report](reconstruction/character-production/STAGE_1_1_PERFORMANCE.md)

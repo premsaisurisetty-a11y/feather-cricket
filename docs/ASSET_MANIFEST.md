@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.3B · Stage 2 character roster
+
+Twelve editable Blender masters and 36 GLB LOD exports are available in the isolated showcase. The ten new species share a separate atlas. The original pilot files are preserved. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Corrected pilot assets
 
 The showcase includes the two updated editable Blender sources, six corrected GLBs and a shared atlas. The original Stage 1 evidence and Phase 15.3A prototype remain. [Asset comparisons](reconstruction/character-production/STAGE_1_1_EVIDENCE.md)

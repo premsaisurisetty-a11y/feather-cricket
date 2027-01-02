@@ -1,0 +1,1886 @@
+[
+  {
+    "species": "pigeon",
+    "id": "united",
+    "name": "Pigeon United",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#2456cc\" stroke=\"#ffffff\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M9 23L43 32 75 12 63 43 35 58 17 49 36 45Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#2456cc",
+        "accent": "#ffffff",
+        "helmet": "#2456cc",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#2456cc",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "H-01",
+        "name": "Arlo Kest",
+        "number": 1,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-02",
+        "name": "Mira Drift",
+        "number": 8,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-03",
+        "name": "Isha Wren",
+        "number": 15,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "H-04",
+        "name": "Elio Nettle",
+        "number": 22,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-05",
+        "name": "Juno Bramble",
+        "number": 29,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "H-06",
+        "name": "Rhea Moor",
+        "number": 36,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-07",
+        "name": "Sol Frost",
+        "number": 43,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-08",
+        "name": "Cleo Shade",
+        "number": 50,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-09",
+        "name": "Miro Reed",
+        "number": 57,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-10",
+        "name": "Nyla Crest",
+        "number": 64,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-11",
+        "name": "Rio Finch",
+        "number": 71,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-12",
+        "name": "Quin Pike",
+        "number": 78,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-13",
+        "name": "Oren Coast",
+        "number": 85,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-14",
+        "name": "Teo Flint",
+        "number": 92,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "H-15",
+        "name": "Veda Sage",
+        "number": 2,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "rooster",
+    "id": "challengers",
+    "name": "Chicken Challengers",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#ae163b\" stroke=\"#ffc93b\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ffc93b\" d=\"M20 58L13 25 31 33 39 9 48 31 69 19 59 57Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#ae163b",
+        "accent": "#ffc93b",
+        "helmet": "#ae163b",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#ae163b",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "C-01",
+        "name": "Nima Ashdown",
+        "number": 6,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-02",
+        "name": "Tavi Sunfall",
+        "number": 13,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-03",
+        "name": "Pax Rain",
+        "number": 20,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "C-04",
+        "name": "Dax Bower",
+        "number": 27,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-05",
+        "name": "Kavi Moss",
+        "number": 34,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "C-06",
+        "name": "Zeke Quill",
+        "number": 41,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-07",
+        "name": "Uma Brook",
+        "number": 48,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-08",
+        "name": "Remy Lodge",
+        "number": 55,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-09",
+        "name": "Luma Tarn",
+        "number": 62,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-10",
+        "name": "Sora Vane",
+        "number": 69,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-11",
+        "name": "Kira Rill",
+        "number": 76,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-12",
+        "name": "Arlo Thorn",
+        "number": 83,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-13",
+        "name": "Mira Skye",
+        "number": 90,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-14",
+        "name": "Isha Fen",
+        "number": 97,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "C-15",
+        "name": "Elio Ember",
+        "number": 7,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "eagle",
+    "id": "titans",
+    "name": "Eagle Titans",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#161728\" stroke=\"#ffbb32\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ffbb32\" d=\"M5 17L34 27 40 19 47 27 75 17 58 41 47 39 40 64 32 39 22 41Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#161728",
+        "accent": "#ffbb32",
+        "helmet": "#161728",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#161728",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "E-01",
+        "name": "Juno Vale",
+        "number": 11,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-02",
+        "name": "Rhea Gale",
+        "number": 18,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-03",
+        "name": "Sol Kest",
+        "number": 25,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "E-04",
+        "name": "Cleo Drift",
+        "number": 32,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-05",
+        "name": "Miro Wren",
+        "number": 39,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "E-06",
+        "name": "Nyla Nettle",
+        "number": 46,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-07",
+        "name": "Rio Bramble",
+        "number": 53,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-08",
+        "name": "Quin Moor",
+        "number": 60,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-09",
+        "name": "Oren Frost",
+        "number": 67,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-10",
+        "name": "Teo Shade",
+        "number": 74,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-11",
+        "name": "Veda Reed",
+        "number": 81,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-12",
+        "name": "Nima Crest",
+        "number": 88,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-13",
+        "name": "Tavi Finch",
+        "number": 95,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-14",
+        "name": "Pax Pike",
+        "number": 5,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "E-15",
+        "name": "Dax Coast",
+        "number": 12,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "crow",
+    "id": "strikers",
+    "name": "Crow Strikers",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#7435c8\" stroke=\"#140f26\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#140f26\" d=\"M11 49L37 12 65 18 49 29 70 33 42 45 24 65 31 43Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#7435c8",
+        "accent": "#140f26",
+        "helmet": "#7435c8",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#7435c8",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "K-01",
+        "name": "Kavi Flint",
+        "number": 16,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-02",
+        "name": "Zeke Sage",
+        "number": 23,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-03",
+        "name": "Uma Ashdown",
+        "number": 30,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "K-04",
+        "name": "Remy Sunfall",
+        "number": 37,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-05",
+        "name": "Luma Rain",
+        "number": 44,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "K-06",
+        "name": "Sora Bower",
+        "number": 51,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-07",
+        "name": "Kira Moss",
+        "number": 58,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-08",
+        "name": "Arlo Quill",
+        "number": 65,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-09",
+        "name": "Mira Brook",
+        "number": 72,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-10",
+        "name": "Isha Lodge",
+        "number": 79,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-11",
+        "name": "Elio Tarn",
+        "number": 86,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-12",
+        "name": "Juno Vane",
+        "number": 93,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-13",
+        "name": "Rhea Rill",
+        "number": 3,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-14",
+        "name": "Sol Thorn",
+        "number": 10,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "K-15",
+        "name": "Cleo Skye",
+        "number": 17,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "duck",
+    "id": "dynamos",
+    "name": "Duck Dynamos",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#ffd322\" stroke=\"#102752\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#102752\" d=\"M8 39Q26 9 43 29T74 24Q63 62 38 46T8 54Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#ffd322",
+        "accent": "#102752",
+        "helmet": "#ffd322",
+        "ink": "#091735"
+      },
+      "Away": {
+        "shirt": "#101936",
+        "accent": "#ffd322",
+        "helmet": "#101936",
+        "ink": "#ffffff"
+      }
+    },
+    "players": [
+      {
+        "id": "D-01",
+        "name": "Miro Fen",
+        "number": 21,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-02",
+        "name": "Nyla Ember",
+        "number": 28,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-03",
+        "name": "Rio Vale",
+        "number": 35,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "D-04",
+        "name": "Quin Gale",
+        "number": 42,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-05",
+        "name": "Oren Kest",
+        "number": 49,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "D-06",
+        "name": "Teo Drift",
+        "number": 56,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-07",
+        "name": "Veda Wren",
+        "number": 63,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-08",
+        "name": "Nima Nettle",
+        "number": 70,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-09",
+        "name": "Tavi Bramble",
+        "number": 77,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-10",
+        "name": "Pax Moor",
+        "number": 84,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-11",
+        "name": "Dax Frost",
+        "number": 91,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-12",
+        "name": "Kavi Shade",
+        "number": 1,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-13",
+        "name": "Zeke Reed",
+        "number": 8,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-14",
+        "name": "Uma Crest",
+        "number": 15,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "D-15",
+        "name": "Remy Finch",
+        "number": 22,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "parrot",
+    "id": "rangers",
+    "name": "Parrot Rangers",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#008255\" stroke=\"#ff8028\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ff8028\" d=\"M12 51Q14 7 50 16L71 31 45 34Q65 46 47 64L37 40Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#008255",
+        "accent": "#ff8028",
+        "helmet": "#008255",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#008255",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "R-01",
+        "name": "Luma Pike",
+        "number": 26,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-02",
+        "name": "Sora Coast",
+        "number": 33,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-03",
+        "name": "Kira Flint",
+        "number": 40,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "R-04",
+        "name": "Arlo Sage",
+        "number": 47,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-05",
+        "name": "Mira Ashdown",
+        "number": 54,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "R-06",
+        "name": "Isha Sunfall",
+        "number": 61,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-07",
+        "name": "Elio Rain",
+        "number": 68,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-08",
+        "name": "Juno Bower",
+        "number": 75,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-09",
+        "name": "Rhea Moss",
+        "number": 82,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-10",
+        "name": "Sol Quill",
+        "number": 89,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-11",
+        "name": "Cleo Brook",
+        "number": 96,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-12",
+        "name": "Miro Lodge",
+        "number": 6,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-13",
+        "name": "Nyla Tarn",
+        "number": 13,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-14",
+        "name": "Rio Vane",
+        "number": 20,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "R-15",
+        "name": "Quin Rill",
+        "number": 27,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "owl",
+    "id": "guardians",
+    "name": "Owl Guardians",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#673921\" stroke=\"#d79752\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#d79752\" d=\"M12 12L40 26 68 12 62 46 40 63 18 46ZM20 31L35 37 28 44ZM60 31L45 37 52 44Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#673921",
+        "accent": "#d79752",
+        "helmet": "#673921",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#673921",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "G-01",
+        "name": "Oren Thorn",
+        "number": 31,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-02",
+        "name": "Teo Skye",
+        "number": 38,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-03",
+        "name": "Veda Fen",
+        "number": 45,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "G-04",
+        "name": "Nima Ember",
+        "number": 52,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-05",
+        "name": "Tavi Vale",
+        "number": 59,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "G-06",
+        "name": "Pax Gale",
+        "number": 66,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-07",
+        "name": "Dax Kest",
+        "number": 73,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-08",
+        "name": "Kavi Drift",
+        "number": 80,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-09",
+        "name": "Zeke Wren",
+        "number": 87,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-10",
+        "name": "Uma Nettle",
+        "number": 94,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-11",
+        "name": "Remy Bramble",
+        "number": 4,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-12",
+        "name": "Luma Moor",
+        "number": 11,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-13",
+        "name": "Sora Frost",
+        "number": 18,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-14",
+        "name": "Kira Shade",
+        "number": 25,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "G-15",
+        "name": "Arlo Reed",
+        "number": 32,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "peacock",
+    "id": "emperors",
+    "name": "Peacock Emperors",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#008187\" stroke=\"#254bc2\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M40 65L8 29 22 19 34 40 29 12 51 12 46 40 58 19 72 29Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#008187",
+        "accent": "#254bc2",
+        "helmet": "#008187",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#fff8e4",
+        "accent": "#008187",
+        "helmet": "#fff8e4",
+        "ink": "#091735"
+      }
+    },
+    "players": [
+      {
+        "id": "P-01",
+        "name": "Mira Crest",
+        "number": 36,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-02",
+        "name": "Isha Finch",
+        "number": 43,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-03",
+        "name": "Elio Pike",
+        "number": 50,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "P-04",
+        "name": "Juno Coast",
+        "number": 57,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-05",
+        "name": "Rhea Flint",
+        "number": 64,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "P-06",
+        "name": "Sol Sage",
+        "number": 71,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-07",
+        "name": "Cleo Ashdown",
+        "number": 78,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-08",
+        "name": "Miro Sunfall",
+        "number": 85,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-09",
+        "name": "Nyla Rain",
+        "number": 92,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-10",
+        "name": "Rio Bower",
+        "number": 2,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-11",
+        "name": "Quin Moss",
+        "number": 9,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-12",
+        "name": "Oren Quill",
+        "number": 16,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-13",
+        "name": "Teo Brook",
+        "number": 23,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-14",
+        "name": "Veda Lodge",
+        "number": 30,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "P-15",
+        "name": "Nima Tarn",
+        "number": 37,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "penguin",
+    "id": "warriors",
+    "name": "Penguin Warriors",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#f6fafc\" stroke=\"#121827\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#121827\" d=\"M8 55L25 24 36 37 48 11 71 55 40 45Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#f6fafc",
+        "accent": "#121827",
+        "helmet": "#f6fafc",
+        "ink": "#091735"
+      },
+      "Away": {
+        "shirt": "#101936",
+        "accent": "#f6fafc",
+        "helmet": "#101936",
+        "ink": "#ffffff"
+      }
+    },
+    "players": [
+      {
+        "id": "W-01",
+        "name": "Tavi Vane",
+        "number": 41,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-02",
+        "name": "Pax Rill",
+        "number": 48,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-03",
+        "name": "Dax Thorn",
+        "number": 55,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "W-04",
+        "name": "Kavi Skye",
+        "number": 62,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-05",
+        "name": "Zeke Fen",
+        "number": 69,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "W-06",
+        "name": "Uma Ember",
+        "number": 76,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-07",
+        "name": "Remy Vale",
+        "number": 83,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-08",
+        "name": "Luma Gale",
+        "number": 90,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-09",
+        "name": "Sora Kest",
+        "number": 97,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-10",
+        "name": "Kira Drift",
+        "number": 7,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-11",
+        "name": "Arlo Wren",
+        "number": 14,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-12",
+        "name": "Mira Nettle",
+        "number": 21,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-13",
+        "name": "Isha Bramble",
+        "number": 28,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-14",
+        "name": "Elio Moor",
+        "number": 35,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "W-15",
+        "name": "Juno Frost",
+        "number": 42,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "flamingo",
+    "id": "royals",
+    "name": "Flamingo Royals",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#ee4b94\" stroke=\"#ffffff\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M22 63Q17 42 41 30T28 23L14 18Q53 -3 60 18T37 47L59 63Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#ee4b94",
+        "accent": "#ffffff",
+        "helmet": "#ee4b94",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#101936",
+        "accent": "#ee4b94",
+        "helmet": "#101936",
+        "ink": "#ffffff"
+      }
+    },
+    "players": [
+      {
+        "id": "F-01",
+        "name": "Rhea Shade",
+        "number": 46,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-02",
+        "name": "Sol Reed",
+        "number": 53,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-03",
+        "name": "Cleo Crest",
+        "number": 60,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "F-04",
+        "name": "Miro Finch",
+        "number": 67,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-05",
+        "name": "Nyla Pike",
+        "number": 74,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "F-06",
+        "name": "Rio Coast",
+        "number": 81,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-07",
+        "name": "Quin Flint",
+        "number": 88,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-08",
+        "name": "Oren Sage",
+        "number": 95,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-09",
+        "name": "Teo Ashdown",
+        "number": 5,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-10",
+        "name": "Veda Sunfall",
+        "number": 12,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-11",
+        "name": "Nima Rain",
+        "number": 19,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-12",
+        "name": "Tavi Bower",
+        "number": 26,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-13",
+        "name": "Pax Moss",
+        "number": 33,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-14",
+        "name": "Dax Quill",
+        "number": 40,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "F-15",
+        "name": "Kavi Brook",
+        "number": 47,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "sparrow",
+    "id": "stars",
+    "name": "Sparrow Superstars",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#c58d56\" stroke=\"#fff0c9\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#fff0c9\" d=\"M40 7L48 27 72 29 54 43 60 65 40 51 20 65 26 43 8 29 32 27Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#c58d56",
+        "accent": "#fff0c9",
+        "helmet": "#c58d56",
+        "ink": "#091735"
+      },
+      "Away": {
+        "shirt": "#101936",
+        "accent": "#c58d56",
+        "helmet": "#101936",
+        "ink": "#ffffff"
+      }
+    },
+    "players": [
+      {
+        "id": "S-01",
+        "name": "Zeke Lodge",
+        "number": 51,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-02",
+        "name": "Uma Tarn",
+        "number": 58,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-03",
+        "name": "Remy Vane",
+        "number": 65,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "S-04",
+        "name": "Luma Rill",
+        "number": 72,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-05",
+        "name": "Sora Thorn",
+        "number": 79,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "S-06",
+        "name": "Kira Skye",
+        "number": 86,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-07",
+        "name": "Arlo Fen",
+        "number": 93,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-08",
+        "name": "Mira Ember",
+        "number": 3,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-09",
+        "name": "Isha Vale",
+        "number": 10,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-10",
+        "name": "Elio Gale",
+        "number": 17,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-11",
+        "name": "Juno Kest",
+        "number": 24,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-12",
+        "name": "Rhea Drift",
+        "number": 31,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-13",
+        "name": "Sol Wren",
+        "number": 38,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-14",
+        "name": "Cleo Nettle",
+        "number": 45,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "S-15",
+        "name": "Miro Bramble",
+        "number": 52,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  },
+  {
+    "species": "ostrich",
+    "id": "giants",
+    "name": "Ostrich Giants",
+    "crest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 86\"><path fill=\"#f26318\" stroke=\"#252a35\" stroke-width=\"4\" d=\"M40 3L76 13V45Q72 69 40 83Q8 69 4 45V13Z\"/><path fill-rule=\"evenodd\" fill=\"#252a35\" d=\"M9 54L42 11 32 38 68 15 43 62 47 41Z\"/></svg>",
+    "kits": {
+      "Home": {
+        "shirt": "#f26318",
+        "accent": "#252a35",
+        "helmet": "#f26318",
+        "ink": "#ffffff"
+      },
+      "Away": {
+        "shirt": "#101936",
+        "accent": "#f26318",
+        "helmet": "#101936",
+        "ink": "#ffffff"
+      }
+    },
+    "players": [
+      {
+        "id": "O-01",
+        "name": "Nyla Moor",
+        "number": 56,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-02",
+        "name": "Rio Frost",
+        "number": 63,
+        "role": "Opening batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-03",
+        "name": "Quin Shade",
+        "number": 70,
+        "role": "Top-order batter",
+        "starter": true,
+        "captain": true,
+        "keeper": false
+      },
+      {
+        "id": "O-04",
+        "name": "Oren Reed",
+        "number": 77,
+        "role": "Middle-order batter",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-05",
+        "name": "Teo Crest",
+        "number": 84,
+        "role": "Wicketkeeper",
+        "starter": true,
+        "captain": false,
+        "keeper": true
+      },
+      {
+        "id": "O-06",
+        "name": "Veda Finch",
+        "number": 91,
+        "role": "Finisher",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-07",
+        "name": "Nima Pike",
+        "number": 1,
+        "role": "All-rounder",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-08",
+        "name": "Tavi Coast",
+        "number": 8,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-09",
+        "name": "Pax Flint",
+        "number": 15,
+        "role": "Swing bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-10",
+        "name": "Dax Sage",
+        "number": 22,
+        "role": "Spin bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-11",
+        "name": "Kavi Ashdown",
+        "number": 29,
+        "role": "Fast bowler",
+        "starter": true,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-12",
+        "name": "Zeke Sunfall",
+        "number": 36,
+        "role": "Top-order batter",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-13",
+        "name": "Uma Rain",
+        "number": 43,
+        "role": "All-rounder",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-14",
+        "name": "Remy Bower",
+        "number": 50,
+        "role": "Spin bowler",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      },
+      {
+        "id": "O-15",
+        "name": "Luma Moss",
+        "number": 57,
+        "role": "Wicketkeeper",
+        "starter": false,
+        "captain": false,
+        "keeper": false
+      }
+    ]
+  }
+]

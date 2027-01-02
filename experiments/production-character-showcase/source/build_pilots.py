@@ -166,7 +166,7 @@ class Surface:
         mod.object=rig
         return obj
 
-def armature(species,lod):
+def armature(species,lod,adapt=None):
     data=bpy.data.armatures.new("FC shared rig")
     rig=bpy.data.objects.new(species+" • deform rig",data)
     bpy.context.collection.objects.link(rig)
@@ -180,7 +180,7 @@ def armature(species,lod):
         while parent and parent not in data.edit_bones:
             parent=BASE_BONES[parent][2]
         edit=data.edit_bones.new(name)
-        edit.head,edit.tail=a,b
+        edit.head,edit.tail=(adapt(a),adapt(b)) if adapt else (a,b)
         if parent: edit.parent=data.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT")
     for bone in rig.pose.bones:
@@ -213,7 +213,7 @@ def wing_or_leg(s,a,b,near,far,widths,depths,color,n):
         weights.append({near:1-mix,far:mix})
     s.loft(rings,n,color,weights,b)
 
-def model(species,lod,rig,img):
+def model(species,lod,rig,img,design=None):
     pigeon=species=="pigeon"
     high=("pigeon_high" if pigeon else "cream")
     plume=("pigeon" if pigeon else "rooster")
@@ -247,12 +247,13 @@ def model(species,lod,rig,img):
     jersey.loft(fit,detail,lambda i,j:"flannel_band" if i in (0,4) else ("flannel_side" if j% (detail//4) in (0,1) else "flannel"),blend[1:7])
 
     # Real curved bills, eyes recessed into cheek pockets and individual wing-tip feathers.
-    beak_center=(0,-.257,1.421 if pigeon else 1.446)
-    q=Quaternion((1,0,0),-.16)
-    body.ellipsoid(beak_center,(.111 if pigeon else .102,.132 if pigeon else .151,.058),"upper_bill","head",seg,ring,q)
-    body.ellipsoid((0,beak_center[1],beak_center[2]-.039),(.092,.111,.034),"lower_bill","jaw",seg,ring,q)
-    body.ellipsoid((0,-.284,beak_center[2]-.022),(.088,.096,.009),"ink","jaw",rounds,6,q)
-    if pigeon: body.ellipsoid((0,-.254,1.474),(.067,.057,.024),"cere","head",rounds,6)
+    if design is None:
+        beak_center=(0,-.257,1.421 if pigeon else 1.446)
+        q=Quaternion((1,0,0),-.16)
+        body.ellipsoid(beak_center,(.111 if pigeon else .102,.132 if pigeon else .151,.058),"upper_bill","head",seg,ring,q)
+        body.ellipsoid((0,beak_center[1],beak_center[2]-.039),(.092,.111,.034),"lower_bill","jaw",seg,ring,q)
+        body.ellipsoid((0,-.284,beak_center[2]-.022),(.088,.096,.009),"ink","jaw",rounds,6,q)
+        if pigeon: body.ellipsoid((0,-.254,1.474),(.067,.057,.024),"cere","head",rounds,6)
     for side,k in SIDE.items():
         pt=Vector((k*.124,-.211,1.538 if pigeon else 1.555))
         eye_rot=Quaternion((0,0,1),k*.51)
@@ -294,16 +295,17 @@ def model(species,lod,rig,img):
         gear.tube((k*.155-.078,-.116,.348),(k*.155+.078,-.116,.348),.013,"navy",f"lower_leg.{side}")
         keeper.ellipsoid((k*.48,-.163,.737),(.102,.078,.093),"ivory",f"grip.{side}",rounds,ring)
         keeper.ellipsoid((k*.425,-.228,.733),(.043,.035,.059),"teal",f"grip.{side}",rounds,ring)
-    if pigeon:
-        for j in range(3):
-            body.ellipsoid(((j-1)*.056,.285,.783),(.05,.058,.134),"pigeon_high" if j==1 else "slate","tail",rounds,ring,Quaternion((1,0,0),-.86))
-    else:
-        for j in range(3 if lod<2 else 2):
-            body.ellipsoid((0,-.087+j*.064,1.712+(.057 if j==1 else .007)),(.055,.065,.106),"comb_edge" if j==1 else "comb","comb",rounds,ring,Quaternion((1,0,0),-.31))
-        for k in [-1,1]:
-            body.ellipsoid((k*.038,-.243,1.352),(.042,.062,.074),"comb","jaw",rounds,ring)
-            body.ellipsoid((k*.052,.29,.83),(.056,.075,.18),"dark_green","tail",rounds,ring,Quaternion((1,0,0),-.67))
-        body.ellipsoid((0,.357,.863),(.068,.078,.21),"teal","tail",rounds,ring,Quaternion((1,0,0),-.71))
+    if design is None:
+        if pigeon:
+            for j in range(3):
+                body.ellipsoid(((j-1)*.056,.285,.783),(.05,.058,.134),"pigeon_high" if j==1 else "slate","tail",rounds,ring,Quaternion((1,0,0),-.86))
+        else:
+            for j in range(3 if lod<2 else 2):
+                body.ellipsoid((0,-.087+j*.064,1.712+(.057 if j==1 else .007)),(.055,.065,.106),"comb_edge" if j==1 else "comb","comb",rounds,ring,Quaternion((1,0,0),-.31))
+            for k in [-1,1]:
+                body.ellipsoid((k*.038,-.243,1.352),(.042,.062,.074),"comb","jaw",rounds,ring)
+                body.ellipsoid((k*.052,.29,.83),(.056,.075,.18),"dark_green","tail",rounds,ring,Quaternion((1,0,0),-.67))
+            body.ellipsoid((0,.357,.863),(.068,.078,.21),"teal","tail",rounds,ring,Quaternion((1,0,0),-.71))
 
     # One-piece helmet shell around the actual head contour. Lower rings open for the eyes.
     gear.loft([(0,.031,1.595,.264,.216),(0,.035,1.642,.268,.231),(0,.036,1.696,.244,.215),
@@ -324,25 +326,35 @@ def model(species,lod,rig,img):
     bat.tube((x,y,z+.150),(x,y,z+.177),.031,"stitch","grip.R",10)
     if lod<2: bat.ellipsoid((x,y-.024,z-.337),(.032,.004,.053),"ivory","grip.R",10,7)
     # Original geometric club mark and roster number. Flush to the jersey surface.
-    cx=-.083
-    crest=[(cx-.024,-.202,1.119),(cx+.031,-.199,1.141),(cx+.019,-.213,1.091),(cx-.013,-.221,1.079)]
-    body.add(crest,[([0,1,2,3],"ivory",[(0,0),(1,0),(1,1),(0,1)])],[{"chest":1}]*4)
-    for a,b in ([(-.05,.18,1.116),(.05,.18,1.116)],[(.05,.18,1.116),(-.022,.224,.94)]):
-        body.tube(a,b,.012,"white","chest",7)
+    if design is None:
+        cx=-.083
+        crest=[(cx-.024,-.202,1.119),(cx+.031,-.199,1.141),(cx+.019,-.213,1.091),(cx-.013,-.221,1.079)]
+        body.add(crest,[([0,1,2,3],"ivory",[(0,0),(1,0),(1,1),(0,1)])],[{"chest":1}]*4)
+        for a,b in ([(-.05,.18,1.116),(.05,.18,1.116)],[(.05,.18,1.116),(-.022,.224,.94)]):
+            body.tube(a,b,.012,"white","chest",7)
+    if design:
+        design.meshes(body,jersey,gear,bat,keeper)
     for tag,part in [("Pilot Atlas",body),("Franchise Fabric",jersey),("Pilot Atlas",gear),("Pilot Atlas",bat),("Pilot Atlas",keeper)]:
         found=bpy.data.materials.get(tag)
         part.build(rig,found if found is not None else material(tag,img))
+    def attach(name,bone,point):
+        return socket(rig,name,bone,design.marker(name,point) if design else point)
     for side,k in SIDE.items():
-        socket(rig,"SOCKET_GLOVE_"+side,f"grip.{side}",(.47*k,-.105,.77))
-        socket(rig,"SOCKET_KEEPER_"+side,f"grip.{side}",(.488*k,-.166,.735))
-        socket(rig,"SOCKET_PAD_"+side,f"lower_leg.{side}",(.156*k,-.103,.286))
-    socket(rig,"SOCKET_BAT_PRIMARY","grip.R",(.47,-.105,.77))
-    socket(rig,"SOCKET_BAT_SECONDARY","grip.R",(.47,-.105,.882))
-    socket(rig,"MARK_BAT_FACE","grip.R",(.47,-.130,.408))
-    socket(rig,"SOCKET_RELEASE","grip.R",(.472,-.178,.733))
-    socket(rig,"SOCKET_HELMET","head",(0,.03,1.665))
+        attach("SOCKET_GLOVE_"+side,f"grip.{side}",(.47*k,-.105,.77))
+        attach("SOCKET_KEEPER_"+side,f"grip.{side}",(.488*k,-.166,.735))
+        attach("SOCKET_PAD_"+side,f"lower_leg.{side}",(.156*k,-.103,.286))
+    attach("SOCKET_BAT_PRIMARY","grip.R",(.47,-.105,.77))
+    attach("SOCKET_BAT_SECONDARY","grip.R",(.47,-.105,.882))
+    attach("MARK_BAT_FACE","grip.R",(.47,-.130,.408))
+    attach("SOCKET_RELEASE","grip.R",(.472,-.178,.733))
+    attach("SOCKET_HELMET","head",(0,.03,1.665))
     for side,k in SIDE.items():
-        socket(rig,"MARK_SOLE_"+side,f"foot.{side}",(.16*k,-.105,.023))
+        attach("MARK_SOLE_"+side,f"foot.{side}",(.16*k,-.105,.023))
+    if design:
+        for side,k in SIDE.items():
+            attach("SOCKET_SHOE_"+side,f"foot.{side}",(.16*k,-.085,.087))
+        attach("KIT_FRONT","chest",(0,-.228,1.015))
+        attach("KIT_BACK","chest",(0,.236,.990))
 
 def reset_pose(rig):
     for bone in rig.pose.bones:
@@ -539,9 +551,10 @@ def gait(values,frame,last,running):
         values[side]=(SIDE[side.upper()]*(.175 if running else .16),y,z)
     return values
 
-def animate(rig,species):
+def animate(rig,species,tracks=None,retarget=None):
     rig.animation_data_create()
-    tracks=COMMON| (PIGEON if species=="pigeon" else ROOSTER)
+    if tracks is None:
+        tracks=COMMON | (PIGEON if species=="pigeon" else ROOSTER)
     animated=[b for b in rig.pose.bones if not b.name.startswith("brow.") and b.name!="jaw"]
     bpy.context.scene.render.fps=30
     bpy.context.scene.frame_start=1
@@ -552,12 +565,14 @@ def animate(rig,species):
         sampled=name in BATTING or name in {"Fast delivery","Run-up","Delivery stride","Walk","Run","Turn"}
         last=frames[-1][0]
         keys=range(1,last+1) if sampled else [frame for frame,_ in frames]
+        if retarget and sampled:
+            keys=sorted(set(range(1,last+1,2)) | {frame for frame,_ in frames})
         previous={}
         for frame in keys:
             parameters=phrase(frames,frame) if sampled else POSES[dict(frames)[frame]]
             if name in {"Walk","Run"}:
                 parameters=gait(parameters,frame,last,name=="Run")
-            setup(rig,**parameters)
+            setup(rig,**(retarget(parameters) if retarget else parameters))
             for bone in animated:
                 q=bone.rotation_quaternion.copy()
                 if bone.name in previous and q.dot(previous[bone.name])<0:q.negate()

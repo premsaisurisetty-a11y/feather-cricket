@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 15.3B · Stage 2 character roster
+
+Added ten original cartoon birds, retained the two pilot asset sets, and added franchise and player selectors, home/away kits, gallery, formation study and a dedicated preview route. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Pilot recovery
 
 Corrected animated grip, planted motion, role-ready LODs and shared texture storage. Added pose blending, speed selection and comparative render evidence to the isolated showcase. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)

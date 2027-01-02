@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3B · Stage 2 character roster
+
+Run root lint, strict types, both builds, 269 headless cases, 13 standalone network cases and the 30-fixture parity driver. Run the Node model checks and Blender source audit, then review headed desktop and touch emulation. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Corrective verification
 
 Validate matching LOD markers, two-handed grip across all sampled phases, planted-foot intervals, atlas reuse, animation transitions, software browser rendering and resource recovery across repeated state switches. [Measurement and replay procedures](reconstruction/character-production/STAGE_1_1_REPORT.md)

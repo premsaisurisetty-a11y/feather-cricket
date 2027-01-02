@@ -1,0 +1,12 @@
+{
+  "eagle": {"shape":[1.13,1.02,1.07,1.03,1.05,1.08], "colors":["#724531","#f3e8cb","#b17640","#e6aa35","#7d4624"], "bill":"hook", "tail":"fan", "face":"mask", "action":"Power loft"},
+  "crow": {"shape":[0.88,1.12,0.98,1.02,0.93,1.02], "colors":["#282c40","#65667e","#42415a","#403d4d","#202131"], "bill":"spear", "tail":"wedge", "face":"brow", "action":"Quick pickup"},
+  "duck": {"shape":[1.16,0.83,1.0,0.85,1.03,1.24], "colors":["#e6eee0","#fff9dc","#b5c9b8","#ed9b31","#cd7725"], "bill":"paddle", "tail":"nub", "face":"cheek", "action":"Keeper take"},
+  "parrot": {"shape":[0.94,0.96,0.97,0.95,1.05,0.98], "colors":["#388b60","#e0d369","#3b9d87","#f0984b","#a84830"], "bill":"parrot", "tail":"streamer", "face":"cheek", "action":"Turn and throw"},
+  "owl": {"shape":[1.16,0.88,0.99,0.62,1.19,1.09], "colors":["#825c47","#e8d8b0","#af8a6a","#d6a55d","#896240"], "bill":"owl", "tail":"nub", "face":"discs", "action":"Keeper take"},
+  "peacock": {"shape":[0.99,1.02,0.96,1.63,0.87,0.98], "colors":["#32549d","#64a9bb","#2b8c84","#b9b8a6","#5d6771"], "bill":"small", "tail":"train", "face":"crest", "action":"Fan salute"},
+  "penguin": {"shape":[1.22,0.68,1.06,0.57,1.04,1.21], "colors":["#293c53","#fbf2d6","#536982","#efab43","#c57930"], "bill":"penguin", "tail":"nub", "face":"mask", "action":"Low catch"},
+  "flamingo": {"shape":[0.80,1.48,0.92,2.12,0.84,0.93], "colors":["#db7294","#ffe0d4","#ef9da8","#d28798","#43313d"], "bill":"crook", "tail":"wedge", "face":"cheek", "action":"Lofted stroke"},
+  "sparrow": {"shape":[0.77,0.78,0.86,0.86,0.90,0.89], "colors":["#a67454","#efd4ae","#cb9e72","#c38a5a","#73513e"], "bill":"seed", "tail":"wedge", "face":"brow", "action":"Quick pickup"},
+  "ostrich": {"shape":[1.29,1.59,1.01,2.08,0.81,1.10], "colors":["#585470","#eee4d4","#bb9da6","#c69b88","#816973"], "bill":"flat", "tail":"plume", "face":"brow", "action":"Tall release"}
+}

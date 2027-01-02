@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build && npm ci --prefix experiments/production-character-showcase && npm --prefix experiments/production-character-showcase run build -- --base=/character-roster/ --outDir=../../dist/character-roster --emptyOutDir",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/character-roster", "destination": "/character-roster/index.html" }
+  ]
+}

@@ -1,5 +1,9 @@
 # Development progress
 
+## Phase 15.3B · Stage 2 character roster
+
+Stage 2 adds ten species to the two approved pilots, with 36 LOD exports, 12 editable masters, 180 canonical appearances and isolated animation and formations. The report includes verification, Windows setup and open owner acceptance. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B · Stage 1.1 character recovery
 
 1. **Scope**. Verified fc683529f23f1a64b16425684dc3d1d876c09258 and refined the two authorized pilots on an isolated branch. Their proportions and franchise identities are preserved.

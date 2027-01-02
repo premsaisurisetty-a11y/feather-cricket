@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15.3B · Stage 2 character roster
+
+New player models, skinning, pose studies, atlases and evidence are original project work using original fictional franchise crests and uniforms. The Stage 2 videos are silent. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Corrective asset provenance
 
 Recovery refines the existing original pilot meshes, equipment, animation keys and atlas. All new review images and the silent demo are captured from those exported characters. No external branding, media or mandatory dependency was added. A4 remains open. [Evidence](reconstruction/character-production/STAGE_1_1_EVIDENCE.md)

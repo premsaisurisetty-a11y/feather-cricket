@@ -1,0 +1,3069 @@
+{
+  "schema": 1,
+  "units": "millimetres for grip and drift, metres for release marker",
+  "catalog": [
+    {
+      "species": "pigeon",
+      "franchise": "united",
+      "players": 15,
+      "source": "source/pigeon.blend",
+      "masterBytes": 1225993,
+      "masterSha256": "7717c0903815285f1131519a52db90448adece58f36e2ac9488dd8d27ca5de54",
+      "detail": [
+        {
+          "file": "pigeon-lod0.glb",
+          "sha256": "48384194e0559c3c6de0686cd668b94be5f55785bcb2f9ac3ae16e6e0a290828",
+          "bytes": 1127132,
+          "gzip": 284590,
+          "triangles": 13866,
+          "batting": 12762,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 3.3297,
+                "max": 7.8289
+              },
+              "contact": [
+                0,
+                0.0005
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0.0001
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 2.1594,
+                "max": 5.189
+              },
+              "contact": [
+                0,
+                0.0006
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 3.2623,
+                "max": 10.2051
+              },
+              "contact": [
+                0,
+                0.0006
+              ]
+            }
+          }
+        },
+        {
+          "file": "pigeon-lod1.glb",
+          "sha256": "69777ecc99e90cc7d4e98d37258071e9f813be4673b277ed37adc06648a98421",
+          "bytes": 857888,
+          "gzip": 211553,
+          "triangles": 6858,
+          "batting": 6394,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration"
+          ]
+        },
+        {
+          "file": "pigeon-lod2.glb",
+          "sha256": "0507dc57e869ec8133051cdec00d8cf40e92641733b7dc3493cccd513031d0c1",
+          "bytes": 583384,
+          "gzip": 161466,
+          "triangles": 3082,
+          "batting": 2858,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "rooster",
+      "franchise": "challengers",
+      "players": 15,
+      "source": "source/rooster.blend",
+      "masterBytes": 1171944,
+      "masterSha256": "5a9ba41ae97f5b08255d0538376ea0d78588648ff9abe55731f4215e03a25eef",
+      "detail": [
+        {
+          "file": "rooster-lod0.glb",
+          "sha256": "3bb5e6ef6a170924b2a2551fdb6ae771b0f2cdcf2b9cddf28b80088bc528fc4b",
+          "bytes": 1155448,
+          "gzip": 300717,
+          "triangles": 15054,
+          "batting": 13950,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Follow through",
+            "Appeal"
+          ],
+          "pose": {
+            "releaseMarker": [
+              0.3633,
+              1.5674,
+              0.2226
+            ]
+          }
+        },
+        {
+          "file": "rooster-lod1.glb",
+          "sha256": "c6734ec277a95e187217d7c738f58c5e03d28995839f1dce528828dc17915d6f",
+          "bytes": 859140,
+          "gzip": 220158,
+          "triangles": 7322,
+          "batting": 6858,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Follow through",
+            "Appeal"
+          ]
+        },
+        {
+          "file": "rooster-lod2.glb",
+          "sha256": "fd31254bf8f1595c594733411c572f808b45f9f486ca5b1123e42857fb56e946",
+          "bytes": 577260,
+          "gzip": 166329,
+          "triangles": 3250,
+          "batting": 3026,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "MARK_SOLE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Follow through",
+            "Appeal"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "eagle",
+      "franchise": "titans",
+      "players": 15,
+      "source": "source/roster/eagle.blend",
+      "masterBytes": 2083521,
+      "masterSha256": "9e20cfdc0f79f560a09bddb254720bed0b276cbc7d0e3f233e282b3d91c61dd3",
+      "detail": [
+        {
+          "file": "roster/eagle-lod0.glb",
+          "sha256": "ce3c5709ccbbc9388f119d0f1c6607c3c2b219d04de699175807a7f168a7af5d",
+          "bytes": 1489932,
+          "gzip": 411476,
+          "triangles": 13880,
+          "batting": 12776,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Power loft"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 5.8109,
+                "max": 17.6161
+              },
+              "contact": [
+                0.0001,
+                0.0001
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 5.6759,
+                "max": 12.3559
+              },
+              "contact": [
+                0.0001,
+                0.0003
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 8.1916,
+                "max": 24.2538
+              },
+              "contact": [
+                0,
+                0.0004
+              ]
+            },
+            "releaseMarker": [
+              0.3953,
+              1.6628,
+              0.241
+            ]
+          }
+        },
+        {
+          "file": "roster/eagle-lod1.glb",
+          "sha256": "c6caea08bfde7cc9f6a78bc630e9017c831a4233a9d194cee09534ab98af3941",
+          "bytes": 1225912,
+          "gzip": 334283,
+          "triangles": 7040,
+          "batting": 6576,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Power loft"
+          ]
+        },
+        {
+          "file": "roster/eagle-lod2.glb",
+          "sha256": "bf631133bd475a8a40be8415030fc04325c1d99e0d07319a7cb43d514d6dbcea",
+          "bytes": 870952,
+          "gzip": 270398,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Power loft"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "crow",
+      "franchise": "strikers",
+      "players": 15,
+      "source": "source/roster/crow.blend",
+      "masterBytes": 2047806,
+      "masterSha256": "d195de1f4bb17565423b1aa9c94b46cd1fc44299efd15fc22c9ea812835caccd",
+      "detail": [
+        {
+          "file": "roster/crow-lod0.glb",
+          "sha256": "443505fb2336137d5bdbf5e6777ce14b6dd6d98216a16a0764bb3fdecb36eb03",
+          "bytes": 1432496,
+          "gzip": 388930,
+          "triangles": 13368,
+          "batting": 12264,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 5.5778,
+                "max": 18.2103
+              },
+              "contact": [
+                0.0001,
+                0.0001
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0.002,
+                "max": 0.0026
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0.0023,
+                "max": 0.0032
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 5.3187,
+                "max": 10.7356
+              },
+              "contact": [
+                0.0001,
+                0.0003
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 7.3477,
+                "max": 22.0672
+              },
+              "contact": [
+                0.0001,
+                0.0003
+              ]
+            },
+            "releaseMarker": [
+              0.3353,
+              1.6046,
+              0.2119
+            ]
+          }
+        },
+        {
+          "file": "roster/crow-lod1.glb",
+          "sha256": "5c164d3c2c2eff6e99f779bd53ba32d7e163959478c20d45376c748cb6af0937",
+          "bytes": 1178476,
+          "gzip": 314976,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        },
+        {
+          "file": "roster/crow-lod2.glb",
+          "sha256": "c80f317b4b9ea834d0b7202d2b971fdd23fe567555aee13cd187a83f240df30d",
+          "bytes": 839636,
+          "gzip": 255284,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "duck",
+      "franchise": "dynamos",
+      "players": 15,
+      "source": "source/roster/duck.blend",
+      "masterBytes": 2066600,
+      "masterSha256": "8bc423c8b46d485db2dabcd5c9274f444e11a95b490bf0c5795be5ed02ebf790",
+      "detail": [
+        {
+          "file": "roster/duck-lod0.glb",
+          "sha256": "bcef7136186eb05e904902dae081e29d0078ac3b294e3fc9c540c2ae5bff9cea",
+          "bytes": 1481428,
+          "gzip": 407093,
+          "triangles": 13456,
+          "batting": 12352,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 10.1182,
+                "max": 26.708
+              },
+              "contact": [
+                0.0002,
+                0.0006
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 7.9546,
+                "max": 15.2639
+              },
+              "contact": [
+                0.0002,
+                0.0006
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 6.3669,
+                "max": 11.0815
+              },
+              "contact": [
+                0.0002,
+                0.0008
+              ]
+            },
+            "releaseMarker": [
+              0.3825,
+              1.478,
+              0.2433
+            ]
+          }
+        },
+        {
+          "file": "roster/duck-lod1.glb",
+          "sha256": "38ca091cc85c3c9b35bf3bcd1c5532b77ab529570a98c6e1e20f191b219ad5f4",
+          "bytes": 1224276,
+          "gzip": 331814,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ]
+        },
+        {
+          "file": "roster/duck-lod2.glb",
+          "sha256": "031e467aaa6a31dae9b18445fb18cc7b1ba5f105235730fc46363eff66703b73",
+          "bytes": 879684,
+          "gzip": 271778,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "parrot",
+      "franchise": "rangers",
+      "players": 15,
+      "source": "source/roster/parrot.blend",
+      "masterBytes": 2047203,
+      "masterSha256": "f56fbca334173ab436d18798c4a451de94f5c69c6da7f7318a16d15cc1d26c0d",
+      "detail": [
+        {
+          "file": "roster/parrot-lod0.glb",
+          "sha256": "c368f8bcf87fbd9768ab8931380680387fbc90d515f084ff1824471f759c2529",
+          "bytes": 1435400,
+          "gzip": 389008,
+          "triangles": 13456,
+          "batting": 12352,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 8.2001,
+                "max": 21.4018
+              },
+              "contact": [
+                0.0001,
+                0.0003
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 4.7808,
+                "max": 9.6685
+              },
+              "contact": [
+                0.0001,
+                0.0002
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 7.8038,
+                "max": 28.5799
+              },
+              "contact": [
+                0.0001,
+                0.0004
+              ]
+            },
+            "releaseMarker": [
+              0.3617,
+              1.4985,
+              0.2219
+            ]
+          }
+        },
+        {
+          "file": "roster/parrot-lod1.glb",
+          "sha256": "4f30a305c94d243fc167478b3a37cbbd2cd372533551583cc825b7a509b1dc18",
+          "bytes": 1178252,
+          "gzip": 314131,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        },
+        {
+          "file": "roster/parrot-lod2.glb",
+          "sha256": "5b6eb342c15d235aa34b3045736c35d4afec57038d346927972e4b4d1adf41c1",
+          "bytes": 839428,
+          "gzip": 254735,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "owl",
+      "franchise": "guardians",
+      "players": 15,
+      "source": "source/roster/owl.blend",
+      "masterBytes": 2075489,
+      "masterSha256": "6da52b9414638ec3ea2a719e2f59b1cdead5b9f0c5d5047b460b111e42901155",
+      "detail": [
+        {
+          "file": "roster/owl-lod0.glb",
+          "sha256": "662c8720642e6dfb3ec971718c57ac70b1e7239e1ddf05ec3d07e288329531cb",
+          "bytes": 1485192,
+          "gzip": 399536,
+          "triangles": 14024,
+          "batting": 12920,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 12.2457,
+                "max": 31.3918
+              },
+              "contact": [
+                0.0001,
+                0.0008
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 7.3036,
+                "max": 12.9237
+              },
+              "contact": [
+                0.0001,
+                0.0005
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 10.1601,
+                "max": 16.4271
+              },
+              "contact": [
+                0.0001,
+                0.0006
+              ]
+            },
+            "releaseMarker": [
+              0.4302,
+              1.4872,
+              0.2576
+            ]
+          }
+        },
+        {
+          "file": "roster/owl-lod1.glb",
+          "sha256": "ce9cd69bf79ad58b029975905a459c38a498cc4fe574e96d01f8f04c3bb92bb2",
+          "bytes": 1216040,
+          "gzip": 321729,
+          "triangles": 7040,
+          "batting": 6576,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ]
+        },
+        {
+          "file": "roster/owl-lod2.glb",
+          "sha256": "60119d761a9d892315a788a8f4e2057a0674c7ca09dde883a62f404899f8ff6f",
+          "bytes": 866508,
+          "gzip": 260291,
+          "triangles": 3184,
+          "batting": 2960,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Keeper take"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "peacock",
+      "franchise": "emperors",
+      "players": 15,
+      "source": "source/roster/peacock.blend",
+      "masterBytes": 2172105,
+      "masterSha256": "097d6ff6baad20d8b1a605b65ad35986a13d3cd5062e103febc0ee3a9a3bc3b7",
+      "detail": [
+        {
+          "file": "roster/peacock-lod0.glb",
+          "sha256": "fbff9c2a7926d7b6f0e27b7ed7dfecccf83cf51dcb45eca2ec627c23abc79d19",
+          "bytes": 1579664,
+          "gzip": 422878,
+          "triangles": 16190,
+          "batting": 15086,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Fan salute"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 9.7714,
+                "max": 18.9336
+              },
+              "contact": [
+                0.0001,
+                0.0003
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 5.4342,
+                "max": 11.5981
+              },
+              "contact": [
+                0.0001,
+                0.0002
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 8.0567,
+                "max": 25.0269
+              },
+              "contact": [
+                0,
+                0.0004
+              ]
+            },
+            "releaseMarker": [
+              0.3041,
+              1.5662,
+              0.1927
+            ]
+          }
+        },
+        {
+          "file": "roster/peacock-lod1.glb",
+          "sha256": "822e6088c5f5c8865721e4802b37b1a6a2476178362dffe4c6065cf358eb4573",
+          "bytes": 1307692,
+          "gzip": 344411,
+          "triangles": 9120,
+          "batting": 8656,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Fan salute"
+          ]
+        },
+        {
+          "file": "roster/peacock-lod2.glb",
+          "sha256": "053415016224e04c792c6d54076adee16cab9f44426e0a78561efa44531b4d83",
+          "bytes": 878776,
+          "gzip": 264155,
+          "triangles": 3464,
+          "batting": 3240,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Fan salute"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "penguin",
+      "franchise": "warriors",
+      "players": 15,
+      "source": "source/roster/penguin.blend",
+      "masterBytes": 2043055,
+      "masterSha256": "7e5a9e0703cd293401aa2da6d1384d5f54a626a8c5fff973bebb88bc6e9e685d",
+      "detail": [
+        {
+          "file": "roster/penguin-lod0.glb",
+          "sha256": "02ba8c7b8d79066d14fdb99210796a393123b1a12fe5eeae66155948f2a61916",
+          "bytes": 1454016,
+          "gzip": 402026,
+          "triangles": 13456,
+          "batting": 12352,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 12.18,
+                "max": 20.0847
+              },
+              "contact": [
+                0.0001,
+                0.0005
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0,
+                "max": 0
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 8.3901,
+                "max": 18.8216
+              },
+              "contact": [
+                0.0001,
+                0.0006
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 6.0832,
+                "max": 11.2457
+              },
+              "contact": [
+                0.0001,
+                0.0008
+              ]
+            },
+            "releaseMarker": [
+              0.3967,
+              1.4099,
+              0.2482
+            ]
+          }
+        },
+        {
+          "file": "roster/penguin-lod1.glb",
+          "sha256": "1f61ab48d400796dcb263d18a349a41db4a3eb74fcc343b82f803922b1ab7529",
+          "bytes": 1196860,
+          "gzip": 327182,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        },
+        {
+          "file": "roster/penguin-lod2.glb",
+          "sha256": "d1e2d832047eefef535025eb026bc24cab1e127be21a6ee23ca7807fc195ac87",
+          "bytes": 858100,
+          "gzip": 266684,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "flamingo",
+      "franchise": "royals",
+      "players": 15,
+      "source": "source/roster/flamingo.blend",
+      "masterBytes": 2058646,
+      "masterSha256": "9f41a842ae9899a345384e59bbf71330dc852089ebdbbb3a9ab1ee1ed96f0453",
+      "detail": [
+        {
+          "file": "roster/flamingo-lod0.glb",
+          "sha256": "ab7e1bd3870b87be17041f92fa394b868b108746876318eecfa9d0091d295d3e",
+          "bytes": 1435520,
+          "gzip": 397438,
+          "triangles": 13456,
+          "batting": 12352,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 7.4456,
+                "max": 18.4577
+              },
+              "contact": [
+                0.0002,
+                0.0003
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0.1839,
+                "max": 0.2289
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0.2453,
+                "max": 0.3819
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 6.54,
+                "max": 11.1657
+              },
+              "contact": [
+                0.0002,
+                0.0005
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0.0002,
+                "max": 0.0002
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 8.3083,
+                "max": 14.7781
+              },
+              "contact": [
+                0.0001,
+                0.0006
+              ]
+            },
+            "releaseMarker": [
+              0.2601,
+              1.7681,
+              0.1711
+            ]
+          }
+        },
+        {
+          "file": "roster/flamingo-lod1.glb",
+          "sha256": "7c335431ab8adebad86cdcb923c0cf4d043f95f36bb428477a57c981bf0ded9a",
+          "bytes": 1178368,
+          "gzip": 321907,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        },
+        {
+          "file": "roster/flamingo-lod2.glb",
+          "sha256": "aaa6df8f004dedf9085b5fd5d59af5daee9a190812c2b44a6c7fe5b7dd68c987",
+          "bytes": 839580,
+          "gzip": 262026,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "sparrow",
+      "franchise": "stars",
+      "players": 15,
+      "source": "source/roster/sparrow.blend",
+      "masterBytes": 2040838,
+      "masterSha256": "107496a1c755b5f9ebe0776154921226318c6c0f80a331d48f5bb1b3e108077e",
+      "detail": [
+        {
+          "file": "roster/sparrow-lod0.glb",
+          "sha256": "9ad03a6cac9a33891b0de707cb022a904c85d64a5ff995b2081f5c3342db868f",
+          "bytes": 1432468,
+          "gzip": 387748,
+          "triangles": 13368,
+          "batting": 12264,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 13.0317,
+                "max": 37.7563
+              },
+              "contact": [
+                0,
+                0.0002
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0.0001,
+                "max": 0.0001
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0.0001,
+                "max": 0.0001
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 6.6413,
+                "max": 14.9584
+              },
+              "contact": [
+                0,
+                0.0003
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 7.7394,
+                "max": 29.4071
+              },
+              "contact": [
+                0,
+                0.0002
+              ]
+            },
+            "releaseMarker": [
+              0.2953,
+              1.2628,
+              0.1877
+            ]
+          }
+        },
+        {
+          "file": "roster/sparrow-lod1.glb",
+          "sha256": "76d5dcba121793847c3e380ffa972993660c6c81705a7c82abe8ac512e119bbf",
+          "bytes": 1178452,
+          "gzip": 313742,
+          "triangles": 6808,
+          "batting": 6344,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        },
+        {
+          "file": "roster/sparrow-lod2.glb",
+          "sha256": "3330377191cd29f9f95fc13adce2818a8992876e97ceb7f56cdde01cc899be63",
+          "bytes": 839516,
+          "gzip": 253916,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw"
+          ]
+        }
+      ]
+    },
+    {
+      "species": "ostrich",
+      "franchise": "giants",
+      "players": 15,
+      "source": "source/roster/ostrich.blend",
+      "masterBytes": 2095149,
+      "masterSha256": "e101f4826c60d284a4ea3997fcde047f242811f35c3e02cde97478084967f278",
+      "detail": [
+        {
+          "file": "roster/ostrich-lod0.glb",
+          "sha256": "33fec5d82e47bcc06c2e0d1eab7bbd9898784a9f7d57cdcf1e74d849bff48a35",
+          "bytes": 1494028,
+          "gzip": 423574,
+          "triangles": 13792,
+          "batting": 12688,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Tall release"
+          ],
+          "pose": {
+            "Cover drive": {
+              "primary": {
+                "count": 244,
+                "p95": 0,
+                "max": 0
+              },
+              "secondary": {
+                "count": 244,
+                "p95": 11.7301,
+                "max": 18.2915
+              },
+              "contact": [
+                0,
+                0.0005
+              ],
+              "soleDrift": {
+                "count": 85,
+                "p95": 0.162,
+                "max": 0.1983
+              },
+              "soleHeight": {
+                "count": 85,
+                "p95": 0.2869,
+                "max": 0.3817
+              }
+            },
+            "Defensive stroke": {
+              "primary": {
+                "count": 224,
+                "p95": 0,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 224,
+                "p95": 10.335,
+                "max": 19.4719
+              },
+              "contact": [
+                0,
+                0.0002
+              ]
+            },
+            "Lofted stroke": {
+              "primary": {
+                "count": 261,
+                "p95": 0,
+                "max": 0.0001
+              },
+              "secondary": {
+                "count": 261,
+                "p95": 26.6941,
+                "max": 208.5515
+              },
+              "contact": [
+                0,
+                0.0004
+              ]
+            },
+            "releaseMarker": [
+              0.3087,
+              2.0066,
+              0.1998
+            ]
+          }
+        },
+        {
+          "file": "roster/ostrich-lod1.glb",
+          "sha256": "0423cdf95491bc47cd9527d2474d8b38cce6cb5d1421a11ac6086295a49153af",
+          "bytes": 1233136,
+          "gzip": 347124,
+          "triangles": 7040,
+          "batting": 6576,
+          "joints": 27,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Tall release"
+          ]
+        },
+        {
+          "file": "roster/ostrich-lod2.glb",
+          "sha256": "9c4a516fb5b5c33c5e9e907ea93f8525cb19534fdf45ebe386ddbb45874f496f",
+          "bytes": 878452,
+          "gzip": 283605,
+          "triangles": 3072,
+          "batting": 2848,
+          "joints": 19,
+          "materials": [
+            "Pilot Atlas",
+            "Franchise Fabric"
+          ],
+          "atlas": "roster/pilot-atlas.png",
+          "sockets": [
+            "SOCKET_HELMET",
+            "SOCKET_GLOVE_L",
+            "SOCKET_KEEPER_L",
+            "MARK_BAT_FACE",
+            "SOCKET_BAT_PRIMARY",
+            "SOCKET_BAT_SECONDARY",
+            "SOCKET_GLOVE_R",
+            "SOCKET_KEEPER_R",
+            "SOCKET_RELEASE",
+            "KIT_BACK",
+            "KIT_FRONT",
+            "MARK_SOLE_L",
+            "SOCKET_SHOE_L",
+            "SOCKET_PAD_L",
+            "MARK_SOLE_R",
+            "SOCKET_SHOE_R",
+            "SOCKET_PAD_R"
+          ],
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Turn",
+            "Catch",
+            "Captain stance",
+            "Call heads or tails",
+            "Watch coin",
+            "Win reaction",
+            "Loss reaction",
+            "Batting stance",
+            "Backlift",
+            "Front foot",
+            "Cover drive",
+            "Defensive stroke",
+            "Lofted stroke",
+            "Follow through",
+            "Celebration",
+            "Bowling preparation",
+            "Run-up",
+            "Gather",
+            "Delivery stride",
+            "Fast delivery",
+            "Bowling follow through",
+            "Appeal",
+            "Athletic stance",
+            "Wicketkeeping stance",
+            "Quick pickup",
+            "Turn and throw",
+            "Tall release"
+          ]
+        }
+      ]
+    }
+  ]
+}

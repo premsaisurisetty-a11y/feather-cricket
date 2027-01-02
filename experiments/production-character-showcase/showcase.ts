@@ -8,6 +8,10 @@ import { Color3, Color4 } from '@babylonjs/core/Maths/math.color'
 import { Vector3, Quaternion } from '@babylonjs/core/Maths/math.vector'
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial'
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial'
+import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder'
+import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture'
+import { roster, entries, crestUrl, isPilot, lineup, stageFrame, traits } from './roster'
+import type { Kind } from './roster'
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder'
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder'
 import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder'
@@ -31,6 +35,9 @@ const wire = $<HTMLInputElement>('wire'), bones = $<HTMLInputElement>('bones')
 const presets = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')]
 const metrics = $<HTMLOutputElement>('metrics')
 const speed = $<HTMLSelectElement>('speed')
+const franchise = $<HTMLSelectElement>('franchise'), player = $<HTMLSelectElement>('player')
+const formation = $<HTMLSelectElement>('formation'), silhouette = $<HTMLInputElement>('silhouette')
+const batterChoice = $<HTMLSelectElement>('batter'), bowlerChoice = $<HTMLSelectElement>('bowler')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const engine = new Engine(canvas,true,{preserveDrawingBuffer:true})
 const scene = new Scene(engine)
@@ -103,12 +110,13 @@ const blobs=[0,1].map(i=>{
   return mesh
 })
 
-type Kind='pigeon'|'rooster'
 type Pilot={
   model: AssetContainer; anchor: TransformNode; kind: Kind; old:boolean;
   nodes: Map<string,TransformNode>; group?: AnimationGroup;
   fade?: {started:number; targets:Map<TransformNode,{rotation:Quaternion; position:Vector3}>};
-  faceAngles:[number,number,number]
+  faceAngles:[number,number,number]; detail: string; role?: string; lastPose?: number;
+  identity?: { material: StandardMaterial; ink: DynamicTexture; planes: ReturnType<typeof CreatePlane>[] }
+
 
 }
 const cast:Pilot[]=[]
@@ -119,7 +127,7 @@ let dirty=true
 let loader:Promise<unknown>|undefined
 let previousLayout=''
 const assetBase=import.meta.env.BASE_URL+'models/'
-const names={pigeon:'Pigeon United',rooster:'Chicken Challengers'}
+const names=Object.fromEntries(roster.map(({species,name})=>[species,name]))
 const faceControls:Record<string,[number,number,number]> = {
   Neutral:[0,0,0], Concentration:[-.36,.36,.025], Confidence:[.27,-.06,.03],
   Happiness:[.22,-.22,.20], Disappointment:[.31,-.31,.06], Surprise:[.47,-.47,.37],
@@ -131,24 +139,35 @@ const leftGrip=new Vector3(), batSocket=new Vector3()
 let studyActors: {batter:Pilot;bowler:Pilot}|undefined
 
 function lock(locked:boolean) {
-  for (const el of [pilot,version,lod,clip,kit,equipment,play,seek,study]) el.disabled=locked
+  for (const el of [pilot,version,lod,clip,kit,equipment,play,seek,study,franchise,player,formation,batterChoice,bowlerChoice]) el.disabled=locked
 }
 function releasePilot(a:Pilot) {
+  if(a.identity) {
+    a.identity.planes.forEach(mesh=>mesh.dispose())
+    a.identity.material.dispose()
+    a.identity.ink.dispose()
+  }
   a.model.dispose()
   a.anchor.dispose()
 }
 async function load(kind:Kind,old:boolean,detail:string) {
-  const file=old?'prototype-'+kind:kind+'-lod'+detail
+  const file=old?'prototype-'+kind:(isPilot(kind)?'':'roster/')+kind+'-lod'+detail
   // These pilots require only core glTF 2.0. Load and register it once on demand.
   loader??=import('@babylonjs/loaders/glTF/2.0/glTFLoader')
   await loader
-  const model=await LoadAssetContainerAsync(assetBase+file+'.glb',scene)
+  const model=await LoadAssetContainerAsync(assetBase+file+'.glb',scene).catch(cause=>{
+    throw new Error('Could not load '+file+'.glb. Select a different detail tier or retry.',{cause})
+  })
   if(isDisposed){model.dispose();throw Error('Viewport disposed')}
+  if(!model.meshes.some(mesh=>mesh.name==='Body')&&!old) {
+    model.dispose()
+    throw Error('Character asset is incomplete: '+kind)
+  }
   const anchor=new TransformNode(file+'-anchor',scene)
   model.addAllToScene()
   for (const node of [...model.meshes,...model.transformNodes]) if (!node.parent) node.parent=anchor
   const nodes=new Map([...model.transformNodes,...model.meshes].map(n=>[n.name,n]))
-  const actor:Pilot={model,anchor,kind,old,nodes,faceAngles:[0,0,0]}
+  const actor:Pilot={model,anchor,kind,old,nodes,detail,faceAngles:[0,0,0]}
   for (const group of model.animationGroups) group.stop()
   return actor
 }
@@ -158,14 +177,76 @@ function pointFor(a:Pilot,name:string,point:Vector3) {
   node.computeWorldMatrix(true)
   point.copyFrom(node.getAbsolutePosition())
 }
+function selectedPlayer(kind: Kind) {
+  const club=entries.get(kind)!
+  return club.players.find(p=>p.id===player.value)??club.players[0]
+}
+function playerIdentity(a: Pilot, inkColor: string) {
+  if(a.old||isPilot(a.kind)||isStudy||Number(formation.value)>0||silhouette.checked) {
+    a.identity?.planes.forEach(mesh=>mesh.setEnabled(false))
+    return
+  }
+  if(!a.identity) {
+    const ink=new DynamicTexture('Active player number',{width:256,height:128},scene,false)
+    ink.hasAlpha=true
+    const material=new StandardMaterial('One reusable player marking',scene)
+    material.diffuseTexture=ink
+    material.useAlphaFromDiffuseTexture=true
+    material.disableLighting=true
+    material.emissiveColor.set(1,1,1)
+    material.backFaceCulling=false
+    const planes=['front','back'].map((side,i)=>{
+      const plane=CreatePlane('Player marking '+side,{width:.21,height:.105},scene)
+      const anchor=a.nodes.get(i?'KIT_BACK':'KIT_FRONT')
+      // Attachment empties carry the adapted chest transform. Both sides use
+      // the same number texture. The preserved pilot has no rear number socket.
+      if(anchor) {
+        anchor.computeWorldMatrix(true)
+        plane.position.copyFrom(anchor.getAbsolutePosition())
+        plane.rotation.y=i?0:Math.PI
+        plane.setParent(anchor)
+      } else {
+        plane.setEnabled(false)
+      }
+      return plane
+    })
+    a.identity={ink,material,planes}
+    planes.forEach(mesh=>{mesh.material=material})
+  }
+  const {ink,planes}=a.identity
+  const ctx=ink.getContext() as unknown as CanvasRenderingContext2D
+  ctx.clearRect(0,0,256,128)
+  ctx.fillStyle=inkColor
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  ctx.font='bold 94px sans-serif'
+  const p=selectedPlayer(a.kind)
+  ctx.fillText(String(p.number),128,70)
+  if(p.captain) {
+    ctx.font='bold 30px sans-serif'
+    ctx.fillText('C',220,34)
+  }
+  ink.update()
+  planes.forEach(mesh=>mesh.setEnabled(!isPilot(a.kind)))
+}
+const silhouetteMat=surface('Silhouette ink','#141d21')
+silhouetteMat.disableLighting=true
+silhouetteMat.emissiveColor.set(.026,.035,.04)
 function palette(a:Pilot) {
-  if(a.old)return
   const garment=a.model.materials.find(m=>m.name==='Franchise Fabric')
-  if(garment instanceof PBRMaterial) garment.albedoColor=Color3.FromHexString(colorHex[a.kind][kit.value==='away'?'away':'home'])
-  const defaults=isStudy?(a.kind==='pigeon'?'batting':'uniform'):equipment.value==='role'?(a.kind==='pigeon'?'batting':'uniform'):equipment.value
+  const home=kit.value!=='away'
+  const colors=entries.get(a.kind)!.kits[home?'Home':'Away']
+  const historic=colorHex[a.kind as keyof typeof colorHex]
+  if(garment instanceof PBRMaterial) garment.albedoColor=Color3.FromHexString(historic?.[home?'home':'away']??colors.shirt)
+  const appearance=selectedPlayer(a.kind)
+  const defaults=a.role??(equipment.value==='role'?(appearance.keeper?'keeping':a.kind==='pigeon'?'batting':'uniform'):equipment.value)
   a.nodes.get('PadsHelmet')?.setEnabled(defaults==='batting')
   a.nodes.get('Bat')?.setEnabled(defaults==='batting')
   a.nodes.get('Keeper')?.setEnabled(defaults==='keeping')
+  if(silhouette.checked) {
+    for(const mesh of a.model.meshes) if(mesh.material)mesh.material=silhouetteMat
+  }
+  playerIdentity(a,colors.ink)
 }
 function facial(a:Pilot) {
   if(a.old)return
@@ -232,11 +313,12 @@ function pose(a:Pilot,u:number) {
 function orbit(view:string) {
   const isPair=cast.length===2&&!isStudy
   const x=isPair?0:cast[0]?.anchor.position.x??0
-  let target=new Vector3(x,.91,0), alpha=1.18, beta=1.41, radius=isPair?5.38:3.9
+  const [height, distance, faceHeight]=stageFrame[cast[0]?.kind]??[.91,3.9,1.49]
+  let target=new Vector3(x,height,0), alpha=1.18, beta=1.41, radius=isPair?5.38:distance
   if(view==='front')alpha=Math.PI/2
   if(view==='side')alpha=0
   if(view==='rear')alpha=-Math.PI/2
-  if(view==='face'){target=new Vector3(x,1.49,0);radius=1.47}
+  if(view==='face'){target=new Vector3(x,faceHeight,0);radius=1.47}
   if(view==='marker') {
     const a=cast[0]
     if(a&&!a.old&&!isStudy){pointFor(a,a.kind==='pigeon'?'SOCKET_BAT_PRIMARY':'SOCKET_RELEASE',target);radius=1.64;alpha=.95}
@@ -248,6 +330,20 @@ function orbit(view:string) {
   if(view==='bowl') {
     if(!isStudy)return
     target=new Vector3(.42,1.10,8.7);alpha=.00;beta=1.40;radius=5.15
+  }
+  if(Number(formation.value)===12&&!isStudy) {
+    for(const [index,actor] of cast.entries()) {
+      const offset=(index-5.5)*1.36
+      actor.anchor.position.set(view==='side'?0:offset,0,view==='side'?offset:0)
+    }
+    target.set(0,1,0)
+    radius=17.4
+    beta=Math.PI/2
+    if(view!=='side')alpha=view==='rear'?-Math.PI/2:Math.PI/2
+  } else if(Number(formation.value)>0&&!isStudy) {
+    target.set(0,.94,Number(formation.value)===12?0:-1.3)
+    radius=cast.length>=11?17:cast.length>=5?9.3:7
+    beta=cast.length>=11?1.3:1.41
   }
   camera.setTarget(target)
   camera.alpha=alpha
@@ -266,6 +362,7 @@ function controls() {
   }
   if([...clip.options].some(opt=>opt.value===selected))clip.value=selected
   else if(actor?.kind==='pigeon'&&!actor.old)clip.value='Batting stance'
+  canvas.dataset.clip=clip.value
   for(const a of cast) selectGroup(a,clip.value)
   frameRatio=0
   seek.value='0'
@@ -308,7 +405,7 @@ function studyFrame(u:number) {
     pointFor(batter,'MARK_BAT_FACE',pNow)
     canvas.dataset.contactError=String(Vector3.Distance(ball.position,pNow))
   }
-  const text=u<release?'Rooster run-up':u<contact?'Release and flight':u<celebrate?'Cover drive through contact':'Pigeon celebration'
+  const text=u<release?bowler.kind+' run-up':u<contact?'Release and flight':u<celebrate?'Cover drive through contact':batter.kind+' celebration'
   if(status.textContent!==text)status.textContent=text
 }
 function alignStudy() {
@@ -323,7 +420,7 @@ function alignStudy() {
 }
 async function refresh() {
   const id=++generation
-  const nextLayout=[pilot.value,version.value,isStudy].join(':')
+  const nextLayout=[pilot.value,version.value,isStudy,formation.value,batterChoice.value,bowlerChoice.value,silhouette.checked].join(':')
   const retain=nextLayout===previousLayout&&cast.length>0
   const priorRatio=frameRatio, wasPlaying=isPlaying
   setPlaying(false)
@@ -332,7 +429,11 @@ async function refresh() {
   canvas.dataset.ready='false'
   delete canvas.dataset.metrics
   const kind=pilot.value as Kind
-  const requests:Array<Promise<Pilot>>=isStudy?[load('pigeon',false,lod.value),load('rooster',false,lod.value)]:[
+  const count=isStudy?0:Number(formation.value)
+  const positions=count?lineup(count,kind):[]
+  const requests=isStudy?[
+    load(batterChoice.value as Kind,false,lod.value),load(bowlerChoice.value as Kind,false,lod.value),
+  ]:count?positions.map(p=>load(p.kind,false,p.detail)):[
     ...(version.value!=='old'?[load(kind,false,lod.value)]:[]),
     ...(version.value!=='new'?[load(kind,true,lod.value)]:[])
   ]
@@ -352,12 +453,14 @@ async function refresh() {
   dirty=true
   pitchRoot.setEnabled(isStudy)
   ground.setEnabled(!isStudy)
-  scene.clearColor=isStudy?new Color4(.47,.65,.75,1):new Color4(.24,.32,.29,1)
+  scene.clearColor=silhouette.checked?new Color4(.85,.86,.80,1):isStudy?new Color4(.47,.65,.75,1):new Color4(.24,.32,.29,1)
   studyActors=undefined
   if(isStudy){
     cast[0].anchor.position.set(.73,0,-9.1)
     cast[1].anchor.position.x=.35
     cast[1].anchor.rotation.y=Math.PI
+    cast[0].role='batting'
+    cast[1].role='uniform'
     studyActors={batter:cast[0],bowler:cast[1]}
     delete canvas.dataset.releaseError
     delete canvas.dataset.contactError
@@ -368,18 +471,24 @@ async function refresh() {
     seek.value='0'
     studyFrame(0)
   } else {
-    if(cast.length===2)cast.forEach((a,i)=>a.anchor.position.x=i===0?-1.0:1.0)
+    for(const [index,p] of positions.entries()) {
+      cast[index].anchor.position.set(p.x,0,p.z)
+      cast[index].role=p.equipment
+    }
+    if(!count&&cast.length===2)cast.forEach((a,i)=>a.anchor.position.x=i===0?-1.0:1.0)
     controls()
-    status.textContent=cast.length===2?'Current pilot at left · Phase 15.3A study at right':first.old?'Historical 15.3A character study':'Drag to orbit · scroll or pinch to zoom'
+    if(count)for(const a of cast)selectGroup(a,'Idle')
+    status.textContent=count?count+' actors · animation and rendering study':cast.length===2?'Current pilot at left · Phase 15.3A study at right':first.old?'Historical 15.3A character study':'Drag to orbit · scroll or pinch to zoom'
   }
   for(const a of cast){palette(a);for(const mat of a.model.materials)mat.wireframe=wire.checked}
-  for(const select of [pilot,version,clip,kit,equipment])select.disabled=isStudy
+  for(const select of [pilot,franchise,player,clip,kit,equipment,formation,batterChoice,bowlerChoice])select.disabled=isStudy
+  version.disabled=isStudy||!isPilot(kind)||!!count
   for(const button of presets) {
     const pitchView=button.dataset.view==='crease'||button.dataset.view==='bowl'
     button.disabled=pitchView!==isStudy
   }
-  $<HTMLElement>('asset-title').textContent=isStudy?'Pigeon United / Chicken Challengers':names[kind]
-  $<HTMLElement>('stage-label').textContent=isStudy?'Scripted pitch study':'Character inspection'
+  $<HTMLElement>('asset-title').textContent=isStudy?names[batterChoice.value]+' / '+names[bowlerChoice.value]:count?count+' character formation':names[kind]
+  $<HTMLElement>('stage-label').textContent=isStudy?'Scripted pitch study':count?'Formation study':'Character inspection'
   study.textContent=isStudy?'Back to inspection':'Run pitch study'
   if(retain) {
     frameRatio=priorRatio
@@ -388,11 +497,17 @@ async function refresh() {
   canvas.dataset.ready='true'
   canvas.dataset.mode=isStudy?'study':'inspection'
   canvas.dataset.lod=lod.value
+  canvas.dataset.actors=String(cast.length)
   if(retain?wasPlaying:isStudy&&!reduced.matches)setPlaying(true)
 }
 function updatePose() {
   if(isStudy){studyFrame(frameRatio);return}
-  for(const actor of cast)pose(actor,frameRatio)
+  const now=performance.now()
+  for(const actor of cast) {
+    if(isPlaying&&actor.detail==='2'&&cast.length>1&&now-(actor.lastPose??-Infinity)<66)continue
+    actor.lastPose=now
+    pose(actor,frameRatio)
+  }
 }
 function configureQuality() {
   engine.setHardwareScalingLevel(quality.value==='Low'?1.55:quality.value==='High'?Math.max(.65,1/devicePixelRatio):1)
@@ -432,10 +547,73 @@ function lines() {
   canvas.dataset.rigLines=String(rigLineCount)
 }
 
-for(const el of [pilot,lod,version]) el.onchange=()=>void refresh()
+function appearanceControls() {
+  const club=entries.get(pilot.value as Kind)!
+  const appearance=selectedPlayer(club.species)
+  franchise.value=club.species
+  player.replaceChildren(...club.players.map(p=>new Option('#'+p.number+' '+p.name,p.id)))
+  player.value=appearance.id
+  $<HTMLImageElement>('player-crest').src=crestUrl(club.crest)
+  $('player-details').textContent=[appearance.role,appearance.captain?'Captain':'',appearance.keeper?'Wicketkeeper':'',
+    appearance.starter?'Starting XI':'Reserve'].filter(Boolean).join(' · ')
+}
+function choose(kind: Kind) {
+  pilot.value=kind
+  if(!isPilot(kind))version.value='new'
+  appearanceControls()
+  void refresh()
+}
+function prepareRoster() {
+  pilot.replaceChildren(...roster.map(c=>new Option(c.species[0].toUpperCase()+c.species.slice(1),c.species)))
+  for(const c of roster) {
+    franchise.add(new Option(c.name,c.species))
+    if(c.species!=='rooster')batterChoice.add(new Option(c.name,c.species))
+    if(c.species!=='pigeon')bowlerChoice.add(new Option(c.name,c.species))
+    const card=document.createElement('article')
+    card.className='franchise-card'
+    const portrait=new Image()
+    portrait.src=assetBase+'portraits/'+c.species+'.jpg'
+    portrait.alt=c.species+' in home colours'
+    portrait.loading='lazy'
+    portrait.width=320
+    portrait.height=240
+    const title=document.createElement('h3')
+    const crest=new Image(28,30)
+    crest.alt=''
+    crest.src=crestUrl(c.crest)
+    title.append(crest,c.name)
+    const notes=document.createElement('p')
+    const [strength,weakness]=traits[c.species]
+    notes.textContent=c.species[0].toUpperCase()+c.species.slice(1)+' · Strength: '+strength+'. Weakness: '+weakness+'.'
+    const inspect=document.createElement('button')
+    inspect.type='button'
+    inspect.textContent='Inspect '+c.species
+    inspect.onclick=()=>{
+      isStudy=false
+      formation.value='0'
+      choose(c.species)
+      canvas.scrollIntoView({block:'center'})
+    }
+    card.append(portrait,title,notes,inspect)
+    $('franchise-cards').append(card)
+  }
+  appearanceControls()
+}
+prepareRoster()
+$('lineup').onclick=()=>{
+  isStudy=false
+  formation.value='12'
+  void refresh()
+  canvas.scrollIntoView({block:'center'})
+}
+pilot.onchange=()=>choose(pilot.value as Kind)
+franchise.onchange=()=>choose(franchise.value as Kind)
+player.onchange=()=>{appearanceControls();cast.forEach(palette)}
+for(const el of [lod,version,formation,silhouette])el.onchange=()=>void refresh()
 for(const el of [kit,equipment]) el.onchange=()=>cast.forEach(palette)
 face.onchange=()=>{dirty=true}
 clip.onchange=()=>{
+  canvas.dataset.clip=clip.value
   setPlaying(false)
   frameRatio=0
   seek.value='0'
@@ -475,7 +653,8 @@ function draw() {
   const began=performance.now()
   if(isPlaying) {
     const seconds=isStudy?7.6:Math.max(.35,(cast[0]?.group?.to??30)/30)
-    frameRatio=Math.min(1,frameRatio+Math.min(.25,engine.getDeltaTime()/1000)*Number(speed.value)/seconds)
+    const next=frameRatio+Math.min(.25,engine.getDeltaTime()/1000)*Number(speed.value)/seconds
+    frameRatio=!isStudy&&Number(formation.value)>0?next%1:Math.min(1,next)
     seek.value=String(Math.round(frameRatio*1000))
     if(frameRatio>=1){setPlaying(false);dirty=true}
   }

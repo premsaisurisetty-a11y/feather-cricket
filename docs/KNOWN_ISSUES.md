@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3B · Stage 2 character roster
+
+Between-key supporting grip errors exceed 3 mm p95 on the ten new cover drives. Peacock exceeds the 14,000 mobile hero triangle target in batting kit. Clearance, art approval and physical-device performance remain open. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B Stage 1.1 · Open technical risks
 
 Physical-device performance, specialist cricket animation review, extreme equipment contact, optional decoder costs and Stage 2 approval remain open. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)

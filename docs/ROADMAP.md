@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.3B · Stage 2 character roster
+
+Phase 15.3B Stage 2 enters owner review on the isolated roster branch. Continuous grip, art and physical-device gates remain open. Phase 15.3C, 15.3D and 16 remain unstarted. [Stage 2 roster report](reconstruction/character-production/STAGE_2_REPORT.md)
+
 ## Phase 15.3B · Stage 1.1 character recovery
 
 The owner authorized technical correction of the existing Pigeon and Rooster only. Recovery covers grip and foot constraints, equipment, transitions, LOD and transfer. Explicit Stage 2 approval remains open. [Corrective report](reconstruction/character-production/STAGE_1_1_REPORT.md)

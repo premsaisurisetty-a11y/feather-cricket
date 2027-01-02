@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Feather Cricket | Pilot Character Review</title>
+  <title>Feather Cricket | Character Roster</title>
   <link rel="icon" href="data:,">
   <script type="module" src="./showcase.ts"></script>
 </head>
@@ -11,7 +11,8 @@
 <main>
   <header>
     <div class="identity"><strong>Feather Cricket</strong><span>Small Potato Studios</span></div>
-    <h1>Pilot character review</h1>
+    <h1>Character roster</h1>
+    <a class="gallery-link" href="#gallery">Franchise gallery</a>
     <button id="study" type="button">Run pitch study</button>
   </header>
   <div class="review">
@@ -28,12 +29,26 @@
     </section>
     <aside aria-label="Character and camera controls">
       <section><h2>Character</h2>
-        <div class="pair"><label>Pilot<select id="pilot"><option value="pigeon">Pigeon United</option><option value="rooster">Chicken Challengers</option></select></label>
-        <label>Asset<select id="version"><option value="new">Current pilot</option><option value="compare">Compare both</option><option value="old">15.3A study</option></select></label></div>
+        <div class="pair"><label>Species<select id="pilot"><option value="pigeon">Pigeon United</option><option value="rooster">Chicken Challengers</option></select></label>
+        <label>Asset<select id="version"><option value="new">Current asset</option><option value="compare">Compare both</option><option value="old">15.3A study</option></select></label></div>
+        <label>Franchise<select id="franchise"></select></label>
+        <label>Player<select id="player"></select></label>
+        <div class="player-card"><img id="player-crest" alt=""><p id="player-details"></p></div>
         <div class="pair"><label>Uniform<select id="kit"><option value="home">Home kit</option><option value="away">Away kit</option></select></label>
         <label>Equipment<select id="equipment"><option value="role">Role equipment</option><option value="uniform">Uniform only</option><option value="batting">Batting kit</option><option value="keeping">Keeper gloves</option></select></label></div>
         <div class="pair"><label>Detail<select id="lod"><option value="0">LOD 0 · close</option><option value="1">LOD 1 · field</option><option value="2">LOD 2 · wide</option></select></label>
         <label>Graphics<select id="quality"><option>Low</option><option selected>Standard</option><option>High</option></select></label></div>
+      </section>
+      <section><h2>Studies</h2>
+        <div class="pair"><label>Pitch batter<select id="batter"></select></label>
+        <label>Pitch bowler<select id="bowler"></select></label></div>
+        <label>Formation<select id="formation">
+          <option value="0">Single character</option><option value="2">Two foreground actors</option>
+          <option value="3">Two batters and bowler</option><option value="5">Keeper and close fielders</option>
+          <option value="11">Eleven fielders</option><option value="13">Thirteen on-field players</option>
+          <option value="12">Twelve-species lineup</option>
+        </select></label>
+        <label><input id="silhouette" type="checkbox">Silhouette view</label>
       </section>
       <section><h2>Movement</h2>
         <label>Animation<select id="clip"></select></label>
@@ -51,6 +66,12 @@
       <details><summary>Render diagnostics</summary><output id="metrics">Waiting for asset</output></details>
     </aside>
   </div>
+  <section id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Franchise gallery</h2>
+    <p>Strengths and weaknesses are proposed design directions for a future gameplay phase.</p>
+    <button id="lineup" type="button">View twelve-species lineup</button>
+    <div id="franchise-cards"></div>
+  </section>
 </main>
 </body>
 </html>
