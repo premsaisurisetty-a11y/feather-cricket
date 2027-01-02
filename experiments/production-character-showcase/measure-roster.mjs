@@ -1,8 +1,8 @@
-/* global process, console */
+/* global console */
 import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { URL, fileURLToPath } from 'node:url'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { readPilot } from './measure-poses.mjs'
 

@@ -3,6 +3,7 @@ import { chromium } from '@playwright/test'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { URL } from 'node:url'
 
 const root = new URL('./public/models/',import.meta.url)
 const roster = JSON.parse(await readFile(new URL('appearances.json',root),'utf8'))
