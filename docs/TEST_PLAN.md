@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3A-R · Blueprint checks
+
+Validate links, SVG diagram structure, all twelve reconciled roster entries, branch ancestry and executable tree equality. Future acceptance adds rating/format calibration, authoritative team exposure and lifecycle tests, idempotent toss/reconnect and equipment marker checks, without weakening gameplay or hardware gates. [Architecture compatibility](reconstruction/ARCHITECTURE_IMPACT.md)
+
 ## Phase 15.3A cartoon verification
 
 Compare source and target refs, preserve baseline menu and batting screenshots and validate all local diagram and specification links. Exercise the isolated release, exact contact, flight follow, salute trigger, restart/miss and touch static-camera behavior. Continue treating screen captures and software WebGL results as presentation evidence. [Observed results](reconstruction/VERTICAL_SLICE_REPORT.md)

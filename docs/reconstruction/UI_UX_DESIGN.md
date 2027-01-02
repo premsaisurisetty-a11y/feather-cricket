@@ -1,29 +1,17 @@
-# Broadcast HUD and audio direction
+# Professional broadcast interface
 
-Use the original Feather Cricket identity and color tokens. A high-contrast score ribbon anchors the upper safe area with team, runs/wickets, over, innings and chase context. Use a modest portrait-free status strip for striker and bowler. Timing belongs near the current control region and is described in text. Match announcements appear once per event. Large overlays for results and replays are reserved for dead ball.
+An original navy score ribbon with club accent, tabular figures and title-safe spacing anchors live play. Keep a clean wicket corridor for the ball and a compact chase summary for runs, wickets, over, current innings and required run rate. Use a breakout row for striker, partner, current bowler, partnership and bowling speed. Shot timing belongs near the input cue and is conveyed by text and color. Mute or reduce ornament during live action.
 
-[Original desktop and landscape mobile wireframes](assets/hud-wireframes.svg)
-
-| Moment | Visible controls and feedback |
+| Moment | Composition and controls |
 | --- | --- |
-| Setup | Team, opponent, kit, format, difficulty and venue with native focus order |
-| Batting | Direct swipe surface, concise timing feedback and an explicit selected-stroke Swing alternative |
-| Bowling | Delivery and targeting before the run-up, then one primary Release control and a timing indicator |
-| Live ball | Run and Cancel where legal, score ribbon and ball visibility priority |
-| Dead ball | Next delivery, brief summary and replay affordance |
-| Replay | Camera selection, play/pause, speed, skip and visible replay status |
-| Pause and results | Offline pause, local handoff and online connection states remain mode-aware. Results show the confirmed scorecard with replay access and exit |
+| Setup and multiplayer reveal | Single-player team/kit controls remain. Multiplayer shows pending readiness, then the read-only assigned pair, format, pitch and weather. |
+| Toss | Caller identity and Heads/Tails, event-synced coin/result card, winner-only Bat/Bowl, timer only if approved. |
+| Batting | Direct timed-swipe surface, timing cue, selected stroke and accessible buttons, context Run/Cancel. |
+| Bowling | Delivery and field placement before run-up, visible target, one Release control, post-release accuracy and speed. |
+| Fielding | Active ball, run threats and relevant ends. Display contextual Throw/Change end. Dedicated set-field map outside live play. |
+| Dead ball and replay | One event strip and Next, replay camera/speed and a visible skip. Never hide controls during an active delivery. |
+| Result and scorecard | Innings tabs, batting, bowling, extras, partnerships, result and a confirmed player-of-the-match card. Use recorded stats and a separately reviewed award policy. |
 
-Maintain finger-reachable controls and at least 44 CSS px touch targets when the viewport allows. Honor device safe areas. Leave the center and wicket corridor free of controls. Screen-reader names preserve numerical roles and outcomes. Announce confirmed results rather than continuously announcing the meter. Use reduced motion to suppress nonessential transitions. Keyboard focus traverses contextual controls in document order. Device and orientation transitions cancel an in-flight gesture.
+Honor safe areas and meaningful focus order. Provide 44 CSS px actionable touch targets and readable numbers on landscape mobile. Use large stats off the ball and concise labels in-play. Text and screen-reader announcements carry timing, toss side/outcome, actor and score updates. Use reduced-motion transitions, keyboard and mouse alternatives, and device-rotation gesture cancellation. Commentary uses independent sound controls. [Audio design](AUDIO_DESIGN.md)
 
-| Original audio brief | Event and mix |
-| --- | --- |
-| Bat | Record blade sweet-spot, edge and pad strikes as separate dry layers, with gain driven by event type and impact energy |
-| Pitch | Record turf and dry-clay bounce and a distinct wicket and bail cluster |
-| Crowd | Author venue bed, short swell, cheer, disappointed release and celebration beds across a bounded number of voices |
-| Players and broadcast | Author running calls, keeper reactions, umpire announcements and context-matched commentary with ducked crowd |
-| Replay | Distinguish presentation transitions with a quiet cue and suppress live-event audio duplication |
-
-Use logical event keys and fallbacks until approved audio is available. Independent buses, mute, captions, autoplay handling and A4 apply. Prototype is silent and adds no production audio.
-
-[Complete paired desktop and mobile screen wireframes](assets/screen-flows.svg) cover studio splash, menu, modes, teams, venue, setup, toss, all three live roles, pause, replay, scorecard, result, career, tournaments and settings. Short viewports prioritize the primary action and safe-area spacing. The in-play wireframe includes both batting and fielding context. The SVGs use simplified layout blocks and textual control labels as original review material.
+[Revised paired landscape-mobile and desktop wireframes](assets/screen-flows.svg) cover 22 screen states. They are original layout studies with example data. [Earlier 15.3A HUD study](assets/hud-wireframes.svg) is retained as historical material.

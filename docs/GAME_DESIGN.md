@@ -1,5 +1,9 @@
 # Feather Cricket · Design baseline
 
+## Phase 15.3A-R · Realistic reconstruction direction
+
+The owner retained Option A cartoon birds and specified authentic rules and presentation in realistic professional venues. Natural player and species traits remain separate from Feather Power. Random multiplayer franchises and a fair cinematic toss are proposed for separately approved implementation. [Realistic direction](reconstruction/REALISTIC_CRICKET_DIRECTION.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 The gameplay reference is MSD: World Cricket Bash at the level of responsive controls, readable shots and broadcast rhythm. Feather Cricket uses its original birds, teams, stadiums, art, and sound. Swiping horizontally changes aim. Swiping up selects Lofted drive and down selects Defensive block. The separate swing input still commits the shot. Existing controls and selectable strokes remain available. The camera uses a stable offset while timing is live and eases to a lower tracking view after contact. Classic uses restrained cues. Feather Power keeps its separate activation, timing, feedback and cooldowns.

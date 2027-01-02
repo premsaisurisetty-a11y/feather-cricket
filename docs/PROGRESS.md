@@ -1,5 +1,15 @@
 # Development progress
 
+## Phase 15.3A-R · Realistic blueprint revision
+
+1. **Completed**. Retained the original Option A character designs and revised the blueprint for professional cricket grounds, technique and presentation. Added six design specifications covering direction, attributes, ratings, allocation, toss and decisions.
+2. **Source**. Verified 552a859d967e12ce8d113b31abb8b95e6b1016ad on the previous phase branch before creating the isolated realistic-design branch.
+3. **Assets**. Revised original paired wireframes and added original coin face concepts. The existing prototype and production game retain their source and assets.
+4. **Reference evidence**. Inspected WCC2, WCC3 and Real Cricket official store stills and descriptions. The linked watch pages returned HTTP 403 and the exact MSD title remains unverified.
+5. **Verification**. Validated 89 local links, all SVG structure, 44 wireframe panels and executable tree equality against the previous phase. The twelve roster entries matched the catalog. Lint, type checks and all 269 headless tests passed. This documentation phase introduced no new executable gameplay or performance measurements.
+6. **Open work**. Production art and motion, competitive policy and balance, verified footage, platform decisions and physical-device performance remain open.
+7. **Next milestone**. Owner review of this blueprint. Phase 15.3B character production requires separate authorization.
+
 ## Phase 15.3A · Option A cartoon revision
 
 1. **Work completed**. Adopted cartoon bird shape language, redrew twelve roster turnarounds and expressions, revised the eighteen-file blueprint and added paired wireframes for seventeen screen states.

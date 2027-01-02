@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 15.3A-R · Realistic reconstruction blueprint
+
+Revised the environment, mechanics, animation and broadcast direction for authentic professional cricket with cartoon birds. Added species and player balance proposals, automatic multiplayer allocation and authoritative cinematic toss. The existing game and playable prototype are preserved. [Blueprint](reconstruction/README.md)
+
 ## Phase 15.3A · Option A revision
 
 - Adopted original stylized cartoon birds and replaced the Option B prototype on the same branch.

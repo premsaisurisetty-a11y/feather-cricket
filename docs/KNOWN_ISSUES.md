@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3A-R · Evidence and dependencies
+
+Public storefront material was available for WCC2, WCC3 and Real Cricket. Public video playback could not be verified, and the exact MSD title remains unverified. Realistic venue budgets, the ratings migration, competitive allocation policy, toss timing and physical-device certification await separate review. [Reference register](reconstruction/REFERENCE_ANALYSIS.md)
+
 ## Phase 15.3A cartoon work remaining
 
 Exact MSD footage remains unverified. The cartoon feasibility characters use a 15-joint shared rig and limited deformation. Production-quality sculpting, weight paint, expressive face controls, grip/reach validation, material reduction, art review and hardware tests remain pending. [Reconstruction report](reconstruction/VERTICAL_SLICE_REPORT.md)

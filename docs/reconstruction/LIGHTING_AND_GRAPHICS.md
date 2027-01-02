@@ -1,13 +1,11 @@
-# Lighting and graphics
+# Realistic venue lighting and sports readability
 
-Use broad warm daylight from off-camera and a cool unobtrusive fill. Matte, opaque color zones define plumage, jersey cloth and pad materials. Start with one hero material family and original swatches; reserve sharper highlights for ball leather, helmet trim and bat lacquer. Low-profile contact shadows give feet and ball a depth cue. At night, softly light wicket and pitch and keep floodlights and seating behind the line of play.
+Light the realistic ground with a broad natural key, consistent sky fill, on-field contact shadows and plausible pavilion occlusion. Use an authored night floodlight layout with controlled falloff and a balance between crowd darkness and ball visibility. Professional equipment receives restrained material cues, especially lacquer, seam, bat grain and pad straps. Cartoon birds keep soft matte feather shapes, expressive faces and readable cloth. Use a shared exposure and palette transition across actors and ground.
 
-| Setting | Lighting and geometry | Effects |
+| Tier | Environment | Shadow, lighting and effects |
 | --- | --- | --- |
-| Low mobile | Baked or vertex-color stadium, baked crowd clusters or thin instances, soft opaque fill and simple contact blobs | Disable optional post, dynamic shadows and AO. Prefer small unlit cues. |
-| Standard | Batched stands, consistent skylight and bounded near-contact shadows. One material bank per scene region. | Selective projected shadow for active actors if the budget supports it. |
-| High desktop | Optional near shadow map, PBR accents and distant night treatment within frame-time budgets | Evaluate half-resolution AO and exposure control in A/B playtests. Keep them optional. |
+| Mobile Low | Tiled turf color/normal atlas, vertex tint and mowing direction, baked tiers, low-distance cards and clustered crowds | Baked sky and dusk variants, active simple contact shadow, negligible transparent overdraw |
+| Standard | Near pitch detail layer, static site geometry batched by sector, retained seating profiles and color/roughness at the wicket | One bounded near shadow pass, distant baked occlusion, no required deferred post stack |
+| Desktop High | Enhanced chipped pitch patches, roof shading and readable glossy seam | Optional extra cascade or ambient occlusion only with measured GPU room; small optional bloom for night fixtures |
 
-Baked shading is the baseline for distant geometry. Reject shadow cascades that obscure the ball or noticeably cost frame pacing. Evaluate exposure by day/night ball contrast at the release, bounce and pickup markers. Color readability must hold through rain, night, Classic, Feather Power and reduced effects. Feather Power adds bounded particles and short accents only when the existing power activates. No particle emitter, shadow or post-process affects the fixed simulation.
-
-Profile warmed and cold shader variants and log global scene draws, GPU timings where available, texture residency and mesh disposal. Compare post processing off and on before enabling any feature. [Performance budgets](PERFORMANCE_BUDGET.md)
+Keep crease and rope a visual match for authoritative geometry. Wet, dry and dusty appearance shows the selected conditions and does not introduce a second physics simulation. Test natural backgrounds, dark kits, ball flight and night sight screens on hardware before production acceptance. [Performance budgets](PERFORMANCE_BUDGET.md)

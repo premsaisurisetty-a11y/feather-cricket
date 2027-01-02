@@ -1,16 +1,16 @@
-# Reconstruction milestones and approvals
+# Implementation roadmap
 
-The estimates are complexity bands, contingent on staffing, art iteration, target devices and evidence. Every milestone requires separate authorization.
-
-| Milestone | Scope and complexity | Gate evidence |
+| Milestone | Scope and complexity | Exit evidence |
 | --- | --- | --- |
-| 15.3A | Reference analysis, original direction, feasibility and blueprint · medium | Fourteen documents, twelve concept sheets, wireframes, isolated delivery prototype and explicit primary-source gap |
-| 15.3B | Cartoon bird production · very high | Approved front/profile reference, proportion and kit library, weighted shared rig, original equipment, first two final-quality characters and measured budgets before the remaining species |
-| 15.3C | Batting and bowling interaction · high | Input adapter parity across three input methods, all strokes and deliveries, online timing policy intact, mobile playtest evidence |
-| 15.3D | Cricket animation and fielding presentation · very high | Authored catalog across roles, handedness and body types, exact release/contact alignment, keeper and fielding coverage, clip and skin budgets |
-| 15.3E | Venues, lighting and environment · high | Feather Arena art pilot, eight distinct identities, shared anchors, all presets, lighting and ball-contrast matrix |
-| 15.3F | Camera, HUD and audio · high | State priority, accessible static option, replay parity, original cleared audio, full match pacing and readability review |
-| 15.3G | Integration and performance · very high | Event ordering, complete mode coverage, cache lifecycle evidence, frame and transfer budgets across graphics presets |
-| 15.3H | Verification and acceptance · high | Regression matrix, sustained physical-device data, game feel and art sign-off, owner approval |
+| 15.3A-R | Realistic reconstruction blueprint · medium | Original Option A retained, revised references and specifications, attribute/allocations/toss feasibility, wireframes and source preservation |
+| 15.3B | Production cartoon characters · very high | Owner-approved pilot Pigeon and Rooster, complete roster topology/rig/kit/expressions and mobile readability |
+| 15.3C | Authentic gameplay and species attributes · high | Audited control mappings, command and ratings approval, parity fixtures, frozen manifest and accessibility |
+| 15.3D | Professional cricket animations · very high | Authentic stroke, pace/spin, running, keeping and toss clips with exact actor and equipment markers |
+| 15.3E | Realistic stadiums and graphics · high | Feather Arena pilot, eight venue identities, anchor validation, day/night and lighting/quality matrix |
+| 15.3F | Broadcast presentation and cinematic toss · high | Original HUD and commentary, controlled camera transitions, coin reveal and integrity across modes |
+| 15.3G | Multiplayer allocation, integration and optimization · very high | Fair measured distribution, authoritative lifecycle, reconnection/rematch tests, persistence and performance evidence |
+| 15.3H | Regression, balance, hardware and owner acceptance · high | Mode/format coverage, player/species fairness, replay and competitive integrity, sustained physical-device review |
+| 16 | Platform integration | Separate approval and distribution requirements |
+| 17 | Final QA | Full acceptance, release readiness and support handoff |
 
-Before 15.3B, review the character sheets and reference evidence with the owner. Approve a pilot rig with Pigeon and Rooster before producing the entire set. Production staffing needs gameplay animation, character modeling and weighting, environment art and technical art. Plan for separate performance and reference review. The 15.1 and 15.2 recovery gates and A3–A7 remain independent.
+Each milestone requires separate authorization. Preserve A3–A7 and the open Phase 15.1 and 15.2 performance gates. Continue production rig, venue textures and cricket motion work only after owner review and the relevant approval. [Change history](RECONSTRUCTION_CHANGE_REGISTER.md)

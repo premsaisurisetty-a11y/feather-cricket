@@ -1,5 +1,9 @@
 # Technical architecture proposal
 
+## Phase 15.3A-R · Future authority boundaries
+
+Proposed player rating manifests remain deterministic and versioned. Future multiplayer team assignment and cinematic toss require server-owned pre-match state with idempotent validation and resync. Realistic venues and broadcaster presentation consume existing events and coordinates. [Architecture impact](reconstruction/ARCHITECTURE_IMPACT.md)
+
 ## Phase 15.3A cartoon direction
 
 Option A changes presentation design and isolated rig feasibility. The reconstruction consumes authoritative commands, events and positions, with the shipped gameplay stack preserved. [Compatibility review](reconstruction/ARCHITECTURE_IMPACT.md)

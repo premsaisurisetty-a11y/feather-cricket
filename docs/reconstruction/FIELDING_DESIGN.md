@@ -25,3 +25,7 @@ flowchart LR
     E --> G[Field or wicket presentation]
     F --> G
 ```
+
+## Professional pitch and coverage
+
+Field placement should show positions relative to striker's end and legal field constraints. Keep field plans accessible in delivery breaks. For a direct hit or relay, preserve ball trajectory, target end and safe crease order. Use a low rear-side umpire review camera for close run-outs and keeper stumping only when the recorded event permits. Maintain running catches, low dives and rope parries with valid plant and recovery. Compare field-plan and manual/assisted parity with the existing match states.

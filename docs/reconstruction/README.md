@@ -1,11 +1,11 @@
-# Feather Cricket Reimagined · Phase 15.3A
+# Feather Cricket Reimagined · Phase 15.3A-R
 
-Option A uses original stylized cartoon birds in professional cricket. This branch holds the blueprint and a standalone prototype. The shipped game still uses the existing client assets.
+Original cartoon birds play professional cricket in realistic venues. The production game and the Phase 15.3A cartoon feasibility prototype remain preserved.
 
-| Area | Documents |
+| Area | Specifications |
 | --- | --- |
-| Reference and art | [Reference register](REFERENCE_ANALYSIS.md) · [Art direction](ART_DIRECTION.md) · [Twelve character sheets](CHARACTER_SPECIFICATION.md) · [Style guide](CHARACTER_STYLE_GUIDE.md) |
-| Production | [Asset pipeline](ASSET_PIPELINE.md) · [Animation catalog](ANIMATION_CATALOG.md) · [Performance budgets](PERFORMANCE_BUDGET.md) |
-| Gameplay | [Batting](BATTING_DESIGN.md) · [Bowling](BOWLING_DESIGN.md) · [Fielding and keeping](FIELDING_DESIGN.md) · [Cameras](CAMERA_DESIGN.md) |
-| World and interface | [Stadiums](STADIUM_DESIGN.md) · [Lighting](LIGHTING_AND_GRAPHICS.md) · [Wireframes](UI_UX_DESIGN.md) · [Audio](AUDIO_DESIGN.md) |
-| Integration | [Architecture impact](ARCHITECTURE_IMPACT.md) · [Prototype and baseline](VERTICAL_SLICE_REPORT.md) · [Milestones](IMPLEMENTATION_ROADMAP.md) |
+| Direction and references | [Realistic cricket direction](REALISTIC_CRICKET_DIRECTION.md) · [Reference analysis](REFERENCE_ANALYSIS.md) · [Change register](RECONSTRUCTION_CHANGE_REGISTER.md) |
+| Characters and production | [Art direction](ART_DIRECTION.md) · [Twelve original character sheets](CHARACTER_SPECIFICATION.md) · [Style guide](CHARACTER_STYLE_GUIDE.md) · [Asset pipeline](ASSET_PIPELINE.md) · [Animation catalog](ANIMATION_CATALOG.md) |
+| Cricket mechanics and balance | [Batting](BATTING_DESIGN.md) · [Bowling](BOWLING_DESIGN.md) · [Fielding and keeping](FIELDING_DESIGN.md) · [Species strengths and trade-offs](SPECIES_ATTRIBUTE_DESIGN.md) · [Player balance](PLAYER_BALANCE_DESIGN.md) |
+| Match presentation | [Realistic venues](STADIUM_DESIGN.md) · [Lighting](LIGHTING_AND_GRAPHICS.md) · [Cameras](CAMERA_DESIGN.md) · [Desktop and mobile UI](UI_UX_DESIGN.md) · [Commentary and sound](AUDIO_DESIGN.md) · [Coin toss](COIN_TOSS_DESIGN.md) |
+| Architecture and delivery | [Multiplayer team allocation](MULTIPLAYER_TEAM_ALLOCATION.md) · [Architecture impact](ARCHITECTURE_IMPACT.md) · [Performance budgets](PERFORMANCE_BUDGET.md) · [Historical prototype](VERTICAL_SLICE_REPORT.md) · [Implementation roadmap](IMPLEMENTATION_ROADMAP.md) |

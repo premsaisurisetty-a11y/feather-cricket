@@ -1,5 +1,9 @@
 # Phase 1 · Engine observations
 
+## Phase 15.3A-R · Feasibility budgets
+
+No new performance claims in this documentation phase. The 60 FPS capable-desktop and stable 30 FPS supported-mobile targets remain open. The revised budget includes realistic turf, crowds, lights, coin toss, assignment and attribute overhead. [Reconstruction budget](reconstruction/PERFORMANCE_BUDGET.md)
+
 ## Phase 15.2 · Gameplay and broadcast polish
 
 The paired benchmark uses the Phase 15.1 production build at `8115dd9`, a Phase 15.2 production build, and the same seed 51 Easy Super Over workload. Run `tests/bench/optimization-browser.mjs` with `FEATHER_BENCH_PROFILE=0`. Use `FEATHER_BENCH_LARGE=1` for the 1366 × 768 CSS desktop viewport and `FEATHER_BENCH_TOUCH=1` for 844 × 390 touch emulation. Both use fixed Standard and SwiftShader. See below for the separate Phase 15.1 recovery history.

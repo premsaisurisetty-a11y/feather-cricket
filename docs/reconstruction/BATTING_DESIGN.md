@@ -28,3 +28,7 @@ flowchart LR
 ```
 
 The ball line and length used for stroke suggestions come from information already visible at the commit boundary. Keep advanced aim available through keyboard, mouse and touch. A canceled pointer, sideways drift below the dead zone, or second pointer never commits a stroke. Preserve existing timing grades, protected contact, edges and score handling.
+
+## Authentic play refinements
+
+Classify length and line into stroke-compatible options at the same authoritative input boundary. Aim toward available gaps, choose grounded or lofted arc, and reserve front-foot defence for fuller deliveries and back-foot defence for a ball rising short. Preserve early/late timing, legal misses and edges through the existing contact logic. Show the run decision and both creases after contact. Start mobile swipe as a presentation adapter that emits one compatible stroke and one timestamped commit. Any change to envelope, timing grades, ball response or scoring requires explicit approval.

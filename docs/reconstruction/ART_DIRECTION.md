@@ -1,14 +1,13 @@
-# Cartoon art direction
+# Character and world art direction
 
-**Owner decision** · Option A supersedes the athletic humanoid direction. Feather Cricket is professional cricket played by original, expressive cartoon birds. Read the species and the action from a phone-sized match camera. Use a single rounded body mass, broad head, compact legs, soft feather-edged limbs, and large inset eyes. The wing or glove visibly holds the bat, ball or wicketkeeping equipment. Keep Cricket rules, grounded footwork and a clear contact beat.
+**Owner decision** · Original Option A cartoon birds play authentic professional cricket in realistic environments. Use an expressive large head, inset eye and species-specific bill and feathers on a connected silhouette. Keep the compact body, functional winged grips and articulated feet. Equipment scale, cricket technique, environment materials and broadcast camera grammar follow professional cricket.
 
 | Element | Production direction | Review condition |
 | --- | --- | --- |
-| Appearance | Three to three-and-a-half heads tall as a design starting point, oversized facial landmarks, connected surfaces and softly simplified feathers | Species legible in a silhouette and with alternate kits |
-| Personality | Breed-specific posture, blink and head movement, with short readable reactions after confirmed outcomes | Keep the player set during timing-sensitive input |
-| Kit | Jersey wraps a rounded torso, with simple shoulder seams and contrast cuff. Helmets and beak guards follow actual species geometry. | Ball, glove, pads and bat are distinct in gameplay framing |
-| Shading | Soft matte feather material, opaque color shapes, higher value on exposed bill and eyes, soft contact shadow | Day/night and typical mobile contrast |
-| World | Feather Arena begins with colorful stand bands, simple pavilion shapes and a professionally marked oval | Preserve boundary, pitch and crease alignments |
-| Modes | Classic uses restrained visual accents. Feather Power permits species-specific pops, bursts and poses after its existing events. | Compare score and event traces across settings and modes |
+| Characters | Roughly three to three-and-a-half heads tall as a starting point, with shaped wing profile and recognizable avian features | Readable at mobile play-camera distances and in alternate kits |
+| Motions | Proper backlift, foot plant, two-hand grip, release and weight transfer. Reserve characterful reactions for dead-ball moments. | Clip landmarks align with confirmed events. |
+| Kit | Fitted breathable jerseys, subdued fabric shading, visible club crest. Hands, gloves, pads and helmets fit species shape. | Ball, bat edge and equipment remain legible under lighting shifts. |
+| Environment | Professional oval construction, realistic grass and clay, accurate fixtures and original advertisements | Preserve crease and boundary geometry, day and night contrast. |
+| Ambience | Stadium-scale crowds, directional light and restrained grade | No distracting live effects. Feather Power retains authored mode-specific signals. |
 
-Artwork in the sheets is original concept material. The rigged Pigeon and Rooster show the target shape language in the isolated study. Final deformation, costumes, facial motion and material polish require production art review under A4. [Style guide](CHARACTER_STYLE_GUIDE.md) · [Character specifications](CHARACTER_SPECIFICATION.md)
+The concept sheets are original and unchanged for Option A. The earlier rig study remains evidence of pose, ball synchronization and stylized character proportions. Its cartoon venue is historical. The current revision defines production standards and does not produce final venue or character assets. [Realistic direction](REALISTIC_CRICKET_DIRECTION.md) · [Character style guide](CHARACTER_STYLE_GUIDE.md) · [Stadium design](STADIUM_DESIGN.md)

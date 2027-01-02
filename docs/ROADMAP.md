@@ -1,5 +1,9 @@
 # Sequential development gates
 
+## Phase 15.3A-R · Realistic blueprint revision
+
+The verified Phase 15.3A source is 552a859. The revised blueprint covers professional environments, gameplay technique, natural species attributes, allocation, coin toss, broadcast wireframes and feasibility. A3–A7, prior performance gates and owner acceptance remain open. [Implementation roadmap](reconstruction/IMPLEMENTATION_ROADMAP.md)
+
 ## Phase 15.3A · Option A cartoon revision
 
 The owner selected original stylized cartoon birds, superseding Option B. Phase 15.3A continues on the existing reconstruction branch from verified `d091859`, with an isolated cartoon delivery study and eighteen specifications. Owner style and blueprint review remains open. Phase 15.3B, Phase 16 and A3–A7 remain separately gated. [Blueprint](reconstruction/README.md)

@@ -1,5 +1,9 @@
 # Phase 7 franchise balance study
 
+## Phase 15.3A-R · Prospective ratings and allocation
+
+The current measured balance remains unchanged. Future trials must separate role and species effects, preserve equal seat exposure, report confidence on head-to-head results and compare allocation policies by format and mode. [Balance design](reconstruction/PLAYER_BALANCE_DESIGN.md)
+
 ## Phase 15 · Deterministic comparison
 
 The AI batting selector reuses the same computed fielder angles across stroke candidates. Candidate order, scoring weights and random calls retain the previous sequence. For the Phase 14 and Phase 15 comparison, 30 Quick Cricket fixtures across all six difficulties used seeds 1–5, two venue conditions and Classic and Feather Power. The checkpoint hashed elapsed ticks and every authoritative final match snapshot, including delivery history. Each difficulty produced an identical digest. Headless regression also compares complete snapshots at 30, 60, 120 and 144 Hz presentation schedules.

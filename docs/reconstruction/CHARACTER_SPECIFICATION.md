@@ -18,3 +18,7 @@ The roster follows the established franchise and species identities. Each origin
 | Ostrich | Ostrich Giants | [Long curved neck and broad flat bill](assets/ostrich-concept.svg) |
 
 Build a shared topology family with foot sole, release hand, paired grip, blade center and keeper glove markers. Tail, comb, eye and neck extensions remain visual. Re-check footwear shape, guard fit, jersey number, helmet intake and hand articulation at each LOD. Keep the authoritative collision and standard reach definitions in gameplay units. [Style guide](CHARACTER_STYLE_GUIDE.md) · [Sheet generator](character_sheets.py)
+
+## Updated venue and gameplay context
+
+The twelve original Option A sheets and franchise IDs are retained. Model equipment as real cricket equipment adapted to bird hands and head geometry, with contact poses reviewed under realistic stadium lighting. Species visual differences have separate production and statistical tests. [Attribute proposals](SPECIES_ATTRIBUTE_DESIGN.md)

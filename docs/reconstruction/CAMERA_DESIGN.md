@@ -30,3 +30,7 @@ Priority is accessibility override, targeting projection, protected timing then 
 | Batter, run-up, release and contact | Validate each final camera anchor against keeper, stump, helmet and ball path in preview. Keep a settled view through meter action and confirmed contact. | Use the current fixed perspective. Cache anchor checks until a ready or end change. |
 | Flight, fielding and boundary | Use low-rate capped obstruction rays against geometry groups. Bias away from close players while retaining the ball and receiver or rope. Fall back to the field master if blocked. | Field master and event labels. Sample only active shot target and one fallback. |
 | Wicket, celebration and replay | Use confirmed positions and authored cameras. Check rail, player and camera intersections before a dead-ball cut. | Hold or switch to static anchors and suppress whip pans. Replay keeps one active camera and independently caps particles. |
+
+## Professional match review angles
+
+Add a close run-out replay from near the plane of the threatened popping crease, about 2.5 m above grass with a 42° vertical FOV and 0.35 s dead-ball cut. Keep bail, hand/ball and crease line in one shot, with slow motion limited to recorded evidence. Add static crease review as a reduced-motion fallback. Stadium intro frames tiers, pavilion, rope and square. Toss has captain arrival, stable call and distinct coin track/settle rather than a live orbit. [Coin camera sequence](COIN_TOSS_DESIGN.md)

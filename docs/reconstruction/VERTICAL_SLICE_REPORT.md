@@ -1,8 +1,8 @@
-# Cartoon vertical-slice feasibility report
+# Phase 15.3A cartoon vertical-slice feasibility report (historical)
 
 ## Baseline and branch
 
-The verified Phase 15.2 source is `d091859887666db8b7c94e85904bb6b5cc0b6508`. The existing reconstruction branch began at that commit and already contained the superseded Option B feasibility commit `3c8d418`. Both were verified against GitHub. This revision builds directly on that history. The unchanged production WebGL game was played before the revision, and the menu and batting practice were captured in headed Chromium.
+The verified Phase 15.2 source is `d091859887666db8b7c94e85904bb6b5cc0b6508`. The existing reconstruction branch began at that commit and already contained the superseded Option B feasibility commit `3c8d418`. Both were verified against GitHub. The earlier Phase 15.3A cartoon revision built directly on that history. The unchanged production WebGL game was played before the revision, and the menu and batting practice were captured in headed Chromium.
 
 [Phase 15.2 menu](assets/baseline/menu.png) · [Phase 15.2 batting practice](assets/baseline/batting.png)
 
@@ -36,3 +36,7 @@ Root lint, type checking, production client and server builds, 269 headless test
 From `experiments/reconstruction-slice`, run `npm ci`, `npm test`, `npm run build` and `npm run dev -- --port 4191`. From the root with Playwright browser dependencies installed, run `node experiments/reconstruction-slice/verify-browser.mjs` against the running study. Regenerate assets with `blender -b --python author_models.py`.
 
 The prototype has one clip sequence per role, basic facial geometry, limited glove grip, a sparse venue and simple contact shadows. The generated meshes convey the new proportions and do not have production topology, facial controls, full kit, manually polished poses, texture atlases or LODs. The twelve roster sheets are original art specifications and require an artist to translate them into production-ready models. [Asset pipeline](ASSET_PIPELINE.md) · [Performance proposals](PERFORMANCE_BUDGET.md)
+
+## Phase 15.3A-R boundary
+
+Everything above records the preserved Phase 15.3A Option A prototype and its observed results. The new realistic venue, authentic match presentation, species balance, team allocation and 3D toss are designs awaiting implementation approval. This phase adds no executable study and changes no prototype or game source. The existing playable evidence remains available.

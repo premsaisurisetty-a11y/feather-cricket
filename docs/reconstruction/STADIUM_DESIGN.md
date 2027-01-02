@@ -1,20 +1,26 @@
-# Stadium design
+# Realistic professional stadiums
 
-Feather Arena is the first reconstruction venue. Anchor authored geometry to the wickets and measured gameplay boundary. The visual pitch should read as 20.12 × 3.05 m, consistent with the nominal 22 yd by 10 ft dimensions. Derive creases, wicket locations and rope extents from the production venue and pitch data. The feasibility pitch approximates these landmarks for design review. [MCC pitch law](https://www.lords.org/mcc/the-laws-of-cricket/the-pitch)
+Feather Arena is the first production venue for the reconstruction. Keep the existing authoritative venue coordinates, boundary ellipse and settings. Model a professional oval bowl with credible entrance counts, depth cues, structured terraces, sight screens, player dugouts, pavilion and floodlight gantries. The authored oval and pitch must be aligned to the authority's rope intersections and crease planes. A nominal cricket pitch measures 20.12 m × 3.05 m. Verify the popping crease, return crease, wicket separation and dead-ball visual evidence with the existing collision geometry and approved cricket standards. [Laws and equipment dimensions](https://www.lords.org/mcc/the-laws-of-cricket)
 
-| Zone | Feather Arena design |
+| Zone | Feather Arena specification |
 | --- | --- |
-| Playing surface | Turf mown in alternating bands, compacted clay pitch, scuffed ends, precise creases, wickets and white rope |
-| Boundary apron | Low-pile berms, sight screens, dugout shelters and boards for the fictional sponsors Grit & Grain and Canopy Thread |
-| Bowl | Oval lower seating bowl, alternating entrances and aisles, with crowd color weighted toward home kits |
-| Pavilion | Asymmetric deep teal roof with limestone fascia, upper broadcast deck and a dedicated scoreboard above the clear sight line |
-| Lighting | Clear day with directional shadows, and a night scheme with four controlled floodlight banks, wicket wash and a darker exterior |
-| Atmosphere | Distributed crowd color bands, spatial ambience zones and a low-contrast distant skyline |
+| Turf and square | Directional mowing visible at field level, with trim variation and blended natural turf. Warm rolled clay with controlled wear at footmarks. Separate weathered surfaces from collision, bounce and spin parameters. Keep crease paint readable. |
+| Equipment | A correctly scaled bat with wood grain, spliced cane-style handle and opaque rubber grip. Ball with a visible subtle seam and lacquer. Use real wicket proportions, bail offsets and an understated boundary rope. Retain original brand marks. |
+| Boundary apron | Course-facing low ad fascia with fictional Grit & Grain and Canopy Thread marks. Clear sight screens, safety gaps and team dugouts with equipment shelving. |
+| Stands | Lower and upper seating tiers, continuous access routes and vomitories, realistic stair rhythms and sight-lines, fabricated roof trusses and alternating home-team crowd clusters. |
+| Pavilion and broadcast | Teal steel and light stone trims used sparingly. Include balcony and glazed press/control room, structural canopy, high-contrast scoreboard, camera mounts and spec-based LED boards. |
+| Day / night | Realistic direction of sunlight and broad sky fill. Night floodlight banks light the square evenly with believable falloff and contact shadows. Keep ball contrast against grass, stands and sky in both views. |
+| Weather | Presentation reflects the configured venue preset using color temperature, cloud coverage and distant atmosphere. Map wind and pitch behavior through existing authority. No new dynamic rain/rules behavior. |
 
-[Original venue plan](assets/stadium-plan.svg)
+| Venue retained | Realistic landmark |
+| --- | --- |
+| Feather Arena | Modern cantilevered pavilion and balanced lower bowl |
+| Frostwing Stadium | Insulated seating bays and sheltered line of icy-blue roofing |
+| Golden Dunes Arena | Sandstone concourses and high shade arches |
+| Neon Nest Stadium | Metropolitan roof ribs and night LED signage |
+| Emerald Bowl | Open tropical pavilions and sheltered grass banks |
+| Oceanview Oval | Low open seaward terrace and windbreak structures |
+| Skycrest Arena | High-visibility roof rail and distant ridges |
+| Royal Feather Dome | Long-span roof truss, clerestory and controlled daylight |
 
-Eight identities remain in scope. Expand Feather Arena first, then adapt the shared field block to Frostwing’s cool palette, Golden Dunes’ ochre silhouettes, Neon Nest’s lit trim, Emerald Bowl’s vegetation, Oceanview’s open horizon, Skycrest’s elevated backdrop and Royal Feather’s dome. Establish each identity with its skyline, one architectural signature, palette and lighting before adding distant detail. Review ball and team silhouette contrast on each venue and preset.
-
-Keep weather, surface physics, lighting presentation and camera anchors separate. Register pitch and boundary against existing venue geometry at export. Blender scene partitions and Babylon material batching should follow section boundaries. Use adjacency and viewing distance to reduce visible architecture and spectator detail.
-
-The cartoon treatment uses chunky beveled fascia, compact original sponsor marks, grouped color blocks in the crowd and outline-readable wickets and pavilion. Use atlas-based or instanced crowd clusters, simplified silhouettes beyond the rope and baked lighting for tier blocks. Treat the authored crease, boundary and night-light readability as the venue sign-off anchors. [Graphics plan](LIGHTING_AND_GRAPHICS.md)
+Confirm the playable dimensions from [venue data](../../src/core/venues.ts), preserve all eight active profiles, and review the [original Feather Arena site plan](assets/stadium-plan.svg). Batch the far tiers in sectors and instance crowd clusters. Use tiled normal/roughness textures with per-section blending for grass and baked distant shadowing. Keep the shader budget bounded on mobile. Match points, sight-lines, ad dimensions and camera rails need manual Blender design and reference review. [Realistic lighting](LIGHTING_AND_GRAPHICS.md)

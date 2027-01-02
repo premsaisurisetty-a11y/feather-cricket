@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.3A-R · Original design diagrams
+
+The updated desktop/mobile wireframes and two original toss coin face studies are documentation-only assets. The isolated cartoon prototype and all game assets are preserved. Realistic venue and equipment work remains a proposed production asset set. [Coin design](reconstruction/COIN_TOSS_DESIGN.md)
+
 ## Phase 15.3A cartoon assets
 
 The latest design adds original Option A turnarounds and expression studies for all twelve species, desktop and mobile wireframes and revised standalone Pigeon and Rooster GLBs, authored by the checked-in Blender generator. Evidence includes Phase 15.2 baseline captures, new rendered frames and a silent study recording. Production asset sets retain their files. [Current inventory](reconstruction/README.md)

@@ -23,3 +23,7 @@ flowchart LR
 ```
 
 Constrain thumb aiming to the valid pitch rectangle. Use a single release action accessible by pointer, controller or keyboard. Swiping or dragging before the run-up adjusts the target only. Indicate power before commitment and show the existing accuracy result after release. Pitch and bowler hands preserve their roles in online play.
+
+## Authentic control refinements
+
+Display line relative to stump and length as pitch coordinate, and group the existing twelve deliveries by pace, swing, seam and spin presentation. Preserve yorker, bouncer and slower-delivery options without new physics assumptions. Distinguish setting line/length from release accuracy and identify speed from the confirmed launch magnitude. The real bowling arm and leading-foot plant follow the delivery settings. Run-up and release camera hold through the existing timing window. Physical swing, seam, speed and spin remain the matching authoritative rules.
