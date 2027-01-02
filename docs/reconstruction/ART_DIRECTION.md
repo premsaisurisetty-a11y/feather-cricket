@@ -1,18 +1,14 @@
-# Art direction
+# Cartoon art direction
 
-**Owner decision** · Option B, athletic humanoid birds. The design is a fictional professional cricket league photographed at field level. Players should read as athletes first through stance and kit, with species legible through eye, beak, crown, nape and tail silhouette.
+**Owner decision** · Option A supersedes the athletic humanoid direction. Feather Cricket is professional cricket played by original, expressive cartoon birds. Read the species and the action from a phone-sized match camera. Use a single rounded body mass, broad head, compact legs, soft feather-edged limbs, and large inset eyes. The wing or glove visibly holds the bat, ball or wicketkeeping equipment. Keep Cricket rules, grounded footwork and a clear contact beat.
 
 | Element | Production direction | Review condition |
 | --- | --- | --- |
-| Body | 7.2–7.8 heads tall, athletic shoulder line, full forearms, narrow wrists, planted shoes | Front and profile retain the same apparent height and stride |
-| Bird anatomy | Feathered head and exposed forearms, short controllable tail, fingered hands, expressive eyes | Recognize species without jersey or crest. Beak clearance never changes collision |
-| Uniform | Matte woven fabric, a broad team-color field, one accent band, high-contrast shirt numbers | Distinguish opponents in daylight, floodlighting and grayscale |
-| Equipment | Proper batting gloves, fitted pads, shoe traction, bat grain along blade, saddle helmet shell and split beak clearance | No floating grip at impact. Pads clear swing, sprint and squat |
-| Pitch and venue | Worn central clay, cream crease paint, patterned muted turf, broad pavilion silhouettes | Ball remains distinct over clay, stands and boundary boards |
-| Lighting | Warm sun, cool ambient fill, foot contact shadows, controlled exposure between cameras | White and red balls read against every live-play background |
-| Broadcast graphics | Ink teal, warm ivory data, restrained brass timing accent | Status understandable without color or sound |
-| Audio | Original dry impact and seam transients, controlled crowd build, sparse captions-backed commentary | Intent, impact, wicket and celebration sound different at low volume |
+| Appearance | Three to three-and-a-half heads tall as a design starting point, oversized facial landmarks, connected surfaces and softly simplified feathers | Species legible in a silhouette and with alternate kits |
+| Personality | Breed-specific posture, blink and head movement, with short readable reactions after confirmed outcomes | Keep the player set during timing-sensitive input |
+| Kit | Jersey wraps a rounded torso, with simple shoulder seams and contrast cuff. Helmets and beak guards follow actual species geometry. | Ball, glove, pads and bat are distinct in gameplay framing |
+| Shading | Soft matte feather material, opaque color shapes, higher value on exposed bill and eyes, soft contact shadow | Day/night and typical mobile contrast |
+| World | Feather Arena begins with colorful stand bands, simple pavilion shapes and a professionally marked oval | Preserve boundary, pitch and crease alignments |
+| Modes | Classic uses restrained visual accents. Feather Power permits species-specific pops, bursts and poses after its existing events. | Compare score and event traces across settings and modes |
 
-Keep the roster's actual home and away colors and crests. Species palettes belong on plumage, separate from kit. Use original observational references with a rights ledger.
-
-See the [twelve front/profile studies](CHARACTER_SPECIFICATION.md) and [vertical slice](VERTICAL_SLICE_REPORT.md). The drawings communicate proportion and silhouette. The two experimental meshes test skinning, grip, pose and camera timing.
+Artwork in the sheets is original concept material. The rigged Pigeon and Rooster show the target shape language in the isolated study. Final deformation, costumes, facial motion and material polish require production art review under A4. [Style guide](CHARACTER_STYLE_GUIDE.md) · [Character specifications](CHARACTER_SPECIFICATION.md)

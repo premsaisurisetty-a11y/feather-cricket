@@ -5,7 +5,7 @@ The estimates are complexity bands, contingent on staffing, art iteration, targe
 | Milestone | Scope and complexity | Gate evidence |
 | --- | --- | --- |
 | 15.3A | Reference analysis, original direction, feasibility and blueprint · medium | Fourteen documents, twelve concept sheets, wireframes, isolated delivery prototype and explicit primary-source gap |
-| 15.3B | Athletic humanoid bird production · very high | Approved front/profile reference, proportion and kit library, weighted shared rig, original equipment, first two final-quality characters and measured budgets before the remaining species |
+| 15.3B | Cartoon bird production · very high | Approved front/profile reference, proportion and kit library, weighted shared rig, original equipment, first two final-quality characters and measured budgets before the remaining species |
 | 15.3C | Batting and bowling interaction · high | Input adapter parity across three input methods, all strokes and deliveries, online timing policy intact, mobile playtest evidence |
 | 15.3D | Cricket animation and fielding presentation · very high | Authored catalog across roles, handedness and body types, exact release/contact alignment, keeper and fielding coverage, clip and skin budgets |
 | 15.3E | Venues, lighting and environment · high | Feather Arena art pilot, eight distinct identities, shared anchors, all presets, lighting and ball-contrast matrix |

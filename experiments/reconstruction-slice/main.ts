@@ -31,7 +31,7 @@ async function run() {
   const renderer = engine = new Engine(canvas, true)
   renderer.setHardwareScalingLevel(Math.max(1, devicePixelRatio / 1.25))
   const world = scene = new Scene(renderer)
-  world.clearColor = new Color4(.60,.73,.75,1)
+  world.clearColor = new Color4(.50,.74,.87,1)
   const camera = new FreeCamera('batting view', new Vector3(3, 2.7, -14), world)
   camera.inputs.clear()
   camera.minZ = .1
@@ -46,16 +46,18 @@ async function run() {
     mat.specularColor.set(.09,.1,.08)
     return mat
   }
-  const grass = material('striped turf', '#527f56')
-  const darkGrass = material('turf stripe', '#476e4e')
-  const clay = material('worn square', '#9d8058')
+  const grass = material('striped turf', '#4a985d')
+  const darkGrass = material('turf stripe', '#57a56a')
+  const clay = material('worn square', '#bd925e')
   const line = material('crease enamel', '#f5e8c0')
-  const rail = material('bowl rail', '#274d4b')
-  const seat = material('covered seating', '#456967')
-  const fascia = material('limestone fascia', '#e8d6a9')
+  const rail = material('bowl rail', '#255b87')
+  const seat = material('covered seating', '#356b94')
+  const fascia = material('limestone fascia', '#f3c875')
   const white = material('screens and paint', '#eee7d3')
+  const sponsor = material('coral fascia', '#ee775e')
+  const canopy = material('pavilion blue', '#356697')
   const red = material('ball lacquer', '#c61922')
-  const shade = material('contact shadows', '#385842')
+  const shade = material('contact shadows', '#397549')
   function box(name: string, x: number, y: number, z: number, width: number, height: number, depth: number, mat: StandardMaterial) {
     const mesh = CreateBox(name, {width,height,depth},world)
     mesh.position.set(x,y,z)
@@ -78,7 +80,7 @@ async function run() {
   for(let i=0;i<28;i++) {
     const angle=i*Math.PI*2/28
     const x=Math.cos(angle), z=Math.sin(angle)
-    for (const [radius,y,height,width,mat] of [[54,1,2,12.1,rail],[62,3.1,6.2,14.2,seat],[65,6.9,.34,14.5,fascia]] as const) {
+    for (const [radius,y,height,width,mat] of [[54,1,2,12.1,i%5===0?sponsor:rail],[62,3.1,6.2,14.2,seat],[65,6.9,.34,14.5,fascia]] as const) {
       const stand=box('venue tier',radius*x,y,radius*z,width,height,6.1,mat)
       stand.rotation.y=Math.PI/2-angle
     }
@@ -88,7 +90,9 @@ async function run() {
     box('floodlight array',x,20,48,5,2,.45,white)
   }
   box('pavilion',0,4.3,58,25,8.6,7.2,rail)
-  box('pavilion canopy',0,8.9,56,27,.6,10,fascia)
+  box('pavilion canopy',0,8.9,56,27,.6,10,canopy)
+  box('scoreboard frame',0,8.2,53.9,8,2.4,.35,rail)
+  box('scoreboard display',0,8.2,53.69,7.5,1.92,.09,white)
   for (let x=-9;x<=9;x+=4.5) box('pavilion light',x,5.6,54.33,2.6,1.6,.08,white)
 
   const rootPath = import.meta.env.BASE_URL
@@ -101,7 +105,7 @@ async function run() {
     if (!marker || !group) throw Error('Asset missing animated landmark ' + landmark)
     group.start(false)
     group.pause()
-    return { proxy, marker, group }
+    return { proxy, marker, group, lastFrame: role==='batter'?124:84 }
   }
   const [batter,bowler] = await Promise.all([actor('batter','BAT_FACE'),actor('bowler','RELEASE_HAND')])
   batter.proxy.position.set(-.79,0,-8.98)
@@ -111,8 +115,16 @@ async function run() {
   const shadow=CreateSphere('ball shadow',{diameter:.12,segments:8},world)
   shadow.material=shade
   shadow.scaling.y=.12
-  const initialEye=new Vector3(3.4,2.65,-14.7)
-  const initialLook=new Vector3(-.12,1.01,.7)
+  const feetShadows = [batter,bowler].map(({proxy})=>{
+    const blob = CreateSphere(proxy.name+' shadow',{diameter:.9,segments:12},world)
+    blob.material=shade
+    blob.scaling.set(1,.018,.64)
+    return { blob, proxy }
+  })
+  const initialEye=new Vector3(2.65,2.15,-13.6)
+  const initialLook=new Vector3(-.24,1.00,.6)
+  const cheerEye=new Vector3(1.05,1.48,-6.18)
+  const cheerLook=new Vector3(-.61,1.04,-9)
   const flightEye=new Vector3()
   const flightLook=new Vector3()
   const look=new Vector3()
@@ -127,7 +139,7 @@ async function run() {
   const ease=(value:number)=>{const a=clamp(value);return a*a*(3-2*a)}
   // The exporter maps authored frame 1 to the loaded group's first frame.
   const seek=(a: typeof batter, authored: number) =>
-    a.group.goToFrame(a.group.from + (a.group.to-a.group.from)*clamp((authored-1)/83))
+    a.group.goToFrame(a.group.from + (a.group.to-a.group.from)*clamp((authored-1)/(a.lastFrame-1)))
   function landmarks() {
     bowler.proxy.position.set(.42,0,9.4)
     seek(bowler,44)
@@ -181,7 +193,12 @@ async function run() {
       batFrame=tick<=contactTick ? 1+35*clamp((tick-swingTick)/Math.max(1,contactTick-swingTick)) :
         36+Math.min(48,(tick-contactTick)*.68)
     }
+    const cheering=delivery.outcome==='Perfect' && tick>=contactTick+144
+    if(cheering)batFrame=84+Math.min(40,(tick-contactTick-144)*.67)
     seek(batter,batFrame)
+    for(const {blob,proxy} of feetShadows) {
+      blob.position.set(proxy.position.x,.027,proxy.position.z)
+    }
     const incoming=clamp((tick-releaseTick)/(contactTick-releaseTick))
     if(tick<releaseTick) {
       bowler.marker.computeWorldMatrix(true)
@@ -208,22 +225,28 @@ async function run() {
     flightLook.set(point.x,Math.min(4,point.y),point.z+1.6)
     Vector3.LerpToRef(initialEye,flightEye,follow,camera.position)
     Vector3.LerpToRef(initialLook,flightLook,follow,look)
+    const reaction=cheering&&!still.checked?ease((tick-contactTick-144)/28):0
+    if(reaction>0) {
+      Vector3.LerpToRef(camera.position,cheerEye,reaction,camera.position)
+      Vector3.LerpToRef(look,cheerLook,reaction,look)
+    }
     camera.setTarget(look)
-    camera.fov=.87+.15*follow
+    camera.fov=(.87+.15*follow)*(1-reaction)+.75*reaction
     if(tick===releaseTick) {
       bowler.marker.computeWorldMatrix(true)
       canvas.dataset.releaseDistance=String(Vector3.Distance(bowler.marker.absolutePosition,ball.position))
     }
     canvas.dataset.tick=String(tick)
     canvas.dataset.contact=delivery.contact?'yes':'no'
-    canvas.dataset.camera=follow>0?'following':'crease'
+    canvas.dataset.camera=reaction>0?'celebration':follow>0?'following':'crease'
+    canvas.dataset.celebration=cheering?'yes':'no'
     if(tick===contactTick && delivery.contact) {
       batter.marker.computeWorldMatrix(true)
       canvas.dataset.contactDistance=String(Vector3.Distance(batter.marker.absolutePosition,ball.position))
     }
     swing.disabled=!running || paused || tick<releaseTick || tick>=contactTick || !!delivery.swing
     needle.style.left=(100*clamp((tick-releaseTick)/(contactTick-releaseTick)))+'%'
-    if(tick>=contactTick)describe(delivery.contact?delivery.outcome+' · ball in play':'Miss · ball through')
+    if(tick>=contactTick)describe(cheering?'Perfect · flock salute':delivery.contact?delivery.outcome+' · ball in play':'Miss · ball through')
     else if(paused)describe('Paused')
     else if(tick>=releaseTick && !delivery.swing)
       describe(tick>=idealInputTick-10?'Commit now':'Watch the bounce')

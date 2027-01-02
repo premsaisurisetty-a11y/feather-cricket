@@ -1,5 +1,9 @@
 # Phase 1 license ledger
 
+## Phase 15.3A cartoon asset revision
+
+Original Option A cartoon concept art, meshes, animations, environments, interface diagrams and silent recording were authored for this study. No reference-game media is redistributed. A4 remains open. [Asset pipeline](reconstruction/ASSET_PIPELINE.md)
+
 ## Phase 15.3A design material
 
 Original in-repository schematic SVGs, experimental meshes, animations, and render evidence were created for Feather Cricket. The isolated sample uses the declared Babylon.js dependencies and includes no reference assets or audio. Third-party sources appear as links for analysis. Production art and audio approval remains A4. [Asset pipeline](reconstruction/ASSET_PIPELINE.md)

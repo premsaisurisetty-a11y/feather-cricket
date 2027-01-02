@@ -1,5 +1,9 @@
 # Verification plan
 
+## Phase 15.3A cartoon verification
+
+Compare source and target refs, preserve baseline menu and batting screenshots and validate all local diagram and specification links. Exercise the isolated release, exact contact, flight follow, salute trigger, restart/miss and touch static-camera behavior. Continue treating screen captures and software WebGL results as presentation evidence. [Observed results](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.3A isolated verification
 
 Keep the root regression suite green. The experiment tests swipe classification, single contact and a no-input miss using its own deterministic study clock. Capture the release, bat-face contact and post-contact camera in headed Chromium. Check a landscape touch gesture and static-camera mode separately. Experimental results do not replace the production browser or hardware gates. [Prototype report](reconstruction/VERTICAL_SLICE_REPORT.md)

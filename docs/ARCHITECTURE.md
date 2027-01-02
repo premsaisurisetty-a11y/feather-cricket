@@ -1,5 +1,9 @@
 # Technical architecture proposal
 
+## Phase 15.3A cartoon direction
+
+Option A changes presentation design and isolated rig feasibility. The reconstruction consumes authoritative commands, events and positions, with the shipped gameplay stack preserved. [Compatibility review](reconstruction/ARCHITECTURE_IMPACT.md)
+
 ## Phase 15.3A reconstruction study
 
 The isolated Blender → glTF → Babylon.js study lives under `experiments/reconstruction-slice/`. The design maps reconstructed presentation to existing commands, events and authoritative snapshots. Review the separation before authorizing production integration. [Architecture impact](reconstruction/ARCHITECTURE_IMPACT.md)

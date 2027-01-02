@@ -54,3 +54,7 @@ Author prep, run-up, gather, front-foot plant, arm arc, hand-open release, follo
 | Reactions | Appeals, drops, boundary acknowledgment, wicket and victory celebrations and trophy |
 
 Use safe fallback poses for missing optional takes. Review 30/60/144 Hz capture under contact, handedness, unusual proportions and kit changes. Replays use stored evidence rather than the live rig state.
+
+## Cartoon animation layer
+
+Add a head blink or tuft sway at idle and use the whole torso for backlift and footwork. Both defensive positions use a short downward offset and a planted base. Exaggerate elbow arcs or wing spread before contact and after release, while keeping feet, equipment and confirmed positions fixed during critical events. Read disappointment after dismissal in a downturned beak and shoulders after the confirmed result. A tight, natural celebration returns to idle so the next delivery can start with controls available. An exact bat-face or release socket is the final animation alignment check. The simulation resolves the miss and edge before the corresponding clip branch.

@@ -1,8 +1,12 @@
 # Sequential development gates
 
-## Phase 15.3A · Reconstruction design
+## Phase 15.3A · Option A cartoon revision
 
-The owner selected Option B, athletic humanoid birds, and authorized original design and feasibility work from `d091859`. The deliverable is an isolated rigged delivery study, twelve original character concept sheets and a reconstruction blueprint. Exact primary-reference footage remains unverified. Production art, the Phase 15.1 and 15.2 recovery gates and A3–A7 remain open. Phases 15.3B through 15.3H each require separate authorization, as does Phase 16. [Reconstruction roadmap](reconstruction/IMPLEMENTATION_ROADMAP.md) · [Evidence](reconstruction/VERTICAL_SLICE_REPORT.md)
+The owner selected original stylized cartoon birds, superseding Option B. Phase 15.3A continues on the existing reconstruction branch from verified `d091859`, with an isolated cartoon delivery study and eighteen specifications. Owner style and blueprint review remains open. Phase 15.3B, Phase 16 and A3–A7 remain separately gated. [Blueprint](reconstruction/README.md)
+
+## Phase 15.3A · Earlier Option B study
+
+The earlier brief selected Option B, athletic humanoid birds, and authorized original design and feasibility work from `d091859`. The deliverable is an isolated rigged delivery study, twelve original character concept sheets and a reconstruction blueprint. Exact primary-reference footage remains unverified. Production art, the Phase 15.1 and 15.2 recovery gates and A3–A7 remain open. Phases 15.3B through 15.3H each require separate authorization, as does Phase 16. [Reconstruction roadmap](reconstruction/IMPLEMENTATION_ROADMAP.md) · [Evidence](reconstruction/VERTICAL_SLICE_REPORT.md)
 
 ## Phase 15.2 · Gameplay and broadcast polish
 

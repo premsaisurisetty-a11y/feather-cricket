@@ -4,123 +4,152 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent / "assets"
 # Species, franchise, existing primary/trim, plumage/mask, cranial profile,
-# beak silhouette, proportion policy and practical rigging note.
+# beak silhouette and practical equipment note.
 ROSTER = [
-    ("Pigeon", "Pigeon United", "2456cc", "ffffff", "607c88", "bad0ce", "plain", "soft", "1.79 m · 7.5 heads", "Cere and iridescent neck band. Compact tail clears the pads."),
-    ("Rooster", "Chicken Challengers", "ae163b", "ffc93b", "bc7637", "f6dfb2", "comb", "cone", "1.85 m · 7.5 heads", "Comb slot and flexible wattles. Sweep tail above hip guards."),
-    ("Eagle", "Eagle Titans", "161728", "ffbb32", "483226", "e9d4ae", "brow", "hook", "1.92 m · 7.7 heads", "Heavy brow and hooked bill. High shoulder clearance for catches."),
-    ("Crow", "Crow Strikers", "7435c8", "140f26", "26303d", "647388", "plain", "long", "1.84 m · 7.6 heads", "Graphite layered neck feathers. Long straight bill needs a deep guard."),
-    ("Duck", "Duck Dynamos", "ffd322", "102752", "416954", "e2d6b0", "plain", "flat", "1.74 m · 7.2 heads", "Broad low bill and rounded cheeks. Shorter reach with normal feet."),
-    ("Parrot", "Parrot Rangers", "008255", "ff8028", "4b9e55", "f2d970", "cheek", "hook", "1.78 m · 7.4 heads", "High-contrast cheek patch and curved bill. Flexible short tail."),
-    ("Owl", "Owl Guardians", "673921", "d79752", "836244", "dbbd83", "ears", "soft", "1.81 m · 7.2 heads", "Facial disc and brow tufts. Restrict head turns inside the guard."),
-    ("Peacock", "Peacock Emperors", "008187", "254bc2", "2d5f93", "72b5a0", "fan", "cone", "1.90 m · 7.6 heads", "Crown pins and folded tail. Display fan only in safe celebrations."),
-    ("Penguin", "Penguin Warriors", "f6fafc", "121827", "27313b", "eff1d9", "cheek", "cone", "1.75 m · 7.3 heads", "Dark cap and pale face. Full elbows and fingers under tapered feathers."),
-    ("Flamingo", "Flamingo Royals", "ee4b94", "ffffff", "db8496", "f2c6a7", "plain", "bend", "1.91 m · 7.7 heads", "Curved bill and tall neck. Shorten stance without shrinking the head."),
-    ("Sparrow", "Sparrow Superstars", "c58d56", "fff0c9", "8d644a", "edd0ad", "brow", "cone", "1.69 m · 7.2 heads", "Small seed bill and cheek stripe. Share scale-corrected sprint clips."),
-    ("Ostrich", "Ostrich Giants", "f26318", "252a35", "765f57", "dab798", "plain", "flat", "2.02 m · 7.8 heads", "Long neck and legs. Preserve crease reach and check bat strike before export."),
+    ("Pigeon", "Pigeon United", "2456cc", "ffffff", "607c88", "bad0ce", "plain", "soft", "Cere and iridescent neck band. Compact tail clears the pads."),
+    ("Rooster", "Chicken Challengers", "ae163b", "ffc93b", "bc7637", "f6dfb2", "comb", "cone", "Comb slot and flexible wattles. Sweep tail above hip guards."),
+    ("Eagle", "Eagle Titans", "161728", "ffbb32", "483226", "e9d4ae", "brow", "hook", "Heavy brow and hooked bill. High shoulder clearance for catches."),
+    ("Crow", "Crow Strikers", "7435c8", "140f26", "26303d", "647388", "plain", "long", "Graphite layered neck feathers. Long straight bill needs a deep guard."),
+    ("Duck", "Duck Dynamos", "ffd322", "102752", "416954", "e2d6b0", "plain", "flat", "Broad low bill and rounded cheeks. Shorter reach with normal feet."),
+    ("Parrot", "Parrot Rangers", "008255", "ff8028", "4b9e55", "f2d970", "cheek", "hook", "High-contrast cheek patch and curved bill. Flexible short tail."),
+    ("Owl", "Owl Guardians", "673921", "d79752", "836244", "dbbd83", "ears", "soft", "Facial disc and brow tufts. Restrict head turns inside the guard."),
+    ("Peacock", "Peacock Emperors", "008187", "254bc2", "2d5f93", "72b5a0", "fan", "cone", "Crown pins and folded tail. Display fan only in safe celebrations."),
+    ("Penguin", "Penguin Warriors", "f6fafc", "121827", "27313b", "eff1d9", "cheek", "cone", "Dark cap and pale face. Full elbows and fingers under tapered feathers."),
+    ("Flamingo", "Flamingo Royals", "ee4b94", "ffffff", "db8496", "f2c6a7", "plain", "bend", "Curved bill and tall neck. Shorten stance without shrinking the head."),
+    ("Sparrow", "Sparrow Superstars", "c58d56", "fff0c9", "8d644a", "edd0ad", "brow", "cone", "Small seed bill and cheek stripe. Share scale-corrected sprint clips."),
+    ("Ostrich", "Ostrich Giants", "f26318", "252a35", "765f57", "dab798", "plain", "flat", "Long neck and legs. Preserve crease reach and check bat strike before export."),
 ]
-
-BEAK = {
-    "soft": "M23 -11 Q49 -8 52 2 Q38 9 22 4Z",
-    "cone": "M25 -10 L58 2 23 11Z",
-    "hook": "M22 -15 Q65 -20 61 13 L50 20 49 7 23 6Z",
-    "long": "M23 -11 L70 -1 30 11 21 8Z",
-    "flat": "M26 -7 Q59 -12 65 -1 L64 10 21 11Z",
-    "bend": "M25 -11 Q65 -11 69 3 Q72 14 52 24 L47 11 24 7Z",
+# Personality, idle, celebration and species rig adapter.
+DIRECTION = [
+    ("Cheerful tactician", "Double head-bob", "Two-wing salute", "Short neck gimbal and cere"),
+    ("Eager pace setter", "Heel rock and comb sway", "Three-step strut", "Comb sway and tail hinge"),
+    ("Composed captain", "Slow shoulder flare", "Wide wing spread", "Brow and tall wing socket"),
+    ("Playful strategist", "Head tilt and eye dart", "Wing-tip bow", "Long bill and cheek clearance"),
+    ("Unflappable keeper", "Side-to-side waddle", "Quick foot shuffle", "Wide foot IK and flat bill"),
+    ("Energetic teammate", "Cheek lift and toe tap", "Twist and wing flick", "Short neck and hooked bill"),
+    ("Patient spinner", "Slow blink and tiny tilt", "Deliberate owl bow", "Eye discs and tuft controls"),
+    ("Confident performer", "Tail-tip ripple", "Fan and bow between balls", "Fold/unfold fan with limits"),
+    ("Determined opener", "Heel shuffle", "Small belly-slide flourish", "Short legs and tapered wings"),
+    ("Elegant fielder", "Neck dip and rise", "Curved wing bow", "Longer neck spline and leg offsets"),
+    ("Plucky sprinter", "Quick wing flick", "Two grounded hops", "Compact stride & small seed bill"),
+    ("Friendly big hitter", "Soft neck bounce", "Long-stride salute", "Long neck / foot stride correction"),
+]
+PROPORTIONS = [
+    (.88,1.0,0), (.93,.99,0), (1.01,1.07,3), (.9,1.04,2), (.96,.93,-3),
+    (.88,1.01,1), (1.02,.95,-4), (.92,.97,3), (1.03,.93,-4),
+    (.83,1.06,9), (.84,.97,-2), (.94,1.05,13),
+]
+BILLS = {
+    "soft": "M-12 1 Q0 -10 12 1 Q10 11 1 15 Q-7 13 -12 1Z",
+    "cone": "M-12 0 Q1 -5 13 2 L2 17 Q-11 12 -12 0Z",
+    "hook": "M-14 0 Q6 -10 16 2 Q17 16 4 21 L4 11 Q-9 13 -14 0Z",
+    "long": "M-15 0 Q-1 -6 15 -1 L26 10 3 14 Q-13 11 -15 0Z",
+    "flat": "M-17 1 Q0 -6 17 1 L20 10 Q10 17 -14 12Z",
+    "bend": "M-14 0 Q12 -5 18 6 L12 21 3 21 4 12 Q-8 12 -14 0Z",
+}
+SIDE_BILL = {
+    "soft": "M32 0 Q65 -6 69 7 Q60 17 31 14Z",
+    "cone": "M30 -2 Q49 -3 72 10 L36 18Z",
+    "hook": "M30 -4 Q69 -13 73 7 Q74 20 59 24 L58 13 31 14Z",
+    "long": "M30 -4 Q57 -4 85 6 L63 17 31 13Z",
+    "flat": "M30 -1 Q59 -8 81 0 L81 13 Q59 20 33 13Z",
+    "bend": "M29 -5 Q71 -10 78 8 L66 24 55 21 57 12 31 13Z",
+}
+CRESTS = {
+    "comb": "M-25 -38 Q-30 -63 -17 -63 L-8 -51 Q-4 -79 8 -67 L15 -52 Q30 -67 34 -55 L29 -35Z",
+    "ears": "M-29 -35 -44 -62 -17 -49 16 -48 43 -62 33 -35Z",
+    "fan": "M-19 -41 Q-25 -61 -22 -72 Q-12 -79 -11 -69 L-8 -47 L-3 -71 Q5 -80 8 -69 L5 -46 L17 -66 Q23 -73 27 -63 L18 -44Z",
+    "brow": "M-41 -23 Q-27 -50 11 -48 Q28 -49 40 -23 L12 -33 -8 -25Z",
+    "cheek": "M-45 -24 Q-25 -48 6 -46 Q24 -46 43 -25 L31 -13 -29 -13Z",
+    "plain": "M-35 -34 Q-23 -58 13 -46 L31 -38Z",
 }
 
-CREST = {
-    "comb": "M-26 -26 Q-20 -56 -10 -39 Q0 -62 8 -40 Q20 -54 25 -26Z",
-    "ears": "M-29 -24 -36 -54 -13 -35 15 -35 36 -55 30 -22Z",
-    "fan": "M-21 -34 Q-17 -61 -14 -65 L-9 -35 -1 -68 5 -34 18 -61 20 -33Z",
-    "brow": "M-28 -21 Q3 -44 29 -25L21 -14 -23 -13Z",
-    "cheek": "M-32 -12 Q-26 -34 11 -37 Q29 -27 29 -8Z",
-    "plain": "M-30 -17 Q-17 -38 11 -38 Q31 -29 34 -14Z",
-}
+def head(feather, mask, cranial, bill, view, expression="ready"):
+    profile = view == "side"
+    rear = view == "rear"
+    three = view == "three-quarter"
+    eyes = [22] if profile else ([-17,19] if three else [-17,17])
+    out = [f'<path d="{CRESTS[cranial]}" fill="{"#d45352" if cranial=="comb" else feather}"/>',
+           f'<ellipse rx="{43 if profile else 47}" ry="47" fill="{feather}"/>']
+    if rear:
+        out += [f'<path d="M-38 12 Q0 36 38 12 L27 40 Q0 53 -25 39Z" fill="{mask}"/>',
+                '<path d="M-13 29 Q1 33 15 29" fill="none"/>']
+        return "".join(out)
+    out.append(f'<path d="M-38 7 Q0 -13 36 7 L28 34 Q0 54 -30 33Z" fill="{mask}"/>')
+    for eye in eyes:
+        shift = 2 if three or profile else 0
+        if expression == "joy":
+            out.append(f'<path d="M{eye-9} -7q8 -14 17 0" class="detail"/>')
+        else:
+            eye_h = 13 if expression=="oops" else 16
+            out += [f'<ellipse cx="{eye}" cy="-10" rx="12" ry="{eye_h}" fill="#fff7df"/>',
+                    f'<ellipse cx="{eye+shift}" cy="-8" rx="7" ry="10" fill="#263344"/>',
+                    f'<circle cx="{eye+shift-2}" cy="-12" r="2.7" fill="white" stroke="none"/>']
+            tilt = -3 if expression=="focus" and eye<0 else 3 if expression=="focus" else 0
+            out.append(f'<path d="M{eye-9} {-31+tilt}q8 -5 16 {4-tilt}" class="detail"/>')
+    path = SIDE_BILL[bill] if profile else BILLS[bill]
+    tone = "#424655" if bill == "long" else "#f1b862"
+    out.append(f'<path d="{path}" transform="translate({12 if three else 0} 4)" fill="{tone}"/>')
+    if expression=="oops":
+        out.append('<ellipse cx="3" cy="22" rx="5" ry="7" fill="#513338"/>')
+    return ''.join(out)
 
-SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" role="img">'
-STYLE = """<style>
-text{font-family:system-ui,Arial,sans-serif;fill:#183c3d} .title{font:700 49px Georgia}
-.overline{font-size:14px;font-weight:700;letter-spacing:2px}.body{font-size:17px}
-.guides{stroke:#aebbb1;stroke-width:1;stroke-dasharray:5 6}.trim{fill:none;stroke-width:7}
-.outline{stroke:#183c3d;stroke-width:2.5;stroke-linejoin:round}
-</style>"""
+def figure(feather, mask, cranial, bill, kit, accent, view, body, face, neck):
+    profile, rear, three = view == "side", view == "rear", view == "three-quarter"
+    width = 34 if profile else 49 if three else 52
+    sx = 14 if profile else 1
+    face_x = 8 if profile else 4 if three else 0
+    tail = (-25 if profile else 14 if three else 0)
+    return f'''
+      <ellipse cx="0" cy="220" rx="58" ry="7" fill="#8eaaa2" opacity=".25" stroke="none"/>
+      <path d="M{tail-8} 146 q-29 15 -39 36 q32 3 52 -13 l13 -22Z" fill="{feather}"/>
+      <path d="M-29 165q13 -6 25 0l-1 42h-25zM6 165q13 -6 25 0l3 42H10z" fill="#405266"/>
+      <path d="M-30 198q14 -10 28 -2l4 19q-10 7 -42 3q-8 -12 10 -20zM10 198q13 -9 27 -1q17 6 13 20q-23 7 -40 1Z" fill="#263344"/>
+      <path d="M-{width} 114q-15 7 -18 27l-3 19q10 11 21 -1l11 -26zM{width-9} 114q18 3 24 26l4 15q-10 15 -21 5l-12 -22z" fill="{feather}"/>
+      <ellipse cx="{sx}" cy="130" rx="{width*body:.1f}" ry="50" fill="{kit}"/>
+      <path d="M-{width-7} 121 Q0 137 {width-7} 119" fill="none" stroke="{accent}" stroke-width="6"/>
+      <path d="M-13 93 Q0 105 14 94" fill="none" stroke="{accent}" stroke-width="5"/>
+      {f'<text x="{sx}" y="153" text-anchor="middle" font-size="16" fill="{accent}" stroke="none">07</text>' if rear else ''}
+      <g transform="translate({face_x} {59-neck}) scale({face*.83:.3f})">{head(feather,mask,cranial,bill,view)}</g>'''
 
-
-def head(feather, mask, cranial, beak, profile, color, accent):
-    crest = "#b64b3f" if cranial == "comb" else feather
-    bill = "#33332b" if beak == "long" else "#d5a269"
-    if profile:
-        face = f'''<path d="{BEAK[beak]}" fill="{bill}" class="outline"/>
-<path d="M-12 -21 Q21 -35 29 -3 Q29 20 8 25 L-15 17Z" fill="{mask}"/>
-<path d="M6 -12 l17 4" stroke="#263837" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="18" cy="-6" rx="7" ry="8" fill="#f0e4c9"/><circle cx="20" cy="-6" r="4" fill="#202826"/>'''
-    else:
-        face = f'''<path d="M-30 -7 Q-19 -32 -4 -16 L0 -12 5 -15 Q20 -30 30 -7 L24 19 0 28 -24 19Z" fill="{mask}"/>
-<ellipse cx="-15" cy="-7" rx="7" ry="8" fill="#f0e4c9"/><ellipse cx="15" cy="-7" rx="7" ry="8" fill="#f0e4c9"/>
-<path d="M-20 -8h8 M12 -8h8" stroke="#203b38" stroke-width="5" stroke-linecap="round"/>
-<path d="M-13 5 Q0 -4 13 5 L0 19Z" class="outline" fill="{bill}"/>'''
-    return f'''<ellipse rx="32" ry="36" fill="{feather}" class="outline"/>
-<path d="{CREST[cranial]}" fill="{crest}" class="outline"/>
-{face}<path d="M-30 -24 Q-25 -42 9 -42 Q27 -39 32 -25 L35 -19 Q13 -25 -31 -18Z" fill="{color}" class="outline"/>
-<path d="M-23 -30 Q2 -38 26 -28" stroke="{accent}" stroke-width="3" fill="none"/>'''
-
-
-def figure(feather, mask, cranial, beak, color, accent, profile, tall):
-    neck = 129 - tall
-    torso = f'''<path d="M-46 154 Q-37 136 -17 137 L17 137 Q42 139 47 155 L36 244 Q20 277 12 292 H-13 Q-36 277 -35 243Z" fill="{color}" class="outline"/>'''
-    if profile:
-        torso = f'''<path d="M-27 155 Q-13 136 22 144 Q37 152 33 183 L24 217 26 250 18 286 -12 290 -22 273 -17 219 -29 193Z" fill="{color}" class="outline"/>'''
-    feet = '''
-<path d="M-32 486 l-8 30 -23 8 q-6 13 5 17 h48 l10 -12 -4 -44Z M10 486 l3 44 12 12 h41 q7 -10 -5 -18 l-20 -10 -5 -29Z" fill="#284044" class="outline"/>
-<path d="M-60 536 h49 m39 0h35" stroke="#e1d9ba" stroke-width="4"/>'''
-    legs = '''
-<path d="M-40 265 Q-24 252 0 268 Q26 254 40 266 L35 360 46 500 9 514 0 384 -10 514 -46 510 -38 411 -37 369Z" fill="#365452" class="outline"/>
-<path d="M-41 389 q17 -18 28 1 l-9 99 -24 -2Z M13 390 q15 -16 28 0 l6 96 -27 5Z" fill="#e4e3cc" class="outline"/>
-<path d="M-32 399l-8 79 M25 401l8 77" stroke="#96a69a" stroke-width="3"/>'''
-    arms = f'''<path d="M-45 154 C-59 156 -64 183 -64 217 L-74 269 -63 320 -52 320 -53 271 -44 224 -31 185Z M44 154 C58 158 65 186 63 220 L74 268 62 320 50 319 53 269 44 223 30 185Z" fill="{feather}" class="outline"/>
-<path d="M-71 312 q13 -7 22 2 l-3 22 q-14 9 -23 -2Z M51 312 q12 -7 20 0 l3 22 q-12 11 -24 2Z" fill="#e6e3cd" class="outline"/>'''
-    if profile:
-        arms = f'''<path d="M-23 160 Q-38 158 -43 186 L-37 233 -33 268 -18 319 -6 315 -10 265 -8 222 -1 183Z" fill="{feather}" class="outline"/>
-<path d="M-17 308 Q-7 307 0 314 L3 335 -10 342 -20 329Z" fill="#e6e3cd" class="outline"/>'''
-    return f'''<path d="M-29 256 L-55 303 -25 298 -12 269Z" fill="{feather}" class="outline"/>
-{legs}{feet}{arms}{torso}<path d="M-29 179 Q0 190 30 179" stroke="{accent}" class="trim"/>
-<path d="M-13 {neck - 12} H14 L19 146 -16 146Z" fill="{feather}" class="outline"/>
-<g transform="translate(0 {neck - 23})">{head(feather,mask,cranial,beak,profile,color,accent)}</g>'''
-
-
-def sheet(number, data):
-    name, franchise, ink, contrast, feather, mask, cranial, beak, height, note = data
-    color, accent, feather, mask = ("#" + x for x in (ink, contrast, feather, mask))
-    panels = []
-    for centre, label, profile in ((218, "FRONT", False), (465, "PROFILE", True)):
-        art = figure(feather, mask, cranial, beak, color, accent, profile, 12 if name in ("Flamingo","Ostrich") else 0)
-        panels.append(f'<g transform="translate({centre} 70)">{art}</g><text x="{centre}" y="634" text-anchor="middle" class="overline">{label}</text>')
-    bits = ''.join(f'<line x1="109" x2="575" y1="{y}" y2="{y}" class="guides"/>' for y in (136,209,350,461,610))
-    detail = head(feather,mask,cranial,beak,True,color,accent)
-    return SVG + STYLE + f'''
-<title>{escape(name)} · Athletic humanoid concept sheet</title>
-<rect width="1100" height="690" fill="#f1f0e6"/>
-<text x="50" y="52" class="overline">FEATHER CRICKET   /   ATHLETE STUDY {number:02d}</text>
-{bits}{''.join(panels)}
-<path d="M616 53v584" stroke="#aebbb1"/>
-<text x="661" y="121" class="title">{escape(name)}</text>
-<text x="664" y="153" class="overline">{escape(franchise.upper())}</text>
-<text x="662" y="185" class="body">{height}</text>
-<rect x="663" y="217" width="78" height="27" rx="4" fill="{color}"/>
-<rect x="747" y="217" width="78" height="27" rx="4" fill="{accent}"/>
-<rect x="831" y="217" width="78" height="27" rx="4" fill="{feather}"/>
-<rect x="915" y="217" width="78" height="27" rx="4" fill="{mask}"/>
-<g transform="translate(753 382) scale(2.0)">{detail}</g>
-<path d="M864 388 l85 -12 10 12 -2 20 -88 2 -49 -6 1 -13 Z" fill="#c99e65" class="outline"/>
-<path d="M816 398h46" stroke="#2b4241" stroke-width="11" stroke-linecap="round"/>
-<text x="663" y="515" class="overline">HELMET AND EQUIPMENT</text>
-<foreignObject x="663" y="535" width="358" height="76"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#183c3d;line-height:1.45">{escape(note)}</div></foreignObject>
-<text x="663" y="636" class="body">Small Potato Studios · Proportion concept</text>
-</svg>'''
-
+def render(i, row):
+    species, team, primary, trim, feather, mask, cranial, bill, equipment = row
+    body, face, neck = PROPORTIONS[i]
+    personality, idle, celebrate, rig = DIRECTION[i]
+    kit,accent,feather,mask = (f'#{value}' for value in (primary,trim,feather,mask))
+    views=[]
+    for x,view in zip((155,400,642,876),("front","side","rear","three-quarter")):
+        art=figure(feather,mask,cranial,bill,kit,accent,view,body,face,neck)
+        views.append(f'<g transform="translate({x} 162)" class="drawing">{art}<text class="label" text-anchor="middle" y="254">{view.upper()}</text></g>')
+    expressions=[]
+    for x, expression in zip((153,295,438,581),("ready","focus","joy","oops")):
+        art=head(feather,mask,cranial,bill,"front",expression)
+        expressions.append(f'<g transform="translate({x} 513) scale(.73)" class="drawing">{art}<text class="label" text-anchor="middle" y="78">{expression.upper()}</text></g>')
+    colors=''.join(f'<rect x="{744+j*47}" y="473" width="39" height="26" rx="8" fill="{c}"/>' for j,c in enumerate((kit,accent,feather,mask)))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="700" viewBox="0 0 1030 700" role="img">
+<title>{species} cartoon concept and expressions</title>
+<style>
+text{{font:16px system-ui,sans-serif;fill:#223650;stroke:none}} .hero{{font:700 40px Georgia}}
+.label{{font-weight:700;letter-spacing:1px}} .sub{{font-size:15px}} .drawing{{stroke:#273649;stroke-width:2.2;stroke-linejoin:round}}
+.detail{{fill:none;stroke:#283749;stroke-linecap:round;stroke-width:3}}
+</style>
+<rect width="1030" height="700" fill="#fbf3df"/>
+<rect x="26" y="24" width="978" height="106" rx="20" fill="#efe1be"/>
+<text x="53" y="61" class="label">FEATHER CRICKET · ORIGINAL CARTOON CONCEPT</text>
+<text x="51" y="107" class="hero">{species}</text><text x="711" y="91" class="label">{escape(team).upper()}</text>
+<path d="M43 398H988" stroke="#d6c6aa"/>{''.join(views)}
+<text x="50" y="451" class="label">EXPRESSION STUDIES</text>{''.join(expressions)}
+<text x="744" y="451" class="label">KIT &amp; PLUMAGE</text>{colors}
+<text x="744" y="524" class="sub">{3.0 if body>1 else 3.2:.1f} heads tall · rounded mass</text>
+<text x="744" y="550" class="sub">{escape(personality)}</text>
+<rect x="27" y="592" width="976" height="83" rx="15" fill="#efe1be"/>
+<text x="51" y="622" class="sub">Gear · {escape(equipment)}</text>
+<text x="51" y="652" class="sub">Idle · {escape(idle)}   |   Celebration · {escape(celebrate)}   |   Rig · {escape(rig)}</text>
+</svg>
+'''
 
 if __name__ == "__main__":
-    ROOT.mkdir(exist_ok=True)
-    for index, data in enumerate(ROSTER, 1):
-        (ROOT / (data[0].lower() + "-concept.svg")).write_text(sheet(index, data), encoding="utf8")
+    for i, row in enumerate(ROSTER):
+        lines = render(i,row).splitlines()
+        svg = "\n".join(line.rstrip() for line in lines) + "\n"
+        (ROOT / f"{row[0].lower()}-concept.svg").write_text(svg,encoding="utf-8")

@@ -25,3 +25,5 @@ Maintain finger-reachable controls and at least 44 CSS px touch targets when the
 | Replay | Distinguish presentation transitions with a quiet cue and suppress live-event audio duplication |
 
 Use logical event keys and fallbacks until approved audio is available. Independent buses, mute, captions, autoplay handling and A4 apply. Prototype is silent and adds no production audio.
+
+[Complete paired desktop and mobile screen wireframes](assets/screen-flows.svg) cover studio splash, menu, modes, teams, venue, setup, toss, all three live roles, pause, replay, scorecard, result, career, tournaments and settings. Short viewports prioritize the primary action and safe-area spacing. The in-play wireframe includes both batting and fielding context. The SVGs use simplified layout blocks and textual control labels as original review material.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.3A · Option A revision
+
+- Adopted original stylized cartoon birds and replaced the Option B prototype on the same branch.
+- Added twelve four-view expression sheets, full desktop/mobile wireframes and original graphics, fielding and audio specifications.
+- Captured the cartoon release, strike, ball-follow transition and flock salute. [Evidence](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.3A · Reconstruction design
 
 - Recorded the selected original athletic humanoid bird direction and prepared twelve species studies.

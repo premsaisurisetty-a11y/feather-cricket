@@ -1,6 +1,19 @@
 # Development progress
 
-## Phase 15.3A · Reconstruction design and feasibility
+## Phase 15.3A · Option A cartoon revision
+
+1. **Work completed**. Adopted cartoon bird shape language, redrew twelve roster turnarounds and expressions, revised the eighteen-file blueprint and added paired wireframes for seventeen screen states.
+2. **Prototype**. Original Blender Pigeon and Rooster with the timed delivery, confirmed contact, ball follow and flock salute. The old study remains in Git history.
+3. **Baseline**. Verified source `d091859` and the existing target at `3c8d418` before editing. Captured the playable Phase 15.2 menu and batting practice with Chromium.
+4. **Checks executed**. Root lint, types, tests and production builds. Standalone network and experiment build, unit tests and headed Chromium desktop and touch cases.
+5. **Results**. 269/269 root checks, 13/13 standalone network checks and 3/3 study unit checks passed. Both Chromium scenarios passed. All 30 seeded gameplay fixtures matched Phase 15.2.
+6. **Known issues**. Public sources for the exact MSD title remain unverified. The study has limited deformation, material counts above proposed budgets and no production texture or animation validation.
+7. **Temporary assets**. Original cartoon GLBs, prototype environment and captured renders, plus unapproved concept art. [Prototype evidence](reconstruction/VERTICAL_SLICE_REPORT.md)
+8. **Performance**. Existing software-rendered performance acceptance remains open. Production frame-rate targets are unverified.
+9. **Dependencies**. Owner review, original model and animation production, exact reference source and physical-device evidence. A3–A7 are still pending.
+10. **Next milestone**. Owner review of Phase 15.3A. Character production requires Phase 15.3B approval.
+
+## Phase 15.3A · Earlier Option B study
 
 1. **Work completed**. Option B art direction, twelve species studies, fourteen specifications, original venue and HUD diagrams, and an isolated Babylon.js delivery study.
 2. **Created**. `docs/reconstruction/` and `experiments/reconstruction-slice/`.

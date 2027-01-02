@@ -1,5 +1,9 @@
 # Asset manifest and acquisition plan
 
+## Phase 15.3A cartoon assets
+
+The latest design adds original Option A turnarounds and expression studies for all twelve species, desktop and mobile wireframes and revised standalone Pigeon and Rooster GLBs, authored by the checked-in Blender generator. Evidence includes Phase 15.2 baseline captures, new rendered frames and a silent study recording. Production asset sets retain their files. [Current inventory](reconstruction/README.md)
+
 ## Phase 15.3A design assets
 
 The reconstruction package adds twelve original SVG concept sheets, venue and HUD diagrams, original Blender-generated Pigeon and Rooster study GLBs, and renders captured from the isolated experiment. The Blender Python source and SVG generator are included. The assets are provisional and outside the production asset tree. [Design inventory](reconstruction/README.md) · [Tools and replacement plan](reconstruction/ASSET_PIPELINE.md)

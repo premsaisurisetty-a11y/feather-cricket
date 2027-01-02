@@ -1,5 +1,9 @@
 # Decisions, risks and dependencies
 
+## Phase 15.3A cartoon work remaining
+
+Exact MSD footage remains unverified. The cartoon feasibility characters use a 15-joint shared rig and limited deformation. Production-quality sculpting, weight paint, expressive face controls, grip/reach validation, material reduction, art review and hardware tests remain pending. [Reconstruction report](reconstruction/VERTICAL_SLICE_REPORT.md)
+
 ## Phase 15.3A evidence and art gaps
 
 Public searches did not yield traceable footage for the exact MSD reference title. Primary camera, controls, pacing and audio observations remain open. The isolated rig uses blockout weights and a scripted trajectory. Tailored weight paint, complete clips, production loading budgets, art approval and agreed-device validation remain pending. [Reference register](reconstruction/REFERENCE_ANALYSIS.md) · [Prototype report](reconstruction/VERTICAL_SLICE_REPORT.md)

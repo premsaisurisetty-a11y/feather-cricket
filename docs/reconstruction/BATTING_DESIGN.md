@@ -16,3 +16,15 @@ Watch the run-up and delivery from a stable rear offset. During the legal battin
 | Online | Wire protocol sends stroke/aim and swing separately. Keep explicit pick and swing until an atomic validated command is designed. | Version, ack semantics, stale/duplicate rejection and rollout need owner approval. |
 
 The prototype uses illustrative thresholds and an isolated scripted timeline. It provides no evidence of network latency or a production outcome. The shipped route retains current lead, legality, physical collision and timing [table](../../src/core/timing.ts). Run a controlled user test comparing existing and swipe-only paths from both handednesses, using identical deliveries and actual mobile latency.
+
+```mermaid
+flowchart LR
+    A[Bowler runs in] --> B[Read delivery]
+    B --> C[Single swipe or selected stroke and swing]
+    C --> D[Snapshot heading and submit swing]
+    D --> E[Authority resolves contact]
+    E --> F[Fielding and running]
+    F --> G[Score and next ball]
+```
+
+The ball line and length used for stroke suggestions come from information already visible at the commit boundary. Keep advanced aim available through keyboard, mouse and touch. A canceled pointer, sideways drift below the dead zone, or second pointer never commits a stroke. Preserve existing timing grades, protected contact, edges and score handling.
